@@ -143,6 +143,7 @@ name() {
     sosobunsik) echo "소소분식" ;;
     sunhuine) echo "순희네" ;;
     soolzip) echo "술집" ;;
+    solga) echo "솔가숯불갈비" ;;
     *) echo "$1" ;;
   esac
 }

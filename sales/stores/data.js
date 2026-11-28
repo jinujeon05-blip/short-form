@@ -1049,6 +1049,12 @@ window.STORES = [
     type: { ko: "한국식 술집 · 치킨 · 안주 · 맥주", vi: "Quán nhậu Hàn Quốc · Gà rán · Mồi nhậu · Bia", en: "Korean pub · Fried chicken · Bar snacks · Beer", zh: "韩式酒馆 · 炸鸡 · 下酒菜 · 啤酒", ja: "韓国風居酒屋・チキン・おつまみ・ビール" },
     keywords: "술집 SOOL ZIP SOOLZIP 솔집 한국술집 하노이 Từ Liêm Trần Văn Lai 치킨 부대찌개 감바스 안주 생맥주 quán nhậu Hàn Quốc"
   },
+  { id: "solga", name: "솔가숯불갈비 미딩점 SOLGA", sub: "수제 양념갈비 · 삼겹살 · 함흥냉면 · 육회비빔밥 · 점심특선", url: "https://solga.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bbq","korean"], tags: [],
+    address: "Lo60 TT4 Nam Từ Liêm, Mỹ Đình, Hà Nội", map: "https://www.google.com/maps/place/%EC%86%94%EA%B0%80%EC%88%AF%EB%B6%88%EA%B0%88%EB%B9%84+%ED%95%98%EB%85%B8%EC%9D%B4+%EB%AF%B8%EB%94%A9%EC%A0%90/@21.016563,105.7787597,21z/data=!4m6!3m5!1s0x3134558c5f17af4b:0x2bc1a8caa3a64aa3!8m2!3d21.0165605!4d105.7789203!16s%2Fg%2F11n9dwv4k2",
+    type: { ko: "한식 · 숯불갈비 · 냉면", vi: "Quán thịt nướng than hoa Hàn Quốc · Sườn · Mì lạnh", en: "Korean charcoal galbi · BBQ · Cold noodles", zh: "韩式炭火排骨 · 烤肉 · 冷面", ja: "韓国炭火カルビ・焼肉・冷麺" },
+    keywords: "솔가숯불갈비 솔가 SOLGA 숯불갈비 양념갈비 LA갈비 삼겹살 냉면 육회비빔밥 갈비탕 점심특선 미딩 하노이 한식당 Solga Charcoal Grill Mỹ Đình Hà Nội"
+  },
 ];
 window.SI = {
   ko: {

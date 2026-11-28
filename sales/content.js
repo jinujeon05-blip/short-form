@@ -281,6 +281,8 @@ window.DEMOS = [
     name: "순희네 SOONHEE", type: { ko: "한식당 · 숯불구이 · 전골 · 탕", vi: "Nhà hàng Hàn Quốc · Thịt nướng than · Lẩu · Canh", en: "Korean restaurant · Charcoal BBQ · Hot pots · Soups", zh: "韩国料理 · 炭火烤肉 · 火锅 · 汤", ja: "韓国料理・炭火焼肉・鍋・タン" } },
   { id: "soolzip", hidden: true, url: "https://soolzip.qrmenuasia.com", shot: "img/demo-soolzip.jpg", qr: "img/qr-soolzip.svg",
     name: "술집 SOOL ZIP", type: { ko: "한국식 술집 · 치킨 · 안주 · 맥주", vi: "Quán nhậu Hàn Quốc · Gà rán · Mồi nhậu · Bia", en: "Korean pub · Fried chicken · Bar snacks · Beer", zh: "韩式酒馆 · 炸鸡 · 下酒菜 · 啤酒", ja: "韓国風居酒屋・チキン・おつまみ・ビール" } },
+  { id: "solga", hidden: true, url: "https://solga.qrmenuasia.com", shot: "img/demo-solga.jpg", qr: "img/qr-solga.svg",
+    name: "솔가숯불갈비 미딩점 SOLGA", type: { ko: "한식 · 숯불갈비 · 냉면", vi: "Quán thịt nướng than hoa Hàn Quốc · Sườn · Mì lạnh", en: "Korean charcoal galbi · BBQ · Cold noodles", zh: "韩式炭火排骨 · 烤肉 · 冷面", ja: "韓国炭火カルビ・焼肉・冷麺" } },
 ];
 
 window.T = {
