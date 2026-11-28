@@ -157,7 +157,7 @@
         imgs.walk[id].combo = [];
         for (let i = 1; i <= 48; i++) jobs.push(load(imgs.walk[id].combo, i - 1, `/static/office-anime/assets/walk/captain-combo-${i}.webp?v=combo2`));
         imgs.walk[id].baek = [];
-        for (let i = 1; i <= 48; i++) jobs.push(load(imgs.walk[id].baek, i - 1, `/static/office-anime/assets/walk/captain-baek-${i}.webp?v=baek2ai`));
+        for (let i = 1; i <= 48; i++) jobs.push(load(imgs.walk[id].baek, i - 1, `/static/office-anime/assets/walk/captain-baek-${i}.webp?v=baek3ai`));
       }
       // 전 캐릭터 11명(캡틴·직원 9명·정은수 대표님) 신관 ChatGPT 12컷(소파 정면4·측면4·음료2·스낵2)!
       const lngV = (id === 'claude' || id === 'inspector') ? 'swap1' : 'lng3';
@@ -198,7 +198,7 @@
       if (!cfg.guest) {
         imgs.walk[id].seat = [];
         const seatCnt = (id === 'claude') ? 24 : (id === 'staffing') ? 8 : 4;
-        const seatV = (id === 'claude') ? 'seatvid2ai' : (id === 'inspector') ? 'swap1' : 'seat2_df3';
+        const seatV = (id === 'claude') ? 'seatvid3ai' : (id === 'inspector' || id === 'reader') ? 'seat3ai' : 'seat2_df3';
         for (let i = 1; i <= seatCnt; i++) jobs.push(load(imgs.walk[id].seat, i - 1, `/static/office-anime/assets/walk/${id}-seat-${i}.webp?v=${seatV}`));
       }
       // 비서실장 댄스 36프레임 (구 운영감찰관 캐릭터 교체 반영!)
