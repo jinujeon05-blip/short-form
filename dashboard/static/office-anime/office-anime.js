@@ -3051,7 +3051,11 @@
       staffing:   { bgVideo: 'status/staffing-full.mp4?v=1' },
       translator: { bgVideo: 'status/translator-full.mp4?v=1' },
       auditor:    { bgVideo: 'status/auditor-full.mp4?v=1' },
-      agy: { dir: 'front' }, reader: { dir: 'front' }, inspector: { dir: 'front' },
+      // 운영 감찰관: 배경이 들어 있는 16:9 영상(전체 배경 영상)
+      inspector:  { bgVideo: 'status/inspector-full.mp4?v=1' },
+      // 시각 정보 비서: 초록 배경을 지운 투명 영상(webm 알파)을 상태창 배경 위에 얹음
+      finder:     { video: 'status/finder-full.webm?v=1' },
+      agy: { dir: 'front' }, reader: { dir: 'front' },
     };
 
     // 상태창 글자에서 이모지 빼기(캡틴 지시 2026-11-27). 버튼의 data-q 값(지시 판단용)은 그대로 둔다
