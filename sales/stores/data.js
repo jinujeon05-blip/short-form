@@ -1043,6 +1043,12 @@ window.STORES = [
     type: { ko: "한식당 · 숯불구이 · 전골 · 탕", vi: "Nhà hàng Hàn Quốc · Thịt nướng than · Lẩu · Canh", en: "Korean restaurant · Charcoal BBQ · Hot pots · Soups", zh: "韩国料理 · 炭火烤肉 · 火锅 · 汤", ja: "韓国料理・炭火焼肉・鍋・タン" },
     keywords: "순희네 순희 순희가 숯불구이 SOONHEE Soonhee 한식당 하노이 Golden Palace 갈비 곰탕 냉면 전골 Nhà hàng Hàn Quốc Hà Nội"
   },
+  { id: "soolzip", name: "술집 SOOL ZIP", sub: "순살치킨 · 부대찌개 · 새우감바스 · 마른안주 · 생맥주", url: "https://soolzip.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bar","chicken","korean"], tags: ["photos"],
+    address: "P. Trần Văn Lai, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/SOOL+ZIP/@21.0170406,105.7780161,21z",
+    type: { ko: "한국식 술집 · 치킨 · 안주 · 맥주", vi: "Quán nhậu Hàn Quốc · Gà rán · Mồi nhậu · Bia", en: "Korean pub · Fried chicken · Bar snacks · Beer", zh: "韩式酒馆 · 炸鸡 · 下酒菜 · 啤酒", ja: "韓国風居酒屋・チキン・おつまみ・ビール" },
+    keywords: "술집 SOOL ZIP SOOLZIP 솔집 한국술집 하노이 Từ Liêm Trần Văn Lai 치킨 부대찌개 감바스 안주 생맥주 quán nhậu Hàn Quốc"
+  },
 ];
 window.SI = {
   ko: {

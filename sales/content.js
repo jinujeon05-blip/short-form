@@ -279,6 +279,8 @@ window.DEMOS = [
     name: "XOXO 소소분식 Sosobunsik", type: { ko: "한국 분식 · 김밥 · 떡볶이 · 덮밥", vi: "Quán ăn vặt Hàn Quốc · Kimbap · Tteokbokki · Cơm", en: "Korean snack bar · Kimbap · Tteokbokki · Rice bowls", zh: "韩式小吃店 · 紫菜包饭 · 炒年糕 · 盖饭", ja: "韓国式軽食・キンパ・トッポッキ・丼" } },
   { id: "sunhuine", hidden: true, url: "https://sunhuine.qrmenuasia.com", shot: "img/demo-sunhuine.jpg", qr: "img/qr-sunhuine.svg",
     name: "순희네 SOONHEE", type: { ko: "한식당 · 숯불구이 · 전골 · 탕", vi: "Nhà hàng Hàn Quốc · Thịt nướng than · Lẩu · Canh", en: "Korean restaurant · Charcoal BBQ · Hot pots · Soups", zh: "韩国料理 · 炭火烤肉 · 火锅 · 汤", ja: "韓国料理・炭火焼肉・鍋・タン" } },
+  { id: "soolzip", hidden: true, url: "https://soolzip.qrmenuasia.com", shot: "img/demo-soolzip.jpg", qr: "img/qr-soolzip.svg",
+    name: "술집 SOOL ZIP", type: { ko: "한국식 술집 · 치킨 · 안주 · 맥주", vi: "Quán nhậu Hàn Quốc · Gà rán · Mồi nhậu · Bia", en: "Korean pub · Fried chicken · Bar snacks · Beer", zh: "韩式酒馆 · 炸鸡 · 下酒菜 · 啤酒", ja: "韓国風居酒屋・チキン・おつまみ・ビール" } },
 ];
 
 window.T = {

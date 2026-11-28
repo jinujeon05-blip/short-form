@@ -142,6 +142,7 @@ name() {
     nangmangui) echo "낭만구이" ;;
     sosobunsik) echo "소소분식" ;;
     sunhuine) echo "순희네" ;;
+    soolzip) echo "술집" ;;
     *) echo "$1" ;;
   esac
 }

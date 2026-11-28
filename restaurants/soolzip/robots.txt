@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://soolzip.qrmenuasia.com/sitemap.xml
