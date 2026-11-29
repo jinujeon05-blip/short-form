@@ -15,6 +15,7 @@
     spark: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
     chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     gauge: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/>',
+    shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
     mega: '<path d="M3 10v4h4l8 5V5L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     chev: '<path d="M9 6l6 6-6 6"/>',
@@ -50,7 +51,7 @@
   const ic = (n, s = 18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
   const paintIcons = (root = document) => root.querySelectorAll('i[data-ic]').forEach(i => {
     if (i.dataset.done) return;
-    const s = i.closest('.office-acts, .btn, .search') ? 16 : i.closest('.crumb') ? 14 : i.closest('.side-foot') ? 15 : 20;
+    const s = i.closest('.office-acts, .btn, .search') ? 16 : i.closest('.crumb') ? 14 : i.closest('.side-foot') ? 15 : i.classList.contains('out') ? 14 : 20;
     i.innerHTML = ic(i.dataset.ic, s); i.dataset.done = '1';
   });
   paintIcons();

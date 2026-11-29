@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>QR 메뉴 방문 현황</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root { --bg: #f6f3ee; --card: #fff; --ink: #1f2430; --muted: #7a7466; --line: #e7e0d2; --accent: #e8590c; --accent-2: #ffd8c2; --ok: #2f9e44; }
   @media (prefers-color-scheme: dark) { :root { --bg: #16171b; --card: #20222a; --ink: #eceae4; --muted: #9a9484; --line: #33363f; --accent: #ff8a4c; --accent-2: #4a2e20; --ok: #51cf66; } }
@@ -121,6 +122,25 @@
     .tsearch { max-width: none; }
     .who .rk { display: none; }
   }
+
+  /* ── 2026-11-29 캡틴: Jinwoo 에이전트 대시보드와 같은 색(남색 + 파랑, Pretendard). 구조·기능은 그대로 ── */
+  :root { --bg: #f4f6fb; --card: #fff; --ink: #0f1a33; --muted: #6a7896; --line: #e7ebf3; --accent: #2f63e6; --accent-2: #edf2fe; --accent-3: #3a74fb; --ok: #12a37a;
+    --nv: #0f1d44; --nv2: #0a1430; --glow: rgba(42,92,224,.32);
+    --shadow: 0 1px 2px rgba(15,29,68,.04), 0 4px 16px rgba(15,29,68,.05); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b1226; --card: #131d3a; --ink: #e6ecfb; --muted: #8a9bc6; --line: #23305a; --accent: #4a7dff; --accent-2: #1c2a55; --accent-3: #6b95ff; --ok: #3ccf9b;
+    --glow: rgba(74,125,255,.35); --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28); } }
+  body { font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", "맑은 고딕", sans-serif; background: var(--bg); }
+  #app > header { border: 0; color: #fff; background: radial-gradient(120% 140% at 0% 0%, #1b2f68 0%, transparent 60%), linear-gradient(180deg, var(--nv) 0%, var(--nv2) 100%); box-shadow: 0 10px 28px rgba(15,29,68,.22); }
+  #app > header .brand p { color: #8a9bc6; }
+  #app > header .seg { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.12); }
+  #app > header .seg button { color: #c4cee6; }
+  #app > header .seg button[aria-pressed="true"] { color: #fff; }
+  #app > header .btn:not(.primary) { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); color: #e6ecfb; }
+  #app > header .btn:not(.primary):hover { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.3); }
+  .brand .logo { background: linear-gradient(135deg, var(--accent-3), #2a5ce0); box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .seg button[aria-pressed="true"], #tabs button[aria-pressed="true"], .btn.primary { background: linear-gradient(90deg, #3a74fb, #2a5ce0); border-color: transparent; box-shadow: 0 6px 16px var(--glow); }
+  #cards .card:first-child { background: radial-gradient(120% 140% at 0% 0%, #2d4fa8 0%, transparent 60%), linear-gradient(135deg, #1a2b5e, var(--nv)); }
+  .login h1 { color: var(--ink); }
 </style>
 </head>
 <body>

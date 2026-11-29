@@ -490,3 +490,9 @@ body.v2[data-page="home"] .pages { padding-top: 20px; padding-bottom: 20px; }
   .v2 .office-card .oa-stage:not(:fullscreen):not(.oa-fs-mock):not(.oa-fs-rot) .oa-canvas,
   .v2 .office-card .oa-stage:not(:fullscreen):not(.oa-fs-mock):not(.oa-fs-rot) .oa-cam { top: 0; left: 50%; height: 100%; width: auto; aspect-ratio: 16/9; translate: -50% 0; }
 }
+
+/* 2026-11-29 대분류 사이트 바로가기(새 탭) */
+.side-nav a.ext { margin-top: 10px; font-size: 15px; font-weight: 800; color: #e6ecfb; }
+.side-nav a.ext + a.ext { margin-top: 2px; }
+.side-nav a.ext .out { opacity: .55; }
+.side-nav a.ext:hover .out { opacity: 1; }
