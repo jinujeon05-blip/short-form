@@ -4151,22 +4151,26 @@
       };
 
       // 비서실장 단상 이동 (좌측 계단 경유 A* 길찾기)
+      cl.emote = null; cl.emoteLoop = false;
       walkNpcSafe('claude', 39.5, 21.0, {
         force: true,
         bubble: '📋 단상에서 보고 진행 준비 중…',
-        onArrive: () => { cl.mode = 'stand'; cl.dir = 'front'; cl.bubble = ''; onOneArrived(); }
+        onArrive: () => { cl.x = 39.5; cl.y = 21.0; cl.mode = 'stand'; cl.dir = 'front'; cl.bubble = ''; onOneArrived(); }
       });
 
-      // 모든 직원 빨간줄 위치(y=29.8%, x=40.5..59.5 균등 정렬)로 이동 후 북쪽(back) 캡틴 바라보기!
+      // 모든 직원 9명 균등 정렬 (y=29.8%, x=37.2..62.8 정중앙 대칭 3.2% 균일 간격 + 도착 시 정확한 좌표 스냅!)
       const count = staffIds.length;
+      const span = count >= 9 ? 25.6 : 21.0;
+      const startX = 50.0 - span / 2;
       staffIds.forEach((sid, idx) => {
         const n = npcs[sid];
-        const slotX = count === 1 ? 50.0 : (39.5 + (idx / (count - 1)) * 21.0);
+        n.emote = null; n.emoteLoop = false;
+        const slotX = count === 1 ? 50.0 : (startX + (idx / (count - 1)) * span);
         const slotY = 29.8;
         walkNpcSafe(sid, slotX, slotY, {
           force: true,
           bubble: '🏃 보고 정렬 이동 중…',
-          onArrive: () => { n.mode = 'stand'; n.dir = 'back'; n.bubble = ''; onOneArrived(); }
+          onArrive: () => { n.x = slotX; n.y = slotY; n.mode = 'stand'; n.dir = 'back'; n.bubble = ''; onOneArrived(); }
         });
       });
     }
