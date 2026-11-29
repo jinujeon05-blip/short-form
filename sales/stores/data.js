@@ -1085,6 +1085,12 @@ window.STORES = [
     type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国料理餐厅", ja: "韓国料理店" },
     keywords: "소담, So Dam, Sodam, Nhà hàng Hàn Quốc, Korean restaurant Hanoi, Trần Văn Lai, 닭갈비, 보쌈, 부대찌개"
   },
+  { id: "cheersbia", name: "치어스 수제비어 Cheers Craft Beer", sub: "Craft Beer Pub · Mỹ Đình", url: "https://cheersbia.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bar","chicken"], tags: ["photos"],
+    address: "베트남 120000 Hà Nội, Từ Liêm, Mỹ Đình Ki-ốt 10", map: "https://www.google.com/maps/place/%EC%B9%98%EC%96%B4%EC%8A%A4+%EC%88%98%EC%A0%9C%EB%B9%84%EC%96%B4/@21.0180555,105.7797288,21z/data=!4m6!3m5!1s0x3134555ebdd00587:0x518e70bc6b82fed9!8m2!3d21.0179765!4d105.7799062!16s%2Fg%2F11fjbkj2sy?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "수제맥주 펍", vi: "Quán bia thủ công", en: "Craft beer pub", zh: "精酿啤酒酒吧", ja: "クラフトビールバー" },
+    keywords: "치어스 수제비어, 미딩 맥주집, 하노이 수제맥주, Cheers Craft Beer Hanoi, craft beer Mỹ Đình, bia thủ công Mỹ Đình"
+  },
 ];
 window.SI = {
   ko: {

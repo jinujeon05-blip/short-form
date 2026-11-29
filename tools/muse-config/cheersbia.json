@@ -1,0 +1,255 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs cheersbia --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "치어스 수제비어",
+    "en": "Cheers Craft Beer"
+  },
+  "phone": "0869 559 100",
+  "address": "베트남 120000 Hà Nội, Từ Liêm, Mỹ Đình Ki-ốt 10",
+  "hours": "12:00 – 01:00",
+  "source": "가게 찾기용 (치어스 수제비어, Mỹ Đình Ki-ốt 10)",
+  "cats": [
+    [
+      "craft-beer",
+      "Craft Beer",
+      null,
+      "수제맥주"
+    ],
+    [
+      "craft-draft-beer",
+      "Craft Draft Beer",
+      null,
+      "수제 생맥주"
+    ],
+    [
+      "draft-and-imported",
+      "Draft & Imported Beer",
+      null,
+      "생맥주·수입맥주"
+    ],
+    [
+      "makgeolli-soju-and",
+      "Makgeolli, Soju & Tequila",
+      null,
+      "막걸리·소주·테킬라"
+    ],
+    [
+      "highball-and-cocktail",
+      "Highball & Cocktail",
+      null,
+      "하이볼·칵테일"
+    ],
+    [
+      "coffee",
+      "Coffee",
+      null,
+      "커피"
+    ],
+    [
+      "ade-smoothie-and",
+      "Ade, Smoothie & Juice",
+      null,
+      "에이드·스무디·주스"
+    ],
+    [
+      "tea-bingsu-and",
+      "Tea, Bingsu & Canned Drinks",
+      null,
+      "차·빙수·캔음료"
+    ],
+    [
+      "chicken",
+      "Chicken",
+      null,
+      "치킨"
+    ],
+    [
+      "pizza-and-pasta",
+      "Pizza & Pasta",
+      null,
+      "피자·파스타"
+    ],
+    [
+      "crispy-and-snacks",
+      "Crispy & Snacks",
+      null,
+      "크리스피·안주"
+    ],
+    [
+      "salad-and-special",
+      "Salad & Special",
+      null,
+      "샐러드·스페셜"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "?위스키 하이볼(38cl)": {
+      "ko": "위스키 하이볼(38cl)",
+      "en": "Whiskey Highball (38cl)",
+      "zh": "威士忌高球（38cl）",
+      "ja": "ウイスキーハイボール（38cl）",
+      "vi": "Highball Whiskey (38cl)"
+    },
+    "레몬ade 사와": {
+      "ko": "레모네이드 사와"
+    },
+    "Blue Magarita": {
+      "ko": "블루 마가리타"
+    },
+    "Espresso martini": {
+      "ko": "에스프레소 마티니"
+    },
+    "Jack Coke": {
+      "ko": "잭콕"
+    },
+    "Pina Colada": {
+      "ko": "피나콜라다"
+    },
+    "Gin tonic": {
+      "ko": "진토닉"
+    },
+    "Whiskey Sour": {
+      "ko": "위스키 사워"
+    },
+    "Tequila Sunrise": {
+      "ko": "테킬라 선라이즈"
+    },
+    "Watermelon Cosmopolitan": {
+      "ko": "워터멜론 코스모폴리탄"
+    },
+    "Long Island": {
+      "ko": "롱아일랜드"
+    },
+    "Mojito": {
+      "ko": "모히토"
+    },
+    "시즌 IPA(380ml)": {
+      "ko": "세션 IPA(380ml)",
+      "zh": "Session IPA（380ml）"
+    },
+    "시금치 프리타타": {
+      "vi": "Trứng Đúc Rau Chân Vịt"
+    },
+    "카페라떼": {
+      "vi": "Cà Phê Latte"
+    },
+    "옛날 파닭": {
+      "ja": "昔ながらのパダク"
+    },
+    "파닭 순살 치킨": {
+      "ja": "パダクスンサルチキン"
+    },
+    "파닭 순살 치킨 반마리": {
+      "ja": "パダクスンサルチキン（半羽）"
+    },
+    "막국수": {
+      "ja": "マクグクス"
+    },
+    "화채": {
+      "en": "Hwachae (Fruit Punch)",
+      "vi": "Hwachae (Trái Cây Ngâm)"
+    },
+    "후라이드 치킨 윙&봉": {
+      "en": "Fried Chicken Wings & Drumettes"
+    },
+    "한치&쥐포구이": {
+      "en": "Grilled Dried Squid & Filefish"
+    },
+    "시음맥주(4cup)": {
+      "ko": "시음 맥주(4잔)"
+    },
+    "시음 맥주(6cup)": {
+      "ko": "시음 맥주(6잔)"
+    }
+  },
+  "skip": [
+    "페로니(생맥주)",
+    "새로",
+    "참이슬",
+    "처음처럼",
+    "미희 먹?",
+    "치즈 돈까스",
+    "?스테이크",
+    "쇼가?"
+  ],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "후라이드 치킨": "dish1",
+    "감바스": "dish2",
+    "카프레제 샐러드": "dish3",
+    "칠리 소스 치즈 나초": "dish4"
+  },
+  "page": {
+    "ko": {
+      "tagline": "수제맥주와 치킨·안주가 있는 미딩 맥주집",
+      "chips": [
+        "수제맥주",
+        "치킨·안주"
+      ],
+      "team": "메뉴 보기 전용 페이지입니다. 최신 가격은 매장에서 확인해 주세요."
+    },
+    "en": {
+      "tagline": "Craft beer, fried chicken and snacks in Mỹ Đình",
+      "chips": [
+        "Craft beer",
+        "Chicken & snacks"
+      ],
+      "team": "Menu preview only. Please confirm current prices at the shop."
+    },
+    "zh": {
+      "tagline": "美亭区的精酿啤酒、炸鸡与下酒菜",
+      "chips": [
+        "精酿啤酒",
+        "炸鸡·下酒菜"
+      ],
+      "team": "仅供查看菜单，最新价格请以店内为准。"
+    },
+    "ja": {
+      "tagline": "ミーディンのクラフトビールとチキン・おつまみ",
+      "chips": [
+        "クラフトビール",
+        "チキン・おつまみ"
+      ],
+      "team": "メニュー閲覧用ページです。最新の価格は店舗でご確認ください。"
+    },
+    "vi": {
+      "tagline": "Bia thủ công, gà rán và đồ nhắm tại Mỹ Đình",
+      "chips": [
+        "Bia thủ công",
+        "Gà rán & đồ nhắm"
+      ],
+      "team": "Trang chỉ để xem thực đơn. Vui lòng xác nhận giá mới nhất tại quán.",
+      "desc": "Thực đơn quán bia thủ công Cheers tại Mỹ Đình: bia tươi, bia thủ công, cà phê, gà rán và đồ nhắm."
+    }
+  },
+  "register": {
+    "sub": "Craft Beer Pub · Mỹ Đình",
+    "region": "hanoi",
+    "cats": [
+      "bar",
+      "chicken"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "수제맥주 펍",
+      "en": "Craft beer pub",
+      "zh": "精酿啤酒酒吧",
+      "ja": "クラフトビールバー",
+      "vi": "Quán bia thủ công"
+    },
+    "keywords": "치어스 수제비어, 미딩 맥주집, 하노이 수제맥주, Cheers Craft Beer Hanoi, craft beer Mỹ Đình, bia thủ công Mỹ Đình",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Pub"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EC%B9%98%EC%96%B4%EC%8A%A4+%EC%88%98%EC%A0%9C%EB%B9%84%EC%96%B4/@21.0180555,105.7797288,21z/data=!4m6!3m5!1s0x3134555ebdd00587:0x518e70bc6b82fed9!8m2!3d21.0179765!4d105.7799062!16s%2Fg%2F11fjbkj2sy?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

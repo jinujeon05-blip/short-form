@@ -293,6 +293,8 @@ window.DEMOS = [
     name: "손정보쌈 Sonjeong Bossam", type: { ko: "한식 보쌈·안주", vi: "Bossam & món nhậu Hàn Quốc", en: "Korean Bossam & Pub Food", zh: "韩式包饭·下酒菜", ja: "韓国ポッサム・おつまみ" } },
   { id: "sodam", hidden: true, url: "https://sodam.qrmenuasia.com", shot: "img/demo-sodam.jpg", qr: "img/qr-sodam.svg",
     name: "소담 So Dam", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国料理餐厅", ja: "韓国料理店" } },
+  { id: "cheersbia", hidden: true, url: "https://cheersbia.qrmenuasia.com", shot: "img/demo-cheersbia.jpg", qr: "img/qr-cheersbia.svg",
+    name: "치어스 수제비어 Cheers Craft Beer", type: { ko: "수제맥주 펍", vi: "Quán bia thủ công", en: "Craft beer pub", zh: "精酿啤酒酒吧", ja: "クラフトビールバー" } },
 ];
 
 window.T = {
