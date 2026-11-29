@@ -4911,6 +4911,108 @@
     }
     scheduleIdleLife();
 
+    // ---------------------------------------------------------------- 수아(뮤즈AI) 신관 전용 순환 대기 루프:
+    // 제자리 서서 스트레칭 ↔ 정면·창가 옆 소파 오래 앉아 대기 ↔ 수시로 스낵바·냉장고 음료!
+    let suaStepIdx = 0;
+    let suaLoopTimer = null;
+    const SUA_SOFAS = [
+      { id: 'lounge_top_r',  pose: 'sofa_front', x: 167.8, y: 69.5, headTopY: 58.8, clipY: 69.2, h: 158, facing: 'front', stand: [173.5, 69.5], msg: '🛋️ 소파에서 잠깐 쉬며 다음 메뉴 구상 중이에요~' },
+      { id: 'lounge_r_sofa', pose: 'sofa_left',  x: 192.7, y: 76.0, headTopY: 64.6, clipY: 100.0, h: 168, facing: 'west',  stand: [189.2, 81.5], msg: '☕ 창가 옆 소파 자리 정말 편하네요~' },
+      { id: 'lounge_top_l',  pose: 'sofa_front', x: 161.2, y: 69.5, headTopY: 58.8, clipY: 69.2, h: 158, facing: 'front', stand: [173.5, 69.5], msg: '📋 휴게실 소파에서 초안 자료 정리 중이에요!' },
+      { id: 'vip_sofa_l',    pose: 'sofa_front', x: 173.0, y: 24.0, headTopY: 13.8, clipY: 23.8, h: 162, facing: 'front', stand: [173.0, 32.5], msg: '🛋️ VIP 접견실 소파에서 잠깐 대기 중이에요~' },
+    ];
+    function scheduleSuaLounge(delayMs = 9000) {
+      if (suaLoopTimer) clearTimeout(suaLoopTimer);
+      suaLoopTimer = setTimeout(runSuaLoungeStep, delayMs);
+    }
+    function runSuaLoungeStep() {
+      suaLoopTimer = null;
+      const n = npcs.sua;
+      if (!n) return;
+      if (briefingActive || realBusySet.has('sua') || (activeTalkNpc && activeTalkNpc.id === 'sua') || n.mode === 'walk' || n.mode === 'emote') {
+        scheduleSuaLounge(6000);
+        return;
+      }
+      const step = suaStepIdx++ % 6;
+      const standUpIfSeated = () => {
+        if (n.customSeat) {
+          if (n.customSeat.stand) { n.x = n.customSeat.stand[0]; n.y = n.customSeat.stand[1]; }
+          n.customSeat = null; n.mode = 'stand';
+        }
+      };
+      const sitOnSofa = sp => {
+        if (briefingActive || (activeTalkNpc && activeTalkNpc.id === 'sua')) { scheduleSuaLounge(6000); return; }
+        const taken = Object.values(npcs).some(o => o !== n && o.customSeat && Math.hypot(o.customSeat.x - sp.x, o.customSeat.y - sp.y) < 2.2);
+        if (taken) {
+          const alt = SUA_SOFAS.find(s => !Object.values(npcs).some(o => o !== n && o.customSeat && Math.hypot(o.customSeat.x - s.x, o.customSeat.y - s.y) < 2.2));
+          if (!alt) { scheduleSuaLounge(10000); return; }
+          sp = alt;
+        }
+        const doSit = () => {
+          if (briefingActive || (activeTalkNpc && activeTalkNpc.id === 'sua')) { scheduleSuaLounge(6000); return; }
+          n.x = sp.x; n.y = sp.y; n.dir = sp.facing; n.mode = 'idle';
+          n.customSeat = sp; n.bubble = sp.msg; n.bubbleType = 'ok';
+          setTimeout(() => { if (n.bubble === sp.msg) n.bubble = ''; }, 5500);
+          scheduleSuaLounge(28000 + Math.random() * 10000);
+        };
+        standUpIfSeated();
+        if (Math.hypot(n.x - sp.stand[0], n.y - sp.stand[1]) < 1.2) {
+          doSit();
+        } else {
+          walkNpcSafe('sua', sp.stand[0], sp.stand[1], {
+            bubble: '🚶 소파에 앉아서 잠깐 쉴게요~',
+            onArrive: doSit
+          });
+        }
+      };
+      const doRefresh = isDrink => {
+        standUpIfSeated();
+        const tx = isDrink ? 186.0 : 176.5, ty = 68.4;
+        const goMsg = isDrink ? '🥤 시원한 음료 한 잔 마시러 가요~' : '🥐 스낵바 커피랑 크루아상 챙기러 가요~';
+        const actMsg = isDrink ? '🥤 와~ 시원한 음료 최고예요!' : '☕ 갓 구운 크루아상이랑 커피 꿀맛이에요!';
+        const emoteKey = isDrink ? 'drink' : 'snack';
+        walkNpcSafe('sua', tx, ty, {
+          bubble: goMsg,
+          onArrive: () => {
+            if (briefingActive || (activeTalkNpc && activeTalkNpc.id === 'sua')) { scheduleSuaLounge(6000); return; }
+            n.dir = 'front'; n.mode = 'emote'; n.emote = emoteKey; n.emoteLoop = true;
+            n.emoteStart = performance.now() / 1000;
+            n.bubble = actMsg; n.bubbleType = 'ok';
+            if (Math.random() < 0.45) voice('sua', 'rest', 0.25);
+            setTimeout(() => {
+              if (briefingActive || (activeTalkNpc && activeTalkNpc.id === 'sua')) { scheduleSuaLounge(6000); return; }
+              n.emote = null; n.emoteLoop = false; n.bubble = '';
+              scheduleSuaLounge(1200);
+            }, 6800 + Math.random() * 1800);
+          }
+        });
+      };
+      const doStandStretch = () => {
+        standUpIfSeated();
+        const hx = CHARS.sua.home[0], hy = CHARS.sua.home[1];
+        const stayStretch = () => {
+          seatNpc('sua');
+          scheduleSuaLounge(18000 + Math.random() * 6000);
+        };
+        if (Math.hypot(n.x - hx, n.y - hy) < 1.2) {
+          stayStretch();
+        } else {
+          walkNpcSafe('sua', hx, hy, {
+            bubble: '🙆‍♀️ 잠깐 서서 스트레칭 좀 할게요~',
+            onArrive: stayStretch
+          });
+        }
+      };
+
+      if (step === 0) sitOnSofa(Math.random() < 0.65 ? SUA_SOFAS[0] : SUA_SOFAS[2]);
+      else if (step === 1) doRefresh(false);
+      else if (step === 2) doStandStretch();
+      else if (step === 3) doRefresh(true);
+      else if (step === 4) sitOnSofa(Math.random() < 0.78 ? SUA_SOFAS[1] : SUA_SOFAS[3]);
+      else doStandStretch();
+    }
+    scheduleSuaLounge(9000);
+
     // ---------------------------------------------------------------- NANA VINA 정은수 대표님(VIP 손님) 자동 방문·커피·직원 순회·퇴장 반복 루프!
     if (npcs.vip_jung) {
       npcs.vip_jung.hidden = true;
