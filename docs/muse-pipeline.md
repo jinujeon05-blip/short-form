@@ -1,0 +1,56 @@
+# 뮤즈(수아)와 같이 가게 만들기 — 시험 기록과 따라 하는 순서 (2026-11-29, 목향)
+
+> 새 세션이 **수아(뮤즈 AI)와 처음부터 협업**해 가게를 만들 때 읽는다. 규칙은 `CLAUDE.md`가 우선, 수아에게 준 규칙 요약은 `docs/muse-rules.md`.
+> 이 문서는 목향 한 곳을 끝까지(제작→검수→등록→배포) 해 본 결과다. **사실로 확인한 것과 미확인을 나눠 적었다.**
+
+## 1. 수아가 누구고 어디 있나 (확인한 것)
+- 뮤즈 = `https://muse.ai/` 채팅 화면의 AI 비서 '수아'. 캡틴이 **앱 안 브라우저 창**(`mcp__Claude_Browser__*`)에 로그인해 열어 둔다. 탭 이름 "Chat — 수아". (Chrome 확장은 이날 연결이 안 됐다.)
+- 수아는 **구글 드라이브가 연결돼 있어** `QR메뉴판/<가게>/` 폴더의 수집기 사진을 직접 읽는다. 사진 86장·메뉴판 31장을 읽고 메뉴 109개로 정리, 가마솥 구조 HTML까지 스스로 만들었다.
+- 결과물은 캡틴이 내려받아 `C:\Users\sia66\Downloads\<가게>_메뉴판.html`로 저장해 줬다. **수아 채팅에 메시지를 보내는 것은 '사용자 대신 발송'이라 보내기 전에 문구를 캡틴에게 보여 주고 허락받는다.** 로그인·허용 창은 캡틴이 직접 한다.
+- 미확인: 수아의 API·명령줄 연결, 사용량 한도, 요금(캡틴은 무료로 쓰는 중). 자동 연결은 못 만들었다 — **드라이브 폴더 + 내려받은 HTML 파일**로 주고받는다.
+
+## 2. 수아 결과물의 모양 (목향_메뉴판.html, 2MB)
+- 파일 하나에 사진 20장이 base64로 박혀 있다. 표준 구조(`index.html`+`menu.js`+`img/`)가 아니다 → **그대로 배포하지 않는다.**
+- 데이터는 `<script>` 안 `const MENU`(분류별 `{ko,en,vi,zh,ja,note,items[{ko,en,vi,zh,ja,price}]}`)·`PHOTO_MAP`·`BADGES`·`I18N`. 이 `MENU`가 쓸 만하다(5개 언어·가격 포함).
+- 표준 밖 요소가 있다: 고정 탭 바 말고도 '담기' 버튼·장바구니 막대·별점 ★·가마솥밥 태그. 글꼴·색도 표준과 다르다. → 화면은 버리고 데이터만 쓴다.
+
+## 3. 따라 하는 순서 (목향에서 실제로 한 것)
+1. 캡틴에게 먼저 묻는다: 정식인가, 가게 찾기용인가? (목향은 찾기용. 수아 채팅에 "가게 찾기용으로 만들어줘"라고 돼 있었다.)
+2. 준비: `python tools/photos.py prep <가게id> "<드라이브 폴더 이름>"` (사진 복사·모음 이미지·가게 정보). 모음 이미지 `.scratch/<가게id>/sheet.jpg`로 사진을 본다. **모음 이미지의 번호는 사진 아래 글씨이니, 고른 사진은 잘라 낸 뒤 다시 열어 눈으로 확인한다**(목향에서 양갈비·장어 번호를 한 줄씩 잘못 읽어 엉뚱한 사진이 들어갔다가 고침).
+3. 수아 HTML에서 데이터 뽑기(파이썬 `-I`, 출력 인코딩 `PYTHONIOENCODING=utf-8`):
+   ```python
+   import re, json
+   s = open(r'C:\Users\sia66\Downloads\<가게>_메뉴판.html', encoding='utf-8').read()
+   def grab(n): return json.loads(re.search(r'const '+n+r' = (\{.*?\}|\[.*?\]);\n', s, re.S).group(1))
+   json.dump({'MENU':grab('MENU'),'PHOTO_MAP':grab('PHOTO_MAP'),'BADGES':grab('BADGES')}, open(r'.scratch\<가게id>\muse_data.json','w',encoding='utf-8'), ensure_ascii=False)
+   ```
+4. `node tools/new-shop.mjs <가게id> listing sign`(로고가 따로 없으면 sign. 간판 사진은 세로면 16:9로 간판 글씨 부분만 잘라 `img/sign.jpg`).
+5. 변환: `tools/muse-to-menu.mjs`의 가게별 부분(CAT·NOTE·FIX·SET_DESC·PHOTO·머리말 phone/address/hours)을 고치고 `node tools/muse-to-menu.mjs <가게id>`. 같은 메뉴의 S/L 줄은 `sizes`로 합친다. `/1인` 가격은 `unit: "/1P"`.
+6. 요리 사진 4~6장을 4:3 640×480으로 잘라 `img/`에 넣는다(`menu.js`의 `photo`와 연결). **가격을 읽은 사진과 요리 사진은 별개** — 수아의 `PHOTO_MAP`은 이름이 어긋난 것이 있어(꽃살→육회 사진 파일명 등) 쓰지 않고 직접 골랐다.
+7. `index.html` 글자(제목·`<title>`·description·h1·`.en`·tagline·chips·quote 5개 언어)를 목향 값으로 바꾼다. 그다음 **designer 담당**에게 `<style>`만 꾸미게 한다(간판·메뉴판 색을 보게 함).
+8. **reviewer 담당**에게 `menu.js`를 메뉴판 사진 31장과 대조시킨다(수정은 시키지 않고 목록만). 가격·빠진 메뉴·번역·전화·주소 순. 지적을 메인이 고친다.
+9. 등록·점검: `.scratch/<가게id>/register.json` 작성 → `node tools/register-shop.mjs <가게id>` → `node tools/check-shop.mjs <가게id>`(전부 통과해야 함). 소개서 QR은 `node tools/qr.cjs https://<가게id>.qrmenuasia.com sales/img/qr-<가게id>.svg`(만든 뒤 `python tools/qr-check.py sales/img/qr-<가게id>.json` 확인, `.json` 삭제). 이 단계에서 `check-shop`이 QR 없음으로 한 번 실패했다.
+10. 커밋·푸시 → 배포(`docs/deploy.md`): 새 프로젝트 `<가게id>-menu`(rootDirectory `restaurants/<가게id>`) → `update_project`(ssoProtection `prod_deployment_urls_and_all_previews`) → `add_project_domain <가게id>.qrmenuasia.com` → 목록이 바뀌었으니 `qrmenu-intro`(rootDirectory `sales`)도 같은 커밋으로. Vercel 팀 `jinwoo8`(id `team_0rG2nNozGYqyREs926yHTVBs`). 배포 전 `qrmenu-intro` 직전 배포 5개 커밋이 내 브랜치에 있는지(`merge-base --is-ancestor`)와 원격 브랜치 가게 수를 본다.
+11. 배포 뒤 `https://<가게id>.qrmenuasia.com` 첫 화면 `<title>`·`menu.js`·`img/sign.jpg`가 200인지, `https://qrmenuasia.com/sitemap.xml`에 새 가게가 있는지 본다. (가게 찾기용 가게는 `api/override`가 404인 것이 정상 — 솔가·가마솥도 같다.)
+
+## 4. 수아 초안에서 나온 오류 유형 (검수 때 먼저 볼 곳)
+- **다른 언어 글자가 칸에 섞임**: 베트남어에 한글(`Rượu hồng초`), 일본어에 한글(`ケラン찜追加`). `—`로 비운 칸도 있음(추가 메뉴) → 직접 채웠다.
+- **어색·틀린 번역**: 베트남어 `hành paro`, 영어 오타 `Briced`·`stue`, 곱창·막창 영어 이름 동일, 등갈비(돼지)를 '牛排骨(소)'로 번역. 사진 원문이 이미 어색하면(예: `Lẩu` 빠짐) 원문을 따르고 `docs/todo.md`에 적는다.
+- **메뉴 이름 자체가 틀림**: '등갈비탕'은 메뉴판에 '능이갈낙탕'. 수아가 읽은 이름이 사진과 다를 수 있으니 reviewer가 사진으로 대조한다.
+- **분류 영어·베트남어 이름이 이상함**: `Recommendation/Khuyến cáo`, `Meal/Chế Biến`, `Pan Cake. Side Dish.` 등 → 자연스러운 말로 바꿨다.
+- **수아 숫자 세기 실수**(가격 다른 메뉴 12건→14건으로 정정). 보고 숫자는 그대로 믿지 않는다.
+- **가격**: 사진끼리 다른 14건은 높은 쪽(규칙)이고 reviewer 대조에서 정확했다. 가격·빠진 메뉴 오류는 없었다.
+- **전화·주소**: 수아 HTML은 간판의 `043.556.9548`·간판 주소였고, 구글 지도 번호 `0904507949`는 전단지에서 온 개인 번호일 수 있어 안 썼다. 카카오 ID 같은 개인 연락처는 화면에 안 쓴다(사장님 개인 연락처 금지 규칙). 영업시간은 구글 지도 값(메뉴판 사진엔 없음).
+- **민감 메뉴**: 영양수육·영양전골·영양탕의 베트남어 원문이 `Thịt chó`(개고기) — 사장님 확인 전까지 원문대로 두고 `docs/todo.md`에 적었다.
+
+## 5. 수아에게 맡기기 좋은 일 / 안 맡길 일
+- 맡김: 사진 → 메뉴·가격·5개 언어 **초안**(속도가 장점), 가마솥 구조 HTML 시안, 홍보 문구 초안.
+- 안 맡김: 가격 확정·최종 번역·사진 고르기·배포·결재. 수아 결과는 항상 reviewer 대조와 `check-shop.mjs`를 거친다.
+- 수아에게 보낼 말(캡틴 허락 후): "드라이브 `QR메뉴판/<가게>/`의 메뉴판 사진을 읽어 메뉴 표(분류·한국어 이름·원문·가격·5개 언어)를 만들고, 같은 폴더에 `<가게>_메뉴판.html`로 저장해 줘. 가격이 사진마다 다르면 높은 쪽 + 어느 사진인지 적어 줘. 모르는 글자는 지어내지 말고 ?로 남겨 줘. 가게 찾기용이야." 수아가 `docs/muse-rules.md` 규칙을 지키게 하려면 그 파일을 먼저 읽게 한다.
+
+## 6. 목향 결과 (기록)
+- 폴더 `restaurants/mokhyang`, 메뉴 112개(S/L 합침), 사진 7장(전·잡채·장어구이·양갈비·냉면·버섯전골·삼겹살), 맨 위는 간판 사진.
+- 커밋 `20fcd94`(owner-panel) → Vercel 프로젝트 `mokhyang-menu` 첫 배포(`dpl_EjLj5B1Bpw1Hg2FWAE2SzCPqewYg`), `qrmenu-intro` 같은 커밋 재배포(`dpl_4DxoDyFUMWo7hZub4Gqv3XzpSmV2`), 도메인 `mokhyang.qrmenuasia.com`.
+- 폰 화면 캡처 `dashboard/out/mokhyang-ko.png`, 소개서 사진 `sales/img/demo-mokhyang.jpg`, 소개서 QR `sales/img/qr-mokhyang.svg`.
+- 이 시험에서 쓴 토큰: 담당 2명(designer 약 5만·reviewer 약 12.6만) + 메인 약 20만+(추정).
+- 남은 일: `docs/todo.md`의 목향 줄(개고기 표기·영업시간·전화) 사장님 확인.
