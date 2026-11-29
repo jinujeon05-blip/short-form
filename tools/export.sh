@@ -144,6 +144,7 @@ name() {
     sunhuine) echo "순희네" ;;
     soolzip) echo "술집" ;;
     solga) echo "솔가숯불갈비" ;;
+    mokhyang) echo "목향" ;;
     *) echo "$1" ;;
   esac
 }

@@ -199,6 +199,7 @@ const SHOPS = {
   sunhuine: { type: 'Restaurant', cuisine: ['Korean', 'BBQ', 'Hot Pot'], country: 'VN', currency: 'VND', og: 'img/yukhoe.jpg' },
   soolzip: { type: 'BarOrPub', cuisine: ['Korean', 'Pub', 'Fried Chicken'], country: 'VN', currency: 'VND', og: 'img/chicken.jpg' },
   solga: { type: 'Restaurant', cuisine: ['Korean', 'BBQ', 'Galbi'], country: 'VN', currency: 'VND', og: 'img/f26.jpg' },
+  mokhyang: { type: 'Restaurant', cuisine: ['Korean', 'Korean BBQ', 'Hot Pot'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
 };
 
 const today = new Date().toISOString().slice(0, 10);

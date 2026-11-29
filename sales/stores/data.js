@@ -1055,6 +1055,12 @@ window.STORES = [
     type: { ko: "한식 · 숯불갈비 · 냉면", vi: "Quán thịt nướng than hoa Hàn Quốc · Sườn · Mì lạnh", en: "Korean charcoal galbi · BBQ · Cold noodles", zh: "韩式炭火排骨 · 烤肉 · 冷面", ja: "韓国炭火カルビ・焼肉・冷麺" },
     keywords: "솔가숯불갈비 솔가 SOLGA 숯불갈비 양념갈비 LA갈비 삼겹살 냉면 육회비빔밥 갈비탕 점심특선 미딩 하노이 한식당 Solga Charcoal Grill Mỹ Đình Hà Nội"
   },
+  { id: "mokhyang", name: "목향 MỘC HƯƠNG", sub: "한우·소고기·백숙·전골·가마솥밥 · Nhà hàng Hàn Quốc", url: "https://mokhyang.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["korean","bbq"], tags: ["photos"],
+    address: "Tầng 1, Tháp C, Golden Palace, Mễ Trì, Hà Nội", map: "https://www.google.com/maps/search/?api=1&query=21.0117533%2C105.774679",
+    type: { ko: "한식당 · 고기구이 · 백숙 · 전골", vi: "Nhà hàng Hàn Quốc · Đồ nướng · Gà hầm · Lẩu", en: "Korean restaurant · BBQ · Boiled chicken · Hot pots", zh: "韩餐厅 · 烤肉 · 白煮鸡 · 火锅", ja: "韓国料理店・焼肉・白煮・鍋" },
+    keywords: "목향 한식당 Mộc Hương Moc Huong 한우 소고기 갈비 삼겹살 백숙 전골 가마솥밥 장어구이 냉면 하노이 Mễ Trì Golden Palace Hà Nội thịt bò nướng lẩu gà hầm korean restaurant 韩国料理 烤肉 火锅 韓国料理 焼肉 鍋"
+  },
 ];
 window.SI = {
   ko: {

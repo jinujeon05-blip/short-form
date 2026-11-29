@@ -283,6 +283,8 @@ window.DEMOS = [
     name: "술집 SOOL ZIP", type: { ko: "한국식 술집 · 치킨 · 안주 · 맥주", vi: "Quán nhậu Hàn Quốc · Gà rán · Mồi nhậu · Bia", en: "Korean pub · Fried chicken · Bar snacks · Beer", zh: "韩式酒馆 · 炸鸡 · 下酒菜 · 啤酒", ja: "韓国風居酒屋・チキン・おつまみ・ビール" } },
   { id: "solga", hidden: true, url: "https://solga.qrmenuasia.com", shot: "img/demo-solga.jpg", qr: "img/qr-solga.svg",
     name: "솔가숯불갈비 미딩점 SOLGA", type: { ko: "한식 · 숯불갈비 · 냉면", vi: "Quán thịt nướng than hoa Hàn Quốc · Sườn · Mì lạnh", en: "Korean charcoal galbi · BBQ · Cold noodles", zh: "韩式炭火排骨 · 烤肉 · 冷面", ja: "韓国炭火カルビ・焼肉・冷麺" } },
+  { id: "mokhyang", hidden: true, url: "https://mokhyang.qrmenuasia.com", shot: "img/demo-mokhyang.jpg", qr: "img/qr-mokhyang.svg",
+    name: "목향 MỘC HƯƠNG", type: { ko: "한식당 · 고기구이 · 백숙 · 전골", vi: "Nhà hàng Hàn Quốc · Đồ nướng · Gà hầm · Lẩu", en: "Korean restaurant · BBQ · Boiled chicken · Hot pots", zh: "韩餐厅 · 烤肉 · 白煮鸡 · 火锅", ja: "韓国料理店・焼肉・白煮・鍋" } },
 ];
 
 window.T = {
