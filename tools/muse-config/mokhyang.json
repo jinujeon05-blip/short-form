@@ -1,0 +1,47 @@
+{
+  "brand": { "ko": "목향", "en": "MỘC HƯƠNG" },
+  "phone": "043 556 9548",
+  "address": "Tầng 1, Tháp C, Golden Palace, Mễ Trì, Hà Nội",
+  "hours": "09:30 – 21:30",
+  "source": "가게 찾기용 (Nhà hàng Hàn Quốc Mộc Hương, Hà Nội)",
+  "cats": [
+    ["hanwoo", "Korean Beef (Hanwoo)", null], ["beef", "Beef", null], ["pork", "Pork", null],
+    ["poultry", "Chicken & Duck", null], ["special", "Specials", "Đặc biệt"],
+    ["recommend", "Recommended", "Món đề xuất"], ["steam-grill", "Steamed & Grilled", null],
+    ["stew", "Hot Pots & Stews", null], ["tofu", "Tofu Dishes", null],
+    ["pancake", "Pancakes & Snacks", "Bánh & Món ăn nhẹ"], ["meal", "Meals", "Món ăn chính"],
+    ["lunch", "Lunch Special", null], ["drink", "Drinks", "Đồ uống"]
+  ],
+  "notes": {
+    "스페셜 요리": { "ko": "1시간~1시간 30분 전 예약", "en": "Reserve 1 to 1.5 hours in advance", "zh": "请提前1小时至1.5小时预订", "ja": "1時間〜1時間30分前までにご予約ください", "vi": "Đặt trước 1 giờ đến 1,5 giờ" },
+    "강력추천": { "ko": "2인분 이상 주문", "en": "Order for 2 or more", "zh": "2人份起点", "ja": "2人前以上でご注文ください", "vi": "Gọi từ 2 phần trở lên" },
+    "점심특선": { "ko": "2시까지 주문 가능 · 가마솥밥 포함", "en": "Order until 2 PM · Cauldron rice included", "zh": "14:00前点餐 · 含釜饭", "ja": "14時までご注文可・釜飯付き", "vi": "Gọi món đến 14:00 · Kèm cơm niêu" }
+  },
+  "fix": {
+    "한우 곱창구이 (500g)": { "en": "Grilled Korean Beef Intestines (Gopchang)" },
+    "한우 막창구이 (2인 이상)": { "en": "Grilled Korean Beef Tripe (Makchang, 2+ people)" },
+    "생오리 탕추가": { "en": "Add duck soup", "vi": "Thêm canh vịt" },
+    "양념 굴 보쌈 굴추가": { "en": "Extra oysters", "vi": "Thêm hàu" },
+    "삼합 홍어추가": { "en": "Extra skate", "vi": "Thêm cá đuối" },
+    "닭볶음탕": { "en": "Braised Spicy Chicken" },
+    "대파불고기 (1인분)": { "en": "Scallion Bulgogi (per person)", "vi": "Thịt bò nướng hành lá (1 người)" },
+    "아귀수육 (탕포함)": { "en": "Steamed Monkfish (soup included)" },
+    "등갈비탕": { "en": "Pork Back Rib Soup", "zh": "猪脊骨汤" },
+    "홍초": { "vi": "Hongcho (giấm trái cây)", "zh": "红醋饮（Hongcho）" },
+    "계란찜 추가": { "ja": "ケランチム追加" }
+  },
+  "skip": [],
+  "sizePairs": [
+    { "small": "소고기 모듬 스페셜 (小)", "big": "소고기 모듬 스페셜 (大)",
+      "name": { "ko": "소고기 모듬 스페셜", "en": "Assorted Beef Special", "zh": "牛肉拼盘特选", "ja": "牛肉盛り合わせスペシャル", "vi": "Thịt bò nướng tổng hợp" } }
+  ],
+  "setDesc": {
+    "viShort": "Set menu đặc biệt Mộc Hương",
+    "ko": "보쌈 · 녹두전 · 낙지볶음 · LA갈비 · 구절판 · 명태구이 · 잡채 · 샐러드 · 두부부침 · 더덕구이 · 된장국",
+    "en": "Boiled pork, mung bean pancake, spicy stir-fried octopus, LA ribs, nine-delicacies platter, grilled pollack, japchae, salad, pan-fried tofu, grilled deodeok, soybean paste soup",
+    "zh": "菜包肉、绿豆饼、辣炒章鱼、LA排骨、九折板、烤明太鱼、杂菜、沙拉、煎豆腐、烤桔梗、大酱汤",
+    "ja": "ポッサム・緑豆チヂミ・テナガダコ炒め・LAカルビ・九節板・スケトウダラ焼き・チャプチェ・サラダ・豆腐焼き・トドック焼き・テンジャン汁",
+    "vi": "Thịt lợn hấp, bánh đậu xanh, bạch tuộc xào cay, sườn nướng bò Mỹ, cỗ chín ngăn, cá minh thái nướng, miến trộn, salad, đậu phụ chiên, deodeok nướng, canh đậu tương"
+  },
+  "photo": { "해물파전": "jeon", "잡채": "japchae", "장어구이 1kg": "eel", "6개월 미만 양갈비 (500g, 5대)": "lamb", "냉면 (물/비빔)": "naengmyeon", "버섯전골": "mushroom", "삼겹살": "samgyeopsal" }
+}
