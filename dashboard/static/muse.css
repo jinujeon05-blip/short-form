@@ -1,0 +1,33 @@
+/* 수아(뮤즈 AI) 탭 (2026-11-29). 클래스는 모두 mu- 로 시작 */
+.mu { display: flex; flex-direction: column; gap: 12px; }
+.mu-hero { display: flex; gap: 14px; align-items: center; background: linear-gradient(135deg, #fff4f8, #f4f1ff); border: 1px solid #f0d6e4; border-radius: 14px; padding: 12px 14px; }
+.mu-hero h3 { margin: 0 0 4px; font-size: 17px; color: #b23a6f; }
+.mu-hero h3 .muted { font-size: 12px; font-weight: 400; }
+.mu-hero p { margin: 2px 0; font-size: 13px; line-height: 1.5; }
+.mu-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: top; flex: none; border: 2px solid #f3b9d2; background: #fff; }
+.mu-face-txt { display: inline-flex; align-items: center; justify-content: center; color: #b23a6f; font-weight: 700; }
+.mu-step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mu-step h4 { margin: 0; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.mu-step .muted { font-size: 12px; margin: 0; }
+.mu-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mu-row input, .mu-row select { flex: 1 1 160px; min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.mu-row select { flex: 0 1 120px; }
+#mu-prompt { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: 12px/1.5 var(--font); resize: vertical; }
+.mu-link { color: var(--blue); font-weight: 700; text-decoration: none; }
+.mu-mini { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 2px 8px; font-size: 12px; cursor: pointer; color: var(--sub); font-weight: 400; }
+.mu-files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.mu-file { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.mu-file.done { background: #f6fbf8; }
+.mu-file-main { display: flex; flex-direction: column; min-width: 0; flex: 1 1 180px; word-break: break-all; }
+.mu-file-main .muted { font-size: 12px; }
+.mu-file-act { display: flex; gap: 6px; flex: 1 1 220px; justify-content: flex-end; }
+.mu-id { flex: 1 1 120px; min-width: 0; max-width: 180px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; }
+.mu-res { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+.mu-res-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mu-sum { font-size: 12px; word-break: break-all; }
+.mu-res pre { white-space: pre-wrap; word-break: break-all; font-size: 11px; max-height: 200px; overflow: auto; background: #f7f8fb; padding: 6px; border-radius: 6px; margin: 4px 0 0; }
+.mu-tag { font-size: 11px; border-radius: 99px; padding: 1px 8px; font-weight: 700; }
+.mu-tag.ok { background: #e3f5ec; color: var(--green); }
+.mu-tag.bad { background: #fde7e7; color: var(--red); }
+.mu-hand { align-self: flex-start; }
+.mu-warn { color: var(--red); font-size: 12px; margin: 0; }

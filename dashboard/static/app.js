@@ -1192,6 +1192,7 @@ document.addEventListener('click', async e => {
     if (tab.dataset.tab === 'usage') loadUsage();
     if (tab.dataset.tab === 'builder' && window.Builder) window.Builder.open();
     if (tab.dataset.tab === 'sales' && window.Sales) window.Sales.open();
+    if (tab.dataset.tab === 'muse' && window.Muse) window.Muse.open();
     return;
   }
   const k = e.target.closest('#kind button');

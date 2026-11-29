@@ -35,6 +35,15 @@
       ],
       "port": 8782,
       "autoPort": false
+    },
+    {
+      "name": "dashboard",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "dashboard/server.py"
+      ],
+      "port": 8899,
+      "autoPort": false
     }
   ]
 }

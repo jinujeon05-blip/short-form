@@ -68,3 +68,11 @@
 - 폰 화면 캡처 `dashboard/out/mokhyang-ko.png`, 소개서 사진 `sales/img/demo-mokhyang.jpg`, 소개서 QR `sales/img/qr-mokhyang.svg`.
 - 이 시험에서 쓴 토큰: 담당 2명(designer 약 5만·reviewer 약 12.6만) + 메인 약 20만+(추정).
 - 남은 일: `docs/todo.md`의 목향 줄(개고기 표기·영업시간·전화) 사장님 확인.
+
+## 8. 대시보드 '수아' 탭·수아 캐릭터 (2026-11-29, 캡틴 결정 '가-1, 나-1')
+- 서버 `dashboard/muse.py`(+ `server.py`의 `/api/muse`·`/api/muse/prompt`·`/api/muse/process`·`/api/muse/order-text`), 화면 `dashboard/static/muse.js`·`muse.css`, 탭 이름 '수아'. 기록 `dashboard/out/muse-log.json`(git 제외).
+- 흐름: ① 드라이브 가게 폴더 이름 + 종류 → [지시문 만들기](`docs/muse-prompt.md` 첫 코드 블록을 채움) → [복사] → **캡틴이 뮤즈 채팅에 직접 붙여넣기**(외부 발송이라 자동 전송 없음) ② 수아가 저장한 `*메뉴판*.html`(30일 안, 내려받기 폴더·드라이브 QR메뉴판 가게 폴더)을 목록에서 골라 가게id 적고 [초안 처리] = `muse-extract` → `muse-lint --raw`(AI 토큰 0) ③ [비서실장 지시창에 넣기] → 캡틴이 [보내기].
+- 지시문에 '수아 초안'이 있으면 `server.py`가 `MUSE_RULE`을 붙인다: 메뉴판 읽기 생략, muse-config→muse-to-menu→lint, **가격 대조는 운영 감찰관(agy, 무료)**, reviewer는 번역·표준·화면만(토큰 절감 — 7장 결론의 다음 개선 후보를 적용).
+- 수아 캐릭터: 그림은 agy 이미지 생성(무료) — 얼굴 `dashboard/static/muse/suah-face.webp`·`suah-portrait.webp`, 사무실 전신 `office-anime/assets/suah-stand.webp`(초록 배경 → `tools/chroma-cut.py`). 생김새: 밝은 갈색 긴 웨이브 머리·왼쪽 은색 별 머리핀·연보라 블라우스·흰 카디건·태블릿. 사무실에선 **자리 없이 위층 난간 앞에 서 있는 바깥 협력 AI**(`office-anime.js`의 `SUAH` 좌표, HTML 겹침 그림), 누르면 대시보드 '수아' 탭.
+- 시험(같은 날, 새 서버): 기사식당 초안 처리 → 분류 12·메뉴 82·오류 0·경고 0, 지시문·지시창 넣기 동작(실제 지시는 안 보냄), PC 1280·폰 375 가로 넘침 0·콘솔 오류 0.
+- **미확인/남은 일**: 수아 걷기·앉기 12프레임(영상 생성 필요, Flow), 직원 상태창·목소리, 캐릭터가 수아 앞을 지나갈 때 앞뒤 순서(겹침 그림이라 수아가 늘 위). '수아 초안 모드'로 실제 가게 1곳을 끝까지 돌려 토큰 비교.

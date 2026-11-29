@@ -31,6 +31,7 @@ from urllib.parse import parse_qs, quote, urlparse
 import builder  # 운영자 모드 '가게 만들기' (dashboard/builder.py)
 import visits  # 방문 현황 담당(선별팀 팀장) 30분 보고 (dashboard/visits.py, 2026-11-24)
 import notify   # 텔레그램 알림 발송 (dashboard/notify.py)
+import muse     # 수아(뮤즈 AI) 탭 (dashboard/muse.py)
 import sales    # 영업 탭 (dashboard/sales.py)
 
 HERE = Path(__file__).resolve().parent
@@ -863,6 +864,12 @@ ORDER_RULES = """이 지시는 사용자(캡틴)가 대시보드 'Jinwoo 에이�
 ORDER_RULES = ORDER_RULES.replace("CODEX_PATH", CODEX_POSIX)
 # 지시창 [Argon 사용] 체크(2026-11-03 '가-1'): 이 지시의 메뉴판 읽기를 가게 종류와 상관없이 Argon으로
 ARGON_RULE = "\n- Argon 사용: 캡틴이 이 지시에 [Argon 사용]을 체크했다. 가게 종류와 상관없이 메뉴판 읽기는 `--model gemini-4-argon-medium`으로 한다(실패 시 위 순서대로 넘김). 보고의 담당별 사용 표에 'Argon'을 쓴다."
+# 수아 초안 지시(2026-11-29 캡틴 결정 '가-1'): 대시보드 수아 탭에서 넘긴 지시는 지시문에 '수아 초안'이 들어 있다
+MUSE_RULE = ("\n- 수아 초안 모드: 이 지시는 뮤즈 AI '수아'가 만든 메뉴 초안을 대시보드가 이미 뽑고(muse-extract) 자동 점검(muse-lint --raw)까지 한 것이다. "
+             "docs/muse-pipeline.md 7장 순서대로 한다. 메뉴판 읽기(agy 메뉴 검사관·menu-reader)는 하지 않는다. "
+             "`node tools/muse-to-menu.mjs <가게id> --init`(설정이 없을 때만) → tools/muse-config/<가게id>.json 채우기(예시 mokhyang.json, 손 수정은 fix 에) → `node tools/muse-to-menu.mjs <가게id>` → `node tools/muse-lint.mjs <가게id>` 오류 0. "
+             "가격·빠진 메뉴 사진 대조는 운영 감찰관(agy 안 Claude Sonnet, 5장 이하씩, 무료)에게 맡긴다. reviewer 는 번역·표준·화면만 보게 하고 가격 대조를 다시 시키지 않는다(토큰 절감). "
+             "수아 초안의 PHOTO_MAP·메뉴 수·'가격 다른 건수'는 믿지 않는다. 사진 고르기 finder, 꾸미기 designer, 등록·점검은 평소대로. 보고에 '수아 초안 사용'과 lint 오류·경고 수를 한 줄로 쓴다.")
 ORDER_ALLOW = ["Read", "Edit", "Write", "Glob", "Grep", "Agent", "TodoWrite",
                "Bash(node:*)", "Bash(python:*)", "Bash(python3:*)", "Bash(sh tools/*)", "Bash(bash _shared/*)",
                "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git show:*)", "Bash(git add:*)", "Bash(git commit:*)", "Bash(git restore:*)",
@@ -1267,7 +1274,7 @@ def run_order(o, prompt):
     # 비서실장은 sonnet 으로 고정(2026-11-10 캡틴 지시): 11-09 저녁부터 기본 모델이 opus 로 바뀌어 가게 한 곳이 440~640만 토큰이 됐다.
     # 담당은 각자 정의(.claude/agents)의 모델을 그대로 쓴다(정식 가게 마지막 검토의 opus 포함).
     args = [exe, "-p", "--model", ORDER_MODEL, "--output-format", "stream-json", "--verbose", "--permission-mode", "auto",
-            "--strict-mcp-config", "--append-system-prompt", ORDER_RULES + (ARGON_RULE if o.get("argon") else ""),
+            "--strict-mcp-config", "--append-system-prompt", ORDER_RULES + (ARGON_RULE if o.get("argon") else "") + (MUSE_RULE if "수아 초안" in prompt else ""),
             "--add-dir", r"G:\내 드라이브\QR메뉴판",
             "--allowedTools", *ORDER_ALLOW, "--disallowedTools", *ORDER_DENY]
     if o.get("sessionId"):
@@ -2176,6 +2183,9 @@ class Handler(BaseHTTPRequestHandler):
         # 영업 탭 (sales.py)
         if p == "/api/sales":
             return self.json(sales.build_sales())
+        # 수아 탭 (muse.py)
+        if p == "/api/muse":
+            return self.json(muse.state())
         # 알림 설정 상태 (notify.py)
         if p == "/api/notify":
             return self.json(notify.status())
@@ -2260,6 +2270,14 @@ class Handler(BaseHTTPRequestHandler):
         if urlparse(self.path).path == "/api/sales/sent":
             res, err = sales.mark_sent(body.get("id", ""), str(body.get("action") or "sent"))
             return self.json({"error": err} if err else res, 400 if err else 200)
+        if urlparse(self.path).path == "/api/muse/prompt":
+            return self.json({"text": muse.make_prompt(str(body.get("folder") or "")[:80], str(body.get("kind") or "listing"))})
+        if urlparse(self.path).path == "/api/muse/process":
+            res, err = muse.process(str(body.get("id") or ""), str(body.get("path") or ""), str(body.get("folder") or "")[:80], str(body.get("kind") or "listing"))
+            return self.json({"error": err} if err else res, 400 if err else 200)
+        if urlparse(self.path).path == "/api/muse/order-text":
+            t, err = muse.order_text(str(body.get("id") or "").strip().lower())
+            return self.json({"error": err} if err else {"text": t}, 400 if err else 200)
         if urlparse(self.path).path == "/api/notify/setup":
             res, err = notify.setup(
                 token=str(body.get("token") or ""),
@@ -2470,6 +2488,7 @@ if __name__ == "__main__":
         sys.stderr = _Tee(sys.stderr, OUT / "server.log")
     builder.init(__import__("__main__"))
     sales.init(__import__("__main__"))
+    muse.init(__import__("__main__"))
     visits.init(__import__("__main__"))
     load_orders()
     threading.Thread(target=scheduler, daemon=True).start()

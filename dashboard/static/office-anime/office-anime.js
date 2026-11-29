@@ -65,6 +65,14 @@
     { key: 'conf-chair-3',       x0: 155.70, y0: 23.40, x1: 160.30, y1: 31.80, sortY: 31.60 },
   ];
 
+  // 수아 서 있는 곳(발끝 기준, 배경 % 좌표). 난간 앞 빈 바닥
+  const SUAH = { x: 77.5, y: 21.5 };
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-suah]')) return;
+    const tab = document.querySelector('.tabs button[data-tab="muse"]');
+    if (tab) { tab.click(); tab.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else window.open('/#muse', '_blank');
+  });
   const SIGNS = [
     { text: '미디어 관제실',     x: 14.5, y: 23.9, bg: '#15803d' },
     { text: '디지털 메뉴 통제실', x: 85.0, y: 23.9, bg: '#dc2626' },
@@ -1212,6 +1220,8 @@
 
     hud.innerHTML =
       SIGNS.map(s => `<span class="oa-sign" style="left:${s.x}%;top:${s.y}%;background:${s.bg}">${s.text}</span>`).join('') +
+      // 수아(뮤즈 AI · 메뉴 초안, 2026-11-29 캡틴 '나-1'): 바깥 협력 AI라 자리 없이 위층 난간 옆에 서 있다. 누르면 대시보드 '수아' 탭
+      `<button type="button" class="oa-suah" data-suah style="left:${SUAH.x}%;top:${SUAH.y}%" title="수아 — 뮤즈 AI 메뉴 초안 담당 (누르면 수아 탭)"><img src="/static/office-anime/assets/suah-stand.webp?v=1" alt=""><span class="oa-tag oa-tag-suah"><b>수아</b><small>뮤즈 AI · 메뉴 초안</small></span></button>` +
       Object.entries(CHARS).map(([id, c]) =>
         id === 'captain'
           ? `<div class="oa-tag oa-tag-cap" data-tag="${id}"><span class="oa-crown">👑</span><b>${c.name}</b><small>${c.role}</small></div>
