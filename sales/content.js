@@ -285,6 +285,8 @@ window.DEMOS = [
     name: "솔가숯불갈비 미딩점 SOLGA", type: { ko: "한식 · 숯불갈비 · 냉면", vi: "Quán thịt nướng than hoa Hàn Quốc · Sườn · Mì lạnh", en: "Korean charcoal galbi · BBQ · Cold noodles", zh: "韩式炭火排骨 · 烤肉 · 冷面", ja: "韓国炭火カルビ・焼肉・冷麺" } },
   { id: "mokhyang", hidden: true, url: "https://mokhyang.qrmenuasia.com", shot: "img/demo-mokhyang.jpg", qr: "img/qr-mokhyang.svg",
     name: "목향 MỘC HƯƠNG", type: { ko: "한식당 · 고기구이 · 백숙 · 전골", vi: "Nhà hàng Hàn Quốc · Đồ nướng · Gà hầm · Lẩu", en: "Korean restaurant · BBQ · Boiled chicken · Hot pots", zh: "韩餐厅 · 烤肉 · 白煮鸡 · 火锅", ja: "韓国料理店・焼肉・白煮・鍋" } },
+  { id: "gisasikdang", hidden: true, url: "https://gisasikdang.qrmenuasia.com", shot: "img/demo-gisasikdang.jpg", qr: "img/qr-gisasikdang.svg",
+    name: "기사식당 GHISA", type: { ko: "한식 · 숯불구이 · 소곱창 · 전골", vi: "Nhà hàng thịt nướng Hàn Quốc · Lòng bò · Lẩu", en: "Korean charcoal BBQ · Beef intestines · Hot pots", zh: "韩式炭火烤肉 · 牛小肠 · 火锅", ja: "韓国炭火焼肉・牛ホルモン・鍋" } },
 ];
 
 window.T = {

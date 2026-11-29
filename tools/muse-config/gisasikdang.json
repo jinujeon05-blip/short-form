@@ -1,0 +1,140 @@
+{
+  "brand": {
+    "ko": "기사식당",
+    "en": "GHISA"
+  },
+  "phone": "0917 157 567",
+  "address": "Số 117 CT4 Mỹ Đình Sông Đà, Hà Nội",
+  "hours": "11:00 – 24:00",
+  "source": "가게 찾기용 (숯불구이 · Hà Nội)",
+  "cats": [
+    [
+      "set",
+      "Set Menu",
+      null
+    ],
+    [
+      "pork",
+      "Pork",
+      null
+    ],
+    [
+      "beef",
+      "Beef",
+      null
+    ],
+    [
+      "korea-direct",
+      "Direct from Korea",
+      null
+    ],
+    [
+      "eel",
+      "Grilled Eel",
+      null
+    ],
+    [
+      "hotpot",
+      "Hot Pots & Stews",
+      null
+    ],
+    [
+      "special",
+      "Ghisa Specials",
+      null
+    ],
+    [
+      "chicken",
+      "Herbal Chicken Soup",
+      null
+    ],
+    [
+      "meals",
+      "Meals",
+      null
+    ],
+    [
+      "extra",
+      "Add-Ons",
+      null
+    ],
+    [
+      "side",
+      "Side Menu",
+      null
+    ],
+    [
+      "drinks",
+      "Drinks",
+      null
+    ]
+  ],
+  "notes": {
+    "세트메뉴": {
+      "ko": "2~3인",
+      "en": "For 2–3 people",
+      "zh": "2~3人份",
+      "ja": "2〜3名様向け",
+      "vi": "Dành cho 2–3 người"
+    },
+    "한방닭백숙": {
+      "ko": "칼국수 + 찹쌀닭죽 포함 · 1시간 전 예약",
+      "en": "Includes noodles + sticky rice porridge · Reserve 1 hour ahead",
+      "zh": "含刀削面+糯米鸡粥 · 请提前1小时预订",
+      "ja": "カルグクス＋もち米鶏粥付き・1時間前までにご予約ください",
+      "vi": "Kèm mì cắt + cháo gà nếp · Đặt trước 1 giờ"
+    },
+    "식사류": {
+      "ko": "숯불돼지불백·숯불고추장불백은 점심특선 / 솥밥 2만동 (점심엔 무료) · 솥밥은 10분 정도 소요",
+      "en": "Charcoal pork rice sets are lunch specials / Cauldron rice 20,000đ (free at lunch) · Takes about 10 minutes",
+      "zh": "炭火猪肉饭为午餐特选 / 锅饭20,000₫（午餐免费）· 约需10分钟",
+      "ja": "炭火プルコギ定食はランチ特選／釜飯20,000ドン（ランチは無料）・約10分かかります",
+      "vi": "Cơm thịt nướng than là món đặc biệt buổi trưa / Cơm niêu 20.000đ (miễn phí buổi trưa) · Mất khoảng 10 phút"
+    },
+    "추가 메뉴": {
+      "ko": "추가 구이메뉴 · 다 드시고 볶음밥까지",
+      "en": "Extra grill items · Finish with fried rice",
+      "zh": "追加烤物 · 吃完再来份炒饭",
+      "ja": "追加の焼きメニュー・最後はチャーハンで",
+      "vi": "Món nướng thêm · Ăn xong gọi cơm chiên"
+    }
+  },
+  "fix": {
+    "소막창": {
+      "ja": "牛ギアラ"
+    },
+    "돼지막창": {
+      "ja": "豚ギアラ"
+    },
+    "돌판제육 추가 1인분": {
+      "vi": "Thêm 1 Suất Thịt Heo Cay"
+    },
+    "두툼김치찌개": {
+      "zh": "厚切泡菜汤",
+      "ja": "厚切りキムチチゲ"
+    }
+  },
+  "skip": [],
+  "sizePairs": [
+    {
+      "small": "장어구이(小)",
+      "big": "장어구이(大)",
+      "name": {
+        "ko": "장어구이",
+        "en": "Grilled Eel",
+        "zh": "烤鳗鱼",
+        "ja": "うなぎ焼き",
+        "vi": "Lươn nướng"
+      }
+    }
+  ],
+  "setDesc": null,
+  "photo": {
+    "두툼삼겹살": "samgyeop",
+    "돌판제육": "jeyuk",
+    "고추장육회": "yukhoe",
+    "한방닭백숙": "baeksuk",
+    "통삼겹묵은지찜": "jjim",
+    "비빔물냉면": "naengmyeon"
+  }
+}

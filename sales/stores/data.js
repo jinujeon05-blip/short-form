@@ -1061,6 +1061,12 @@ window.STORES = [
     type: { ko: "한식당 · 고기구이 · 백숙 · 전골", vi: "Nhà hàng Hàn Quốc · Đồ nướng · Gà hầm · Lẩu", en: "Korean restaurant · BBQ · Boiled chicken · Hot pots", zh: "韩餐厅 · 烤肉 · 白煮鸡 · 火锅", ja: "韓国料理店・焼肉・白煮・鍋" },
     keywords: "목향 한식당 Mộc Hương Moc Huong 한우 소고기 갈비 삼겹살 백숙 전골 가마솥밥 장어구이 냉면 하노이 Mễ Trì Golden Palace Hà Nội thịt bò nướng lẩu gà hầm korean restaurant 韩国料理 烤肉 火锅 韓国料理 焼肉 鍋"
   },
+  { id: "gisasikdang", name: "기사식당 GHISA", sub: "두툼삼겹살 · 소곱창 · 육회 · 한방닭백숙 · 전골", url: "https://gisasikdang.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bbq","korean"], tags: ["photos"],
+    address: "Số 117 CT4 Mỹ Đình Sông Đà, Hà Nội", map: "https://www.google.com/maps/place/%EA%B8%B0%EC%82%AC%EC%8B%9D%EB%8B%B9+NHA+HANG+GHISA/@21.0171664,105.7797046,21z/data=!4m6!3m5!1s0x31345500176e82bb:0x95764b8032e693dd!8m2!3d21.0171664!4d105.7798655",
+    type: { ko: "한식 · 숯불구이 · 소곱창 · 전골", vi: "Nhà hàng thịt nướng Hàn Quốc · Lòng bò · Lẩu", en: "Korean charcoal BBQ · Beef intestines · Hot pots", zh: "韩式炭火烤肉 · 牛小肠 · 火锅", ja: "韓国炭火焼肉・牛ホルモン・鍋" },
+    keywords: "기사식당 ghisa gisasikdang 삼겹살 소곱창 육회 닭백숙 전골 장어 숯불구이 Mỹ Đình Sông Đà Nam Từ Liêm Hà Nội thịt nướng Hàn Quốc lòng bò korean bbq 韩式烤肉 焼肉"
+  },
 ];
 window.SI = {
   ko: {
