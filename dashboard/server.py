@@ -2167,7 +2167,10 @@ class Handler(BaseHTTPRequestHandler):
             return
         u = urlparse(self.path)
         p = u.path
+        # 2026-11-29 캡틴 '본 화면에 적용': 첫 화면 = 새 화면(static/v2), 예전 화면은 /old 로 남김
         if p in ("/", "/index.html"):
+            return self.file(STATIC / "v2" / "index.html", STATIC)
+        if p in ("/old", "/old/"):
             return self.file(STATIC / "index.html", STATIC)
         if p.startswith("/static/"):
             return self.file(STATIC / p[len("/static/"):], STATIC)

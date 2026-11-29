@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jinwoo 에이전트</title>
+<!-- 2026-11-29 샘플 3차: 왼쪽 메뉴 + 페이지마다 새로 그린 화면. 데이터·기능은 app.js 그대로(그리는 함수만 v2.js가 바꿔 끼움). 기존 화면(/)은 안 건드림 -->
+<link rel="icon" type="image/png" href="/static/app-icon/favicon-64.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/static/style.css?v=visit1">
+<link rel="stylesheet" href="/static/builder.css">
+<link rel="stylesheet" href="/static/sales.css">
+<link rel="stylesheet" href="/static/muse.css?v=1">
+<link rel="stylesheet" href="/static/office-anime/office-anime.css?v=51">
+<link rel="stylesheet" href="/static/v2/v2.css?v=6">
+</head>
+<body class="v2">
+<div class="v2-shell">
+  <aside class="side" id="side" aria-label="메뉴">
+    <div class="side-brand">
+      <img src="/static/app-icon/favicon-64.png" alt="" width="40" height="40">
+      <div><b>Jinwoo</b><small>AI 에이전트</small></div>
+    </div>
+    <nav class="side-nav" id="side-nav">
+      <a href="#" data-page="home" data-grp="홈" class="on"><i data-ic="home"></i><span>사무실</span></a>
+      <button type="button" class="grp" data-g="업무" aria-expanded="false"><span>업무</span><i class="chev" aria-hidden="true"></i></button>
+      <div class="grp-items" data-g="업무"><div class="grp-items-in">
+        <a href="#" data-page="chat" data-grp="업무"><i data-ic="chat"></i><span>팀 대화방 · 지시</span><span class="live-dot" id="nb-live" hidden></span></a>
+        <a href="#" data-page="inbox" data-grp="업무"><i data-ic="inbox"></i><span>결재함</span><span class="nb" id="nb-inbox" hidden></span></a>
+        <a href="#" data-page="brief" data-grp="업무"><i data-ic="pulse"></i><span>브리핑 · 업무 기록</span></a>
+      </div></div>
+      <button type="button" class="grp" data-g="가게" aria-expanded="false"><span>가게</span><i class="chev" aria-hidden="true"></i></button>
+      <div class="grp-items" data-g="가게"><div class="grp-items-in">
+        <a href="#" data-page="tab:stores" data-grp="가게"><i data-ic="store"></i><span>가게 현황</span></a>
+        <a href="#" data-page="tab:todo" data-grp="가게"><i data-ic="check"></i><span>할 일</span><span class="nc" id="nc-todo"></span></a>
+        <a href="#" data-page="tab:builder" data-grp="가게"><i data-ic="build"></i><span>가게 만들기</span></a>
+        <a href="#" data-page="tab:muse" data-grp="가게"><i data-ic="spark"></i><span>수아 초안</span></a>
+      </div></div>
+      <button type="button" class="grp" data-g="성과" aria-expanded="false"><span>성과</span><i class="chev" aria-hidden="true"></i></button>
+      <div class="grp-items" data-g="성과"><div class="grp-items-in">
+        <a href="#" data-page="tab:visits" data-grp="성과"><i data-ic="chart"></i><span>방문 기록</span></a>
+        <a href="#" data-page="tab:usage" data-grp="성과"><i data-ic="gauge"></i><span>사용량</span></a>
+      </div></div>
+      <button type="button" class="grp" data-g="영업" aria-expanded="false"><span>영업</span><i class="chev" aria-hidden="true"></i></button>
+      <div class="grp-items" data-g="영업"><div class="grp-items-in">
+        <a href="#" data-page="tab:sales" data-grp="영업"><i data-ic="mega"></i><span>영업 자료</span></a>
+      </div></div>
+    </nav>
+    <div class="side-foot">
+      <a href="/old" class="old"><i data-ic="back"></i>예전 화면으로 보기</a>
+      <div class="me"><span>JW</span><div><b>캡틴</b><small>대표</small></div></div>
+    </div>
+  </aside>
+  <div class="side-dim" id="side-dim"></div>
+
+  <div class="main">
+    <header class="v2-top">
+      <button type="button" class="hamb" id="hamb" aria-label="메뉴 열기"><i data-ic="menu"></i></button>
+      <div class="crumb"><span id="crumb-grp">홈</span><i data-ic="chev"></i><b id="crumb-page">사무실</b></div>
+      <div class="topr">
+        <small class="upd" id="updated">불러오는 중…</small>
+        <details class="qmini" id="quota" aria-label="Claude 사용량"></details>
+        <button type="button" class="btn-bell" id="notify-btn" title="PC · 휴대폰(텔레그램) 알림 설정">알림</button>
+        <span class="avatar-me">JW</span>
+      </div>
+    </header>
+
+    <!-- app.js가 쓰는 원래 요소(화면엔 안 보임) -->
+    <div hidden>
+      <div class="counts" id="counts"></div>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="stores" class="on">가게 현황</button><button role="tab" data-tab="todo">할 일</button>
+        <button role="tab" data-tab="visits">방문 기록</button><button role="tab" data-tab="usage">사용량</button>
+        <button role="tab" data-tab="builder">가게 만들기</button><button role="tab" data-tab="sales">영업</button><button role="tab" data-tab="muse">수아</button>
+      </nav>
+      <details id="inbox-box"><summary><span id="inbox-count">0</span><small id="inbox-sum"></small></summary><div id="inbox"></div></details>
+      <span id="talk-live"></span><select id="talk-pick" aria-label="볼 지시 고르기"></select>
+    </div>
+
+    <div class="pages">
+      <!-- 사무실 -->
+      <section class="page" data-p="home">
+        <!-- 홈은 큰 제목 없이 숫자 카드(낮게) + 게임을 한 화면에(캡틴 2026-11-29: 스크롤 없이) -->
+        <div class="stats compact" id="v-home-stats"></div>
+        <div class="card office-card">
+          <!-- 2026-11-29 캡틴 가-1: 위 줄(제목·애니/사진 바꾸기) 없앰, 버튼은 게임 오른쪽 위 작은 아이콘으로. 사진 바꾸기 버튼은 app.js가 찾으므로 숨겨서 둠 -->
+          <div class="office-sw" role="group" hidden><button type="button" id="of-mode-game" class="on">애니 사무실</button><button type="button" id="of-mode-photo">사진 사무실</button></div>
+          <div class="office-acts og-float" id="of-game-acts">
+            <button type="button" id="of-game-brief" title="보고해 — 전 직원 단상 앞 정렬 후 전일 업무 보고" aria-label="보고해"><i data-ic="clip"></i></button>
+            <button type="button" id="of-game-coffee" title="커피 서빙 — 운영 감찰관이 캡틴에게 커피 서빙" aria-label="커피 서빙"><i data-ic="cup"></i></button>
+            <button type="button" id="of-game-dance" title="댄스 — 운영 감찰관·자료 해석 비서 합동 아이돌 댄스" aria-label="댄스"><i data-ic="music"></i></button>
+            <button type="button" id="of-game-stroll" title="휴식 이동 — 대기 중인 직원 커피 휴식 이동" aria-label="휴식 이동"><i data-ic="walk"></i></button>
+            <a href="/static/office-anime/index.html" target="_blank" rel="noopener" title="크게 보기 — 별도 창" aria-label="크게 보기"><i data-ic="expand"></i></a>
+          </div>
+          <section class="office office-game-wrap" id="office-game" aria-label="애니 사무실"></section>
+          <section class="office" id="office" aria-label="사진 사무실" hidden></section>
+        </div>
+      </section>
+
+      <!-- 팀 대화방 -->
+      <section class="page" data-p="chat" hidden>
+        <div class="ph"><div><h1>팀 대화방 · 지시</h1><p>비서실장에게 일을 맡기고, 팀이 주고받는 대화를 실시간으로 봅니다.</p></div></div>
+        <div class="chat-wrap">
+          <div class="card conv">
+            <div class="conv-h"><b>지시 목록</b><small id="v-conv-n"></small></div>
+            <div class="conv-list" id="v-conv"></div>
+          </div>
+          <section class="card chat" aria-label="팀 대화방">
+            <div class="chat-bar" id="chat-bar"></div>
+            <p class="send-err" id="code-warn" role="alert"></p>
+            <div class="chat-msgs" id="chat-msgs"></div>
+            <small class="chat-note" id="talk-note"></small>
+            <div class="chat-in">
+              <div class="chips" id="chips"></div>
+              <textarea id="order-text" rows="2" placeholder="지시를 적고 Enter (줄바꿈은 Shift+Enter) · 예: 바보아저씨 사진 수집기로 올렸어. 가게 찾기용으로 만들어줘"></textarea>
+              <div class="chat-foot">
+                <div class="when"><select id="order-when" aria-label="언제 실행"><option value="">지금 실행</option><option value="reset">한도 풀리면 실행</option><option value="time">시각 정해서 실행</option></select>
+                  <input type="datetime-local" id="order-at" hidden><label class="argon" title="메뉴판 읽기를 제미나이 4 Argon으로(정식 가게는 체크 안 해도 자동)"><input type="checkbox" id="order-argon"> Argon 사용</label><small class="muted" id="order-hint"></small></div>
+                <button class="btn send" id="order-send"><i data-ic="send"></i>보내기</button>
+              </div>
+              <span class="muted foot-note" id="order-note">배포·push·삭제는 하지 않고, 끝나면 결재함에 보고가 올라옵니다.</span>
+              <p class="send-err" id="order-err" role="alert"></p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 결재함 -->
+      <section class="page" data-p="inbox" hidden>
+        <div class="ph"><div><h1>결재함</h1><p>결재·배포를 기다리는 일과 실행 중·예약·지난 지시를 모아 봅니다.</p></div>
+          <div class="ph-r"><button type="button" class="btn" data-goto="chat"><i data-ic="plus"></i>새 지시</button></div></div>
+        <div class="stats" id="v-inbox-stats"></div>
+        <div class="card">
+          <div class="card-h"><h3 id="v-inbox-title">전체</h3><div class="seg" id="v-inbox-seg"></div></div>
+          <div class="olist" id="v-inbox"></div>
+        </div>
+      </section>
+
+      <!-- 브리핑 · 업무 기록 -->
+      <section class="page" data-p="brief" hidden>
+        <div class="ph"><div><h1>브리핑 · 업무 기록</h1><p>오늘 요약과 커밋·지시·점검 기록을 시간 순으로 봅니다.</p></div></div>
+        <div class="grid-2">
+          <div class="card brief-card"><div class="card-h"><h3>오늘 브리핑</h3><small id="brief-at"></small></div><ol class="brief-list" id="brief"></ol></div>
+          <div class="card"><div class="card-h"><h3>업무 기록</h3><div class="legend"><span class="lg-commit">커밋</span><span class="lg-order">지시</span><span class="lg-job">점검</span></div></div><ul class="tl" id="feed"></ul></div>
+        </div>
+      </section>
+
+      <!-- 가게 현황 -->
+      <section class="page" data-p="tab:stores" hidden>
+        <div class="ph"><div><h1>가게 현황</h1><p>만든 메뉴판 사이트 전체 목록입니다. 최근에 고친 가게가 앞에 옵니다.</p></div></div>
+        <div class="stats" id="v-store-stats"></div>
+        <div class="tab" id="tab-stores">
+          <div class="card">
+            <div class="toolbar">
+              <label class="search"><i data-ic="search"></i><input id="q" type="search" placeholder="가게 이름·주소로 찾기"></label>
+              <div class="seg" id="kind"><button data-k="" class="on">전체</button><button data-k="full">정식</button><button data-k="listing">가게 찾기용</button></div>
+            </div>
+            <div class="cards" id="stores"></div>
+            <div class="more-row"><button class="btn ghost more" id="more" hidden></button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-p="tab:todo" hidden>
+        <div class="ph"><div><h1>할 일</h1><p>docs/todo.md에 남은 일입니다. 해결되면 그 파일에서 지웁니다.</p></div></div>
+        <div class="tab" id="tab-todo" hidden></div>
+      </section>
+      <section class="page" data-p="tab:visits" hidden>
+        <div class="ph"><div><h1>방문 기록</h1><p>손님이 메뉴판을 얼마나, 어디서, 어떤 말로 열었는지 봅니다.</p></div></div>
+        <div class="tab" id="tab-visits" hidden></div>
+      </section>
+      <section class="page" data-p="tab:usage" hidden>
+        <div class="ph"><div><h1>사용량</h1><p>대시보드 지시마다 쓴 토큰(다시 읽은 것 포함)과 걸린 시간입니다.</p></div></div>
+        <div class="tab" id="tab-usage" hidden><p class="muted">사용량을 계산하는 중…</p></div>
+      </section>
+      <section class="page" data-p="tab:builder" hidden>
+        <div class="ph"><div><h1>가게 만들기</h1><p>화면에서 직접 새 가게 메뉴판을 만들고 번역합니다.</p></div></div>
+        <div class="tab legacy" id="tab-builder" hidden><p class="muted">가게 만들기 화면을 여는 중…</p></div>
+      </section>
+      <section class="page" data-p="tab:sales" hidden>
+        <div class="ph"><div><h1>영업 자료</h1><p>영업할 가게와 연락 기록을 관리합니다.</p></div></div>
+        <div class="tab legacy" id="tab-sales" hidden><p class="muted">영업 화면을 여는 중…</p></div>
+      </section>
+      <section class="page" data-p="tab:muse" hidden>
+        <div class="ph"><div><h1>수아 초안</h1><p>수아(뮤즈)가 만든 메뉴 초안을 받아 가게로 만듭니다.</p></div></div>
+        <div class="tab legacy" id="tab-muse" hidden><p class="muted">수아 화면을 여는 중…</p></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<aside class="panel" id="panel" aria-hidden="true">
+  <div class="panel-in">
+    <button class="close" id="close" aria-label="닫기">×</button>
+    <div id="panel-body"></div>
+  </div>
+</aside>
+<div class="dim" id="dim"></div>
+<div class="toast" id="toast"></div>
+<script src="/static/rooms/new/tiles.js"></script>
+<script src="/static/rooms/new/routes.js"></script>
+<script src="/static/office-anime/office-anime.js?v=181"></script>
+<script src="/static/app.js?v=deploy1"></script>
+<script src="/static/builder.js"></script>
+<script src="/static/sales.js"></script>
+<script src="/static/muse.js?v=2"></script>
+<script src="/static/v2/v2.js?v=6"></script>
+</body>
+</html>
