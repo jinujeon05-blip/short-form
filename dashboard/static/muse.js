@@ -12,14 +12,45 @@
     .catch(() => ({ error: '대시보드 서버에 닿지 않았어요(검은 창이 꺼졌는지 확인해 주세요)' }));
   const say = m => (window.toast ? window.toast(m) : alert(m));
   const when = t => { const d = new Date(t * 1000); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
-  const S = { data: null, folder: '', kind: 'listing', prompt: '', busy: '', ids: {} };
+  const S = { data: null, folder: '', kind: 'listing', prompt: '', busy: '', ids: {}, timer: null };
   const root = () => $('#tab-muse');
+  const cleanShopId = raw => {
+    let s = String(raw || '').trim().toLowerCase();
+    s = s.replace(/^https?:\/\//, '').replace(/^www\./, '');
+    s = s.replace(/\.(qrmenuasia\.com|vercel\.app).*$/, '').replace(/[/?#].*$/, '').trim();
+    return /^[a-z0-9][a-z0-9-]{1,40}$/.test(s) ? s : '';
+  };
+  async function copyPrompt(txt) {
+    try { await navigator.clipboard.writeText(txt); return true; } catch {}
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch {}
+    ta.remove();
+    return ok;
+  }
 
-  async function load() {
+  async function load(silent = false) {
     const d = await get('/api/muse');
-    if (d.error) { root().innerHTML = `<p class="muted">${esc(d.error)}</p>`; return; }
+    if (d.error) { if (!silent) root().innerHTML = `<p class="muted">${esc(d.error)}</p>`; return; }
     S.data = d;
     render();
+  }
+
+  function startAutoRefresh() {
+    if (S.timer) return;
+    S.timer = setInterval(() => {
+      const el = root();
+      if (!el || el.hidden || document.hidden || S.busy) return;
+      const ae = document.activeElement;
+      if (ae && el.contains(ae) && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) return;
+      load(true);
+    }, 8000);
+    window.addEventListener('focus', () => {
+      const el = root();
+      if (el && !el.hidden && !S.busy) load(true);
+    });
   }
 
   function idFor(it) {
@@ -29,7 +60,11 @@
 
   function render() {
     const d = S.data;
-    const opts = d.folders.map(f => `<option value="${esc(f)}">`).join('');
+    const pending = d.pendingFolders || d.folders || [];
+    const opts = pending.map(f => `<option value="${esc(f)}">`).join('');
+    const pendingBtns = pending.length
+      ? `<div class="mu-row" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">${pending.map(f => `<button type="button" class="btn mu-pick" data-pick="${esc(f)}">${esc(f)}</button>`).join('')}</div>`
+      : `<p class="muted">제작 대기 중인 새 가게가 없어요. 드라이브에 폴더를 올리면 자동으로 떠요.</p>`;
     const inbox = d.inbox.length ? d.inbox.map((it, i) => `
       <li class="mu-file${it.done ? ' done' : ''}">
         <div class="mu-file-main">
@@ -64,7 +99,8 @@
         </div>
 
         <section class="mu-step">
-          <h4>① 수아에게 보낼 지시문</h4>
+          <h4>① 수아에게 보낼 지시문 <span class="muted">(제작 전 가게를 누르면 지시문이 자동 복사돼요)</span></h4>
+          ${pendingBtns}
           <div class="mu-row">
             <input id="mu-folder" list="mu-folders" placeholder="드라이브 가게 폴더 이름(예: 기사식당)" value="${esc(S.folder)}">
             <datalist id="mu-folders">${opts}</datalist>
@@ -100,20 +136,33 @@
   root().addEventListener('click', async e => {
     const t = e.target;
     if (t.id === 'mu-reload') return load();
-    if (t.id === 'mu-make') {
-      if (!S.folder) return say('드라이브 가게 폴더 이름을 먼저 적어 주세요');
+    if (t.dataset.pick) {
+      S.folder = t.dataset.pick;
       const r = await post('/api/muse/prompt', { folder: S.folder, kind: S.kind });
-      S.prompt = r.text || ''; return render();
+      S.prompt = r.text || '';
+      render();
+      if (S.prompt) {
+        const ok = await copyPrompt(S.prompt);
+        say(ok ? `${S.folder} 지시문을 복사했어요! 뮤즈 채팅에 붙여넣어 주세요` : `${S.folder} 지시문을 만들었어요. 아래 복사 버튼을 눌러 주세요`);
+      }
+      return;
+    }
+    if (t.id === 'mu-make') {
+      if (!S.folder) return say('위 제작 전 가게 버튼을 누르거나 폴더 이름을 적어 주세요');
+      const r = await post('/api/muse/prompt', { folder: S.folder, kind: S.kind });
+      S.prompt = r.text || ''; render();
+      if (S.prompt && await copyPrompt(S.prompt)) say(`${S.folder} 지시문을 복사했어요! 뮤즈 채팅에 붙여넣어 주세요`);
+      return;
     }
     if (t.id === 'mu-copy') {
-      try { await navigator.clipboard.writeText(S.prompt); say('복사했어요. 뮤즈 채팅에 붙여넣어 주세요'); }
-      catch { $('#mu-prompt').select(); say('자동 복사가 막혀서 글을 선택해 뒀어요. Ctrl+C 를 눌러 주세요'); }
+      if (await copyPrompt(S.prompt)) say('복사했어요. 뮤즈 채팅에 붙여넣어 주세요');
+      else { $('#mu-prompt').select(); say('자동 복사가 막혀서 글을 선택해 뒀어요. Ctrl+C 를 눌러 주세요'); }
       return;
     }
     if (t.dataset.proc != null) {
       const it = S.data.inbox[+t.dataset.proc];
-      const id = idFor(it);
-      if (!id) return say('가게id(영어 소문자)를 먼저 적어 주세요');
+      const id = cleanShopId(idFor(it));
+      if (!id) return say('가게id(영어 소문자, 예: sodam)를 먼저 적어 주세요');
       const folder = it.where === '드라이브' ? it.path.split(/[\\/]/).slice(-2, -1)[0] : (S.folder || it.name.replace(/_?메뉴판.*$/, ''));
       S.busy = it.path; render();
       const r = await post('/api/muse/process', { id, path: it.path, folder, kind: S.kind });
@@ -134,5 +183,5 @@
     }
   });
 
-  window.Muse = { open() { load(); } };
+  window.Muse = { open() { load(); startAutoRefresh(); } };
 })();

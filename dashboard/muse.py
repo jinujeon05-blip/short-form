@@ -14,6 +14,7 @@ import re
 import subprocess
 import threading
 import time
+import unicodedata
 from pathlib import Path
 
 SV = None  # server 모듈
@@ -63,17 +64,93 @@ def make_prompt(folder, kind):
     return t
 
 
-def drive_folders():
-    """드라이브 QR메뉴판 아래 가게 폴더(최근 바뀐 순 60개)."""
+def _norm(s):
+    """한글은 유지하고 영문·베트남어 성조만 벗겨 가게 이름 비교용 문자열로 만든다."""
+    out = []
+    for ch in (s or "").lower():
+        if "가" <= ch <= "힣":
+            out.append(ch)
+        elif ch == "đ":
+            out.append("d")
+        else:
+            for c in unicodedata.normalize("NFKD", ch):
+                if not unicodedata.combining(c) and ("a" <= c <= "z" or "0" <= c <= "9"):
+                    out.append(c)
+    return "".join(out)
+
+
+_SKIP_DIRS = {"static", "backup", "tmp", "temp"}
+_GENERIC_TOKS = {"하노이", "박닌", "미딩", "시푸차", "션샤인", "식당", "카페", "치킨", "펍", "점", "pub", "bbq", "cafe"}
+
+
+def _all_drive_dirs():
+    """드라이브 QR메뉴판 아래 모든 가게 폴더(최근 바뀐 순)."""
     d = _drive()
     out = []
     try:
         for p in d.iterdir():
-            if p.is_dir() and not p.name.startswith(("(", ".")):
-                out.append((p.stat().st_mtime, p.name))
+            if p.is_dir() and not p.name.startswith(("(", ".")) and p.name.lower() not in _SKIP_DIRS:
+                try:
+                    out.append((p.stat().st_mtime, p.name))
+                except Exception:
+                    out.append((0, p.name))
     except Exception:
         return []
-    return [n for _, n in sorted(out, reverse=True)[:60]]
+    return [n for _, n in sorted(out, reverse=True)]
+
+
+def drive_folders():
+    """드라이브 QR메뉴판 아래 가게 폴더(최근 바뀐 순 60개)."""
+    return _all_drive_dirs()[:60]
+
+
+def pending_folders():
+    """드라이브 폴더 중 아직 메뉴판이 제작되지 않은 가게만 추려 최근 순으로 돌려준다."""
+    built_ids, built_names, built_tokens = set(), set(), []
+    try:
+        stores_data = SV.cached("stores", 30, SV.build_stores) if hasattr(SV, "cached") else SV.build_stores()
+        stores = (stores_data or {}).get("stores") or []
+    except Exception:
+        stores = []
+    for st in stores:
+        sid = _norm(st.get("id"))
+        if sid:
+            built_ids.add(sid)
+        nm = st.get("name") or ""
+        nn = _norm(nm)
+        if nn:
+            built_names.add(nn)
+        ko = re.sub(r"[A-Za-z0-9].*$", "", nm).strip()
+        if len(_norm(ko)) >= 2:
+            built_names.add(_norm(ko))
+        en = re.sub(r"[가-힣]+", "", nm).strip()
+        if len(_norm(en)) >= 3:
+            built_names.add(_norm(en))
+        toks = {_norm(t) for t in re.split(r"[\s·\-_/()&]+", nm) if len(_norm(t)) >= 2}
+        if toks:
+            built_tokens.append(toks)
+    # 이미 restaurants/<id> 가 만들어진 로그 기록도 제외
+    log_folders = {_norm(r.get("folder")) for r in _log().values() if r.get("folder") and r.get("shopExists")}
+
+    unbuilt = []
+    for f in _all_drive_dirs():
+        nf = _norm(f)
+        if not nf:
+            continue
+        ftoks = [_norm(t) for t in re.split(r"[\s·\-_/()&.,]+", f) if len(_norm(t)) >= 2]
+        ftok_set = set(ftoks)
+        sig_toks = [t for t in ftoks if t not in _GENERIC_TOKS]
+        is_built = (
+            nf in built_ids
+            or nf in built_names
+            or nf in log_folders
+            or any(len(nf) >= 2 and (nf in bn or (len(bn) >= 2 and bn in nf)) for bn in built_names)
+            or (len(ftok_set) >= 2 and any(ftok_set.issubset(bt) for bt in built_tokens))
+            or any(len(t) >= 3 and (t in built_ids or any(t == b for bt in built_tokens for b in bt)) for t in sig_toks[:2])
+        )
+        if not is_built:
+            unbuilt.append(f)
+    return unbuilt
 
 
 def inbox():
@@ -84,7 +161,7 @@ def inbox():
     d = _drive()
     try:
         for p in d.iterdir():
-            if p.is_dir() and now - p.stat().st_mtime < MAX_AGE:
+            if p.is_dir() and not p.name.startswith(("(", ".")) and p.name.lower() not in _SKIP_DIRS:
                 places.append(("드라이브", p, False))
     except Exception:
         pass
@@ -122,7 +199,7 @@ def state():
         tpl_ok = bool(prompt_template())
     except Exception:
         tpl_ok = False
-    return {"folders": drive_folders(), "inbox": items, "log": log, "templateOk": tpl_ok,
+    return {"folders": drive_folders(), "pendingFolders": pending_folders(), "inbox": items, "log": log, "templateOk": tpl_ok,
             "downloads": str(_downloads()), "drive": str(_drive())}
 
 

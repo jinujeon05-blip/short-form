@@ -3455,6 +3455,7 @@
             <div class="oa-f-page" data-page="work">
               <div class="oa-f-say"><span class="oa-f-who">${c.name}</span>${talk.map(t => `<p>${escHtml(t)}</p>`).join('')}</div>
               <div class="oa-m-res oa-f-say oa-f-reply" data-res hidden></div>
+              <div class="oa-f-choices oa-f-muse-list" data-muse-list hidden></div>
               ${choices ? `<div class="oa-f-choices">${choices}</div>` : ''}
             </div>
           </div>
@@ -3668,32 +3669,92 @@
       };
 
       // 수아 업무(대시보드 수아 탭과 같은 서버 기능 /api/muse*, 2026-11-29). 지시문은 복사만 하고 뮤즈에 보내기는 캡틴이 직접(외부 발송)
+      modal._museWaitDraft = null;
+      modal._museConfirm = null;
+      if (hit === 'sua') fetch('/api/muse', { cache: 'no-store' }).catch(() => {});
       const museAction = async (text, resEl) => {
         const inp = modal.querySelector('input[name="msg"]');
+        const listEl = modal.querySelector('[data-muse-list]');
         const typed = (inp?.value || '').trim();
+        const hideList = () => { if (listEl) { listEl.hidden = true; listEl.innerHTML = ''; } };
         const say = t => { resEl.hidden = false; resEl.textContent = t; placeModal(); };
         const ask = t => { say(t); if (inp) inp.focus(); };
         const jget = p => fetch(p, { cache: 'no-store' }).then(r => r.json()).catch(() => ({ error: '대시보드 서버에 닿지 않았어요' }));
         const jpost = (p, b) => fetch(p, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Dashboard': '1' }, body: JSON.stringify(b) })
           .then(r => r.json()).catch(() => ({ error: '대시보드 서버에 닿지 않았어요(다시 켜야 할 수 있어요)' }));
         const idOk = v => /^[a-z0-9][a-z0-9-]{1,40}$/.test(v);
+        const cleanShopId = raw => {
+          let s = String(raw || '').trim().toLowerCase();
+          s = s.replace(/초안\s*처리|초안|처리/g, '').trim();
+          s = s.replace(/^https?:\/\//, '').replace(/^www\./, '');
+          s = s.replace(/\.(qrmenuasia\.com|vercel\.app).*$/, '').replace(/[/?#].*$/, '').trim();
+          return idOk(s) ? s : '';
+        };
         const folderOf = it => it.where === '드라이브' ? it.path.split(/[\\/]/).slice(-2, -1)[0] : it.name.replace(/_?메뉴판.*$/, '');
-        if (text === '수아 초안 처리') {
-          const d = await jget('/api/muse');
-          if (d.error) return say(`못 읽었어요: ${d.error}`);
-          const it = (d.inbox || []).find(x => !x.done);
-          if (!it) return say('새로 받은 초안이 없어요. 수아가 드라이브 가게 폴더나 내려받기 폴더에 ...메뉴판.html 을 저장하면 처리할 수 있어요.');
-          const id = idOk(typed) ? typed : it.guessId;
-          if (!id) return ask(`새 초안 ${it.name} 이 있어요. 입력창에 가게id(영어 소문자, 예: gisasikdang)를 적고 초안 처리를 다시 눌러 주세요.`);
-          say(`${it.name} 처리 중이에요…`);
+        const copyText = async str => {
+          try { await navigator.clipboard.writeText(str); return true; } catch { /* http 폰 접속 등 → 아래 예전 방식 */ }
+          const ta = document.createElement('textarea');
+          ta.value = str; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+          document.body.appendChild(ta); ta.select();
+          let ok = false;
+          try { ok = document.execCommand('copy'); } catch { ok = false; }
+          ta.remove();
+          return ok;
+        };
+        const makeAndCopyPrompt = async (folder, kind = 'listing') => {
+          say(`${folder} 지시문 만드는 중…`);
+          const r = await jpost('/api/muse/prompt', { folder, kind });
+          if (r.error || !r.text) return say(`못 만들었어요: ${r.error || '지시문 틀 없음'}`);
+          const copied = await copyText(r.text);
+          if (inp) inp.value = '';
+          SFX.send();
+          return say(copied
+            ? `${folder}(${kind === 'full' ? '정식' : '가게 찾기용'}) 지시문을 복사했어요! 뮤즈(muse.ai)에 바로 붙여넣으세요.`
+            : `${folder} 지시문을 만들었지만 이 화면에선 복사가 막혔어요. 대시보드 수아 탭에서 복사해 주세요.`);
+        };
+        const runProcess = async (it, id) => {
+          hideList();
+          modal._museWaitDraft = null;
+          say(`${it.name} (${id}) 초안 처리 중이에요…`);
           const r = await jpost('/api/muse/process', { id, path: it.path, folder: folderOf(it), kind: 'listing' });
           if (r.error) return say(`처리 못 했어요: ${r.error}`);
           if (inp) inp.value = '';
           const m = /메뉴 (\d+)개/.exec(r.summary || '');
           SFX.send();
-          return say(`${r.folder || id} 처리 끝: 메뉴 ${m ? m[1] : '?'}개 · 오류 ${r.errors} · 경고 ${r.warnings}. 비서실장에게 넘기기를 누르면 메뉴판 만들기를 맡겨요.`);
+          return say(`${r.folder || id} 처리 끝! 메뉴 ${m ? m[1] : '?'}개 · 오류 ${r.errors} · 경고 ${r.warnings}. 이제 비서실장에게 넘기기를 눌러 주세요.`);
+        };
+
+        // 1) 초안 처리 버튼 또는 초안 ID 대기 중 영문 ID·주소 전송
+        const isProcBtn = text === '수아 초안 처리';
+        const isHandBtn = text === '수아 초안 넘기기';
+        const isPromptBtn = text === '수아 지시문 만들기';
+        const candId = (!isProcBtn && !isHandBtn && !isPromptBtn) ? cleanShopId(text) : cleanShopId(typed);
+
+        if (isProcBtn || modal._museWaitDraft || (candId && !/[가-힣]/.test(text))) {
+          const d = await jget('/api/muse');
+          if (d.error) return say(`못 읽었어요: ${d.error}`);
+          const pendingDrafts = (d.inbox || []).filter(x => !x.done);
+          if (isProcBtn || modal._museWaitDraft || pendingDrafts.length) {
+            if (!pendingDrafts.length) {
+              modal._museWaitDraft = null;
+              hideList();
+              return say('새로 받은 초안이 없어요. 수아가 드라이브 가게 폴더나 내려받기 폴더에 ...메뉴판.html 을 저장하면 처리할 수 있어요.');
+            }
+            const it = (modal._museWaitDraft && pendingDrafts.find(x => x.path === modal._museWaitDraft.path)) || pendingDrafts[0];
+            const id = candId || it.guessId;
+            if (!id) {
+              modal._museWaitDraft = it;
+              hideList();
+              if (inp) inp.placeholder = '영문 가게id 입력 (예: sodam)';
+              return ask(`새 초안 ${it.name} 이 있어요. 아래 칸에 영문 가게id(예: sodam)를 적고 지시 전달을 눌러 주세요.`);
+            }
+            return runProcess(it, id);
+          }
         }
-        if (text === '수아 초안 넘기기') {
+
+        if (isHandBtn) {
+          modal._museWaitDraft = null;
+          hideList();
           const d = await jget('/api/muse');
           if (d.error) return say(`못 읽었어요: ${d.error}`);
           const last = Object.entries(d.log || {}).sort((a, b) => b[1].at - a[1].at)[0];
@@ -3713,27 +3774,34 @@
           log(`캡틴 → 비서실장: ${rec.folder || id} 수아 초안으로 메뉴판 만들기`);
           return say(`${rec.folder || id} 메뉴판 만들기를 비서실장에게 맡겼어요. 진행은 팀 대화방에서 볼 수 있어요.`);
         }
-        // 지시문 만들기(버튼) 또는 입력창에 폴더 이름만 적고 보내기
-        const src = text === '수아 지시문 만들기' ? typed : text;
+
+        // 2) 지시문 만들기: 입력이 비어 있으면 아직 제작 전인 가게 목록을 버튼으로 띄워 터치·클릭 즉시 지시문 복사!
+        modal._museWaitDraft = null;
+        const src = isPromptBtn ? typed : text;
         const folder = src.replace(/정식|가게\s*찾기용/g, '').trim();
-        if (!folder) return ask('입력창에 드라이브 가게 폴더 이름(예: 기사식당)을 적고 지시문 만들기를 다시 눌러 주세요. 정식 가게면 이름 뒤에 정식이라고 붙여 주세요.');
         const kind = /정식/.test(src) ? 'full' : 'listing';
-        const r = await jpost('/api/muse/prompt', { folder, kind });
-        if (r.error || !r.text) return say(`못 만들었어요: ${r.error || '지시문 틀 없음'}`);
-        let copied = false;
-        try { await navigator.clipboard.writeText(r.text); copied = true; } catch { /* http 폰 접속 등 → 아래 예전 방식 */ }
-        if (!copied) {
-          const ta = document.createElement('textarea');
-          ta.value = r.text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
-          document.body.appendChild(ta); ta.select();
-          try { copied = document.execCommand('copy'); } catch { copied = false; }
-          ta.remove();
+        if (folder) {
+          hideList();
+          return makeAndCopyPrompt(folder, kind);
         }
-        if (inp) inp.value = '';
-        SFX.send();
-        return say(copied
-          ? `${folder}(${kind === 'full' ? '정식' : '가게 찾기용'}) 지시문을 복사했어요. 뮤즈 채팅(muse.ai)에 붙여넣어 보내 주세요.`
-          : `${folder} 지시문을 만들었지만 이 화면에선 복사가 막혔어요. 대시보드 수아 탭에서 복사해 주세요.`);
+        say('제작 전 가게 목록을 불러오는 중…');
+        const d = await jget('/api/muse');
+        if (d.error) return say(`목록을 못 읽었어요: ${d.error}`);
+        const pending = d.pendingFolders || d.folders || [];
+        if (!pending.length) {
+          hideList();
+          return say('제작 대기 중인 새 가게가 없어요. 드라이브에 가게 폴더를 올리면 바로 떠요.');
+        }
+        say(`제작 전 가게 ${pending.length}곳이에요. 누르면 지시문이 바로 복사돼요!`);
+        if (listEl) {
+          listEl.innerHTML = pending.map(f =>
+            `<button type="button" class="oa-f-choice" data-muse-shop="${escHtml(f)}">${escHtml(f)}</button>`
+          ).join('');
+          listEl.hidden = false;
+          listEl.querySelectorAll('[data-muse-shop]').forEach(btn => {
+            btn.addEventListener('click', () => makeAndCopyPrompt(btn.dataset.museShop, kind));
+          });
+        }
       };
 
       modal.querySelectorAll('[data-q]').forEach(btn => {
