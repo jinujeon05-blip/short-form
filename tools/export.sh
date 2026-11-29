@@ -148,6 +148,7 @@ name() {
     gisasikdang) echo "기사식당" ;;
     seochobbq) echo "서울곱창" ;;
     sonjeongbossam) echo "손정보쌈" ;;
+    sodam) echo "소담" ;;
     *) echo "$1" ;;
   esac
 }

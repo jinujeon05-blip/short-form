@@ -291,6 +291,8 @@ window.DEMOS = [
     name: "서울곱창 SEOUL GOPCHANG", type: { ko: "한식 · 곱창 · 고기구이 · 전골", vi: "Nhà hàng thịt nướng Hàn Quốc · Lòng bò · Lẩu", en: "Korean BBQ · Beef tripe · Hot pots", zh: "韩式烤肉 · 牛杂 · 火锅", ja: "韓国焼肉・牛ホルモン・鍋" } },
   { id: "sonjeongbossam", hidden: true, url: "https://sonjeongbossam.qrmenuasia.com", shot: "img/demo-sonjeongbossam.jpg", qr: "img/qr-sonjeongbossam.svg",
     name: "손정보쌈 Sonjeong Bossam", type: { ko: "한식 보쌈·안주", vi: "Bossam & món nhậu Hàn Quốc", en: "Korean Bossam & Pub Food", zh: "韩式包饭·下酒菜", ja: "韓国ポッサム・おつまみ" } },
+  { id: "sodam", hidden: true, url: "https://sodam.qrmenuasia.com", shot: "img/demo-sodam.jpg", qr: "img/qr-sodam.svg",
+    name: "소담 So Dam", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国料理餐厅", ja: "韓国料理店" } },
 ];
 
 window.T = {

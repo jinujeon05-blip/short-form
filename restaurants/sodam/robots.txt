@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sodam.qrmenuasia.com/sitemap.xml

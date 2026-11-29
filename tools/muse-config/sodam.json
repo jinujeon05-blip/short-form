@@ -1,0 +1,195 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs sodam --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "소담",
+    "en": "So Dam"
+  },
+  "phone": "0849 769 436",
+  "address": "73 P. Trần Văn Lai, Từ Liêm, Hà Nội",
+  "hours": "10:30 – 22:00",
+  "source": "가게 찾기용 (Nhà hàng So Dam, Hà Nội)",
+  "cats": [
+    [
+      "menu-for-2",
+      "Menu for 2",
+      null,
+      "2인메뉴"
+    ],
+    [
+      "menu-for-1",
+      "Menu for 1",
+      null,
+      "1인메뉴"
+    ],
+    [
+      "side-menu",
+      "Side Menu",
+      null,
+      "사이드메뉴"
+    ],
+    [
+      "seasonal-menu",
+      "Seasonal Menu",
+      null,
+      "계절메뉴"
+    ],
+    [
+      "instant-tteokbokki",
+      "Instant Tteokbokki",
+      null,
+      "즉석 떡볶이"
+    ],
+    [
+      "extra-add-ons",
+      "Extra Add-Ons",
+      null,
+      "사리추가"
+    ],
+    [
+      "special-menu",
+      "Special Menu",
+      null,
+      "특선메뉴"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "안성댁 보쌈(大)": {
+      "zh": "安城宅菜包肉（大）"
+    },
+    "안성댁 보쌈(中)": {
+      "zh": "安城宅菜包肉（中）"
+    },
+    "보쌈정식": {
+      "zh": "菜包肉套餐"
+    },
+    "닭갈비(1인분)": {
+      "zh": "辣炒鸡（1人份）",
+      "vi": "Gà Xào Cay Dakgalbi (1 Phần)"
+    },
+    "치즈닭갈비(1인분)": {
+      "zh": "芝士辣炒鸡（1人份）",
+      "vi": "Gà Xào Cay Phô Mai Dakgalbi (1 Phần)"
+    },
+    "철판 불닭": {
+      "ja": "鉄板プルダク"
+    },
+    "동태탕(中)": {
+      "vi": "Canh Cá Minh Thái Cay (Vừa)"
+    },
+    "동태지리": {
+      "vi": "Canh Cá Minh Thái"
+    },
+    "동태조림(大)": {
+      "vi": "Cá Minh Thái Kho (Lớn)"
+    },
+    "동태조림(中)": {
+      "vi": "Cá Minh Thái Kho (Vừa)"
+    },
+    "부대찌개(大)": {
+      "zh": "部队锅（大）",
+      "vi": "Lẩu Quân Đội Budae Jjigae (Lớn)"
+    },
+    "부대찌개(中)": {
+      "zh": "部队锅（中）",
+      "vi": "Lẩu Quân Đội Budae Jjigae (Vừa)"
+    },
+    "오므라이스": {
+      "vi": "Cơm Cuộn Trứng (Omurice)"
+    },
+    "소담떡볶이": {
+      "zh": "Sodam炒年糕"
+    },
+    "만두전골": {
+      "vi": "Lẩu Mandu (Sủi Cảo)"
+    },
+    "만두국": {
+      "vi": "Canh Mandu (Sủi Cảo)"
+    },
+    "찐만두": {
+      "vi": "Mandu Hấp (Sủi Cảo Hấp)"
+    }
+  },
+  "skip": [
+    "동태탕(大)",
+    "?"
+  ],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "두부김치": "dish1",
+    "메밀국수": "dish2",
+    "해물파전": "dish3",
+    "닭갈비(1인분)": "dish4"
+  },
+  "page": {
+    "ko": {
+      "tagline": "하노이 쩐반라이 한식당",
+      "chips": [
+        "2인 메뉴",
+        "철판·찌개·전골"
+      ],
+      "team": "소담 메뉴판"
+    },
+    "en": {
+      "tagline": "Korean restaurant in Hanoi",
+      "chips": [
+        "Menu for 2",
+        "Sizzling plates & stews"
+      ],
+      "team": "So Dam Menu"
+    },
+    "zh": {
+      "tagline": "河内韩国料理餐厅",
+      "chips": [
+        "双人套餐",
+        "铁板·汤锅"
+      ],
+      "team": "素淡菜单"
+    },
+    "ja": {
+      "tagline": "ハノイの韓国料理店",
+      "chips": [
+        "2人前メニュー",
+        "鉄板・チゲ・鍋"
+      ],
+      "team": "ソダム メニュー"
+    },
+    "vi": {
+      "tagline": "Nhà hàng Hàn Quốc tại Hà Nội",
+      "chips": [
+        "Thực đơn cho 2 người",
+        "Bàn nóng & lẩu"
+      ],
+      "team": "Thực đơn So Dam",
+      "desc": "Nhà hàng món Hàn Quốc"
+    }
+  },
+  "register": {
+    "sub": "하노이 한식당 · 철판·찌개·전골",
+    "region": "hanoi",
+    "cats": [
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식당",
+      "en": "Korean restaurant",
+      "zh": "韩国料理餐厅",
+      "ja": "韓国料理店",
+      "vi": "Nhà hàng Hàn Quốc"
+    },
+    "keywords": "소담, So Dam, Sodam, Nhà hàng Hàn Quốc, Korean restaurant Hanoi, Trần Văn Lai, 닭갈비, 보쌈, 부대찌개",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Hotpot"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/Nh%C3%A0+h%C3%A0ng+So+Dam/@21.016368,105.7779885,17z/data=!3m1!4b1!4m6!3m5!1s0x313454aa466370a5:0x4b5dd49290a456c6!8m2!3d21.016368!4d105.7779885!16s%2Fg%2F11btrs1f88?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

@@ -1079,6 +1079,12 @@ window.STORES = [
     type: { ko: "한식 보쌈·안주", vi: "Bossam & món nhậu Hàn Quốc", en: "Korean Bossam & Pub Food", zh: "韩式包饭·下酒菜", ja: "韓国ポッサム・おつまみ" },
     keywords: "손정보쌈 보쌈 순대국 한식 하노이 Tu Liem Sonjeong Bossam Korean restaurant Hanoi"
   },
+  { id: "sodam", name: "소담 So Dam", sub: "하노이 한식당 · 철판·찌개·전골", url: "https://sodam.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["korean"], tags: ["photos"],
+    address: "73 P. Trần Văn Lai, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/Nh%C3%A0+h%C3%A0ng+So+Dam/@21.016368,105.7779885,17z/data=!3m1!4b1!4m6!3m5!1s0x313454aa466370a5:0x4b5dd49290a456c6!8m2!3d21.016368!4d105.7779885!16s%2Fg%2F11btrs1f88?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国料理餐厅", ja: "韓国料理店" },
+    keywords: "소담, So Dam, Sodam, Nhà hàng Hàn Quốc, Korean restaurant Hanoi, Trần Văn Lai, 닭갈비, 보쌈, 부대찌개"
+  },
 ];
 window.SI = {
   ko: {
