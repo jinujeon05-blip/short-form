@@ -852,7 +852,7 @@ ORDER_RULES = """이 지시는 사용자(캡틴)가 대시보드 'Jinwoo 에이�
 - 너는 '비서실장'(지휘)이다. 일은 CLAUDE.md 5장 순서대로 담당에게 맡긴다: 사진 고르기·모음 이미지 = finder, 메뉴판 읽기 = 안티그래비티(`agy -p`, 계획 모드) → 안 되면 menu-reader, 가격 재확인 = 운영 감찰관(안티그래비티 안 Claude Sonnet, 아래 명령) → 2번 실패하면 reviewer, 꾸미기 = designer, 번역 = polisher, 마지막 점검 = reviewer. 직접 하지 않는다.
 - 담당이 막히지 않게(2026-10-29 토정삼계탕 건): finder 의 모음 이미지는 `python tools/photos.py sheet <사진폴더> .scratch/<가게>/sheet.jpg` 한 줄로(파일 쓰기 명령 `cat >` 금지). 안티그래비티는 먼저 `python tools/photos.py shrink <사진폴더> .scratch/<가게>/menus`로 줄인 뒤 `cd .scratch/<가게>/menus && agy --mode plan --model gemini-4-neon-medium -p "명령(command·터미널) 도구는 절대 쓰지 말고, 파일 보기 도구로만 menu_01.jpg … menu_05.jpg …"`처럼 **한 번에 5장 이하**(기본 메뉴판 읽기 = Gemini 4 Neon, 2026-11-19 시험 합격. Hydrogen은 빠르지만 메뉴를 한 줄로 묶어 버려 쓰지 않는다). 가격·빠진 메뉴 재대조(2026-10-30 사용자 결정 '다-1')는 같은 줄인 사진 폴더에서 `cd .scratch/<가게>/menus && agy --mode plan --model claude-sonnet-5-5-medium -p "명령(command·터미널) 도구는 절대 쓰지 말고, 파일 보기 도구로만 menu_01.jpg … menu_05.jpg 를 열어 아래 표와 대조해줘. 가격이 다른 것·빠진 메뉴만 짧게. 못 열면 '사진 못 봄'. <표>"`(5장 이하씩). "명령 도구는 쓰지 말고 파일 보기 도구로만"을 빼면 막힌다. 코덱스·GPT-OSS는 쓰지 않는다. 제미나이 4 Argon(2026-11-03 캡틴 결정 '가-1'): **정식(계약) 가게**의 메뉴판 읽기는 항상 Argon으로 한다 — `agy --mode plan --model gemini-4-argon-medium -p "명령(command·터미널) 도구는 절대 쓰지 말고, 파일 보기 도구로만 menu_01.jpg … 를 열어 …"`(5장 이하씩). 가게 찾기용은 캡틴이 [Argon 사용]을 체크했을 때(아래 'Argon 사용' 줄이 있을 때)나 지시문에 'Argon'이라고 썼을 때만 쓰고, 그 밖에는 기본 제미나이·Claude 한도가 다 찼을 때만 예비로 쓴다. Argon이 2번 실패하면 기본 agy → menu-reader 순서로 넘긴다. 가격 재대조(운영 감찰관)는 그대로 Claude Sonnet. 화면 꾸미기(index.html 스타일)는 designer 가 하고 비서실장은 직접 고치지 않는다. 담당이 실패하면 2번까지 다시 맡기고, 그래도 안 되면 보고에 이유를 쓴다.
 - 비서실장이 이미지를 직접 보는 것은 메뉴판·모음 이미지·최종 화면, 모두 3~4번까지다.
-- 마지막 보고 끝에 '담당별 사용' 표(담당 | 한 일 | 토큰)와 이미지 직접 본 횟수를 붙인다. 빠진 담당이 있으면 이유를 쓴다.
+- 마지막 보고 끝에 '담당별 사용' 표(담당 | 한 일)와 이미지 직접 본 횟수를 붙인다. 빠진 담당이 있으면 이유를 쓴다. **토큰 숫자는 쓰지 않는다**(추정·담당 알림 숫자는 다시 읽은 양이 빠져 10분의 1로 틀린다 — 대시보드가 실측 표를 보고 끝에 자동으로 붙인다, 2026-11-29).
 - 토큰 줄이기(2026-11-11 캡틴 결정 '가-1', 가게당 600만 → 목표 150만): 토큰은 네 왕복 횟수에서 나온다(왕복마다 대화 전체를 다시 읽음). 새 가게는 docs/new-shop.md 맨 위 도구 3개로 한다 — 준비 `python tools/photos.py prep <가게id> "<드라이브 폴더>"`, 등록 `node tools/register-shop.mjs <가게id>`(정보는 .scratch/<가게id>/register.json, 예시 `--example`), 점검·캡처 `node tools/check-shop.mjs <가게id>`. 등록 파일을 손으로 하나씩 고치거나 앞 가게 커밋(git show)을 열어 따라 하지 않는다. 서로 기다릴 필요 없는 명령·담당 호출은 한 메시지에 같이 보내고, 긴 출력은 `| tail`·`| cut -c1-200`으로 줄인다. docs 는 new-shop.md·standard.md 만 읽는다(다른 가게 파일을 견본으로 열지 않는다). 가게 찾기용은 운영 감찰관 재대조를 메뉴판 읽기에서 `?`·가격 불일치가 나온 사진에만 한다.
 - 고친 파일은 지금 브랜치에 커밋한다(push 안 함). **커밋 직전에 `node tools/check-shop.mjs <가게id>`를 다시 돌려**(번역을 고친 뒤 검색용 정보가 안 맞아 배포가 멈춘 건) '그 밖' 변경이 등록 파일뿐인지 본다. seo·analytics 는 항상 가게id 를 붙여 돌린다. 그래도 내 가게 밖(다른 가게 sitemap 날짜 등)이 바뀌었으면 커밋하지 말고 `git restore -- <그 파일들>`로 되돌려 작업 폴더를 깨끗하게 둔다.
 - 가게를 만들거나 고쳤으면 끝에 `node tools/shot.mjs <가게id> ko dashboard/out`으로 폰 화면 캡처를 만들고(새 가게는 check-shop.mjs 가 dashboard/out 에 이미 만든다 — 맨 위 로고·간판 사진이 보이는지는 작은 그림 .scratch/<가게id>/top.png 로 직접 확인), 보고에 '캡처: <가게id>-ko.png' 줄을 쓴다. 캡틴은 결재함에서 이 캡처를 본다. 백그라운드 실행·sleep 대기는 쓰지 않는다(창 없는 실행이라 마지막 보고가 덮인다).
@@ -918,6 +918,11 @@ def load_orders(only_new=False):
         if o.get("status") == "running":  # 대시보드를 껐다 켜면 실행 중이던 것은 끊긴다
             o["status"] = "stopped"
             o.setdefault("turns", []).append({"by": "system", "text": "대시보드를 다시 켜서 실행이 끊겼습니다. '답하기'로 이어서 시킬 수 있어요.", "at": time.time()})
+        if o.get("deployState") == "running":  # 배포 중에 껐다 켜면 배포도 끊긴다 → '배포 중'으로 영원히 남지 않게(2026-11-29 서울곱창 건)
+            o["deployState"] = "fail"
+            o["deployErr"] = "배포 중에 대시보드를 다시 켜서 배포가 끊겼어요. [배포 확정]을 다시 눌러 주세요(이미 된 단계는 다시 확인만 해요)."
+            o.setdefault("turns", []).append({"by": "system", "text": "배포 멈춤: " + o["deployErr"], "at": time.time()})
+            save_order(o)
         if o.get("tokensVersion") == 3:  # 새 방식 숫자는 실행 기록에서 다시 계산한다(이어 돈 지시를 두 번 세던 값 바로잡기, 2026-11-10)
             try:
                 o["tokens"] = read_usage(ORDERS_DIR / f"{o['id']}.jsonl")["total"] or o.get("tokens")
@@ -1360,9 +1365,11 @@ def run_order(o, prompt):
             o["tokensVersion"] = 2
             # usage 합은 비서실장 몫뿐이라 담당 몫이 빠진다 → 실행 기록 전체를 다시 읽은 값(담당 포함, read_usage)이 있으면 그것으로 바꾼다
             try:
-                whole = read_usage(log)["total"]
-                if whole:
-                    o["tokens"], o["tokensVersion"] = whole, 3
+                u = read_usage(log)
+                if u["total"]:
+                    o["tokens"], o["tokensVersion"] = u["total"], 3
+                    if o["status"] == "done":
+                        text = text + usage_table(u)  # 사용량 숫자는 AI 가 아니라 대시보드가 쓴다
             except Exception as e:
                 print("토큰 다시 계산 실패:", o["id"], repr(e)[:200])
         o["turns"].append({"by": "claude", "text": text, "at": time.time()})
@@ -1750,11 +1757,16 @@ def run_deploy(o, shops):
                 sh(["git", "merge", "--abort"])
                 raise RuntimeError("main 합치기 실패(되돌림): " + out.strip()[-200:])
             log(f"최신 main(커밋 {n}개)을 이 브랜치에 합침(충돌 없음)")
-        code, out = sh(["git", "push", "origin", f"HEAD:refs/heads/{branch}"], timeout=180)
+        # 커밋 번호를 올리기 '전에' 정하고 그 번호를 그대로 올린다. 올린 뒤에 HEAD 를 다시 읽으면, 그 몇 초 사이에
+        # 다른 세션이 만든 커밋 번호로 배포를 요청해 "GitHub에 그 커밋 없음"으로 실패한다(2026-11-29 서울곱창 건).
+        sha = sh(["git", "rev-parse", "HEAD"])[1].strip()
+        code, out = sh(["git", "push", "origin", f"{sha}:refs/heads/{branch}"], timeout=180)
         if code != 0:
             raise RuntimeError("깃허브에 올리기(push) 실패: " + out.strip()[-200:])
-        sha = sh(["git", "rev-parse", "HEAD"])[1].strip()
-        log(f"깃허브에 올림: {branch} {sha[:7]}")
+        remote = sh(["git", "ls-remote", "origin", f"refs/heads/{branch}"], timeout=60)[1].split()
+        if not remote or remote[0] != sha:
+            raise RuntimeError(f"깃허브의 {branch}가 올린 커밋({sha[:7]})과 달라요({(remote or ['?'])[0][:7]}). 다른 곳에서 동시에 올렸을 수 있어요. [배포 확정]을 다시 눌러 주세요.")
+        log(f"깃허브에 올림: {branch} {sha[:7]} (깃허브에서 확인)")
         listing = False
         for shop in shops:
             deploy_one(f"{shop}-menu", f"restaurants/{shop}", branch, sha, True, log)
@@ -1929,6 +1941,9 @@ def read_usage(f):
     # modelUsage 는 대화(session) 전체 누적이고 '답하기'(--resume)로 이어 돌아도 앞 실행 몫이 들어 있어서, 실행마다 더하면 두 번 센다
     # (2026-11-10 코불: 1219만으로 나왔지만 실제 626만). 그 칸이 없는 옛 기록은 대화별 가장 큰 누적값을 쓴다.
     models, agents, kinds = {}, {}, {}
+    # 담당별 실측(2026-11-29 캡틴 '나-1'): 담당 안 메시지(parent_tool_use_id)의 usage 를 다시 읽은 양까지 더한다.
+    # 완료 알림의 total_tokens 는 다시 읽은 양이 빠져 10분의 1로 보였다(서울곱창 finder 8.5만 → 실제 75만).
+    agent_of, full, seen = {}, {}, set()
     peak, has_delta = {}, False  # peak: 대화 id → 모델별 가장 큰 누적값
     denied = images = agy = 0
     main = None
@@ -1963,14 +1978,21 @@ def read_usage(f):
                 denied += 1
             elif t == "assistant" and isinstance(ev.get("message"), dict):
                 top = not ev.get("parent_tool_use_id")
+                mid, u = ev["message"].get("id"), ev["message"].get("usage")
+                if not top and isinstance(u, dict) and mid not in seen:  # 같은 메시지가 블록마다 여러 줄로 온다 → 한 번만
+                    seen.add(mid)
+                    who = agent_of.get(ev["parent_tool_use_id"]) or "담당"
+                    full[who] = full.get(who, 0) + sum(int(u.get(k) or 0) for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
                 if top and ev["message"].get("model"):
                     main = ev["message"]["model"]
                 for b in ev["message"].get("content") or []:
                     if not (isinstance(b, dict) and b.get("type") == "tool_use" and isinstance(b.get("input"), dict)):
                         continue
+                    if b.get("name") in ("Agent", "Task") and b.get("id"):
+                        agent_of[b["id"]] = b["input"].get("subagent_type") or "general-purpose"
                     if top and b.get("name") == "Read" and str(b["input"].get("file_path", "")).lower().endswith(IMG_EXT):
                         images += 1
-                    if b.get("name") == "Bash" and re.search(r"(^|[\s;&|])agy\s", str(b["input"].get("command", ""))):
+                    if b.get("name") == "Bash" and re.search(r"(^|[\s;&|(])agy\s", str(b["input"].get("command", ""))):
                         agy += 1
     if not has_delta:
         models = {}
@@ -1981,7 +2003,24 @@ def read_usage(f):
     for name, n in models.items():
         by[model_short(name)] = by.get(model_short(name), 0) + n
     return {"total": sum(models.values()), "models": by, "main": model_short(main) if main else None,
-            "agents": agents, "denied": denied, "images": images, "agy": agy}
+            "agents": agents, "agentsFull": full, "denied": denied, "images": images, "agy": agy}
+
+
+def usage_table(u):
+    """끝 보고에 붙일 실측 사용량 표(대시보드가 실행 기록에서 계산, 추가 토큰 0). AI 가 짐작해 쓴 숫자는 믿지 않는다
+    (2026-11-29 서울곱창: 보고 표 약 30만 ↔ 실제 504만, 다시 읽은 양을 뺀 숫자였음)."""
+    total = int(u.get("total") or 0)
+    if not total:
+        return ""
+    man = lambda n: f"{n / 10000:,.1f}만"
+    agents = {k: v for k, v in (u.get("agentsFull") or {}).items() if v}
+    rows = [f"| 비서실장({u.get('main') or '?'}) | {man(max(total - sum(agents.values()), 0))} |"]
+    rows += [f"| {k} | {man(v)} |" for k, v in sorted(agents.items(), key=lambda x: -x[1])]
+    nl = "\n"
+    return (nl * 2 + "**실측 사용량(대시보드 계산, 다시 읽은 양 포함)**: 합계 " + man(total)
+            + " (" + " · ".join(f"{k} {man(v)}" for k, v in (u.get("models") or {}).items()) + ")"
+            + nl * 2 + "| 누구 | 토큰 |" + nl + "|---|---|" + nl + nl.join(rows)
+            + (nl * 2 + "운영 감찰관(agy)은 무료라 위 숫자에 없습니다." if u.get("agy") else ""))
 
 
 def build_usage():
