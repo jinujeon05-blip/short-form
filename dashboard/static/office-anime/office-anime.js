@@ -22,7 +22,7 @@
     staffing:   { name: '인력 공급팀',   role: '인력·일정 관리', home: [64.5, 71.6], standPos: [58.2, 71.4], facing: 'front', scale: 0.95, seat: { x: 64.5, headTopY: 62.6, clipY: 69.4, h: 230 } },
     reader:     { name: '자료 해석 비서', role: '메뉴판 해석',  asset: 'auditor', home: [92.5, 46.5], standPos: [89.4, 48.0], facing: 'back',  scale: 0.96, seat: { x: 92.5, headTopY: 33.5, clipY: 43.9, h: 220 } },
     auditor:    { name: '데이터 감사관', role: '마지막 점검',  asset: 'reader',  home: [17.2, 80.4], standPos: [20.0, 82.6], facing: 'back',  scale: 0.95, seat: { x: 17.2, headTopY: 66.3, clipY: 77.1, h: 220 } },
-    sua:        { name: '수아',          role: '뮤즈AI · 신관', home: [173.5, 69.5], standPos: [173.5, 69.5], facing: 'front', scale: 0.95, seat: null },
+    sua:        { name: '수아',          role: '뮤즈 AI · 메뉴 초안', home: [173.5, 69.5], standPos: [173.5, 69.5], facing: 'front', scale: 0.95, seat: null },
     vip_jung:   { name: '정은수 대표님', role: 'NANA VINA · VIP', guest: true, home: [50.0, 96.5], standPos: [50.0, 96.5], facing: 'back', scale: 1.0, seat: null },
   };
 
@@ -66,14 +66,6 @@
     { key: 'conf-chair-3',       x0: 155.70, y0: 23.40, x1: 160.30, y1: 31.80, sortY: 31.60 },
   ];
 
-  // 수아 서 있는 곳(발끝 기준, 배경 % 좌표). 난간 앞 빈 바닥
-  const SUAH = { x: 77.5, y: 21.5 };
-  document.addEventListener('click', e => {
-    if (!e.target.closest('[data-suah]')) return;
-    const tab = document.querySelector('.tabs button[data-tab="muse"]');
-    if (tab) { tab.click(); tab.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    else window.open('/#muse', '_blank');
-  });
   const SIGNS = [
     { text: '미디어 관제실',     x: 14.5, y: 23.9, bg: '#15803d' },
     { text: '디지털 메뉴 통제실', x: 85.0, y: 23.9, bg: '#dc2626' },
@@ -3044,7 +3036,7 @@
     const DIALOG_CFG = {
       // 상태창에서 PC·폰 모두 한 줄로 보이게 짧게(캡틴 지시 2026-11-27). 버튼 = [보이는 말, 실제로 보내는 지시 글]
       captain:    { greet: '오늘 어떤 지시를 내릴까요?', quick: [['새 가게 지시', '🏪 새 가게 찾기 제작 지시'], ['커피 휴식', '☕ 커피 한 잔 하며 휴식'], ['직원 격려', '👋 전체 직원 격려 인사'], ['대표석 복귀', '🪑 대표석으로 복귀']] },
-      claude:     { greet: '캡틴, 지시하실 일 있으세요?', quick: [['커피 서빙', '☕ 캡틴 커피 서빙해 줘'], ['진행 현황 보고', '📋 현재 전체 진행 현황 보고'], ['팀장 회의 소집', '💬 팀장급 복도 회의 소집']] },
+      claude:     { greet: '캡틴, 지시하실 일 있으세요?', quick: [['커피 서빙', '☕ 캡틴 커피 서빙해 줘'], ['진행 현황 보고', '📋 현재 전체 진행 현황 보고'], ['팀장 회의 소집', '💬 팀장급 복도 회의 소집'], ['수아 초안 받기', '수아 초안 넘기기']] },
       finder:     { greet: '캡틴, 사진 작업 있으세요?', quick: [['사진 고르기', '📸 새 가게 음식 사진 고르기'], ['사진 화질 개선', '✨ 흐린 메뉴 사진 화질 개선'], ['작업 현황 보고', '📋 현재 사진 작업 현황 보고']] },
       agy:        { greet: '어느 가게 메뉴판 볼까요?', quick: [['가격·오타 점검', '🔍 메뉴판 가격·오타 전수 점검'], ['폰 화면 확인', '📱 모바일 화면 깨짐 확인'], ['검수 현황 보고', '📋 검수 완료 리스트 보고']] },
       translator: { greet: '캡틴, 번역할 메뉴 있으세요?', quick: [['새 메뉴 번역', '🌐 새 메뉴 4개국어 번역 시작'], ['베트남어 다듬기', '✍️ 베트남어 현지 표현 자연스럽게 다듬기'], ['번역 현황 보고', '📋 번역 완료 현황 보고']] },
@@ -3053,7 +3045,8 @@
       staffing:   { greet: '오늘 인력 현황 보실까요?', quick: [['인력 배치 보고', '📅 오늘 주·야간 인력 배치 보고'], ['거래처 실적', '📊 이번 달 거래처 실적 확인'], ['미보고 거래처', '📋 미보고 거래처 점검']] },
       reader:     { greet: '새 메뉴판 사진 읽을까요?', quick: [['메뉴판 해석', '📑 신규 메뉴판 원문 해석 시작'], ['가격 누락 대조', '💰 가격·옵션 누락 정밀 대조'], ['해석 현황 보고', '📋 해석 완료 리스트 보고']] },
       auditor:    { greet: '배포 전 최종 점검할까요?', quick: [['최종 데이터 감사', '📊 전체 메뉴 데이터 최종 감사'], ['링크·사진 점검', '🔗 배포 링크·이미지 깨짐 점검'], ['감사 보고서 제출', '📋 감사 완료 보고서 제출']] },
-      sua:        { greet: '캡틴, 신관에서 대기 중이에요!', quick: [['게임·에셋 기획', '🎨 새 게임·웹툰 에셋 기획'], ['홍보 모션그래픽', '🎬 QR 메뉴 홍보 모션그래픽 제작'], ['신관 현황 보고', '📋 신관 라운지·회의실 현황 보고']] },
+      // 수아 업무 버튼(2026-11-29 캡틴 지시): 대시보드 '수아' 탭과 같은 일. 입력창에 폴더 이름·가게id를 적고 누른다(museAction)
+      sua:        { greet: '캡틴, 메뉴판 초안 맡겨 주세요!', quick: [['지시문 만들기', '수아 지시문 만들기'], ['초안 처리', '수아 초안 처리'], ['비서실장에게 넘기기', '수아 초안 넘기기']] },
       vip_jung:   { greet: '아우님! 커피 한잔 할까?', quick: [['커피 대접', '☕ 형님 커피 한 잔 대접하기'], ['사무실 안내', '🤝 직원들 둘러보시게 안내']] },
     };
 
@@ -3476,7 +3469,7 @@
           </div>
         </div>
         <form class="oa-m-form oa-f-form" data-order-form>
-          <input type="text" name="msg" placeholder="${c.name}에게 직접 지시할 내용을 입력하세요…" autocomplete="off" required>
+          <input type="text" name="msg" placeholder="${hit === 'sua' ? '드라이브 가게 폴더 이름(예: 기사식당) 또는 가게id' : `${c.name}에게 직접 지시할 내용을 입력하세요…`}" autocomplete="off" required>
           <button type="submit">📣 지시 전달</button>
         </form>`;
       stripEmoji(modal);
@@ -3644,6 +3637,7 @@
           placeModal();
           return;
         }
+        if (hit === 'sua' || text === '수아 초안 넘기기') { await museAction(text, resEl); return; }
         if (hit === 'claude' && text.includes('커피')) {
           activeTalkNpc = null; n.pausedState = null; modalBack.hidden = true; serveCoffee(); return;
         }
@@ -3671,6 +3665,75 @@
         n.bubbleType = 'ok';
         setTimeout(() => closeTalkModal(true), 850);
         setTimeout(() => { if (n.bubble.startsWith('✅ 네 캡틴')) n.bubble = ''; }, 4500);
+      };
+
+      // 수아 업무(대시보드 수아 탭과 같은 서버 기능 /api/muse*, 2026-11-29). 지시문은 복사만 하고 뮤즈에 보내기는 캡틴이 직접(외부 발송)
+      const museAction = async (text, resEl) => {
+        const inp = modal.querySelector('input[name="msg"]');
+        const typed = (inp?.value || '').trim();
+        const say = t => { resEl.hidden = false; resEl.textContent = t; placeModal(); };
+        const ask = t => { say(t); if (inp) inp.focus(); };
+        const jget = p => fetch(p, { cache: 'no-store' }).then(r => r.json()).catch(() => ({ error: '대시보드 서버에 닿지 않았어요' }));
+        const jpost = (p, b) => fetch(p, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Dashboard': '1' }, body: JSON.stringify(b) })
+          .then(r => r.json()).catch(() => ({ error: '대시보드 서버에 닿지 않았어요(다시 켜야 할 수 있어요)' }));
+        const idOk = v => /^[a-z0-9][a-z0-9-]{1,40}$/.test(v);
+        const folderOf = it => it.where === '드라이브' ? it.path.split(/[\\/]/).slice(-2, -1)[0] : it.name.replace(/_?메뉴판.*$/, '');
+        if (text === '수아 초안 처리') {
+          const d = await jget('/api/muse');
+          if (d.error) return say(`못 읽었어요: ${d.error}`);
+          const it = (d.inbox || []).find(x => !x.done);
+          if (!it) return say('새로 받은 초안이 없어요. 수아가 드라이브 가게 폴더나 내려받기 폴더에 ...메뉴판.html 을 저장하면 처리할 수 있어요.');
+          const id = idOk(typed) ? typed : it.guessId;
+          if (!id) return ask(`새 초안 ${it.name} 이 있어요. 입력창에 가게id(영어 소문자, 예: gisasikdang)를 적고 초안 처리를 다시 눌러 주세요.`);
+          say(`${it.name} 처리 중이에요…`);
+          const r = await jpost('/api/muse/process', { id, path: it.path, folder: folderOf(it), kind: 'listing' });
+          if (r.error) return say(`처리 못 했어요: ${r.error}`);
+          if (inp) inp.value = '';
+          const m = /메뉴 (\d+)개/.exec(r.summary || '');
+          SFX.send();
+          return say(`${r.folder || id} 처리 끝: 메뉴 ${m ? m[1] : '?'}개 · 오류 ${r.errors} · 경고 ${r.warnings}. 비서실장에게 넘기기를 누르면 메뉴판 만들기를 맡겨요.`);
+        }
+        if (text === '수아 초안 넘기기') {
+          const d = await jget('/api/muse');
+          if (d.error) return say(`못 읽었어요: ${d.error}`);
+          const last = Object.entries(d.log || {}).sort((a, b) => b[1].at - a[1].at)[0];
+          if (!last) return say('처리한 수아 초안이 없어요. 먼저 수아에게 초안 처리를 시켜 주세요.');
+          const [id, rec] = last;
+          if (modal._museConfirm !== id) {
+            modal._museConfirm = id;
+            return say(`${rec.folder || id}(${id}) 초안(오류 ${rec.errors} · 경고 ${rec.warnings})을 비서실장에게 넘길까요? 같은 버튼을 한 번 더 누르면 보내요.`);
+          }
+          modal._museConfirm = null;
+          const t = await jpost('/api/muse/order-text', { id });
+          if (t.error) return say(`못 만들었어요: ${t.error}`);
+          const r = opts.onSendOrder ? await opts.onSendOrder({ text: t.text, when: '', argon: false })
+            : await jpost('/api/order', { text: t.text });
+          if (r?.error) return say(`전달이 안 됐어요: ${r.error}`);
+          SFX.send();
+          log(`캡틴 → 비서실장: ${rec.folder || id} 수아 초안으로 메뉴판 만들기`);
+          return say(`${rec.folder || id} 메뉴판 만들기를 비서실장에게 맡겼어요. 진행은 팀 대화방에서 볼 수 있어요.`);
+        }
+        // 지시문 만들기(버튼) 또는 입력창에 폴더 이름만 적고 보내기
+        const src = text === '수아 지시문 만들기' ? typed : text;
+        const folder = src.replace(/정식|가게\s*찾기용/g, '').trim();
+        if (!folder) return ask('입력창에 드라이브 가게 폴더 이름(예: 기사식당)을 적고 지시문 만들기를 다시 눌러 주세요. 정식 가게면 이름 뒤에 정식이라고 붙여 주세요.');
+        const kind = /정식/.test(src) ? 'full' : 'listing';
+        const r = await jpost('/api/muse/prompt', { folder, kind });
+        if (r.error || !r.text) return say(`못 만들었어요: ${r.error || '지시문 틀 없음'}`);
+        let copied = false;
+        try { await navigator.clipboard.writeText(r.text); copied = true; } catch { /* http 폰 접속 등 → 아래 예전 방식 */ }
+        if (!copied) {
+          const ta = document.createElement('textarea');
+          ta.value = r.text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+          document.body.appendChild(ta); ta.select();
+          try { copied = document.execCommand('copy'); } catch { copied = false; }
+          ta.remove();
+        }
+        if (inp) inp.value = '';
+        SFX.send();
+        return say(copied
+          ? `${folder}(${kind === 'full' ? '정식' : '가게 찾기용'}) 지시문을 복사했어요. 뮤즈 채팅(muse.ai)에 붙여넣어 보내 주세요.`
+          : `${folder} 지시문을 만들었지만 이 화면에선 복사가 막혔어요. 대시보드 수아 탭에서 복사해 주세요.`);
       };
 
       modal.querySelectorAll('[data-q]').forEach(btn => {
@@ -3864,7 +3927,7 @@
       staffing:   '📅 전일 거래처 주·야간 인력 배치 및 출근 보고 100% 마감했습니다!',
       reader:     '📑 전일 신규 가게 메뉴판 4곳 텍스트·가격 데이터 해석 완료했습니다!',
       auditor:    '📊 전일 전체 가게 데이터·이미지·링크 최종 감사 100% 통과했습니다!',
-      sua:        '🎨 전일 신관 아이디어 기획과 웹툰·게임 에셋 시안 제작을 완료했습니다!',
+      sua:        '메뉴판 초안을 만들어 두었어요. 초안 처리를 눌러 주세요!',
     };
 
     function clearBriefTimers() {
