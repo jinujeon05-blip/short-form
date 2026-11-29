@@ -195,6 +195,11 @@
           for (let i = 1; i <= 12; i++) jobs.push(load(imgs.walk[id][act], i - 1, `/static/office-anime/assets/walk/reader-${act}-${i}.webp?v=act4_df3`));
         }
       }
+      // 수아 신관 제자리 대기 스트레칭 24프레임
+      if (id === 'sua') {
+        imgs.walk[id].stretch = [];
+        for (let i = 1; i <= 24; i++) jobs.push(load(imgs.walk[id].stretch, i - 1, `/static/office-anime/assets/walk/sua-stretch-${i}.webp?v=sua1`));
+      }
       // 전 직원 책상 맞춤 앉은 업무 동작(외부 손님·좌석 없는 신관 활동 직원 제외)
       if (!cfg.guest && cfg.seat) {
         imgs.walk[id].seat = [];
@@ -1695,11 +1700,17 @@
         fIdx = Math.floor(n.walkDist * stride) % 12;
       }
 
+      const suaIdleStretch = (n.id === 'sua' && n.mode === 'idle' && !n.customSeat && !walking && !emoting && wset.stretch?.length === 24 && (t % 12.5) < 5.2);
+      if (suaIdleStretch) {
+        fIdx = Math.min(23, Math.floor((t % 12.5) * (24 / 5.2)));
+      }
+
       let dirKey = 'front', flipX = false;
       if (kicking) {
         dirKey = fightKey;
         flipX = (n.dir === 'west' || n.dir === 'sw' || n.dir === 'nw');
       } else if (emoting) { dirKey = n.emote; flipX = (n.dir === 'west'); }
+      else if (suaIdleStretch) { dirKey = 'stretch'; }
       else if (walking && n.walkOverride && wset[n.walkOverride]?.length) {
         dirKey = n.walkOverride;
         flipX = (n.dir === 'west' || n.dir === 'sw' || n.dir === 'nw');
@@ -1800,7 +1811,7 @@
 
       const cx = (n.x / 100) * W;
       const cy = (n.y / 100) * H;
-      const targetH = standPx(n.id) * ((kicking && (fightKey === 'combo' || fightKey === 'baek')) ? 1.28 : 1.0);
+      const targetH = standPx(n.id) * ((kicking && (fightKey === 'combo' || fightKey === 'baek')) ? 1.28 : (n.id === 'sua' && dirKey === 'stretch') ? 1.126 : 1.0);
       const sizeK = targetH / 164; // 그림자 크기도 키에 맞춤
       const targetW = targetH * (im.naturalWidth / im.naturalHeight);
       const bob = walking ? Math.sin(n.walkDist * 1.1) * 1.8 : 0;
