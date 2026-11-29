@@ -26,7 +26,9 @@ if (INIT) {
 }
 
 const C = JSON.parse(fs.readFileSync(CFG_PATH, 'utf8'));
-const { cats = [], notes = {}, fix = {}, skip = [], sizePairs = [], setDesc = null, photo = {} } = C;
+const { cats = [], notes = {}, fix = {}, skip = [], sizePairs = [], setDesc = null, photo = {}, add = {} } = C;
+// add: { <분류 id>: [{ price, name: {ko,en,zh,ja,vi}, tag?, photo? }] } — 수아 초안에 없는 메뉴(사진으로 확인한 것)를 분류 끝에 붙인다.
+// menu.js 를 직접 고치면 다시 돌릴 때 사라진다(2026-11-29 서울곱창 오드레기 건) → 이름 바꾸기는 fix(ko 도 바꿀 수 있음), 추가는 add.
 const q = (s) => JSON.stringify(s);
 const T = (o) => '{ ' + L.map((l) => `${l}: ${q(o[l] ?? '')}`).join(', ') + ' }';
 const num = (p) => Number(String(p).match(/^[\d,]+/)[0].replace(/,/g, ''));
@@ -72,6 +74,11 @@ D.MENU.forEach((c, i) => {
     const spicy = b && b.includes('매콤') ? ', spicy: true' : '';
     const ph = photo[it.ko] ? `, photo: "img/${photo[it.ko]}.jpg"` : '';
     out += `      { ${extra}${unit}${tag}${spicy}${ph},\n        name: ${T(name2)} },\n`;
+  });
+  (add[id] || []).forEach((x) => {
+    const tag = x.tag ? `, tag: ${q(x.tag)}` : '';
+    const ph = x.photo ? `, photo: "img/${x.photo}.jpg"` : '';
+    out += `      { price: ${Number(x.price)}${tag}${ph},\n        name: ${T(x.name)} },\n`;
   });
   out += '    ],\n  },\n';
 });

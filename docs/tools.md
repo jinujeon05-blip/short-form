@@ -2,6 +2,7 @@
 
 ## 도구 요약 (2026-11-05 CLAUDE.md 7장에서 옮김 — 도구를 쓰기 전에 읽음, 아래 원문보다 이쪽이 최신)
 - **새 가게**:
+  - **수아 초안(가게 찾기용)**: `node tools/muse-build.mjs <가게> "<드라이브 폴더>" ["<수아 html>"]` → `tools/muse-config/<가게>.json` 의 TODO 채우기 → `node tools/muse-build.mjs <가게> --apply`(변환·문구·등록·check-shop). 고칠 것은 설정 fix·add 에(상세 docs/muse-pipeline.md 7장, 2026-11-29)
   - `node tools/new-shop.mjs <가게> <listing|full> <logo|sign>` — 가마솥 표준 복사(영업시간 칸 포함, 2026-10-30)
   - `node tools/check-standard.mjs <가게>` — 가마솥 표준 점검
   - `node tools/check-listing.mjs` — 가게 찾기용 전체 점검(하단 문구·다산·가게 더 보기·방문 기록)

@@ -179,5 +179,5 @@ def order_text(shop_id):
          f"가게id {shop_id}, 드라이브 폴더 \"{r.get('folder') or '?'}\". "
          f"수아 초안: {r['file']} — 대시보드에서 데이터 뽑기·자동 점검 끝남"
          f"({r.get('summary', '')}, 오류 {r.get('errors')} · 경고 {r.get('warnings')}). "
-         f"muse-extract 는 다시 돌리지 말고 muse-config 부터 해줘.")
+         f"`node tools/muse-build.mjs {shop_id} \"{r.get('folder') or '?'}\" \"{r['file']}\"` 부터 해줘.")
     return t, None

@@ -1,0 +1,202 @@
+// 수아(뮤즈) 초안 → 가게 찾기용 메뉴판을 명령 2개로 (2026-11-29 캡틴 결정 가-1, 서울곱창 504만 토큰 건)
+//
+//   1) node tools/muse-build.mjs <가게id> "<드라이브 폴더>" [수아 html]
+//      사진 준비(photos.py prep: 복사·모음 이미지·감찰관용 줄인 사진) → 수아 데이터 뽑기(muse-extract)
+//      → 가게 폴더(new-shop listing sign) → 수아 초안 점검(muse-lint --raw)
+//      → 설정 파일 tools/muse-config/<가게id>.json 초안(가게 정보·분류 id·가격 없는 메뉴 skip 을 미리 채움)
+//      → 빈 칸("TODO")만 요약해 보여 준다.
+//   2) AI 가 설정 파일의 TODO 만 한 번에 채운다(문구 5개 언어·등록 정보·사진 연결·번역 fix).
+//   3) node tools/muse-build.mjs <가게id> --apply
+//      설정 확인 → menu.js 변환(muse-to-menu) → 점검(muse-lint) → index.html 문구 → 등록(register-shop)
+//      → 소개서 QR → check-shop. 몇 번을 다시 돌려도 같은 결과(reviewer 지적을 fix 에 넣고 다시 돌린다).
+//
+// 왜: 서울곱창 때 비서실장이 수아 데이터를 명령으로 4번 들여다보고, index.html 문구 19곳을 손으로 바꾸고(다른 가게 파일까지 열어 봄),
+// 등록 견본을 찾느라 44번 움직였다. 움직일 때마다 대화 전체를 다시 읽으니 토큰은 '움직인 횟수 × 대화 길이'다.
+// 출력은 짧게 유지한다(긴 출력도 대화 길이를 늘린다).
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+process.chdir(ROOT);
+const DRIVE = 'G:\\내 드라이브\\QR메뉴판';
+const L = ['ko', 'en', 'zh', 'ja', 'vi'];
+const TODO = 'TODO';
+const [ID, ARG2, ARG3] = process.argv.slice(2);
+const APPLY = ARG2 === '--apply';
+const die = (m) => { console.error('멈춤: ' + m); process.exit(1); };
+if (!/^[a-z0-9]+$/.test(ID || '') || (!APPLY && !ARG2)) {
+  die('사용법: node tools/muse-build.mjs <가게id> "<드라이브 폴더>" [수아 html]  →  설정 채운 뒤  node tools/muse-build.mjs <가게id> --apply');
+}
+const CFG = `tools/muse-config/${ID}.json`;
+const SHOP = `restaurants/${ID}`;
+const WORK = `.scratch/${ID}`;
+
+// 명령 실행: 실패해도 멈추지 않고 (종료코드, 출력)을 돌려준다
+function run(cmd, args) {
+  try {
+    return [0, execFileSync(cmd, args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' }, maxBuffer: 64 << 20 })];
+  } catch (e) {
+    return [e.status ?? 1, String(e.stdout || '') + String(e.stderr || '') || String(e.message)];
+  }
+}
+const short = (s, n = 12, w = 200) => String(s).trim().split('\n').filter((l) => l.trim()).slice(-n).map((l) => l.slice(0, w)).join('\n');
+const readJSON = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const writeJSON = (f, o) => fs.writeFileSync(f, JSON.stringify(o, null, 2) + '\n');
+
+// 수집기 값 다듬기
+const fmtPhone = (p) => { const d = String(p || '').replace(/\D/g, ''); return d.length === 10 ? `${d.slice(0, 4)} ${d.slice(4, 7)} ${d.slice(7)}` : String(p || ''); };
+const fmtAddr = (a) => String(a || '').replace(/,\s*(베트남|Việt Nam|Vietnam)\s*$/i, '').trim();
+function fmtHours(h) {
+  const t = (ap, hh, mm) => { let n = Number(hh); if (ap === '오후' && n < 12) n += 12; if (ap === '오전' && n === 12) n = 0; return `${String(n).padStart(2, '0')}:${mm}`; };
+  const m = String(h || '').match(/(오전|오후)\s*(\d{1,2}):(\d{2})\s*[~–-]\s*(오전|오후)\s*(\d{1,2}):(\d{2})/);
+  return m ? `${t(m[1], m[2], m[3])} – ${t(m[4], m[5], m[6])}` : String(h || '');
+}
+const slug = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 3).join('-');
+function regionOf(addr) {
+  const sb = { window: {} };
+  vm.runInNewContext(fs.readFileSync('sales/stores/data.js', 'utf8'), sb);
+  const R = sb.window.REGIONS || {};
+  return Object.keys(R).find((k) => R[k].vi && String(addr).includes(R[k].vi)) || TODO;
+}
+// 설정 안에 남은 TODO 위치 목록
+function todos(o, at = '') {
+  if (o === TODO) return [at];
+  if (Array.isArray(o)) return o.flatMap((v, i) => todos(v, `${at}[${i}]`));
+  if (o && typeof o === 'object') return Object.entries(o).flatMap(([k, v]) => todos(v, at ? `${at}.${k}` : k));
+  return [];
+}
+
+// ───────────────────────────── 1단계: 준비
+if (!APPLY) {
+  const folder = ARG2;
+  const src = path.join(DRIVE, folder);
+  if (!fs.existsSync(src)) die(`드라이브 폴더 없음: ${src}`);
+  let html = ARG3 || (fs.readdirSync(src).find((f) => /_메뉴판\.html$/.test(f)) && path.join(src, fs.readdirSync(src).find((f) => /_메뉴판\.html$/.test(f))));
+  if (!html || !fs.existsSync(html)) die(`수아 html 을 못 찾음(${src} 안 *_메뉴판.html). 세 번째 칸에 경로를 넣는다`);
+
+  const out = [];
+  let [c, o] = run('python', ['tools/photos.py', 'prep', ID, folder]);
+  if (c) die('사진 준비 실패: ' + short(o, 5));
+  out.push('■ 사진 준비: ' + (o.match(/사진 \d+장[^\n]*/) || ['?'])[0]);
+  const dup = o.split('\n').filter((l) => /이미 있|같은 가게|겹치/.test(l)).slice(0, 3);
+  if (dup.length) out.push('  ※ ' + dup.join('\n  ※ '));
+  [c, o] = run('node', ['tools/muse-extract.mjs', ID, html]);
+  if (c) die('수아 데이터 뽑기 실패: ' + short(o, 3));
+  out.push('■ 수아 데이터: ' + short(o, 1));
+  if (!fs.existsSync(SHOP)) {
+    [c, o] = run('node', ['tools/new-shop.mjs', ID, 'listing', 'sign']);
+    if (c) die('가게 폴더 만들기 실패: ' + short(o, 3));
+    out.push(`■ 가게 폴더: ${SHOP} 새로 만듦(가게 찾기용·간판 사진)`);
+  } else out.push(`■ 가게 폴더: ${SHOP} 이미 있음(그대로 씀)`);
+  [c, o] = run('node', ['tools/muse-lint.mjs', ID, '--raw']);
+  out.push('■ 수아 초안 점검(--raw):\n' + short(o, 8).replace(/^/gm, '  '));
+
+  const D = readJSON(`${WORK}/muse_data.json`);
+  const info = (fs.existsSync(path.join(src, 'store_info.json')) ? readJSON(path.join(src, 'store_info.json')).store : null) || {};
+  if (!fs.existsSync(CFG)) {
+    const ids = new Set();
+    const cats = D.MENU.map((cat, i) => {
+      let id = slug(cat.en) || `cat${i + 1}`;
+      while (ids.has(id)) id += '-2';
+      ids.add(id);
+      return [id, cat.en, null, cat.ko];
+    });
+    // 가격이 숫자로 시작하지 않는 메뉴('무료'·'서비스'·'시가' 등)는 skip 에 미리 넣는다 — 시가로 둘 메뉴는 AI 가 빼면 된다
+    const skip = D.MENU.flatMap((cat) => cat.items.filter((it) => !/^\s*[\d,]+/.test(String(it.price))).map((it) => it.ko));
+    const addr = fmtAddr(info.address);
+    const page = Object.fromEntries(L.map((l) => [l, { tagline: TODO, chips: [TODO, TODO], team: TODO }]));
+    page.vi.desc = TODO; // 검색 설명용 한 줄(베트남어, 예: Nhà hàng thịt nướng Hàn Quốc)
+    writeJSON(CFG, {
+      _안내: 'muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs ' + ID + ' --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).',
+      brand: { ko: folder, en: TODO }, phone: fmtPhone(info.phone), address: addr, hours: fmtHours(info.hours),
+      source: `가게 찾기용 (${info.name || folder}${addr ? ', ' + addr.split(',').pop().trim() : ''})`,
+      cats, notes: {}, fix: {}, skip, sizePairs: [], setDesc: null, photo: {},
+      page,
+      register: {
+        sub: TODO, region: regionOf(addr), cats: [TODO], tags: ['photos'],
+        type: Object.fromEntries(L.map((l) => [l, TODO])),
+        keywords: TODO, schema: 'Restaurant', cuisine: ['Korean', TODO], og: 'img/sign.jpg',
+        map: info.maps_url || '', listing: true, storesRow: '',
+      },
+    });
+    out.push(`■ 설정 초안: ${CFG} 새로 만듦`);
+  } else out.push(`■ 설정: ${CFG} 이미 있음(덮어쓰지 않음)`);
+
+  const cfg = readJSON(CFG);
+  out.push(`■ 수집기 정보: ${info.name || '-'} · ${cfg.phone || '전화 없음'} · ${cfg.address || '주소 없음'} · ${cfg.hours || '시간 없음'}`);
+  out.push('■ 분류(id | 한국어 | 영어 | 메뉴 수): ' + cfg.cats.map((x, i) => `${x[0]}|${x[3]}|${x[1]}|${(D.MENU[i] || { items: [] }).items.length}`).join(' · '));
+  if (cfg.skip.length) out.push('■ 가격 없어 뺄 메뉴(skip, 시가로 둘 것은 skip 에서 지움): ' + cfg.skip.join(', '));
+  out.push(`■ 사진: 모음 이미지 ${WORK}/sheet.jpg · 원본 ${WORK}/src · 감찰관용 줄인 메뉴판 ${WORK}/menus`);
+  out.push('■ 채울 칸(TODO): ' + todos(cfg).join(', '));
+  out.push(`다음: finder(사진 4~6장·간판 → ${SHOP}/img)와 감찰관(가격 대조)을 같이 맡기고, 설정의 TODO·photo 를 한 번에 채운 뒤 --apply`);
+  console.log(out.join('\n'));
+  process.exit(0);
+}
+
+// ───────────────────────────── 2단계: 적용
+if (!fs.existsSync(CFG)) die(`${CFG} 없음. 먼저 node tools/muse-build.mjs ${ID} "<드라이브 폴더>"`);
+const cfg = readJSON(CFG);
+const left = todos(cfg);
+if (left.length) die('설정에 아직 TODO 가 있음: ' + left.join(', '));
+for (const p of Object.values(cfg.photo || {})) if (!fs.existsSync(`${SHOP}/img/${p}.jpg`)) die(`photo 의 사진이 없음: ${SHOP}/img/${p}.jpg`);
+const out = [];
+let [c, o] = run('node', ['tools/muse-to-menu.mjs', ID]);
+if (c) die('menu.js 변환 실패: ' + short(o, 4));
+[c, o] = run('node', ['tools/muse-lint.mjs', ID]);
+out.push('■ menu.js 점검:\n' + short(o, 10).replace(/^/gm, '  '));
+if (c) { console.log(out.join('\n')); die('menu.js 점검 오류 — 설정의 fix·cats 를 고치고 다시 --apply'); }
+
+// index.html 가게 문구: 자리를 찾아 바꾸므로 여러 번 돌려도 같다(스타일은 designer 몫이라 건드리지 않는다)
+const P = cfg.page, B = cfg.brand;
+let h = fs.readFileSync(`${SHOP}/index.html`, 'utf8');
+const nl = h.includes('\r\n') ? '\r\n' : '\n';
+h = h.replace(/\r\n/g, '\n');
+const js = (s) => JSON.stringify(s);
+const sub1 = (re, to, what) => { if (!re.test(h)) die(`index.html 에서 ${what} 자리를 못 찾음`); h = h.replace(re, to); };
+sub1(/<title>[^<]*<\/title>/, `<title>${B.ko} ${B.en} 메뉴</title>`, '<title>');
+sub1(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${B.ko} ${B.en} · ${P.vi.desc} — ${cfg.address}">`, 'description');
+sub1(/<h1>[^<]*<\/h1>/, `<h1>${B.ko}</h1>`, 'h1');
+sub1(/<p class="en">[^<]*<\/p>/, `<p class="en">${B.en}</p>`, '.en');
+for (const l of L) {
+  const a = h.indexOf(`\n    ${l}: { title:`);
+  if (a < 0) die(`index.html 에서 ${l} 문구 묶음을 못 찾음`);
+  const nexts = L.map((x) => h.indexOf(`\n    ${x}: { title:`, a + 5)).filter((x) => x > a);
+  const b = nexts.length ? Math.min(...nexts) : h.indexOf('\n  };', a);
+  let part = h.slice(a, b);
+  part = part.replace(/tagline: "[^"]*", chips: \[[^\]]*\]/, `tagline: ${js(P[l].tagline)}, chips: ${js(P[l].chips).replace(/","/g, '", "')}`)
+             .replace(/<small>[^<]*<\/small>/, `<small>– ${P[l].team} –</small>`);
+  h = h.slice(0, a) + part + h.slice(b);
+}
+fs.writeFileSync(`${SHOP}/index.html`, h.replace(/\n/g, nl));
+out.push('■ index.html 문구: 제목·설명·h1·영문·소개·칩·인사말(5개 언어) 반영');
+
+// 등록 정보
+const sb = { window: {} };
+vm.runInNewContext(fs.readFileSync(`${SHOP}/menu.js`, 'utf8'), sb);
+const nMenu = sb.window.MENU.reduce((s, x) => s + x.items.length, 0);
+const R = cfg.register;
+const reg = {
+  ko: B.ko, name: `${B.ko} ${B.en}`, ...R,
+  storesRow: R.storesRow || `${B.ko} ${B.en} — ${R.sub} (${cfg.address}, ${cfg.phone}, ${cfg.hours}) — **가게 찾기용**(${new Date().toISOString().slice(0, 10)}). 맨 위는 간판 사진. 메뉴 ${nMenu}개. 뮤즈(수아) 초안 + muse-build`,
+};
+fs.mkdirSync(WORK, { recursive: true });
+writeJSON(`${WORK}/register.json`, reg);
+[c, o] = run('node', ['tools/register-shop.mjs', ID]);
+out.push('■ 등록:\n' + short(o, 6).replace(/^/gm, '  '));
+if (c) { console.log(out.join('\n')); die('등록 실패'); }
+
+// 소개서 QR(없을 때만) — check-shop 이 없으면 실패시킨다(서울곱창 때 한 번 실패)
+if (!fs.existsSync(`sales/img/qr-${ID}.svg`)) {
+  run('node', ['tools/qr.cjs', `https://${ID}.qrmenuasia.com`, `sales/img/qr-${ID}.svg`]);
+  [c, o] = run('python', ['tools/qr-check.py', `sales/img/qr-${ID}.json`]);
+  fs.rmSync(`sales/img/qr-${ID}.json`, { force: true });
+  out.push('■ 소개서 QR: ' + short(o, 1));
+}
+[c, o] = run('node', ['tools/check-shop.mjs', ID]);
+const lines = o.split('\n').filter((l) => /결과|✘|실패|통과/.test(l)).slice(-8);
+out.push('■ check-shop:\n' + (lines.length ? lines : [short(o, 6)]).join('\n').replace(/^/gm, '  '));
+out.push(`■ 메뉴 ${nMenu}개 · 캡처 dashboard/out/${ID}-ko.png · 맨 위 작은 그림 ${WORK}/top.png`);
+console.log(out.join('\n'));
+process.exit(c ? 1 : 0);

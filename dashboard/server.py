@@ -855,7 +855,7 @@ ORDER_RULES = """이 지시는 사용자(캡틴)가 대시보드 'Jinwoo 에이�
 - 마지막 보고 끝에 '담당별 사용' 표(담당 | 한 일)와 이미지 직접 본 횟수를 붙인다. 빠진 담당이 있으면 이유를 쓴다. **토큰 숫자는 쓰지 않는다**(추정·담당 알림 숫자는 다시 읽은 양이 빠져 10분의 1로 틀린다 — 대시보드가 실측 표를 보고 끝에 자동으로 붙인다, 2026-11-29).
 - 토큰 줄이기(2026-11-11 캡틴 결정 '가-1', 가게당 600만 → 목표 150만): 토큰은 네 왕복 횟수에서 나온다(왕복마다 대화 전체를 다시 읽음). 새 가게는 docs/new-shop.md 맨 위 도구 3개로 한다 — 준비 `python tools/photos.py prep <가게id> "<드라이브 폴더>"`, 등록 `node tools/register-shop.mjs <가게id>`(정보는 .scratch/<가게id>/register.json, 예시 `--example`), 점검·캡처 `node tools/check-shop.mjs <가게id>`. 등록 파일을 손으로 하나씩 고치거나 앞 가게 커밋(git show)을 열어 따라 하지 않는다. 서로 기다릴 필요 없는 명령·담당 호출은 한 메시지에 같이 보내고, 긴 출력은 `| tail`·`| cut -c1-200`으로 줄인다. docs 는 new-shop.md·standard.md 만 읽는다(다른 가게 파일을 견본으로 열지 않는다). 가게 찾기용은 운영 감찰관 재대조를 메뉴판 읽기에서 `?`·가격 불일치가 나온 사진에만 한다.
 - 고친 파일은 지금 브랜치에 커밋한다(push 안 함). **커밋 직전에 `node tools/check-shop.mjs <가게id>`를 다시 돌려**(번역을 고친 뒤 검색용 정보가 안 맞아 배포가 멈춘 건) '그 밖' 변경이 등록 파일뿐인지 본다. seo·analytics 는 항상 가게id 를 붙여 돌린다. 그래도 내 가게 밖(다른 가게 sitemap 날짜 등)이 바뀌었으면 커밋하지 말고 `git restore -- <그 파일들>`로 되돌려 작업 폴더를 깨끗하게 둔다.
-- 가게를 만들거나 고쳤으면 끝에 `node tools/shot.mjs <가게id> ko dashboard/out`으로 폰 화면 캡처를 만들고(새 가게는 check-shop.mjs 가 dashboard/out 에 이미 만든다 — 맨 위 로고·간판 사진이 보이는지는 작은 그림 .scratch/<가게id>/top.png 로 직접 확인), 보고에 '캡처: <가게id>-ko.png' 줄을 쓴다. 캡틴은 결재함에서 이 캡처를 본다. 백그라운드 실행·sleep 대기는 쓰지 않는다(창 없는 실행이라 마지막 보고가 덮인다).
+- 가게를 만들거나 고쳤으면 끝에 `node tools/shot.mjs <가게id> ko dashboard/out`으로 폰 화면 캡처를 만들고(새 가게는 check-shop.mjs 가 dashboard/out 에 이미 만든다 — 맨 위 로고·간판 사진이 보이는지는 작은 그림 .scratch/<가게id>/top.png 로 직접 확인), 보고에 '캡처: <가게id>-ko.png' 줄을 쓴다. 캡틴은 결재함에서 이 캡처를 본다. 백그라운드 실행·sleep 대기는 쓰지 않는다(창 없는 실행이라 마지막 보고가 덮인다). 담당을 기다릴 때는 ls·상태 확인 명령을 하지 말고 그대로 차례를 끝낸다 — 끝나면 알림이 오고, 확인 명령 한 번마다 대화 전체(10만 토큰 안팎)를 다시 읽는다.
 - 자료 위치(2026-11-23 캡틴 지시, 치뱅이&민짬뽕 건): **정식(계약) 가게**를 만들었으면 마지막 보고에 '자료 위치' 표를 꼭 넣는다 — 자료 | PC 경로(D:\\qrmenu\\… 전체 경로) 로, 실제 있는 파일만 `ls`로 확인해 적는다: 테이블 QR 카드 PDF(restaurants/<가게id>/print/table-card-A6.pdf)·카드 그림(table-card.png)·QR(print/qr.svg)·SNS 정사각형(print/sns-square.png)·SNS 스토리(print/sns-story.png)·소개서 데모 사진(sales/img/demo-<가게id>.jpg)·폰 캡처(dashboard/out/<가게id>-ko.png). 없는 자료는 '없음'으로 쓴다.
 - 인력 현황(인력공급·선별) 질문은 dashboard/out/hr.json(대시보드 /api/hr 요약, 숫자만)을 읽어 보고한다. 인력 앱(jinwoo-hr)·Supabase에 직접 접속하거나 그 데이터를 고치지 않는다. 파일이 없으면 '인력 앱 연결 필요'라고 쓴다.
 - 말하는 방식(2026-11-01): 캡틴이 대시보드 '팀 대화'에서 비서실장·담당이 주고받는 말을 실시간으로 읽는다. 도구 사이에 하는 말, 담당에게 주는 지시, 담당 보고는 모두 한국어로 쉽게 쓴다. 담당에게 맡기기 전에 '누구에게 무엇을 왜' 한 줄을 먼저 말한다. 담당 지시문 끝에는 '중간 말과 보고는 한국어로', agy 지시문에는 '답은 한국어로'를 붙인다.
@@ -865,17 +865,22 @@ ORDER_RULES = ORDER_RULES.replace("CODEX_PATH", CODEX_POSIX)
 # 지시창 [Argon 사용] 체크(2026-11-03 '가-1'): 이 지시의 메뉴판 읽기를 가게 종류와 상관없이 Argon으로
 ARGON_RULE = "\n- Argon 사용: 캡틴이 이 지시에 [Argon 사용]을 체크했다. 가게 종류와 상관없이 메뉴판 읽기는 `--model gemini-4-argon-medium`으로 한다(실패 시 위 순서대로 넘김). 보고의 담당별 사용 표에 'Argon'을 쓴다."
 # 수아 초안 지시(2026-11-29 캡틴 결정 '가-1'): 대시보드 수아 탭에서 넘긴 지시는 지시문에 '수아 초안'이 들어 있다
-MUSE_RULE = ("\n- 수아 초안 모드: 이 지시는 뮤즈 AI '수아'가 만든 메뉴 초안을 대시보드가 이미 뽑고(muse-extract) 자동 점검(muse-lint --raw)까지 한 것이다. "
-             "docs/muse-pipeline.md 7장 순서대로 한다. 메뉴판 읽기(agy 메뉴 검사관·menu-reader)는 하지 않는다. "
-             "`node tools/muse-to-menu.mjs <가게id> --init`(설정이 없을 때만) → tools/muse-config/<가게id>.json 채우기(예시 mokhyang.json, 손 수정은 fix 에) → `node tools/muse-to-menu.mjs <가게id>` → `node tools/muse-lint.mjs <가게id>` 오류 0. "
-             "가격·빠진 메뉴 사진 대조는 운영 감찰관(agy 안 Claude Sonnet, 5장 이하씩, 무료)에게 맡긴다. reviewer 는 번역·표준·화면만 보게 하고 가격 대조를 다시 시키지 않는다(토큰 절감). "
-             "수아 초안의 PHOTO_MAP·메뉴 수·'가격 다른 건수'는 믿지 않는다. 사진 고르기 finder, 꾸미기 designer, 등록·점검은 평소대로. 보고에 '수아 초안 사용'과 lint 오류·경고 수를 한 줄로 쓴다.")
+# 2026-11-29 가-1(서울곱창 504만 토큰 건): 설정 채우기·문구·등록을 명령 2개(tools/muse-build.mjs)로 묶었다. 비서실장은 판단과 담당 지시만 한다.
+MUSE_RULE = ("\n- 수아 초안 모드(가게 찾기용): 아래 순서만 한다. 다른 문서(new-shop.md·standard.md 포함)·다른 가게 파일·register --example 은 열지 않는다 — 필요한 것은 명령 출력에 다 있다. "
+             "① `node tools/muse-build.mjs <가게id> \"<드라이브 폴더>\" \"<수아 html>\"` — 사진 준비·데이터 뽑기·가게 폴더·초안 점검·설정 초안(tools/muse-config/<가게id>.json)까지 한 번에, 채울 칸(TODO)을 알려 준다. 수아 데이터를 node -e 등으로 따로 들여다보지 않는다. "
+             "② 한 메시지에서 finder(모음 이미지 .scratch/<가게id>/sheet.jpg 로 요리 사진 4~6장·간판을 골라 640×480 으로 restaurants/<가게id>/img 에 저장)와 운영 감찰관(agy 안 Claude Sonnet, .scratch/<가게id>/menus 5장 이하씩, 무료)을 함께 맡긴다. "
+             "③ 결과가 오면 설정 파일의 TODO·photo 를 Edit 한 번으로 채운다(문구 5개 언어·register·사진 연결, 감찰관이 찾은 가격 차이·빠진 메뉴는 fix·add 에). "
+             "④ `node tools/muse-build.mjs <가게id> --apply`(변환·점검·index.html 문구·등록·소개서 QR·check-shop). "
+             "⑤ designer(스타일만) → reviewer(번역·표준·화면만, 가격 대조는 다시 시키지 않음). 지적은 설정의 fix(이름 바꾸기도 fix 의 ko)·add(빠진 메뉴)에 넣고 --apply 를 다시 돌린다. "
+             "menu.js 와 index.html 문구를 직접 고치지 않는다(다시 돌리면 사라진다). 메뉴판 읽기(agy 메뉴 검사관·menu-reader)는 하지 않는다. 수아 초안의 PHOTO_MAP·메뉴 수·'가격 다른 건수'는 믿지 않는다. "
+             "정식(계약) 가게면 muse-build 대신 docs/muse-pipeline.md 3장 순서로 한다. 보고에 '수아 초안 사용'과 lint 오류·경고 수를 한 줄로 쓴다.")
 ORDER_ALLOW = ["Read", "Edit", "Write", "Glob", "Grep", "Agent", "TodoWrite",
                "Bash(node:*)", "Bash(python:*)", "Bash(python3:*)", "Bash(sh tools/*)", "Bash(bash _shared/*)",
                "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git show:*)", "Bash(git add:*)", "Bash(git commit:*)", "Bash(git restore:*)",
                "Bash(ls:*)", "Bash(cp:*)", "Bash(mkdir:*)", "Bash(cat:*)", "Bash(head:*)", "Bash(grep:*)", "Bash(find:*)", "Bash(wc:*)",
                "Bash(ffmpeg:*)", "Bash(magick:*)", "Bash(agy:*)", "Bash(codex exec:*)", "Bash(codex.cmd exec:*)", f"Bash({CODEX_POSIX} exec:*)", "Bash(cd:*)", "Bash(rm sales/img/qr-*.json)", "Bash(rm -f sales/img/qr-*.json)"]
-ORDER_DENY = ["Bash(git push:*)", "Bash(git merge:*)", "Bash(git reset:*)", "Bash(git checkout:*)", "Bash(git switch:*)",
+# sleep 금지(2026-11-29): 담당을 기다리며 sleep·확인을 되풀이하면 그때마다 대화 전체를 다시 읽는다. 담당이 끝나면 알림이 온다.
+ORDER_DENY = ["Bash(sleep:*)", "Bash(git push:*)","Bash(git merge:*)", "Bash(git reset:*)", "Bash(git checkout:*)", "Bash(git switch:*)",
               "Bash(git rebase:*)", "Bash(git clean:*)", "Bash(rm -rf:*)", "Bash(rm -r:*)", "Bash(git branch -D:*)", "Bash(curl:*)", "Bash(npx vercel:*)", "Bash(vercel:*)",
               "WebFetch", "WebSearch"]
 
