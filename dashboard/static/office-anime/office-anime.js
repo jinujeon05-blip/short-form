@@ -22,6 +22,7 @@
     staffing:   { name: '인력 공급팀',   role: '인력·일정 관리', home: [64.5, 71.6], standPos: [58.2, 71.4], facing: 'front', scale: 0.95, seat: { x: 64.5, headTopY: 62.6, clipY: 69.4, h: 230 } },
     reader:     { name: '자료 해석 비서', role: '메뉴판 해석',  asset: 'auditor', home: [92.5, 46.5], standPos: [89.4, 48.0], facing: 'back',  scale: 0.96, seat: { x: 92.5, headTopY: 33.5, clipY: 43.9, h: 220 } },
     auditor:    { name: '데이터 감사관', role: '마지막 점검',  asset: 'reader',  home: [17.2, 80.4], standPos: [20.0, 82.6], facing: 'back',  scale: 0.95, seat: { x: 17.2, headTopY: 66.3, clipY: 77.1, h: 220 } },
+    sua:        { name: '수아',          role: '뮤즈AI · 신관', home: [173.5, 69.5], standPos: [173.5, 69.5], facing: 'front', scale: 0.95, seat: null },
     vip_jung:   { name: '정은수 대표님', role: 'NANA VINA · VIP', guest: true, home: [50.0, 96.5], standPos: [50.0, 96.5], facing: 'back', scale: 1.0, seat: null },
   };
 
@@ -154,7 +155,7 @@
       const assetId = cfg.asset || id;
       for (const dir of dirs) {
         for (let i = 1; i <= 12; i++) {
-          const v = (id === 'claude' && dir === 'bow') ? 'bow3ai' : (id === 'claude' || id === 'inspector') ? 'swap1' : (id === 'vip_jung') ? 'vip3' : (dir === 'praise' || dir === 'stamp' || dir === 'bow') ? 'new2' : id === 'captain' ? (dir === 'kick' ? 'kick2' : 'cap8dir2') : (dir === 'brew' || dir === 'carry' || dir === 'serve') ? 'cof3' : (dir === 'se' || dir === 'ne') ? 'diag1' : (dir === 'water' || dir === 'clean' || dir === 'dance' || dir === 'sweep') ? 'act3' : ((id === 'translator' && dir === 'east') || (id === 'sorter' && (dir === 'east' || dir === 'back'))) ? 'fix26' : 'orig2k';
+          const v = (id === 'sua') ? 'sua1' : (id === 'claude' && dir === 'bow') ? 'bow3ai' : (id === 'claude' || id === 'inspector') ? 'swap1' : (id === 'vip_jung') ? 'vip3' : (dir === 'praise' || dir === 'stamp' || dir === 'bow') ? 'new2' : id === 'captain' ? (dir === 'kick' ? 'kick2' : 'cap8dir2') : (dir === 'brew' || dir === 'carry' || dir === 'serve') ? 'cof3' : (dir === 'se' || dir === 'ne') ? 'diag1' : (dir === 'water' || dir === 'clean' || dir === 'dance' || dir === 'sweep') ? 'act3' : ((id === 'translator' && dir === 'east') || (id === 'sorter' && (dir === 'east' || dir === 'back'))) ? 'fix26' : 'orig2k';
           jobs.push(load(imgs.walk[id][dir], i - 1, `/static/office-anime/assets/walk/${assetId}-${dir}-${i}.webp?v=${v}_df4`));
         }
       }
@@ -167,19 +168,21 @@
         imgs.walk[id].baek = [];
         for (let i = 1; i <= 48; i++) jobs.push(load(imgs.walk[id].baek, i - 1, `/static/office-anime/assets/walk/captain-baek-${i}.webp?v=baek3ai`));
       }
-      // 전 캐릭터 11명(캡틴·직원 9명·정은수 대표님) 신관 ChatGPT 12컷(소파 정면4·측면4·음료2·스낵2)!
-      const lngV = (id === 'claude' || id === 'inspector') ? 'swap1' : 'lng3';
-      imgs.walk[id].sofa_front = [];
-      for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].sofa_front, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_front-${i}.webp?v=${lngV}`));
-      imgs.walk[id].sofa_left = [];
-      for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].sofa_left, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_left-${i}.webp?v=${lngV}`));
-      imgs.walk[id].drink = [];
-      for (let i = 1; i <= 2; i++) jobs.push(load(imgs.walk[id].drink, i - 1, `/static/office-anime/assets/walk/${assetId}-drink-${i}.webp?v=${lngV}`));
-      imgs.walk[id].snack = [];
-      for (let i = 1; i <= 2; i++) jobs.push(load(imgs.walk[id].snack, i - 1, `/static/office-anime/assets/walk/${assetId}-snack-${i}.webp?v=${lngV}`));
-      // 전 직원(캡틴·외부 손님 제외) 9명 정중 인사 12프레임 로드 (id 기준 파일명 — reader↔auditor 일치!)
+      // 전 캐릭터 11명(캡틴·직원 9명·정은수 대표님) 신관 ChatGPT 12컷(소파 정면4·측면4·음료2·스낵2)! (수아는 별도 에셋)
+      if (id !== 'sua') {
+        const lngV = (id === 'claude' || id === 'inspector') ? 'swap1' : 'lng3';
+        imgs.walk[id].sofa_front = [];
+        for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].sofa_front, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_front-${i}.webp?v=${lngV}`));
+        imgs.walk[id].sofa_left = [];
+        for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].sofa_left, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_left-${i}.webp?v=${lngV}`));
+        imgs.walk[id].drink = [];
+        for (let i = 1; i <= 2; i++) jobs.push(load(imgs.walk[id].drink, i - 1, `/static/office-anime/assets/walk/${assetId}-drink-${i}.webp?v=${lngV}`));
+        imgs.walk[id].snack = [];
+        for (let i = 1; i <= 2; i++) jobs.push(load(imgs.walk[id].snack, i - 1, `/static/office-anime/assets/walk/${assetId}-snack-${i}.webp?v=${lngV}`));
+      }
+      // 전 직원(캡틴·외부 손님 제외) 정중 인사 12프레임 로드 (id 기준 파일명 — reader↔auditor 일치!)
       if (id !== 'captain' && id !== 'claude' && !cfg.guest) {
-        const bowV = (id === 'inspector') ? 'bow3ai' : 'bow1_df3';
+        const bowV = (id === 'sua') ? 'sua1' : (id === 'inspector') ? 'bow3ai' : 'bow1_df3';
         for (let i = 1; i <= 12; i++) jobs.push(load(imgs.walk[id].bow, i - 1, `/static/office-anime/assets/walk/${id}-bow-${i}.webp?v=${bowV}`));
       }
       // 운영 감찰관 옆으로 정중 인사 12프레임 (정은수 대표님 대화 후 전용; 보고해는 뒷모습 bow 사용)
@@ -202,8 +205,8 @@
           for (let i = 1; i <= 12; i++) jobs.push(load(imgs.walk[id][act], i - 1, `/static/office-anime/assets/walk/reader-${act}-${i}.webp?v=act4_df3`));
         }
       }
-      // 전 직원 10명 책상 맞춤 앉은 업무 동작(외부 손님 제외)
-      if (!cfg.guest) {
+      // 전 직원 책상 맞춤 앉은 업무 동작(외부 손님·좌석 없는 신관 활동 직원 제외)
+      if (!cfg.guest && cfg.seat) {
         imgs.walk[id].seat = [];
         const seatCnt = (id === 'claude') ? 24 : (id === 'staffing') ? 8 : 4;
         const seatV = (id === 'claude') ? 'seatvid3ai' : (id === 'inspector' || id === 'reader') ? 'seat3ai' : 'seat2_df3';
@@ -242,8 +245,8 @@
 
   function create(root, opts = {}) {
     let realBusySet = new Set(); // 대시보드에서 실제로 일하는 중인 직원(syncReal이 채움) — 위쪽 함수들이 먼저 쓰므로 맨 앞에 둠
-    const DOCK_IDS = ['claude', 'finder', 'agy', 'reader', 'inspector', 'auditor', 'translator', 'staffing', 'sorter'];
-    const DOCK_SHORT = { claude: '비서', finder: '시각', agy: '검사', reader: '해석', inspector: '감찰', auditor: '감사', translator: '번역', staffing: '인력', sorter: '선별' };
+    const DOCK_IDS = ['claude', 'finder', 'agy', 'reader', 'inspector', 'auditor', 'translator', 'staffing', 'sorter', 'sua'];
+    const DOCK_SHORT = { claude: '비서', finder: '시각', agy: '검사', reader: '해석', inspector: '감찰', auditor: '감사', translator: '번역', staffing: '인력', sorter: '선별', sua: '수아' };
     const dockHtml = DOCK_IDS.map(id => {
       const c = CHARS[id];
       return `<button type="button" class="oa-dock-btn" data-dock="${id}" title="${c.name}(${c.role}) 캡틴 앞으로 호출">
@@ -883,6 +886,7 @@
       reader:     ['call', 'ok', 'done', 'greet', 'work', 'dance', 'chat', 'aha', 'yay', 'hmm'],
       agy:        ['call', 'ok', 'done', 'greet', 'work', 'alert', 'chat', 'yes', 'wow', 'rest'],
       auditor:    ['call', 'ok', 'done', 'greet', 'approve', 'warn', 'chat', 'hmm', 'ok2', 'rest'],
+      sua:        [],
       // NANA VINA 정은수 대표님(Fish Audio 남자 성우, 2026-11-26) — 직원 자리 인사는 그 직원 id로
       vip_jung:   ['arrive', 'greet', 'chat', 'coffee', 'claude', 'finder', 'translator', 'staffing', 'sorter', 'wait', 'bye', 'meeting'],
     };
@@ -1220,8 +1224,6 @@
 
     hud.innerHTML =
       SIGNS.map(s => `<span class="oa-sign" style="left:${s.x}%;top:${s.y}%;background:${s.bg}">${s.text}</span>`).join('') +
-      // 수아(뮤즈 AI · 메뉴 초안, 2026-11-29 캡틴 '나-1'): 바깥 협력 AI라 자리 없이 위층 난간 옆에 서 있다. 누르면 대시보드 '수아' 탭
-      `<button type="button" class="oa-suah" data-suah style="left:${SUAH.x}%;top:${SUAH.y}%" title="수아 — 뮤즈 AI 메뉴 초안 담당 (누르면 수아 탭)"><img src="/static/office-anime/assets/suah-stand.webp?v=1" alt=""><span class="oa-tag oa-tag-suah"><b>수아</b><small>뮤즈 AI · 메뉴 초안</small></span></button>` +
       Object.entries(CHARS).map(([id, c]) =>
         id === 'captain'
           ? `<div class="oa-tag oa-tag-cap" data-tag="${id}"><span class="oa-crown">👑</span><b>${c.name}</b><small>${c.role}</small></div>
@@ -3051,6 +3053,7 @@
       staffing:   { greet: '오늘 인력 현황 보실까요?', quick: [['인력 배치 보고', '📅 오늘 주·야간 인력 배치 보고'], ['거래처 실적', '📊 이번 달 거래처 실적 확인'], ['미보고 거래처', '📋 미보고 거래처 점검']] },
       reader:     { greet: '새 메뉴판 사진 읽을까요?', quick: [['메뉴판 해석', '📑 신규 메뉴판 원문 해석 시작'], ['가격 누락 대조', '💰 가격·옵션 누락 정밀 대조'], ['해석 현황 보고', '📋 해석 완료 리스트 보고']] },
       auditor:    { greet: '배포 전 최종 점검할까요?', quick: [['최종 데이터 감사', '📊 전체 메뉴 데이터 최종 감사'], ['링크·사진 점검', '🔗 배포 링크·이미지 깨짐 점검'], ['감사 보고서 제출', '📋 감사 완료 보고서 제출']] },
+      sua:        { greet: '캡틴, 신관에서 대기 중이에요!', quick: [['게임·에셋 기획', '🎨 새 게임·웹툰 에셋 기획'], ['홍보 모션그래픽', '🎬 QR 메뉴 홍보 모션그래픽 제작'], ['신관 현황 보고', '📋 신관 라운지·회의실 현황 보고']] },
       vip_jung:   { greet: '아우님! 커피 한잔 할까?', quick: [['커피 대접', '☕ 형님 커피 한 잔 대접하기'], ['사무실 안내', '🤝 직원들 둘러보시게 안내']] },
     };
 
@@ -3061,6 +3064,7 @@
       staffing:   { bgVideo: 'status/staffing-full.mp4?v=1' },
       translator: { bgVideo: 'status/translator-full.mp4?v=1' },
       auditor:    { bgVideo: 'status/auditor-full.mp4?v=1' },
+      sua:        { bgVideo: 'status/sua-full.mp4?v=1' },
       // 운영 감찰관: 배경이 들어 있는 16:9 영상(전체 배경 영상)
       inspector:  { bgVideo: 'status/inspector-full.mp4?v=1' },
       // 시각 정보 비서: 초록 배경을 지운 투명 영상(webm 알파)을 상태창 배경 위에 얹음
@@ -3860,6 +3864,7 @@
       staffing:   '📅 전일 거래처 주·야간 인력 배치 및 출근 보고 100% 마감했습니다!',
       reader:     '📑 전일 신규 가게 메뉴판 4곳 텍스트·가격 데이터 해석 완료했습니다!',
       auditor:    '📊 전일 전체 가게 데이터·이미지·링크 최종 감사 100% 통과했습니다!',
+      sua:        '🎨 전일 신관 아이디어 기획과 웹툰·게임 에셋 시안 제작을 완료했습니다!',
     };
 
     function clearBriefTimers() {
@@ -4540,6 +4545,24 @@
           isCheer ? '✨ 아하! 딱 맞아떨어졌어요! 👍' : '👓 메뉴랑 가격표 빠짐없이 해석 완료!',
           3600, '', isCheer ? 'cheer' : 'analyze');
       },
+      // 16. 수아(뮤즈AI): 주로 신관(휴게실·VIP 접견실·대회의실) 순회 활동!
+      () => {
+        const spots = [
+          { x: 176.5, y: 68.4, dir: 'front', go: '☕ 신관 라운지 스낵바로 이동 중…', msg: '🎨 라운지에서 새 에셋 컨셉 구상 중이에요!' },
+          { x: 177.5, y: 34.0, dir: 'front', go: '🛋️ 신관 VIP 접견실 둘러보는 중…', msg: '✨ VIP 접견실 분위기 체크 완료!' },
+          { x: 150.5, y: 35.0, dir: 'back',  go: '📺 신관 대회의실 대형 스크린 확인하러 가요…', msg: '🎬 대형 스크린 매장 시연 화면 확인했어요!' },
+          { x: 189.2, y: 81.5, dir: 'west',  go: '🌿 신관 창가 쪽으로 잠깐 산책 중…', msg: '💡 좋은 아이디어가 떠올랐어요!' },
+        ];
+        const sp = spots[Math.floor(Math.random() * spots.length)];
+        return doChore('sua', sp.x, sp.y, sp.dir, sp.go, sp.msg, 4400, '↩ 신관 거점으로 복귀해요');
+      },
+      // 17. 수아(뮤즈AI): 신관 → 본관 복도로 이동해 시각 정보 비서와 에셋 협업 후 신관 복귀!
+      () => doPairChat('sua', 'finder', 35.5, 45.5, 41.0, 45.5,
+        '🎨 신관에서 만든 새 에셋 시안 가져왔어요!', '📸 오! 색감이랑 구도가 딱 좋아요, 바로 쓸게요!'),
+      // 18. 수아(뮤즈AI): 신관 → 본관 중앙 복도 순회 업무 후 신관 복귀!
+      () => doChore('sua', 55.0, 45.5, 'front',
+        '📋 본관 업무 확인하러 이동 중…', '📋 본관 진행 현황 체크 완료! 신관으로 돌아갈게요.',
+        3800, '↩ 신관으로 복귀 중…'),
     ];
 
     let lastDanceStage = -1;
