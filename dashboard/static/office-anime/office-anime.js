@@ -2568,6 +2568,9 @@
         const tx = Math.max(100 - 200 * cam.z, Math.min(0, 50 - cam.fx * cam.z));
         const ty = Math.max(100 - 100 * cam.z, Math.min(0, 50 - cam.fy * cam.z));
         cam.tx = tx; cam.ty = ty;
+        // 2026-11-29 캡틴: 전체 보기(보고 중 아님)일 땐 그림을 위에 붙여 캡틴 자리(상단)가 보이게 (v2.css .oa-cam-top)
+        const ovTop = camMode === 'overview' && !briefingActive;
+        if (stage && stage.classList.contains('oa-cam-top') !== ovTop) stage.classList.toggle('oa-cam-top', ovTop);
         camEl.style.transform = `translate(${tx.toFixed(2)}%, ${ty.toFixed(2)}%) scale(${cam.z.toFixed(4)})`;
       }
       if (now - resCheckAt > 500) { resCheckAt = now; updateCanvasRes(); }

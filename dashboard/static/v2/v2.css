@@ -445,6 +445,11 @@ button.stat:hover { transform: translateY(-2px); box-shadow: var(--sh-h); }
   max-height: var(--og-h, calc(100dvh - 132px)); border: 0; border-radius: inherit; box-shadow: none; }
 .v2 .office-card .oa-stage:not(:fullscreen):not(.oa-fs-mock):not(.oa-fs-rot) .oa-canvas,
 .v2 .office-card .oa-stage:not(:fullscreen):not(.oa-fs-mock):not(.oa-fs-rot) .oa-cam { inset: auto; left: 0; top: 50%; width: 100%; height: auto; aspect-ratio: 16/9; translate: 0 -50%; }
+/* 2026-11-29 캡틴: 전체 보기일 땐 위쪽(캡틴 자리)부터 보이게 — 아래만 잘림 */
+@media (min-width: 701px) {
+  .v2 .office-card .oa-stage.oa-cam-top:not(:fullscreen):not(.oa-fs-mock):not(.oa-fs-rot) .oa-canvas,
+  .v2 .office-card .oa-stage.oa-cam-top:not(:fullscreen):not(.oa-fs-mock):not(.oa-fs-rot) .oa-cam { top: 0; translate: 0 0; }
+}
 .v2 .office-acts.og-float { position: absolute; top: 4px; right: 76px; z-index: 30; gap: 4px; flex-wrap: nowrap; }
 .v2 .office-acts.og-float button, .v2 .office-acts.og-float a { width: 28px; height: 28px; padding: 0; justify-content: center; border-radius: 10px;
   background: rgba(15,23,42,.55); border-color: rgba(255,255,255,.22); color: #e2e8f0; backdrop-filter: blur(4px); opacity: .75; transition: opacity .15s, background .15s; }
