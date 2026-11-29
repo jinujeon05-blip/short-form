@@ -534,6 +534,8 @@
         }
       } catch {}
       if (!nativeOk) fakeFs = true;
+      // PC 크롬·엣지: 전체화면에서 Esc를 브라우저가 가로채지 않게 잠금 → Esc 한 번은 창 닫기, 창이 없으면 전체화면 닫기(2026-11-29)
+      try { if (nativeOk && navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape']).catch(() => {}); } catch {}
       // 안드로이드 등 지원 기기에서는 OS 가로 회전 자동 잠금!
       try {
         if (screen.orientation && screen.orientation.lock) {
@@ -547,6 +549,7 @@
       fakeFs = false;
       stage.classList.remove('oa-fs-rot', 'oa-fs-mock');
       releaseWakeLock();
+      try { if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock(); } catch {}
       try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch {}
       try {
         if (document.fullscreenElement) await document.exitFullscreen();
@@ -575,6 +578,8 @@
     });
     window.addEventListener('resize', updateMobileRotClass);
     window.addEventListener('popstate', () => {
+      // 뒤로가기로 대화창 칸(oaModal)만 빠져 전체화면 칸(oaFs)에 남았으면 전체화면은 유지
+      if (history.state && history.state.oaFs) return;
       if (document.fullscreenElement || fakeFs) {
         exitFullscreen(true);
       }
@@ -3266,7 +3271,33 @@
       statusAnimTimer = setTimeout(step, 1200);
     }
 
+    // 📱 폰 뒤로가기 = Esc: 대화창을 열 때 기록 1칸(oaModal)을 넣어, 뒤로가기 한 번은 대화창만 닫고 한 번 더면 전체화면을 닫음(2026-11-29)
+    let modalHist = false;      // 대화창용 기록 칸이 있는지
+    let modalHistBack = false;  // 코드가 그 칸을 빼는 중(history.back 결과 popstate는 무시)
+    let modalHistWant = false;  // 빼는 중에 새 대화창이 열림 → 다 뺀 뒤 다시 넣기
+    function pushModalHist() {
+      if (modalHist) return;
+      if (modalHistBack) { modalHistWant = true; return; }
+      try { history.pushState(Object.assign({}, history.state || {}, { oaModal: 1 }), ''); modalHist = true; } catch {}
+    }
+    window.addEventListener('popstate', () => {
+      if (modalHistBack) {
+        modalHistBack = false;
+        if (modalHistWant) { modalHistWant = false; if (!modalBack.hidden) pushModalHist(); }
+        return;
+      }
+      if (modalHist && !(history.state && history.state.oaModal)) {
+        modalHist = false;
+        if (!modalBack.hidden) closeTalkModal(false);
+      }
+    });
+
     function closeTalkModal(keepOrderBubble = false) {
+      if (modalHist && !modalBack.hidden) {
+        modalHist = false;
+        modalHistBack = true;
+        try { history.back(); } catch { modalHistBack = false; }
+      }
       stopStatusCharAnim();
       if (!modalBack.hidden) SFX.close();
       modal.classList.remove('kbd-top');
@@ -3824,6 +3855,7 @@
       modalTargets = (hit === 'captain') ? [cap] : [cap, n];
       modalSlot = null;
       modalBack.hidden = false;
+      pushModalHist();
       // 전체화면 상태창이 잘리지 않게, 밀려 있던 사무실 틀 스크롤을 맨 위로
       const rotWrap = root.querySelector('.oa-rot-wrap');
       if (rotWrap) { rotWrap.scrollTop = 0; rotWrap.scrollLeft = 0; }
@@ -3901,7 +3933,11 @@
       if (e.target === modalBack || e.target.closest('[data-close]')) closeTalkModal(false);
     });
     window.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && !modalBack.hidden) closeTalkModal(false);
+      if (e.key !== 'Escape' || e.repeat) return;
+      // Esc 한 번 = 열린 창 닫기, 창이 없을 때 한 번 더 = 전체화면 닫기
+      if (!modalBack.hidden) { e.preventDefault(); closeTalkModal(false); return; }
+      if (document.querySelector('#panel[aria-hidden="false"]')) return; // 대시보드 옆 창은 app.js가 닫음
+      if (document.fullscreenElement || fakeFs) { e.preventDefault(); exitFullscreen(false); }
     });
 
     // ---------------------------------------------------------------- 신관 대회의실 6명 자동 회의 연출 (제작 완료 · 배포 대기 중!)
