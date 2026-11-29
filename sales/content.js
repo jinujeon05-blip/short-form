@@ -289,6 +289,8 @@ window.DEMOS = [
     name: "기사식당 GHISA", type: { ko: "한식 · 숯불구이 · 소곱창 · 전골", vi: "Nhà hàng thịt nướng Hàn Quốc · Lòng bò · Lẩu", en: "Korean charcoal BBQ · Beef intestines · Hot pots", zh: "韩式炭火烤肉 · 牛小肠 · 火锅", ja: "韓国炭火焼肉・牛ホルモン・鍋" } },
   { id: "seochobbq", hidden: true, url: "https://seochobbq.qrmenuasia.com", shot: "img/demo-seochobbq.jpg", qr: "img/qr-seochobbq.svg",
     name: "서울곱창 SEOUL GOPCHANG", type: { ko: "한식 · 곱창 · 고기구이 · 전골", vi: "Nhà hàng thịt nướng Hàn Quốc · Lòng bò · Lẩu", en: "Korean BBQ · Beef tripe · Hot pots", zh: "韩式烤肉 · 牛杂 · 火锅", ja: "韓国焼肉・牛ホルモン・鍋" } },
+  { id: "sonjeongbossam", hidden: true, url: "https://sonjeongbossam.qrmenuasia.com", shot: "img/demo-sonjeongbossam.jpg", qr: "img/qr-sonjeongbossam.svg",
+    name: "손정보쌈 Sonjeong Bossam", type: { ko: "한식 보쌈·안주", vi: "Bossam & món nhậu Hàn Quốc", en: "Korean Bossam & Pub Food", zh: "韩式包饭·下酒菜", ja: "韓国ポッサム・おつまみ" } },
 ];
 
 window.T = {

@@ -1,0 +1,161 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs sonjeongbossam --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "손정보쌈",
+    "en": "Sonjeong Bossam"
+  },
+  "phone": "0866 600 906",
+  "address": "Số 123 Khu TT3, Từ Liêm, Hà Nội 48956 베트남",
+  "hours": "10:30 – 00:00",
+  "source": "가게 찾기용 (손정보쌈 (팔각도), Hà Nội 48956 베트남)",
+  "cats": [
+    [
+      "a-la-carte",
+      "À La Carte",
+      null,
+      "단품메뉴"
+    ],
+    [
+      "gaburisal-bossam-set",
+      "Gaburisal Bossam Set",
+      null,
+      "가브리살 보쌈세트"
+    ],
+    [
+      "meals",
+      "Meals",
+      null,
+      "식사류"
+    ],
+    [
+      "snacks-and-sides",
+      "Snacks & Sides",
+      null,
+      "안주류"
+    ]
+  ],
+  "notes": {
+    "가브리살 보쌈세트": {
+      "ko": "가브리살 보쌈 + 김치속 + 무김치 + 바다해물칼국수 포함",
+      "en": "Includes gaburisal bossam, kimchi filling, radish kimchi & seafood kalguksu",
+      "zh": "含前颈肉菜包肉、泡菜馅、萝卜泡菜、海鲜刀削面",
+      "ja": "ガブリサルポッサム・キムチ・大根キムチ・海鮮カルグクス付き",
+      "vi": "Gồm bossam gaburisal, kimchi, kimchi củ cải & mỳ kalguksu hải sản"
+    }
+  },
+  "fix": {
+    "가브리 보쌈(大) (500g)": {
+      "ko": "가브리 보쌈(中) (500g)",
+      "en": "Gaburi Bossam (Medium) (500g)",
+      "zh": "加布里菜包肉(前颈肉)（中）（500克）",
+      "ja": "ガブリポッサム（中）（500g）",
+      "vi": "Bossam Gaburi (Vừa) (500g)"
+    },
+    "가브리살 보쌈세트(大) (400g)": {
+      "ko": "가브리살 보쌈세트(中) (400g)",
+      "en": "Gaburisal Bossam Set (Medium) (400g)",
+      "zh": "加布里菜包肉(前颈肉)套餐（中）（400克）",
+      "ja": "ガブリサルポッサムセット（中）（400g）",
+      "vi": "Set Bossam Gaburisal (Vừa) (400g)"
+    },
+    "돼지막창볶음": {
+      "en": "Stir-Fried Pork Large Intestine (Makchang)",
+      "zh": "炒猪大肠头",
+      "ja": "豚マクチャン炒め",
+      "vi": "Lòng Già Heo Xào"
+    },
+    "해물파전": {
+      "vi": "Bánh Hải Sản Kiểu Hàn (Pajeon)"
+    },
+    "한국산편육": {
+      "zh": "韩国压肉片",
+      "vi": "Thịt Heo Luộc Ép Hàn Quốc"
+    },
+    "소곱창전골": {
+      "en": "Beef Intestine Hot Pot"
+    },
+    "메밀전병": {
+      "ja": "そば粉のクレープ巻き"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "가브리 보쌈(小) (400g)": "dish1",
+    "가브리살 보쌈세트(小) (300g)": "dish4",
+    "모듬수육": "dish5",
+    "소곱창전골": "dish2",
+    "불오징어볶음": "dish3"
+  },
+  "page": {
+    "ko": {
+      "tagline": "한국식 보쌈 · 순대국 · 안주",
+      "chips": [
+        "보쌈",
+        "순대국"
+      ],
+      "team": "손정보쌈"
+    },
+    "en": {
+      "tagline": "Korean bossam, sundae soup & side dishes",
+      "chips": [
+        "Bossam",
+        "Sundae Soup"
+      ],
+      "team": "Sonjeong Bossam"
+    },
+    "zh": {
+      "tagline": "韩式菜包肉、血肠汤与下酒菜",
+      "chips": [
+        "菜包肉",
+        "血肠汤"
+      ],
+      "team": "Sonjeong Bossam"
+    },
+    "ja": {
+      "tagline": "韓国式ポッサム・スンデクク・おつまみ",
+      "chips": [
+        "ポッサム",
+        "スンデクク"
+      ],
+      "team": "ソンジョンポッサム"
+    },
+    "vi": {
+      "tagline": "Bossam, canh sundae & món nhậu Hàn Quốc",
+      "chips": [
+        "Bossam",
+        "Canh sundae"
+      ],
+      "team": "Sonjeong Bossam",
+      "desc": "Nhà hàng bossam Hàn Quốc"
+    }
+  },
+  "register": {
+    "sub": "Bossam · Sundae soup · Korean pub food",
+    "region": "hanoi",
+    "cats": [
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식 보쌈·안주",
+      "en": "Korean Bossam & Pub Food",
+      "zh": "韩式包饭·下酒菜",
+      "ja": "韓国ポッサム・おつまみ",
+      "vi": "Bossam & món nhậu Hàn Quốc"
+    },
+    "keywords": "손정보쌈 보쌈 순대국 한식 하노이 Tu Liem Sonjeong Bossam Korean restaurant Hanoi",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Bossam"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EC%86%90%EC%A0%95%EB%B3%B4%EC%8C%88+%ED%95%98%EB%85%B8%EC%9D%B4%EC%A0%90/@21.0163385,105.7775041,20z/data=!4m6!3m5!1s0x3134551272bc1163:0xd9a93de758d5784f!8m2!3d21.0165545!4d105.7773431!16s%2Fg%2F11zzvm1mf4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

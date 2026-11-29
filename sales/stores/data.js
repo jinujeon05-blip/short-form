@@ -1073,6 +1073,12 @@ window.STORES = [
     type: { ko: "한식 · 곱창 · 고기구이 · 전골", vi: "Nhà hàng thịt nướng Hàn Quốc · Lòng bò · Lẩu", en: "Korean BBQ · Beef tripe · Hot pots", zh: "韩式烤肉 · 牛杂 · 火锅", ja: "韓国焼肉・牛ホルモン・鍋" },
     keywords: "서울곱창 seoul gopchang gobchang seocho bbq seochobbq 곱창 한우곱창 삼겹살 소고기 곱창전골 막국수 Trần Văn Lai Từ Liêm Mỹ Đình Hà Nội thịt nướng Hàn Quốc lòng bò korean bbq 韩式烤肉 焼肉"
   },
+  { id: "sonjeongbossam", name: "손정보쌈 Sonjeong Bossam", sub: "Bossam · Sundae soup · Korean pub food", url: "https://sonjeongbossam.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["korean"], tags: ["photos"],
+    address: "Số 123 Khu TT3, Từ Liêm, Hà Nội 48956 베트남", map: "https://www.google.com/maps/place/%EC%86%90%EC%A0%95%EB%B3%B4%EC%8C%88+%ED%95%98%EB%85%B8%EC%9D%B4%EC%A0%90/@21.0163385,105.7775041,20z/data=!4m6!3m5!1s0x3134551272bc1163:0xd9a93de758d5784f!8m2!3d21.0165545!4d105.7773431!16s%2Fg%2F11zzvm1mf4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식 보쌈·안주", vi: "Bossam & món nhậu Hàn Quốc", en: "Korean Bossam & Pub Food", zh: "韩式包饭·下酒菜", ja: "韓国ポッサム・おつまみ" },
+    keywords: "손정보쌈 보쌈 순대국 한식 하노이 Tu Liem Sonjeong Bossam Korean restaurant Hanoi"
+  },
 ];
 window.SI = {
   ko: {
