@@ -16,7 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(ROOT);
@@ -130,7 +130,14 @@ if (!APPLY) {
   if (cfg.skip.length) out.push('■ 가격 없어 뺄 메뉴(skip, 시가로 둘 것은 skip 에서 지움): ' + cfg.skip.join(', '));
   out.push(`■ 사진: 모음 이미지 ${WORK}/sheet.jpg · 원본 ${WORK}/src · 감찰관용 줄인 메뉴판 ${WORK}/menus`);
   out.push('■ 채울 칸(TODO): ' + todos(cfg).join(', '));
-  out.push(`다음: finder(사진 4~6장·간판 → ${SHOP}/img)와 감찰관(가격 대조)을 같이 맡기고, 설정의 TODO·photo 를 한 번에 채운 뒤 --apply`);
+  // 운영 감찰관(agy, 무료)을 뒤에서 바로 켠다 — 표 만들기·담당 맡기기를 비서실장이 하지 않게(2026-11-29 소담 건)
+  const insp = `${WORK}/inspect.txt`;
+  if (!/\n끝\s*$/.test(fs.existsSync(insp) ? fs.readFileSync(insp, 'utf8') : '')) {
+    spawn('node', ['tools/muse-inspect.mjs', ID, '--run'], { cwd: ROOT, detached: true, stdio: 'ignore', windowsHide: true }).unref();
+    out.push(`■ 운영 감찰관(agy 가격 대조): 뒤에서 시작함 → 결과는 node tools/muse-inspect.mjs ${ID} --wait (담당 맡길 필요 없음)`);
+  } else out.push('■ 운영 감찰관: 이미 끝남 → node tools/muse-inspect.mjs ' + ID + ' --wait');
+  out.push('■ 칸 형식: page.<언어> = {tagline:"한 줄", chips:["칩1","칩2"], team:"팀 소개"} · register.cats = ["분류id"] · register.type.<언어> = "한식당" 같은 종류 · fix = {"메뉴 한국어 이름": {"en":"..",...}} · add = {"분류id":[{price, name:{ko,en,zh,ja,vi}}]} · photo 는 직접 쓰지 말고 muse-photo.mjs 로');
+  out.push(`다음: finder 하나만 맡긴다(사진 4~6장·간판 → ${SHOP}/img, 끝에 node tools/muse-photo.mjs ${ID} "메뉴 한국어 이름=dish1" ... 로 연결). 사진 파일은 비서실장이 다시 열어 보지 않는다. 그동안 감찰관은 알아서 돈다 → 설정 TODO 를 한 번에 채우고 --apply`);
   console.log(out.join('\n'));
   process.exit(0);
 }

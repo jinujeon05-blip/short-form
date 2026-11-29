@@ -868,10 +868,10 @@ ARGON_RULE = "\n- Argon 사용: 캡틴이 이 지시에 [Argon 사용]을 체크
 # 2026-11-29 가-1(서울곱창 504만 토큰 건): 설정 채우기·문구·등록을 명령 2개(tools/muse-build.mjs)로 묶었다. 비서실장은 판단과 담당 지시만 한다.
 MUSE_RULE = ("\n- 수아 초안 모드(가게 찾기용): 아래 순서만 한다. 다른 문서(new-shop.md·standard.md 포함)·다른 가게 파일·register --example 은 열지 않는다 — 필요한 것은 명령 출력에 다 있다. "
              "① `node tools/muse-build.mjs <가게id> \"<드라이브 폴더>\" \"<수아 html>\"` — 사진 준비·데이터 뽑기·가게 폴더·초안 점검·설정 초안(tools/muse-config/<가게id>.json)까지 한 번에, 채울 칸(TODO)을 알려 준다. 수아 데이터를 node -e 등으로 따로 들여다보지 않는다. "
-             "② 한 메시지에서 finder(모음 이미지 .scratch/<가게id>/sheet.jpg 로 요리 사진 4~6장·간판을 골라 640×480 으로 restaurants/<가게id>/img 에 저장)와 운영 감찰관(agy 안 Claude Sonnet, .scratch/<가게id>/menus 5장 이하씩, 무료)을 함께 맡긴다. "
-             "③ 결과가 오면 설정 파일의 TODO·photo 를 Edit 한 번으로 채운다(문구 5개 언어·register·사진 연결, 감찰관이 찾은 가격 차이·빠진 메뉴는 fix·add 에). "
-             "④ `node tools/muse-build.mjs <가게id> --apply`(변환·점검·index.html 문구·등록·소개서 QR·check-shop). "
-             "⑤ designer(스타일만) → reviewer(번역·표준·화면만, 가격 대조는 다시 시키지 않음). 지적은 설정의 fix(이름 바꾸기도 fix 의 ko)·add(빠진 메뉴)에 넣고 --apply 를 다시 돌린다. "
+             "② muse-build 가 운영 감찰관(agy, 무료)을 뒤에서 이미 켰으니 담당으로 맡기지 않는다(general-purpose·표 만들기 금지). finder 하나만 맡긴다: 모음 이미지 .scratch/<가게id>/sheet.jpg 로 요리 사진 4~6장·간판을 골라 640×480 으로 restaurants/<가게id>/img 에 저장하고, 끝에 `node tools/muse-photo.mjs <가게id> \"메뉴 한국어 이름=dish1\" ...` 로 설정 photo 에 직접 연결하게 한다. 비서실장은 요리·간판 사진을 다시 열어 보지 않는다. "
+             "③ finder 가 끝나면 `node tools/muse-inspect.mjs <가게id> --wait`(최대 9분, Bash timeout 600000)로 감찰관 결과를 한 번 읽고, 설정 파일의 TODO 를 Edit 한 번으로 채운다(문구 5개 언어·register·가격 차이·빠진 메뉴는 fix·add 에). 칸 형식은 muse-build 출력에 있다 — 도구 소스를 뒤지지 않는다. "
+"④ `node tools/muse-build.mjs <가게id> --apply`(변환·점검·index.html 문구·등록·소개서 QR·check-shop). "
+             "⑤ designer(스타일만) → reviewer(번역·표준·화면만, 가격 대조는 다시 시키지 않음). 지적은 설정의 fix(이름 바꾸기도 fix 의 ko)·add(빠진 메뉴)에 넣고 --apply 를 다시 돌린다. designer 는 캡처 확인 1회, designer·reviewer 에게는 '고칠 곳만 짧게 돌려 달라'고 시키고, 비서실장은 index.html·menu.js·캡처를 다시 열어 보지 않는다(muse-build 출력의 check-shop 결과로 충분). "
              "menu.js 와 index.html 문구를 직접 고치지 않는다(다시 돌리면 사라진다). 메뉴판 읽기(agy 메뉴 검사관·menu-reader)는 하지 않는다. 수아 초안의 PHOTO_MAP·메뉴 수·'가격 다른 건수'는 믿지 않는다. "
              "정식(계약) 가게면 muse-build 대신 docs/muse-pipeline.md 3장 순서로 한다. 보고에 '수아 초안 사용'과 lint 오류·경고 수를 한 줄로 쓴다.")
 ORDER_ALLOW = ["Read", "Edit", "Write", "Glob", "Grep", "Agent", "TodoWrite",
