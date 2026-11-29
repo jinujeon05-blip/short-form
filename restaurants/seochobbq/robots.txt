@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://seochobbq.qrmenuasia.com/sitemap.xml

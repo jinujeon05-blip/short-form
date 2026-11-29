@@ -1,0 +1,192 @@
+{
+  "brand": {
+    "ko": "서울곱창",
+    "en": "SEOUL GOPCHANG"
+  },
+  "phone": "0977 846 083",
+  "address": "Lo 125 TT3, P. Trần Văn Lai, Từ Liêm, Hà Nội",
+  "hours": "11:00 – 23:00",
+  "source": "가게 찾기용 (Seocho Bbq Restaurant, Hà Nội)",
+  "cats": [
+    [
+      "combo",
+      "Combo",
+      null,
+      "콤보"
+    ],
+    [
+      "special-pork",
+      "Special Pork",
+      null,
+      "특선 돼지고기"
+    ],
+    [
+      "grill-addon",
+      "Grill Add-Ons",
+      null,
+      "추가 품목"
+    ],
+    [
+      "tripe-aus",
+      "Beef Tripe (Australian)",
+      null,
+      "곱창류(호주산)"
+    ],
+    [
+      "tripe-hanwoo",
+      "Beef Tripe (Hanwoo)",
+      null,
+      "곱창류(한우)"
+    ],
+    [
+      "fresh-pork",
+      "Fresh Pork",
+      null,
+      "생돼지고기"
+    ],
+    [
+      "beef",
+      "Beef",
+      null,
+      "소고기"
+    ],
+    [
+      "premium-beef",
+      "Premium Beef",
+      null,
+      "고급 소고기"
+    ],
+    [
+      "iberico",
+      "Iberico Bellota Pork",
+      null,
+      "이베리코 베요타 돼지고기"
+    ],
+    [
+      "seasonal",
+      "Seasonal Menu",
+      null,
+      "계절메뉴"
+    ],
+    [
+      "meal",
+      "Meals",
+      null,
+      "식사류"
+    ],
+    [
+      "addon",
+      "Add-Ons",
+      null,
+      "추가메뉴"
+    ],
+    [
+      "side",
+      "Side Menu",
+      null,
+      "사이드메뉴"
+    ],
+    [
+      "dessert",
+      "Dessert",
+      null,
+      "후식"
+    ],
+    [
+      "soda",
+      "Fresh Fruit Soda",
+      null,
+      "과일소다"
+    ],
+    [
+      "drinks",
+      "Drinks & Alcohol",
+      null,
+      "음료 및 주류"
+    ],
+    [
+      "soju",
+      "Korean Premium Soju",
+      null,
+      "한국 프리미엄 소주"
+    ],
+    [
+      "new",
+      "New Menu",
+      null,
+      "신메뉴"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "막창(150g)": {
+      "ja": "牛ギアラ（150g）"
+    },
+    "양깃머리(150g)": {
+      "en": "Beef Rumen (Yanggit-meori) (150g)",
+      "zh": "牛肚（150克）",
+      "ja": "牛ミノ（150g）",
+      "vi": "Dạ Cỏ Bò (150g)"
+    },
+    "양곰탕": {
+      "en": "Beef & Tripe Soup",
+      "zh": "牛肚牛肉汤",
+      "ja": "ミノ入り牛肉スープ",
+      "vi": "Canh Thịt Bò Với Dạ Cỏ"
+    },
+    "양밥도시락": {
+      "en": "Beef Tripe Fried Rice",
+      "zh": "牛肚炒饭",
+      "ja": "ミノ炒飯",
+      "vi": "Cơm Rang Dạ Cỏ"
+    },
+    "초심 생항정살(180g)": {
+      "zh": "Chosim新鲜猪颈肉（180克）"
+    },
+    "초심 생가브리살(180g)": {
+      "en": "Chosim Fresh Pork Rib Cap (Gabri-sal) (180g)",
+      "zh": "Chosim新鲜猪背脊盖肉（180克）"
+    },
+    "초심 이베리코 눈꽃살(항정살)(180g)": {
+      "zh": "Chosim伊比利亚橡果雪花猪颈肉（180克）"
+    },
+    "살치살(150g)": {
+      "ja": "ザブトン（150g）"
+    },
+    "서울 한우육물회(계절메뉴 3월~10월)": {
+      "vi": "Gỏi Bò Hanwoo Nước Lạnh Seoul (Theo Mùa Tháng 3–10)"
+    },
+    "한우육회냉면(계절메뉴)": {
+      "vi": "Mỳ Lạnh Bò Sống Hanwoo (Theo Mùa)"
+    },
+    "서울 온막국수(계절메뉴 11월~2월)": {
+      "vi": "Mỳ Kiều Mạch Nóng Seoul (Theo Mùa Tháng 11–2)"
+    },
+    "초밥밥 + 떡(추가시)": {
+      "vi": "Cơm Sushi + Bánh Gạo"
+    },
+    "초밥밥(추가시)": {
+      "vi": "Cơm Sushi"
+    },
+    "서울 들기름 막국수": {
+      "vi": "Mỳ Trộn Kiều Mạch Sốt Dầu Tía Tô Seoul"
+    },
+    "홍초": {
+      "en": "Hongcho (Vinegar Drink)",
+      "zh": "红醋饮",
+      "vi": "Nước Giấm Hongcho"
+    }
+  },
+  "skip": [
+    "김치구이 서비스",
+    "순두부찌개"
+  ],
+  "sizePairs": [],
+  "setDesc": {},
+  "photo": {
+    "곱창(150g)": "gopchang",
+    "한우차돌박이(150g)": "brisket",
+    "꽃갈비살(150g)": "beef",
+    "한우육회": "yukhoe"
+  }
+}

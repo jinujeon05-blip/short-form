@@ -146,6 +146,7 @@ name() {
     solga) echo "솔가숯불갈비" ;;
     mokhyang) echo "목향" ;;
     gisasikdang) echo "기사식당" ;;
+    seochobbq) echo "서울곱창" ;;
     *) echo "$1" ;;
   esac
 }

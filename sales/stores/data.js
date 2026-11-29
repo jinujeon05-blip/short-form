@@ -1067,6 +1067,12 @@ window.STORES = [
     type: { ko: "한식 · 숯불구이 · 소곱창 · 전골", vi: "Nhà hàng thịt nướng Hàn Quốc · Lòng bò · Lẩu", en: "Korean charcoal BBQ · Beef intestines · Hot pots", zh: "韩式炭火烤肉 · 牛小肠 · 火锅", ja: "韓国炭火焼肉・牛ホルモン・鍋" },
     keywords: "기사식당 ghisa gisasikdang 삼겹살 소곱창 육회 닭백숙 전골 장어 숯불구이 Mỹ Đình Sông Đà Nam Từ Liêm Hà Nội thịt nướng Hàn Quốc lòng bò korean bbq 韩式烤肉 焼肉"
   },
+  { id: "seochobbq", name: "서울곱창 SEOUL GOPCHANG", sub: "소곱창 · 한우곱창 · 삼겹살 · 소고기 · 곱창전골", url: "https://seochobbq.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bbq","korean"], tags: ["photos"],
+    address: "Lo 125 TT3, P. Trần Văn Lai, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/Seocho+Bbq+Restaurant/@21.0165251,105.7774787,21z/data=!4m6!3m5!1s0x313455bb074aa8fb:0xb956892eef9d0223!8m2!3d21.0164943!4d105.7774702",
+    type: { ko: "한식 · 곱창 · 고기구이 · 전골", vi: "Nhà hàng thịt nướng Hàn Quốc · Lòng bò · Lẩu", en: "Korean BBQ · Beef tripe · Hot pots", zh: "韩式烤肉 · 牛杂 · 火锅", ja: "韓国焼肉・牛ホルモン・鍋" },
+    keywords: "서울곱창 seoul gopchang gobchang seocho bbq seochobbq 곱창 한우곱창 삼겹살 소고기 곱창전골 막국수 Trần Văn Lai Từ Liêm Mỹ Đình Hà Nội thịt nướng Hàn Quốc lòng bò korean bbq 韩式烤肉 焼肉"
+  },
 ];
 window.SI = {
   ko: {

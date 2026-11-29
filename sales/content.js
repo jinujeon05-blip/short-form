@@ -287,6 +287,8 @@ window.DEMOS = [
     name: "목향 MỘC HƯƠNG", type: { ko: "한식당 · 고기구이 · 백숙 · 전골", vi: "Nhà hàng Hàn Quốc · Đồ nướng · Gà hầm · Lẩu", en: "Korean restaurant · BBQ · Boiled chicken · Hot pots", zh: "韩餐厅 · 烤肉 · 白煮鸡 · 火锅", ja: "韓国料理店・焼肉・白煮・鍋" } },
   { id: "gisasikdang", hidden: true, url: "https://gisasikdang.qrmenuasia.com", shot: "img/demo-gisasikdang.jpg", qr: "img/qr-gisasikdang.svg",
     name: "기사식당 GHISA", type: { ko: "한식 · 숯불구이 · 소곱창 · 전골", vi: "Nhà hàng thịt nướng Hàn Quốc · Lòng bò · Lẩu", en: "Korean charcoal BBQ · Beef intestines · Hot pots", zh: "韩式炭火烤肉 · 牛小肠 · 火锅", ja: "韓国炭火焼肉・牛ホルモン・鍋" } },
+  { id: "seochobbq", hidden: true, url: "https://seochobbq.qrmenuasia.com", shot: "img/demo-seochobbq.jpg", qr: "img/qr-seochobbq.svg",
+    name: "서울곱창 SEOUL GOPCHANG", type: { ko: "한식 · 곱창 · 고기구이 · 전골", vi: "Nhà hàng thịt nướng Hàn Quốc · Lòng bò · Lẩu", en: "Korean BBQ · Beef tripe · Hot pots", zh: "韩式烤肉 · 牛杂 · 火锅", ja: "韓国焼肉・牛ホルモン・鍋" } },
 ];
 
 window.T = {
