@@ -474,3 +474,19 @@ body.v2[data-page="home"] .pages { padding-top: 20px; padding-bottom: 20px; }
   .v2 .office-acts.og-float button, .v2 .office-acts.og-float a { width: 22px; height: 22px; border-radius: 7px; opacity: .6; }
   .v2 .office-acts.og-float svg { width: 12px; height: 12px; }
 }
+
+/* 2026-11-29 캡틴: 폰 홈 — 숫자 5개는 한 줄 띠(빈칸 없음), 게임은 남은 높이를 꽉 채움(그림은 높이에 맞추고 양옆만 잘림, 버튼은 그대로 보임) */
+@media (max-width: 700px) {
+  body.v2[data-page="home"] .pages { padding: 10px 10px 10px; }
+  .stats.compact { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 8px; }
+  .stats.compact .stat { flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 7px 2px 6px; border-radius: 12px; text-align: center; }
+  .stats.compact .stat .si { display: none; }
+  .stats.compact .stat .sb { align-items: center; width: 100%; }
+  .stats.compact .stat small { font-size: 10.5px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; letter-spacing: -.04em; }
+  .stats.compact .stat b { font-size: 16px; line-height: 1.2; }
+  .stats.compact .stat b em { font-size: 10px; margin-left: 1px; }
+  .stats.compact .stat .sbar { width: 80%; height: 3px; margin: 2px auto 0; }
+  .v2 .office-card .oa-stage:not(:fullscreen):not(.oa-fs-mock):not(.oa-fs-rot) { aspect-ratio: auto; height: var(--og-h, 60dvh); max-height: none; }
+  .v2 .office-card .oa-stage:not(:fullscreen):not(.oa-fs-mock):not(.oa-fs-rot) .oa-canvas,
+  .v2 .office-card .oa-stage:not(:fullscreen):not(.oa-fs-mock):not(.oa-fs-rot) .oa-cam { top: 0; left: 50%; height: 100%; width: auto; aspect-ratio: 16/9; translate: -50% 0; }
+}

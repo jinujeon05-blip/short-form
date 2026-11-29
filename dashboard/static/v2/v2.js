@@ -107,7 +107,7 @@
     const box = $('#office-game'); if (!box || box.hidden) return;
     fitting = true;
     const top = box.getBoundingClientRect().top + window.scrollY;
-    const h = Math.max(240, Math.floor(window.innerHeight - top - 44));
+    const h = Math.max(240, Math.floor(window.innerHeight - top - (window.innerWidth <= 700 ? 12 : 44)));  // 폰은 아래 여백 작게
     const prev = document.body.style.getPropertyValue('--og-h');
     document.body.style.setProperty('--og-h', h + 'px');
     fitting = false;
