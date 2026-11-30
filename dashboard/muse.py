@@ -17,6 +17,7 @@ import time
 import unicodedata
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent  # 저장소 루트
 SV = None  # server 모듈
 LOCK = threading.Lock()
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,40}$")
@@ -81,6 +82,18 @@ def _norm(s):
 
 _SKIP_DIRS = {"static", "backup", "tmp", "temp"}
 _GENERIC_TOKS = {"하노이", "박닌", "미딩", "시푸차", "션샤인", "식당", "카페", "치킨", "펍", "점", "pub", "bbq", "cafe"}
+_CITY_WORDS = ("박닌", "하노이", "미딩", "시푸차", "션샤인")
+
+
+def _is_generic_tok(t):
+    """'박닌점'·'박닌본점'·'본점'처럼 지점을 가리킬 뿐인 말은 가게 이름으로 치지 않는다(2026-11-30 내고향 박닌점 건)."""
+    if t in _GENERIC_TOKS:
+        return True
+    if t.endswith("점"):
+        stem = t[:-1]
+        stem = stem[:-1] if stem.endswith("본") else stem
+        return stem == "" or stem in _CITY_WORDS
+    return False
 
 
 def _all_drive_dirs():
@@ -104,9 +117,44 @@ def drive_folders():
     return _all_drive_dirs()[:60]
 
 
+_city_cache = {}
+
+
+def _store_cities(sid):
+    """가게 폴더(menu.js·index.html)에 적힌 도시. 못 알아내면 빈 집합(= 도시로는 거르지 않음)."""
+    key = (sid, (ROOT / "restaurants" / sid / "menu.js").stat().st_mtime if (ROOT / "restaurants" / sid / "menu.js").exists() else 0)
+    if key in _city_cache:
+        return _city_cache[key]
+    txt = ""
+    for fn in ("menu.js", "index.html"):
+        try:
+            txt += (ROOT / "restaurants" / sid / fn).read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            pass
+    out = set()
+    if "박닌" in txt or re.search(r"B[aắ]c\s*Ninh", txt, re.I):
+        out.add("박닌")
+    if "하노이" in txt or re.search(r"H[aà]\s*N[oộ]i|Hanoi", txt, re.I):
+        out.add("하노이")
+    _city_cache[key] = out
+    return out
+
+
+def _folder_cities(f):
+    out = set()
+    if "박닌" in f:
+        out.add("박닌")
+    if "하노이" in f or "미딩" in f:
+        out.add("하노이")
+    return out
+
+
 def pending_folders():
-    """드라이브 폴더 중 아직 메뉴판이 제작되지 않은 가게만 추려 최근 순으로 돌려준다."""
-    built_ids, built_names, built_tokens = set(), set(), []
+    """드라이브 폴더 중 아직 메뉴판이 제작되지 않은 가게만 추려 최근 순으로 돌려준다.
+    이름이 비슷해도 지점 도시가 다르면(내고향 하노이 본점 ≠ 내고향 박닌점) 다른 가게로 본다(2026-11-30)."""
+    built_ids = set()
+    exact_names = set()
+    loose = []  # (이름들, 토큰들, 도시들) — 이름이 비슷한지로만 판단하는 규칙용
     try:
         stores_data = SV.cached("stores", 30, SV.build_stores) if hasattr(SV, "cached") else SV.build_stores()
         stores = (stores_data or {}).get("stores") or []
@@ -117,18 +165,19 @@ def pending_folders():
         if sid:
             built_ids.add(sid)
         nm = st.get("name") or ""
+        names = set()
         nn = _norm(nm)
         if nn:
-            built_names.add(nn)
+            names.add(nn)
+            exact_names.add(nn)
         ko = re.sub(r"[A-Za-z0-9].*$", "", nm).strip()
         if len(_norm(ko)) >= 2:
-            built_names.add(_norm(ko))
+            names.add(_norm(ko))
         en = re.sub(r"[가-힣]+", "", nm).strip()
         if len(_norm(en)) >= 3:
-            built_names.add(_norm(en))
+            names.add(_norm(en))
         toks = {_norm(t) for t in re.split(r"[\s·\-_/()&]+", nm) if len(_norm(t)) >= 2}
-        if toks:
-            built_tokens.append(toks)
+        loose.append((names, toks, _store_cities(st.get("id") or "")))
     # 이미 restaurants/<id> 가 만들어진 로그 기록도 제외
     log_folders = {_norm(r.get("folder")) for r in _log().values() if r.get("folder") and r.get("shopExists")}
 
@@ -139,15 +188,21 @@ def pending_folders():
             continue
         ftoks = [_norm(t) for t in re.split(r"[\s·\-_/()&.,]+", f) if len(_norm(t)) >= 2]
         ftok_set = set(ftoks)
-        sig_toks = [t for t in ftoks if t not in _GENERIC_TOKS]
-        is_built = (
-            nf in built_ids
-            or nf in built_names
-            or nf in log_folders
-            or any(len(nf) >= 2 and (nf in bn or (len(bn) >= 2 and bn in nf)) for bn in built_names)
-            or (len(ftok_set) >= 2 and any(ftok_set.issubset(bt) for bt in built_tokens))
-            or any(len(t) >= 3 and (t in built_ids or any(t == b for bt in built_tokens for b in bt)) for t in sig_toks[:2])
-        )
+        sig_toks = [t for t in ftoks if not _is_generic_tok(t)]
+        fcity = _folder_cities(f)
+        is_built = nf in built_ids or nf in exact_names or nf in log_folders
+        if not is_built:
+            for names, toks, scity in loose:
+                if fcity and scity and not (fcity & scity):
+                    continue  # 도시가 다르면 다른 지점
+                if (
+                    any(len(nf) >= 2 and (nf in bn or (len(bn) >= 2 and bn in nf)) for bn in names)
+                    or (len(ftok_set) >= 2 and ftok_set.issubset(toks))
+                    or any(len(t) >= 3 and (t in built_ids or t in toks) for t in sig_toks[:2])
+                    or (fcity and scity and sig_toks and set(sig_toks) <= toks)  # 같은 도시 + 핵심 단어 같음(삼원 박닌점)
+                ):
+                    is_built = True
+                    break
         if not is_built:
             unbuilt.append(f)
     return unbuilt
