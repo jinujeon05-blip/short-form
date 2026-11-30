@@ -147,5 +147,6 @@ addEventListener('load',hide);setTimeout(hide,3500)})();
 <script src="/static/builder.js"></script>
 <script src="/static/sales.js"></script>
 <script src="/static/muse.js?v=2"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw-office.js').catch(() => {});</script>
 </body>
 </html>

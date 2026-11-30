@@ -103,6 +103,7 @@ document.getElementById('b-cap').onclick  = () => app.captainWalk();
 document.getElementById('b-greet').onclick = () => app.playCaptainAction('greet');
 document.getElementById('b-ccof').onclick  = () => app.playCaptainAction('coffee');
 document.getElementById('b-sit').onclick  = () => app.sitCaptainBack();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw-office.js').catch(() => {});
 </script>
 </body>
 </html>

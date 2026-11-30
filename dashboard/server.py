@@ -2121,7 +2121,9 @@ def build_brief():
 
 # ---------------------------------------------------------------- HTTP
 MIME = {".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
-        ".css": "text/css; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml",
+        ".css": "text/css; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+        ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon",
+        ".mp3": "audio/mpeg", ".wav": "audio/wav", ".ogg": "audio/ogg", ".mp4": "video/mp4",
         ".json": "application/json; charset=utf-8", ".xml": "application/xml; charset=utf-8", ".txt": "text/plain; charset=utf-8"}
 ALLOWED_HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 
@@ -2146,6 +2148,11 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    _ASSET_CACHE_EXTS = {
+        ".webp", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico",
+        ".mp3", ".wav", ".ogg", ".mp4", ".woff", ".woff2",
+    }
+
     def file(self, f, base):
         try:
             f = f.resolve()
@@ -2154,10 +2161,27 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(404)
         if not f.is_file():
             return self.send_error(404)
+        st = f.stat()
+        ext = f.suffix.lower()
+        etag = f'"{st.st_mtime_ns:x}-{st.st_size:x}"'
+        cc = (
+            "public, max-age=2592000, stale-while-revalidate=2592000"
+            if ext in self._ASSET_CACHE_EXTS
+            else "no-cache"
+        )
+        if self.headers.get("If-None-Match") == etag:
+            self.send_response(304)
+            self.send_header("ETag", etag)
+            self.send_header("Cache-Control", cc)
+            self.end_headers()
+            return
         data = f.read_bytes()
         self.send_response(200)
-        self.send_header("Content-Type", MIME.get(f.suffix.lower(), "application/octet-stream"))
-        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Content-Type", MIME.get(ext, "application/octet-stream"))
+        self.send_header("Cache-Control", cc)
+        self.send_header("ETag", etag)
+        if f.name == "sw-office.js":
+            self.send_header("Service-Worker-Allowed", "/")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
@@ -2167,6 +2191,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         u = urlparse(self.path)
         p = u.path
+        if p == "/sw-office.js":
+            return self.file(STATIC / "sw-office.js", STATIC)
         # 2026-11-29 캡틴 '본 화면에 적용': 첫 화면 = 새 화면(static/v2), 예전 화면은 /old 로 남김
         if p in ("/", "/index.html"):
             return self.file(STATIC / "v2" / "index.html", STATIC)
