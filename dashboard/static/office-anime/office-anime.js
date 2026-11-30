@@ -161,18 +161,16 @@
         imgs.walk[id].baek = [];
         for (let i = 1; i <= 48; i++) jobs.push(load(imgs.walk[id].baek, i - 1, `/static/office-anime/assets/walk/captain-baek-${i}.webp?v=baek3ai`));
       }
-      // 전 캐릭터(유리 제외) 신관 12컷(소파 정면4·측면4·음료2·스낵2)!
-      if (id !== 'yuri') {
-        const lngV = (id === 'sua') ? 'sua1' : (id === 'claude' || id === 'inspector') ? 'swap1' : 'lng3';
-        imgs.walk[id].sofa_front = [];
-        for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].sofa_front, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_front-${i}.webp?v=${lngV}`));
-        imgs.walk[id].sofa_left = [];
-        for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].sofa_left, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_left-${i}.webp?v=${lngV}`));
-        imgs.walk[id].drink = [];
-        for (let i = 1; i <= 2; i++) jobs.push(load(imgs.walk[id].drink, i - 1, `/static/office-anime/assets/walk/${assetId}-drink-${i}.webp?v=${lngV}`));
-        imgs.walk[id].snack = [];
-        for (let i = 1; i <= 2; i++) jobs.push(load(imgs.walk[id].snack, i - 1, `/static/office-anime/assets/walk/${assetId}-snack-${i}.webp?v=${lngV}`));
-      }
+      // 전 캐릭터 13명(캡틴·직원 11명·정은수 대표님) 신관 12컷(소파 정면4·측면4·음료2·스낵2)!
+      const lngV = (id === 'yuri') ? 'yuri3' : (id === 'sua') ? 'sua1' : (id === 'claude' || id === 'inspector') ? 'swap1' : 'lng3';
+      imgs.walk[id].sofa_front = [];
+      for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].sofa_front, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_front-${i}.webp?v=${lngV}`));
+      imgs.walk[id].sofa_left = [];
+      for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].sofa_left, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_left-${i}.webp?v=${lngV}`));
+      imgs.walk[id].drink = [];
+      for (let i = 1; i <= 2; i++) jobs.push(load(imgs.walk[id].drink, i - 1, `/static/office-anime/assets/walk/${assetId}-drink-${i}.webp?v=${lngV}`));
+      imgs.walk[id].snack = [];
+      for (let i = 1; i <= 2; i++) jobs.push(load(imgs.walk[id].snack, i - 1, `/static/office-anime/assets/walk/${assetId}-snack-${i}.webp?v=${lngV}`));
       // 전 직원(캡틴·외부 손님 제외) 정중 인사 12프레임 로드 (id 기준 파일명 — reader↔auditor 일치!)
       if (id !== 'captain' && id !== 'claude' && !cfg.guest) {
         const bowV = (id === 'yuri') ? 'yuri1' : (id === 'sua') ? 'sua1' : (id === 'inspector') ? 'bow3ai' : 'bow1_df3';
@@ -5200,11 +5198,11 @@
 
     // ---------------------------------------------------------------- 유리(수행비서) 캡틴 밀착 수행 + 소파 동반 착석 + 복싱짐 거울 앞 운동 벤치 착석!
     const YURI_GYM_BENCH = {
-      id: 'gym_bench', pose: 'bench', x: 137.2, y: 69.2, headTopY: 56.4, clipY: 100.0, h: 166, facing: 'front', stand: [137.2, 72.8]
+      id: 'gym_bench', pose: 'sofa_front', x: 137.2, y: 69.2, headTopY: 56.4, clipY: 100.0, h: 166, facing: 'front', stand: [137.2, 72.8]
     };
     const YURI_CAP_SOFAS = {
-      vip_sofa:        { id: 'yuri_vip_sofa',    pose: 'bench', x: 174.0, y: 24.0, headTopY: 14.3, clipY: 23.8,  h: 158, facing: 'front', stand: [173.0, 32.5], msg: '🛋️ 캡틴 옆에서 일정 정리하며 함께 쉴게요~' },
-      lounge_top_sofa: { id: 'yuri_lounge_top',  pose: 'bench', x: 169.5, y: 69.5, headTopY: 59.2, clipY: 69.2,  h: 156, facing: 'front', stand: [173.5, 69.5], msg: '☕ 캡틴 옆 소파에 같이 앉아 대기할게요~' },
+      vip_sofa:        { id: 'yuri_vip_sofa',    pose: 'bench',      x: 174.0, y: 24.0, headTopY: 14.3, clipY: 23.8,  h: 158, facing: 'front', stand: [173.0, 32.5], msg: '🛋️ 캡틴 옆에서 일정 정리하며 함께 쉴게요~' },
+      lounge_top_sofa: { id: 'yuri_lounge_top',  pose: 'sofa_front', x: 169.5, y: 69.5, headTopY: 58.8, clipY: 69.2,  h: 158, facing: 'front', stand: [173.5, 69.5], msg: '☕ 캡틴 옆 소파에 같이 앉아 대기할게요~' },
     };
     let yuriLastTarget = null;
     let yuriLoungeRefreshAt = 0;
@@ -5219,7 +5217,7 @@
           yuriLastTarget = null;
         }
       };
-      // 1) 캡틴이 창가 오른쪽 소파(lounge_r_sofa)에 앉으면 유리는 스낵바·냉장고에서 음료·간식을 번갈아 즐김!
+      // 1) 캡틴이 창가 오른쪽 소파(lounge_r_sofa)에 앉으면 유리는 스낵바·냉장고에서 실제 음료·스낵 모션으로 번갈아 즐김!
       const capSofaId = cap.customSeat?.id;
       if (capSofaId === 'lounge_r_sofa') {
         standUpYuri();
@@ -5228,14 +5226,19 @@
         if (nowMs < yuriLoungeRefreshAt) return;
         const goDrink = (yuriLastTarget === 'yuri_snack');
         yuriLastTarget = goDrink ? 'yuri_drink' : 'yuri_snack';
-        yuriLoungeRefreshAt = nowMs + 9500;
+        yuriLoungeRefreshAt = nowMs + 10500;
         const tx = goDrink ? 186.0 : 176.5, ty = 68.4;
+        const emoteKey = goDrink ? 'drink' : 'snack';
         const msg = goDrink ? '🥤 냉장고에서 시원한 음료 챙겨 마시는 중이에요~' : '🥐 스낵바에서 커피랑 크루아상 챙겨 먹는 중이에요~';
         const arriveRefresh = () => {
           if (briefingActive || (activeTalkNpc && activeTalkNpc.id === 'yuri')) return;
-          yr.mode = 'stand'; yr.dir = 'front';
+          yr.dir = 'front'; yr.mode = 'emote'; yr.emote = emoteKey; yr.emoteLoop = true;
+          yr.emoteStart = performance.now() / 1000;
           yr.bubble = msg; yr.bubbleType = 'ok';
-          setTimeout(() => { if (yr.bubble === msg) yr.bubble = ''; }, 5000);
+          setTimeout(() => {
+            if (yr.emote === emoteKey) { yr.emote = null; yr.emoteLoop = false; yr.mode = 'stand'; }
+            if (yr.bubble === msg) yr.bubble = '';
+          }, 7000);
         };
         if (Math.hypot(yr.x - tx, yr.y - ty) < 1.5) arriveRefresh();
         else walkNpcSafe('yuri', tx, ty, { bubble: goDrink ? '🥤 시원한 음료 챙기러 가요~' : '🥐 스낵바 간식 챙기러 가요~', onArrive: arriveRefresh });
