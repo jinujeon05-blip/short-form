@@ -3732,7 +3732,9 @@
       // 수아 업무(대시보드 수아 탭과 같은 서버 기능 /api/muse*, 2026-11-29). 지시문은 복사만 하고 뮤즈에 보내기는 캡틴이 직접(외부 발송)
       const yuriAction = async (text, resEl) => {
         const inp = modal.querySelector('input[name="msg"]');
+        const listEl = modal.querySelector('[data-muse-list]');
         const typed = (inp?.value || '').trim();
+        const hideList = () => { if (listEl) { listEl.hidden = true; listEl.innerHTML = ''; } };
         const say = t => { resEl.hidden = false; resEl.textContent = t; placeModal(); };
         const copyText = async str => {
           try { await navigator.clipboard.writeText(str); return true; } catch {}
@@ -3742,12 +3744,55 @@
           let ok = false; try { ok = document.execCommand('copy'); } catch {}
           ta.remove(); return ok;
         };
+        const buildStorePromo = st => {
+          if (!st) {
+            return `[수행비서 유리 · QR메뉴 서비스 전체 SNS·블로그 홍보 작성 지시]\n서비스: 베트남·한국 다국어 QR 디지털 메뉴판 (https://stores.qrmenuasia.com)\n\n1) 네이버 블로그용 소개글 (제목 3안 + 본문 800자 + 핵심 해시태그 10개)\n2) 인스타그램·스레드·페이스북용 짧은 홍보 문구 3종 (이모지·CTA 포함)\n3) 사장님·손님 공감 포인트(5개국어 자동 번역, 음식 사진 보며 간편 주문, 무료 등록 가능)를 자연스럽게 녹여서 작성해 주세요.`;
+          }
+          const kindKo = st.kind === 'full' ? '정식 계약 매장' : '가게 찾기용 매장';
+          return `[수행비서 유리 · 가게 맞춤 SNS·블로그 홍보 작성 지시]\n가게명: ${st.name} (${kindKo})\n대표 메뉴: ${st.sub || '인기 메뉴'}\n등록 메뉴 수: ${st.menuItems || '?'}개\nQR메뉴판 주소: ${st.url || ''}\n\n1) 네이버 블로그용 매장 소개글 (제목 3안 + 본문 800자 + 위 QR메뉴판 링크 + 핵심 해시태그 10개)\n2) 인스타그램·스레드·페이스북용 짧은 홍보 문구 3종 (대표 메뉴 강조 + QR메뉴판 링크 CTA)\n3) 외국인·현지 손님도 5개국어(한·베·영·중·일) 사진 메뉴판으로 편하게 볼 수 있다는 장점을 자연스럽게 녹여서 작성해 주세요.`;
+        };
+        if (text === '유리 SNS 홍보글' || /홍보|블로그|sns/i.test(text)) {
+          say('운영 중인 가게 목록을 불러오는 중…');
+          const d = await fetch('/api/stores', { cache: 'no-store' }).then(r => r.json()).catch(() => ({ error: '가게 목록을 못 읽었어요' }));
+          if (d.error) return say(`목록을 못 읽었어요: ${d.error}`);
+          const all = (d.stores || []).slice().sort((a, b) => {
+            if ((a.kind === 'full') !== (b.kind === 'full')) return a.kind === 'full' ? -1 : 1;
+            return String(b.lastFile || '').localeCompare(String(a.lastFile || ''));
+          });
+          const q = (text === '유리 SNS 홍보글' ? typed : '').toLowerCase();
+          const filtered = q ? all.filter(s => `${s.name} ${s.id} ${s.sub || ''}`.toLowerCase().includes(q)) : all;
+          const shown = filtered.slice(0, 40);
+          say(q
+            ? `"${q}" 검색 결과 ${filtered.length}곳이에요. 가게를 누르면 맞춤 홍보글 지시문이 복사돼요!`
+            : `운영 중인 가게 ${all.length}곳(정식 우선)이에요. 누르면 맞춤 홍보글 지시문이 바로 복사돼요!`);
+          if (listEl) {
+            const items = [
+              { id: '__all__', label: 'QR메뉴 서비스 전체 홍보글', st: null },
+              ...shown.map(st => ({ id: st.id, label: `${st.kind === 'full' ? '[정식] ' : ''}${st.name}`, st })),
+            ];
+            listEl.innerHTML = items.map((it, idx) =>
+              `<button type="button" class="oa-f-choice" data-yuri-store="${idx}">${escHtml(it.label)}</button>`
+            ).join('');
+            listEl.hidden = false;
+            listEl.querySelectorAll('[data-yuri-store]').forEach(btn => {
+              btn.addEventListener('click', async () => {
+                const it = items[Number(btn.dataset.yuriStore)];
+                const ok = await copyText(buildStorePromo(it?.st));
+                if (inp) inp.value = '';
+                SFX.send();
+                voice('yuri', 'ok', 0.15, { interrupt: true });
+                say(ok
+                  ? `${it?.st ? it.st.name : 'QR메뉴 전체'} 홍보글 지시문을 복사했어요! AI 채팅창에 바로 붙여넣으세요.`
+                  : '지시문을 만들었지만 이 화면에선 자동 복사가 막혔어요.');
+              });
+            });
+          }
+          return;
+        }
+        hideList();
         const topic = (text.startsWith('유리 ') ? typed : text) || '<가게명 또는 주제>';
         let promptTxt = '', label = '';
-        if (text === '유리 SNS 홍보글' || /홍보|블로그|sns/i.test(text)) {
-          label = 'SNS·블로그 홍보글 지시문';
-          promptTxt = `[수행비서 유리 · QR메뉴 SNS·블로그 홍보 작성 지시]\n대상: ${topic}\n\n1) 네이버 블로그용 소개글 (제목 3안 + 본문 800자 + 핵심 해시태그 10개)\n2) 인스타그램·스레드·페이스북용 짧은 홍보 문구 3종 (이모지·CTA 포함)\n3) 사장님/손님 공감 포인트(5개국어 자동 번역 QR메뉴판, 사진 보며 바로 주문)를 자연스럽게 녹여서 작성해 주세요.`;
-        } else if (text === '유리 에셋 프롬프트' || /프롬프트|영상|에셋/i.test(text)) {
+        if (text === '유리 에셋 프롬프트' || /프롬프트|영상|에셋/i.test(text)) {
           label = '에셋 이미지·영상 프롬프트 지시문';
           promptTxt = `[수행비서 유리 · 에셋 이미지/영상 상세 프롬프트 작성 지시]\n요청 주제: ${topic}\n\n1) 한국 웹툰 2D 애니 스타일 기준 이미지 프롬프트 (영문 + 한글)\n2) Google Flow / Veo 3.1 / Kling 3.0용 카메라 고정 영상 프롬프트 (비율 9:16 또는 16:9 명시, 순백 배경 #FFFFFF 또는 상태창 16:9 황금 러그 고정)\n3) 잘림·배경 흔들림 방지 주의사항까지 한 번에 정리해 주세요.`;
         } else {
