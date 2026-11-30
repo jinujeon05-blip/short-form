@@ -23,7 +23,7 @@
     reader:     { name: '자료 해석 비서', role: '메뉴판 해석',  asset: 'auditor', home: [92.5, 46.5], standPos: [89.4, 48.0], facing: 'back',  scale: 0.96, seat: { x: 92.5, headTopY: 33.5, clipY: 43.9, h: 220 } },
     auditor:    { name: '데이터 감사관', role: '마지막 점검',  asset: 'reader',  home: [17.2, 80.4], standPos: [20.0, 82.6], facing: 'back',  scale: 0.95, seat: { x: 17.2, headTopY: 66.3, clipY: 77.1, h: 220 } },
     sua:        { name: '수아',          role: '뮤즈 AI · 메뉴 초안', home: [173.5, 69.5], standPos: [173.5, 69.5], facing: 'front', scale: 0.95, seat: null },
-    yuri:       { name: '유리',          role: '수행비서 · 홍보', home: [60.5, 21.0], standPos: null, facing: 'front', scale: 0.95, seat: null },
+    yuri:       { name: '유리',          role: '수행비서 · 홍보', home: [60.8, 21.8], standPos: null, facing: 'front', scale: 0.95, seat: null },
     vip_jung:   { name: '정은수 대표님', role: 'NANA VINA · VIP', guest: true, home: [50.0, 96.5], standPos: [50.0, 96.5], facing: 'back', scale: 1.0, seat: null },
   };
 
@@ -4231,13 +4231,13 @@
         onArrive: () => { cl.x = 39.5; cl.y = 21.0; cl.mode = 'stand'; cl.dir = 'front'; cl.bubble = ''; onOneArrived(); }
       });
 
-      // 수행비서 유리: 단상 우측(x=60.5, y=21.0)으로 올라가 캡틴 오른편 보좌!
+      // 수행비서 유리: 단상 우측(x=60.8, y=21.8)으로 올라가 캡틴 오른편 보좌!
       if (yr) {
         yr.emote = null; yr.emoteLoop = false; yr.customSeat = null;
-        walkNpcSafe('yuri', 60.5, 21.0, {
+        walkNpcSafe('yuri', 60.8, 21.8, {
           force: true,
           bubble: '📋 단상 오른편 보좌 이동 중…',
-          onArrive: () => { yr.x = 60.5; yr.y = 21.0; yr.mode = 'stand'; yr.dir = 'front'; yr.bubble = ''; onOneArrived(); }
+          onArrive: () => { yr.x = 60.8; yr.y = 21.8; yr.mode = 'stand'; yr.dir = 'front'; yr.bubble = ''; onOneArrived(); }
         });
       }
 
@@ -5173,22 +5173,22 @@
       // 3) 캡틴이 소파/복싱짐 밖으로 나오면 자리에서 일어나 캡틴을 따라 이동!
       standUpYuri();
       const capAtDesk = (cap.mode === 'idle' && !cap.customSeat && Math.hypot(cap.x - CHARS.captain.home[0], cap.y - CHARS.captain.home[1]) < 2.5);
-      const refX = capAtDesk ? 60.5 : cap.x;
-      const refY = capAtDesk ? 21.0 : cap.y;
+      const refX = capAtDesk ? 60.8 : cap.x;
+      const refY = capAtDesk ? 21.8 : cap.y;
       const dist = Math.hypot(yr.x - refX, yr.y - refY);
-      const wantDist = capAtDesk ? 2.0 : 6.2;
+      const wantDist = capAtDesk ? 1.0 : 6.2;
       if (dist <= wantDist) return;
       if (yr.mode === 'walk' && yr.path?.length) {
         const lastP = yr.path[yr.path.length - 1];
-        if (Math.hypot(lastP[0] - refX, lastP[1] - refY) <= 6.0) return;
+        if (Math.hypot(lastP[0] - refX, lastP[1] - refY) <= (capAtDesk ? 1.5 : 6.0)) return;
       }
       const cands = capAtDesk
-        ? [[60.5, 21.0], [58.5, 22.0]]
+        ? [[60.8, 21.8], [61.2, 22.0]]
         : [[cap.x + 4.8, cap.y], [cap.x - 4.8, cap.y], [cap.x, cap.y + 4.8], [cap.x, cap.y - 4.8], [cap.x + 3.8, cap.y + 3.8], [cap.x - 3.8, cap.y + 3.8]];
       const spot = cands.find(([tx, ty]) => canWalk(tx, ty)) || [cap.x, cap.y];
       yuriLastTarget = `${spot[0].toFixed(1)},${spot[1].toFixed(1)}`;
       walkNpcSafe('yuri', spot[0], spot[1], {
-        onArrive: () => { yr.mode = 'stand'; yr.dir = 'front'; }
+        onArrive: () => { if (capAtDesk) { yr.x = 60.8; yr.y = 21.8; } yr.mode = 'stand'; yr.dir = 'front'; }
       });
     }, 550);
 
