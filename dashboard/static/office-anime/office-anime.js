@@ -501,8 +501,8 @@
     // 🛋️ 캡틴 신관 인터랙티브 착석·음료 스팟 (회의실 의자 · 상단 VIP 소파 · 휴게실 위/오른쪽 소파 · 스낵바/냉장고!)
     const CAP_SPOTS = [
       { id: 'conf_mid',        kind: 'seat',  name: '대회의실 의자',      x: 150.6, y: 23.0, headTopY: 14.5, clipY: 21.2, h: 225, facing: 'front', stand: [150.6, 33.5], box: [138, 16, 163, 25], say: '📋 대회의실 자리에서 브리핑 준비 중…' },
-      { id: 'vip_sofa',        kind: 'seat',  pose: 'sofa_front', name: 'VIP 접견실 소파',    x: 177.5, y: 24.0, headTopY: 13.8, clipY: 23.8, h: 162, facing: 'front', stand: [177.5, 32.5], box: [169, 15, 186, 25], say: '🛋️ VIP 접견실 소파에서 여유롭게 휴식 중…' },
-      { id: 'lounge_top_sofa', kind: 'seat',  pose: 'sofa_front', name: '휴게실 위쪽 소파',   x: 164.5, y: 69.5, headTopY: 58.8, clipY: 69.2, h: 158, facing: 'front', stand: [173.5, 69.5], box: [158, 61, 171, 70], say: '☕ 휴게실 소파에 앉아 잠깐 쉬는 중…' },
+      { id: 'vip_sofa',        kind: 'seat',  pose: 'sofa_front', name: 'VIP 접견실 소파',    x: 178.5, y: 24.0, headTopY: 13.8, clipY: 23.8, h: 162, facing: 'front', stand: [177.5, 32.5], box: [169, 15, 186, 25], say: '🛋️ VIP 접견실 소파에서 여유롭게 휴식 중…' },
+      { id: 'lounge_top_sofa', kind: 'seat',  pose: 'sofa_front', name: '휴게실 위쪽 소파',   x: 161.3, y: 69.5, headTopY: 58.8, clipY: 69.2, h: 158, facing: 'front', stand: [173.5, 69.5], box: [158, 61, 171, 70], say: '☕ 휴게실 소파에 앉아 잠깐 쉬는 중…' },
       { id: 'lounge_r_sofa',   kind: 'seat',  pose: 'sofa_left',  name: '휴게실 오른쪽 소파', x: 192.7, y: 76.0, headTopY: 64.6, clipY: 100.0, h: 168, facing: 'west',  stand: [189.2, 81.5], box: [190, 67, 198, 82], say: '🛋️ 휴게실 창가 소파에서 다리 꼬고 휴식 중…' },
       { id: 'lounge_fridge',   kind: 'drink', emote: 'drink',     name: '휴게실 음료 냉장고', x: 186.0, y: 68.4, facing: 'front', stand: [186.0, 68.4], box: [183, 54, 189, 68], say: '🥤 냉장고에서 시원한 캔 음료 꺼내 마시는 중!' },
       { id: 'lounge_snack',    kind: 'drink', emote: 'snack',     name: '휴게실 스낵바',      x: 176.5, y: 68.4, facing: 'front', stand: [176.5, 68.4], box: [170, 54, 183, 68], say: '☕ 스낵바에서 간식이랑 커피 챙기는 중!' },
@@ -1411,6 +1411,8 @@
       const cap = npcs.captain;
       if (!cap || briefingActive || !modalBack.hidden || capRingOpen) return [];
       if (cap.mode === 'emote' || (cap.kickUntil && performance.now() / 1000 < cap.kickUntil)) return [];
+      // 소파·의자에 앉아 있는 동안엔 실행 안내(F 상자)를 하나도 띄우지 않음 — 화면을 가림(2026-11-30 캡틴 요청)
+      if (cap.customSeat) return [];
       const cands = [];
       for (const sp of CAP_SPOTS) {
         if (cap.customSeat && cap.customSeat.id === sp.id) continue;
@@ -1552,9 +1554,55 @@
       return true;
     }
 
+    // 🚫 캐릭터 겹침 방지(2026-11-30 캡틴 요청 '절대 겹치지 않게', PC·폰 공통)
+    // 서 있는 그림 폭 ≈ 2.7칸, 키 ≈ 16칸 → 가로 4.4칸·세로 12칸 안에 두 사람이 있으면 겹침으로 봄
+    const SEP_X = 4.4, SEP_Y = 12.0;
+    const tooClose = (ax, ay, bx, by) => Math.abs(ax - bx) < SEP_X && Math.abs(ay - by) < SEP_Y;
+    function settledPos(o) {
+      if (o.customSeat) return [o.customSeat.x, o.customSeat.y];
+      if (o.mode === 'conf' && CONF_SEATS[o.id]) return [CONF_SEATS[o.id].x, CONF_SEATS[o.id].y];
+      return [o.x, o.y];
+    }
+    // 지금 서/앉아 있는 자리, 걷는 중이면 가는 곳(경로 끝)을 그 사람 자리로 봄
+    function claimedPos(o) {
+      if (o.path && o.path.length) return o.path[o.path.length - 1];
+      return settledPos(o);
+    }
+    function spotBlocked(id, x, y) {
+      for (const o of Object.values(npcs)) {
+        if (o.id === id || o.hidden) continue;
+        const p = claimedPos(o);
+        if (tooClose(x, y, p[0], p[1])) return true;
+      }
+      return false;
+    }
+    const FREE_OFFS = (() => {
+      const a = [];
+      for (const dx of [0, 5, -5, 10, -10, 15, -15, 20, -20]) for (const dy of [0, 4, -4, 8, -8]) if (dx || dy) a.push([dx, dy]);
+      return a.sort((p, q) => Math.hypot(p[0], p[1] * 1.3) - Math.hypot(q[0], q[1] * 1.3));
+    })();
+    function freeSpotNear(id, x, y) {
+      if (!spotBlocked(id, x, y)) return [x, y];
+      for (const [dx, dy] of FREE_OFFS) {
+        const nx = x + dx, ny = y + dy;
+        if (canWalk(nx, ny) && !spotBlocked(id, nx, ny)) return [nx, ny];
+      }
+      return null;
+    }
+
     function sendPath(id, pts, { bubble = '', bubbleType = '', onArrive = null, force = false } = {}) {
       const n = npcs[id];
       if (busyBlocked(id, pts, force)) return false;
+      // 가는 곳에 이미 누가 있거나 가는 중이면 바로 옆 빈 바닥으로 목적지를 바꿈(보고 정렬 중엔 정해진 줄 그대로)
+      if (!briefingActive && pts && pts.length) {
+        const last = pts[pts.length - 1], c = CHARS[id];
+        const toOwnDesk = c && c.seat && Math.hypot(last[0] - c.home[0], last[1] - c.home[1]) < 0.6;
+        if (!toOwnDesk && spotBlocked(id, last[0], last[1])) {
+          const alt = freeSpotNear(id, last[0], last[1]);
+          const altPts = alt && findPath(n.x, n.y, alt[0], alt[1]);
+          if (altPts && altPts.length) pts = altPts;
+        }
+      }
       n.path = pts.map(p => [p[0], p[1]]);
       n.mode = 'walk';
       n.bubble = bubble;
@@ -2659,8 +2707,8 @@
         const nx = cap.x + (kx / len) * spd;
         const ny = cap.y + (ky / len) * spd * 1.15;
         let moved = false;
-        if (canWalk(nx, cap.y)) { cap.x = nx; moved = true; }
-        if (canWalk(cap.x, ny)) { cap.y = ny; moved = true; }
+        if (canWalk(nx, cap.y) && !capBumps(nx, cap.y)) { cap.x = nx; moved = true; }
+        if (canWalk(cap.x, ny) && !capBumps(cap.x, ny)) { cap.y = ny; moved = true; }
         cap.mode = 'walk';
         if (moved) cap.walkDist += spd;
         cap.dir = vecToDir(kx, ky, true);
@@ -5035,7 +5083,6 @@
           [75.5, 19.8, 81.5, 19.8], // 우측 햇살 테라스
           [34.5, 45.5, 40.0, 45.5], // 좌측 복도
           [60.0, 45.5, 65.5, 45.5], // 우측 복도
-          [50.5, 63.0, 50.5, 70.0], // 중앙 하단 남북 복도
           [31.0, 93.5, 37.0, 93.5], // 맨 아래 나무 바닥(왼쪽)
           [62.0, 93.5, 68.0, 93.5], // 맨 아래 나무 바닥(오른쪽)
         ];
@@ -5401,12 +5448,83 @@
     scheduleSuaLounge(9000);
 
     // ---------------------------------------------------------------- 유리(수행비서) 캡틴 밀착 수행 + 소파 동반 착석 + 복싱짐 거울 앞 운동 벤치 착석!
+    // 🚫 겹침 감시(0.3초마다): 멈춰 있는 두 사람이 겹치면 '늦게 온 쪽·낮은 순위'가 옆 빈 바닥으로 비킴
+    // 순위: 회의 자리·VIP 손님(4) > 캡틴(3) > 자기 책상(2.5) > 캡틴 옆 유리 자리(2) > 소파(1) > 서 있음(0)
+    function capBumps(x, y) {
+      const cap = npcs.captain;
+      for (const o of Object.values(npcs)) {
+        if (o === cap || o.hidden) continue;
+        const p = settledPos(o);
+        if (tooClose(x, y, p[0], p[1]) && Math.hypot(x - p[0], y - p[1]) < Math.hypot(cap.x - p[0], cap.y - p[1])) return true;
+      }
+      return false;
+    }
+    const settleSince = {};
+    function overlapRank(o) {
+      if (o.mode === 'conf' || CHARS[o.id]?.guest) return 4;
+      if (o.id === 'captain') return 3;
+      const c = CHARS[o.id];
+      if (!o.customSeat && c?.seat && (o.mode === 'idle' || o.mode === 'work') && Math.hypot(o.x - c.home[0], o.y - c.home[1]) < 0.6) return 2.5;
+      if (o.customSeat?.companion) return 2;
+      if (o.customSeat) return 1;
+      return 0;
+    }
+    function moveAside(m) {
+      if (m.id === 'captain') {
+        // 캡틴은 회의 자리·VIP 손님 자리와 겹칠 때만 소파에서 일어나 앞 바닥에 섬
+        if (m.customSeat) {
+          const st = m.customSeat.stand;
+          m.customSeat = null; m.mode = 'stand';
+          if (st) { m.x = st[0]; m.y = st[1]; }
+        }
+        return;
+      }
+      if (m.customSeat) {
+        const st = m.customSeat.stand;
+        m.customSeat = null; m.mode = 'stand';
+        if (st) { m.x = st[0]; m.y = st[1]; }
+        const c = CHARS[m.id];
+        if (c) walkNpcSafe(m.id, c.home[0], c.home[1], { force: true, bubble: '↩ 자리 양보하고 돌아갈게요', onArrive: () => seatNpc(m.id) });
+        return;
+      }
+      if (m.mode === 'emote') { m.emote = null; m.emoteLoop = false; m.mode = 'stand'; }
+      const p = settledPos(m);
+      const alt = freeSpotNear(m.id, p[0], p[1]);
+      if (alt) walkNpcSafe(m.id, alt[0], alt[1], { force: true, bubble: m.bubble, bubbleType: m.bubbleType, onArrive: () => { if (m.mode === 'walk') m.mode = 'stand'; } });
+    }
+    setInterval(() => {
+      if (briefingActive || performance.now() < briefingEndingUntil) return;
+      const now = performance.now();
+      const list = Object.values(npcs).filter(o => !o.hidden);
+      for (const o of list) {
+        const p = settledPos(o);
+        const key = (o.path && o.path.length) ? 'walk' : `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+        if (!settleSince[o.id] || settleSince[o.id].key !== key) settleSince[o.id] = { key, t: now };
+      }
+      for (let i = 0; i < list.length; i++) {
+        const a = list[i];
+        if (a.path && a.path.length) continue;
+        for (let j = i + 1; j < list.length; j++) {
+          const b = list[j];
+          if (b.path && b.path.length) continue;
+          const pa = settledPos(a), pb = settledPos(b);
+          if (!tooClose(pa[0], pa[1], pb[0], pb[1])) continue;
+          const ra = overlapRank(a), rb = overlapRank(b);
+          const mover = (ra !== rb) ? (ra < rb ? a : b) : (settleSince[a.id].t >= settleSince[b.id].t ? a : b);
+          moveAside(mover);
+          return; // 한 번에 한 명씩만 비킴
+        }
+      }
+    }, 300);
+    // 시험용(주소 끝에 ?oadebug=1 일 때만): 겹침 점검 도구가 캐릭터 위치를 읽음
+    if (/[?&]oadebug=1/.test(location.search)) window.__oaDebug = { npcs, CAP_SPOTS, goCaptainSpot, walkNpcSafe, settledPos, tooClose, findNearbyCapActions: () => findNearbyCapActions() };
+
     const YURI_GYM_BENCH = {
       id: 'gym_bench', pose: 'sofa_front', x: 137.2, y: 69.2, headTopY: 56.4, clipY: 100.0, h: 166, facing: 'front', stand: [137.2, 72.8]
     };
     const YURI_CAP_SOFAS = {
-      vip_sofa:        { id: 'yuri_vip_sofa',    pose: 'bench',      x: 174.0, y: 24.0, headTopY: 14.3, clipY: 23.8,  h: 158, facing: 'front', stand: [173.0, 32.5], msg: '🛋️ 캡틴 옆에서 일정 정리하며 함께 쉴게요~' },
-      lounge_top_sofa: { id: 'yuri_lounge_top',  pose: 'sofa_front', x: 167.6, y: 69.5, headTopY: 58.8, clipY: 69.2,  h: 158, facing: 'front', stand: [173.5, 69.5], msg: '☕ 캡틴 옆 소파에 같이 앉아 대기할게요~' },
+      vip_sofa:        { id: 'yuri_vip_sofa',    companion: true, pose: 'bench',      x: 173.0, y: 24.0, headTopY: 14.3, clipY: 23.8,  h: 158, facing: 'front', stand: [173.0, 32.5], msg: '🛋️ 캡틴 옆에서 일정 정리하며 함께 쉴게요~' },
+      lounge_top_sofa: { id: 'yuri_lounge_top',  companion: true, pose: 'sofa_front', x: 167.8, y: 69.5, headTopY: 58.8, clipY: 69.2,  h: 158, facing: 'front', stand: [173.5, 69.5], msg: '☕ 캡틴 옆 소파에 같이 앉아 대기할게요~' },
     };
     let yuriLastTarget = null;
     let yuriLoungeRefreshAt = 0;
@@ -5507,8 +5625,10 @@
       }
       const cands = capAtDesk
         ? [[60.4, 18.6], [60.8, 19.2]]
-        : [[cap.x + 4.8, cap.y], [cap.x - 4.8, cap.y], [cap.x, cap.y + 4.8], [cap.x, cap.y - 4.8], [cap.x + 3.8, cap.y + 3.8], [cap.x - 3.8, cap.y + 3.8]];
-      const spot = cands.find(([tx, ty]) => canWalk(tx, ty)) || [cap.x, cap.y];
+        : [[cap.x + 5.2, cap.y], [cap.x - 5.2, cap.y], [cap.x + 5.2, cap.y + 3.5], [cap.x - 5.2, cap.y + 3.5], [cap.x + 5.2, cap.y - 3.5], [cap.x - 5.2, cap.y - 3.5]];
+      // 캡틴·다른 직원과 겹치지 않는 자리만 고름(없으면 그대로 기다림)
+      const spot = cands.find(([tx, ty]) => canWalk(tx, ty) && (capAtDesk || !spotBlocked('yuri', tx, ty)));
+      if (!spot) return;
       yuriLastTarget = `${spot[0].toFixed(1)},${spot[1].toFixed(1)}`;
       walkNpcSafe('yuri', spot[0], spot[1], {
         onArrive: () => { if (capAtDesk) { yr.x = 60.4; yr.y = 18.6; } yr.mode = 'stand'; yr.dir = 'front'; }
