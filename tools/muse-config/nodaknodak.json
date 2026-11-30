@@ -1,0 +1,227 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs nodaknodak --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "노닥노닥",
+    "en": "Nodaknodak"
+  },
+  "phone": "0963 901 491",
+  "address": "26 Ng. 304 Đ. Hồ Tùng Mậu, Phú Diễn, Hà Nội 10000 베트남",
+  "hours": "10:30 – 14:00",
+  "source": "가게 찾기용 (노닥노닥 & 노닥포차, Hà Nội 10000 베트남)",
+  "cats": [
+    [
+      "fried-chicken",
+      "Fried Chicken",
+      null,
+      "치킨류"
+    ],
+    [
+      "special-menu",
+      "Special Menu",
+      null,
+      "특별 메뉴"
+    ],
+    [
+      "half-and-half",
+      "Half-and-Half Chicken",
+      null,
+      "반반 치킨"
+    ],
+    [
+      "rice",
+      "Rice",
+      null,
+      "밥"
+    ],
+    [
+      "tteokbokki",
+      "Tteokbokki",
+      null,
+      "떡볶이"
+    ],
+    [
+      "side-dishes",
+      "Side Dishes",
+      null,
+      "사이드 메뉴"
+    ],
+    [
+      "alcohol",
+      "Alcohol",
+      null,
+      "주류"
+    ],
+    [
+      "soft-drinks",
+      "Soft Drinks",
+      null,
+      "음료"
+    ],
+    [
+      "extra-sauces",
+      "Extra Sauces",
+      null,
+      "소스 추가"
+    ],
+    [
+      "set-for-2",
+      "Set for 2 (2-3 People)",
+      null,
+      "2인 세트"
+    ],
+    [
+      "trio-set-3",
+      "Trio Set (3-4 People)",
+      null,
+      "트리오 세트"
+    ],
+    [
+      "family-set-4",
+      "Family Set (4-6 People)",
+      null,
+      "패밀리 세트"
+    ],
+    [
+      "kids-party-set",
+      "Kids Party Set",
+      null,
+      "키즈 파티 세트"
+    ],
+    [
+      "triple-meat-combo",
+      "Triple Meat Combo",
+      null,
+      "트리플 미트 콤보"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "깐풍 치킨(大)": {
+      "zh": "干烹炸鸡（大）"
+    },
+    "깐풍 치킨(小)": {
+      "zh": "干烹炸鸡（小）"
+    },
+    "츠란 깐풍 치킨(大)": {
+      "zh": "孜然干烹炸鸡（大）"
+    },
+    "츠란 깐풍 치킨(小)": {
+      "zh": "孜然干烹炸鸡（小）"
+    },
+    "깐풍 윙(大)": {
+      "zh": "干烹鸡翅（大）"
+    },
+    "깐풍 윙(小)": {
+      "zh": "干烹鸡翅（小）"
+    },
+    "츠란깐풍윙(大)": {
+      "zh": "孜然干烹鸡翅（大）"
+    },
+    "츠란깐풍윙(小)": {
+      "zh": "孜然干烹鸡翅（小）"
+    },
+    "후라이드 + 깐풍 치킨": {
+      "zh": "炸鸡+干烹炸鸡半半",
+      "vi": "Gà rán + Gà sốt Kkanpung"
+    },
+    "깐풍칠게": {
+      "zh": "干烹小螃蟹"
+    },
+    "갈릭 버터 웨지 감자": {
+      "vi": "Khoai tây bổ cau lắc bơ tỏi"
+    },
+    "쿨피스": {
+      "zh": "可尔必思（Coolpis）"
+    },
+    "선양 소주": {
+      "zh": "鲜阳烧酒"
+    },
+    "고급 어묵탕(大)": {
+      "ja": "高級おでん鍋（大）"
+    },
+    "고급 어묵탕(中)": {
+      "ja": "高級おでん鍋（中）"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "토마토 떡볶이": "dish1",
+    "치즈볼": "dish2",
+    "고급 어묵탕(大)": "dish3",
+    "양념 치킨(大)": "dish4"
+  },
+  "page": {
+    "ko": {
+      "tagline": "치킨·떡볶이·안주를 한 번에",
+      "chips": [
+        "한국식 치킨",
+        "떡볶이·안주"
+      ],
+      "team": "노닥노닥 & 노닥포차 메뉴판"
+    },
+    "en": {
+      "tagline": "Korean fried chicken, tteokbokki & bar snacks",
+      "chips": [
+        "Korean chicken",
+        "Tteokbokki & snacks"
+      ],
+      "team": "Nodaknodak & Nodak Pocha menu"
+    },
+    "zh": {
+      "tagline": "韩式炸鸡、炒年糕与下酒菜",
+      "chips": [
+        "韩式炸鸡",
+        "炒年糕·下酒菜"
+      ],
+      "team": "Nodaknodak & Nodak Pocha 菜单"
+    },
+    "ja": {
+      "tagline": "韓国チキン・トッポッキ・おつまみ",
+      "chips": [
+        "韓国チキン",
+        "トッポッキ・おつまみ"
+      ],
+      "team": "ノダクノダク＆ノダクポチャのメニュー"
+    },
+    "vi": {
+      "tagline": "Gà rán Hàn Quốc, tokbokki và đồ nhắm",
+      "chips": [
+        "Gà rán Hàn Quốc",
+        "Tokbokki & đồ nhắm"
+      ],
+      "team": "Thực đơn Nodaknodak & Nodak Pocha",
+      "desc": "Thực đơn Nodaknodak & Nodak Pocha tại Phú Diễn, Hà Nội: gà rán Hàn Quốc, tokbokki, đồ nhắm, đồ uống và set combo."
+    }
+  },
+  "register": {
+    "sub": "치킨·떡볶이·안주 · 하노이 푸디엔",
+    "region": "hanoi",
+    "cats": [
+      "chicken",
+      "korean",
+      "bar"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "치킨집·포차",
+      "en": "Korean chicken & pocha",
+      "zh": "韩式炸鸡·酒馆",
+      "ja": "韓国チキン・ポチャ",
+      "vi": "Gà rán & quán nhậu Hàn Quốc"
+    },
+    "keywords": "노닥노닥, 노닥포차, 하노이 치킨, 푸디엔 한식, Nodaknodak, Korean fried chicken Hanoi, gà rán Hàn Quốc Phú Diễn",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Fried Chicken"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EB%85%B8%EB%8B%A5%EB%85%B8%EB%8B%A5+%26+%EB%85%B8%EB%8B%A5%ED%8F%AC%EC%B0%A8/@21.0429001,105.7653841,21z/data=!4m6!3m5!1s0x31345570c5f58a17:0x8013d23ee294749b!8m2!3d21.0424576!4d105.7654312!16s%2Fg%2F11zcnmxgdj?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

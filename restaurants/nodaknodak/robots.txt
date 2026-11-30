@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nodaknodak.qrmenuasia.com/sitemap.xml

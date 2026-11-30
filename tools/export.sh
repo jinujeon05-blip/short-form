@@ -156,6 +156,7 @@ name() {
     janggunziptrunghoa) echo "장군집 중화" ;;
     gyeyeulxa) echo "계열사" ;;
     ggoltong) echo "꼴통" ;;
+    nodaknodak) echo "노닥노닥" ;;
     *) echo "$1" ;;
   esac
 }

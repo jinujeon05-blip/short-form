@@ -1128,6 +1128,12 @@ window.STORES = [
     type: { ko: "한식 숯불 고기집", vi: "Quán thịt nướng than Hàn Quốc", en: "Korean charcoal BBQ", zh: "韩式炭火烤肉店", ja: "韓国炭火焼肉店" },
     keywords: "꼴통, Ggoltong, 하노이 한식, 숯불 고기, 뒷고기, 오겹살, Hanoi Korean BBQ, Phu Dien"
   },
+  { id: "nodaknodak", name: "노닥노닥 Nodaknodak", sub: "치킨·떡볶이·안주 · 하노이 푸디엔", url: "https://nodaknodak.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["chicken","korean","bar"], tags: ["photos"],
+    address: "26 Ng. 304 Đ. Hồ Tùng Mậu, Phú Diễn, Hà Nội 10000 베트남", map: "https://www.google.com/maps/place/%EB%85%B8%EB%8B%A5%EB%85%B8%EB%8B%A5+%26+%EB%85%B8%EB%8B%A5%ED%8F%AC%EC%B0%A8/@21.0429001,105.7653841,21z/data=!4m6!3m5!1s0x31345570c5f58a17:0x8013d23ee294749b!8m2!3d21.0424576!4d105.7654312!16s%2Fg%2F11zcnmxgdj?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "치킨집·포차", vi: "Gà rán & quán nhậu Hàn Quốc", en: "Korean chicken & pocha", zh: "韩式炸鸡·酒馆", ja: "韓国チキン・ポチャ" },
+    keywords: "노닥노닥, 노닥포차, 하노이 치킨, 푸디엔 한식, Nodaknodak, Korean fried chicken Hanoi, gà rán Hàn Quốc Phú Diễn"
+  },
 ];
 window.SI = {
   ko: {
