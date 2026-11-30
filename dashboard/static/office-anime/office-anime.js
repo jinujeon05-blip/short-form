@@ -2707,8 +2707,10 @@
         const nx = cap.x + (kx / len) * spd;
         const ny = cap.y + (ky / len) * spd * 1.15;
         let moved = false;
-        if (canWalk(nx, cap.y) && !capBumps(nx, cap.y)) { cap.x = nx; moved = true; }
-        if (canWalk(cap.x, ny) && !capBumps(cap.x, ny)) { cap.y = ny; moved = true; }
+        // 사람은 캡틴을 막지 않음: 캡틴은 벽·가구만 막히고, 앞에 서 있는 직원이 옆으로 비켜 줌(2026-11-30)
+        if (canWalk(nx, cap.y)) { cap.x = nx; moved = true; }
+        if (canWalk(cap.x, ny)) { cap.y = ny; moved = true; }
+        if (moved) capMakeWay(kx / len, (ky / len) * 1.15);
         cap.mode = 'walk';
         if (moved) cap.walkDist += spd;
         cap.dir = vecToDir(kx, ky, true);
@@ -5450,14 +5452,27 @@
     // ---------------------------------------------------------------- 유리(수행비서) 캡틴 밀착 수행 + 소파 동반 착석 + 복싱짐 거울 앞 운동 벤치 착석!
     // 🚫 겹침 감시(0.3초마다): 멈춰 있는 두 사람이 겹치면 '늦게 온 쪽·낮은 순위'가 옆 빈 바닥으로 비킴
     // 순위: 회의 자리·VIP 손님(4) > 캡틴(3) > 자기 책상(2.5) > 캡틴 옆 유리 자리(2) > 소파(1) > 서 있음(0)
-    function capBumps(x, y) {
-      const cap = npcs.captain;
+    // 캡틴이 걸어갈 때 앞길(지금 자리 + 가는 방향 3·6·9칸)에 서 있는 직원은 옆 빈 바닥으로 비켜 줌.
+    // 앉아 있는 사람(자기 책상·소파·회의 자리·손님)은 일어나지 않고, 캡틴이 그냥 지나감.
+    const capYieldAt = {};
+    function capMakeWay(ux, uy) {
+      const cap = npcs.captain, now = performance.now();
+      const ahead = [0, 3, 6, 9].map(k => [cap.x + ux * k, cap.y + uy * k]);
+      const inWay = (x, y) => ahead.some(p => tooClose(x, y, p[0], p[1]));
       for (const o of Object.values(npcs)) {
-        if (o === cap || o.hidden) continue;
-        const p = settledPos(o);
-        if (tooClose(x, y, p[0], p[1]) && Math.hypot(x - p[0], y - p[1]) < Math.hypot(cap.x - p[0], cap.y - p[1])) return true;
+        if (o === cap || o.hidden || o.customSeat || overlapRank(o) > 0) continue;
+        if (o.path && o.path.length) continue; // 걷는 중인 사람은 그대로 지나감
+        if (!inWay(o.x, o.y) || now - (capYieldAt[o.id] || 0) < 900) continue;
+        let spot = null;
+        for (const [dx, dy] of FREE_OFFS) {
+          const x = o.x + dx, y = o.y + dy;
+          if (canWalk(x, y) && !inWay(x, y) && !spotBlocked(o.id, x, y)) { spot = [x, y]; break; }
+        }
+        if (!spot) continue;
+        capYieldAt[o.id] = now;
+        if (o.mode === 'emote') { o.emote = null; o.emoteLoop = false; o.mode = 'stand'; }
+        walkNpcSafe(o.id, spot[0], spot[1], { force: true, bubble: o.bubble, bubbleType: o.bubbleType, onArrive: () => { if (o.mode === 'walk') o.mode = 'stand'; } });
       }
-      return false;
     }
     const settleSince = {};
     function overlapRank(o) {
@@ -5510,6 +5525,9 @@
           const pa = settledPos(a), pb = settledPos(b);
           if (!tooClose(pa[0], pa[1], pb[0], pb[1])) continue;
           const ra = overlapRank(a), rb = overlapRank(b);
+          // 캡틴이 지나가는 중이면 앉은 사람은 일어나지 않음, 자기 책상에 앉은 사람은 캡틴 때문에 자리를 뜨지 않음
+          const capPair = a.id === 'captain' ? b : (b.id === 'captain' ? a : null);
+          if (capPair && (overlapRank(capPair) >= 2.5 || (capPair.customSeat && npcs.captain.mode === 'walk'))) continue;
           const mover = (ra !== rb) ? (ra < rb ? a : b) : (settleSince[a.id].t >= settleSince[b.id].t ? a : b);
           moveAside(mover);
           return; // 한 번에 한 명씩만 비킴
