@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ggoltong.qrmenuasia.com/sitemap.xml

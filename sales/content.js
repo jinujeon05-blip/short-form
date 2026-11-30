@@ -305,6 +305,8 @@ window.DEMOS = [
     name: "장군집 중화 Janggunzip Trung Hoa", type: { ko: "한식 주점·구이", vi: "Quán nhậu & nướng Hàn Quốc", en: "Korean pub & BBQ", zh: "韩式酒馆烧烤", ja: "韓国居酒屋・焼肉" } },
   { id: "gyeyeulxa", hidden: true, url: "https://gyeyeulxa.qrmenuasia.com", shot: "img/demo-gyeyeulxa.jpg", qr: "img/qr-gyeyeulxa.svg",
     name: "계열사 Gyeyeulxa", type: { ko: "한식 주점", vi: "Quán nhậu Hàn Quốc", en: "Korean pub", zh: "韩式酒馆", ja: "韓国居酒屋" } },
+  { id: "ggoltong", hidden: true, url: "https://ggoltong.qrmenuasia.com", shot: "img/demo-ggoltong.jpg", qr: "img/qr-ggoltong.svg",
+    name: "꼴통 Ggoltong", type: { ko: "한식 숯불 고기집", vi: "Quán thịt nướng than Hàn Quốc", en: "Korean charcoal BBQ", zh: "韩式炭火烤肉店", ja: "韓国炭火焼肉店" } },
 ];
 
 window.T = {

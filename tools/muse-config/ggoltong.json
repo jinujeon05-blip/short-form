@@ -1,0 +1,128 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs ggoltong --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "꼴통",
+    "en": "Ggoltong"
+  },
+  "phone": "0397 510 860",
+  "address": "150/34 Đ. Hoàng Công Chất, Tổ dân Phố Số 11, Phú Diễn, Hà Nội",
+  "hours": "11:30 – 00:00",
+  "source": "가게 찾기용 (Ggoltong, Hà Nội)",
+  "cats": [
+    [
+      "menu",
+      "Menu",
+      null,
+      "메뉴"
+    ],
+    [
+      "side-dishes",
+      "Side Dishes",
+      null,
+      "사이드"
+    ],
+    [
+      "drinks-and-alcohol",
+      "Drinks and Alcohol",
+      null,
+      "주류 / 음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "양념 가브리살": {
+      "en": "Seasoned Pork Rib Cap, Gabeurisal (200g)",
+      "zh": "调味猪肋盖肉（200g）",
+      "ja": "味付け豚のカブリ・ガブリサル（200g）",
+      "vi": "Thịt nạc nối lưng heo sốt Hàn - Gabeurisal (200g)"
+    },
+    "일반 뒷고기": {
+      "en": "Hind-leg Pork, Dwet-gogi (200g)",
+      "zh": "猪后腿肉（200g）",
+      "ja": "ドゥェッゴギ（豚の後ろ脚肉・200g）",
+      "vi": "Thịt đùi sau heo - Dwet-gogi (200g)"
+    },
+    "냉 잔치 국수": {
+      "zh": "冷汤面（韩式宴会面）",
+      "ja": "冷やしチャンチククス"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "오징어 숯불 구이": "dish1",
+    "매운 양념 무뼈 닭발": "dish2"
+  },
+  "page": {
+    "ko": {
+      "tagline": "숯불에 구워 먹는 하노이 꼴통",
+      "chips": [
+        "숯불 뒷고기·닭발",
+        "밤 12시까지"
+      ],
+      "team": "퍼디엔의 숯불 고기집 꼴통의 메뉴판입니다. 뒷고기, 오겹살, 닭발과 찌개까지 한국식 고기 한 상을 만나 보세요."
+    },
+    "en": {
+      "tagline": "Charcoal-grilled Korean BBQ in Hanoi",
+      "chips": [
+        "Charcoal pork & chicken feet",
+        "Open until midnight"
+      ],
+      "team": "Menu of Ggoltong, a charcoal BBQ spot in Phu Dien. Enjoy pork cuts, spicy chicken feet and Korean stews."
+    },
+    "zh": {
+      "tagline": "河内炭火韩式烤肉",
+      "chips": [
+        "炭火猪肉·鸡爪",
+        "营业至午夜"
+      ],
+      "team": "这是位于富演的炭火烤肉店 Ggoltong 的菜单。可享用猪肉、辣鸡爪和韩式汤锅。"
+    },
+    "ja": {
+      "tagline": "ハノイの炭火韓国焼肉",
+      "chips": [
+        "炭火の豚肉・鶏の足",
+        "深夜0時まで営業"
+      ],
+      "team": "フーズィエンの炭火焼肉店 Ggoltong のメニューです。豚肉、辛い鶏の足、チゲをどうぞ。"
+    },
+    "vi": {
+      "tagline": "Thịt nướng than hoa kiểu Hàn tại Hà Nội",
+      "chips": [
+        "Thịt heo & chân gà nướng than",
+        "Mở cửa đến nửa đêm"
+      ],
+      "team": "Thực đơn của Ggoltong, quán thịt nướng than hoa ở Phú Diễn. Thưởng thức thịt heo, chân gà cay và các món lẩu canh Hàn Quốc.",
+      "desc": "Thực đơn của Ggoltong, quán thịt nướng than hoa ở Phú Diễn. Thưởng thức thịt heo, chân gà cay và các món lẩu canh Hàn Quốc."
+    }
+  },
+  "register": {
+    "sub": "하노이 퍼디엔 숯불 고기집",
+    "region": "hanoi",
+    "cats": [
+      "bbq",
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식 숯불 고기집",
+      "en": "Korean charcoal BBQ",
+      "zh": "韩式炭火烤肉店",
+      "ja": "韓国炭火焼肉店",
+      "vi": "Quán thịt nướng than Hàn Quốc"
+    },
+    "keywords": "꼴통, Ggoltong, 하노이 한식, 숯불 고기, 뒷고기, 오겹살, Hanoi Korean BBQ, Phu Dien",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/Ggoltong/@21.0425202,105.765133,20z/data=!4m6!3m5!1s0x3134550045088dcb:0x72cf1a28ab28fa88!8m2!3d21.0425202!4d105.7654549!16s%2Fg%2F11z8wmxqj_?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

@@ -1122,6 +1122,12 @@ window.STORES = [
     type: { ko: "한식 주점", vi: "Quán nhậu Hàn Quốc", en: "Korean pub", zh: "韩式酒馆", ja: "韓国居酒屋" },
     keywords: "계열사, Gyeyeulxa, 하노이 한식 주점, 치킨, 닭갈비, 육회, Goldmark City, Phú Diễn, Korean pub Hanoi, quán nhậu Hàn Quốc"
   },
+  { id: "ggoltong", name: "꼴통 Ggoltong", sub: "하노이 퍼디엔 숯불 고기집", url: "https://ggoltong.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bbq","korean"], tags: ["photos"],
+    address: "150/34 Đ. Hoàng Công Chất, Tổ dân Phố Số 11, Phú Diễn, Hà Nội", map: "https://www.google.com/maps/place/Ggoltong/@21.0425202,105.765133,20z/data=!4m6!3m5!1s0x3134550045088dcb:0x72cf1a28ab28fa88!8m2!3d21.0425202!4d105.7654549!16s%2Fg%2F11z8wmxqj_?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식 숯불 고기집", vi: "Quán thịt nướng than Hàn Quốc", en: "Korean charcoal BBQ", zh: "韩式炭火烤肉店", ja: "韓国炭火焼肉店" },
+    keywords: "꼴통, Ggoltong, 하노이 한식, 숯불 고기, 뒷고기, 오겹살, Hanoi Korean BBQ, Phu Dien"
+  },
 ];
 window.SI = {
   ko: {
