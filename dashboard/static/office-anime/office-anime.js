@@ -3794,19 +3794,31 @@
           const topic = (text === '유리 에셋 프롬프트' ? typed : text) || '<캐릭터 또는 매장명>';
           const presets = [
             {
-              label: '캐릭터 걷기·인사 영상 (9:16 순백)',
+              label: '[사진1] 책상 앞모습 앉기 4컷 시트',
+              prompt: `[수행비서 유리 · 책상 앞모습 앉기 4컷 이미지 프롬프트]\n대상 캐릭터: ${topic}\n\n아래 영문 프롬프트를 그대로 사용해 16:9 가로 4컷(1행 4열) 스프라이트 시트를 생성하세요:\nUsing the attached Korean webtoon 2D anime character as exact reference (keep identical face, hairstyle, outfit, ID lanyard). Clean flat solid light-gray background (#E8ECF2), zero desk, zero chair, zero text. 4x1 horizontal sprite sheet of 4 equal-sized upper-body front-facing seated desk poses cleanly cropped straight at desk-top waist level: (1) typing focused with both hands resting at bottom edge, (2) smiling brightly talking on smartphone held to ear, (3) looking down writing notes with a pen, (4) cheerful encouraging smile raising one fist lightly. Crisp Korean webtoon cel-shaded illustration style, consistent proportions across all 4 panels.`
+            },
+            {
+              label: '[사진2] 책상 뒷모습 앉기 4컷 시트',
+              prompt: `[수행비서 유리 · 책상 뒷모습 앉기 4컷 이미지 프롬프트]\n대상 캐릭터: ${topic}\n\n아래 영문 프롬프트를 그대로 사용해 16:9 가로 4컷(1행 4열) 뒷모습 시트를 생성하세요:\nUsing the attached Korean webtoon 2D anime character as exact reference (keep identical back hairstyle, jacket, skirt, posture). Clean flat solid light-gray background (#E8ECF2), zero desk, zero chair, zero text. 4x1 horizontal sprite sheet of 4 equal-sized rear-view seated desk poses facing directly away from camera, cleanly cropped at hip/seat level: (1) hands up typing/working at desk, (2) left hand raised adjusting glasses or hair, (3) poised upright working posture, (4) right hand holding a pen lightly raised while reviewing. Crisp Korean webtoon cel-shaded illustration style, consistent scale across all 4 panels.`
+            },
+            {
+              label: '[사진3] 신관 12컷 시트 (소파8·음료2·스낵2)',
+              prompt: `[수행비서 유리 · 신관 12컷 휴식 시트 이미지 프롬프트]\n대상 캐릭터: ${topic}\n\n아래 영문 프롬프트를 그대로 사용해 세로 2:3 비율 4열×3행(총 12컷) 시트를 생성하세요:\nUsing the attached Korean webtoon 2D anime character as exact reference (keep 100% identical face, hair, outfit, shoes across all 12 poses). Pure solid flat white background (#FFFFFF), ZERO sofa, ZERO chair, ZERO white cube/box, ZERO floor shadow, ZERO text. Clean 4-column x 3-row grid (12 separate full-body poses with generous white spacing):\n- Row 1 (4 front-facing seated poses, legs together/crossed, floating cleanly with no chair): (1) hands folded politely, (2) holding clipboard, (3) friendly presenting gesture, (4) relaxed hands resting at sides.\n- Row 2 (4 side-facing LEFT seated poses, legs crossed, no chair): (1) poised glancing front, (2) reading clipboard, (3) graceful open-hand gesture, (4) thoughtful chin rest.\n- Row 3 (4 front-facing standing full-body poses): (1) holding beverage cup/can, (2) sipping beverage happily, (3) holding coffee mug and small croissant plate, (4) winking smile holding coffee mug and croissant plate.\nCrisp Korean webtoon 2D anime style, identical character height and clean edges.`
+            },
+            {
+              label: '[영상1] 캐릭터 걷기·인사 영상 (9:16 순백)',
               prompt: `[수행비서 유리 · 2D 애니 캐릭터 걷기/인사 영상 프롬프트 작성]\n대상: ${topic}\n\n첨부한 순백(#FFFFFF) 9:16 기준 이미지를 유지하며 Google Flow / Veo 3.1 Fast / Kling 3.0용 영문 프롬프트를 작성해 주세요.\n- 필수 조건: 순백 단색 배경(#FFFFFF), 소품·그림자·그라데이션 없음, 카메라 완전 고정(줌/패닝 금지), 머리~구두 끝까지 여백 넉넉한 전신, 자연스러운 반복 루프(treadmill walk 또는 45도 인사).`
             },
             {
-              label: '상태창 16:9 프로필 영상 (황금 러그 고정)',
+              label: '[영상2] 상태창 16:9 프로필 영상 (황금 러그)',
               prompt: `[수행비서 유리 · 상태창 16:9 프로필 영상 프롬프트 작성]\n대상: ${topic}\n\nUI 없는 status-bg-pc 황금 러그 위 16:9 단일 기준 이미지를 유지하는 영문 프롬프트를 작성해 주세요.\n- 필수 조건: strictly 100% static locked tripod camera (ZERO zoom, ZERO push-in, ZERO pan), 배경·의상·얼굴 변형 금지, 부드러운 눈 깜빡임·미소·작은 손인사 후 시작 자세로 자연스럽게 복귀하는 루프.`
             },
             {
-              label: '신관 대기·스트레칭·휴식 동작 (9:16)',
+              label: '[영상3] 신관 대기·스트레칭·휴식 동작 (9:16)',
               prompt: `[수행비서 유리 · 신관 제자리 대기/휴식 동작 프롬프트 작성]\n대상: ${topic}\n\n순백(#FFFFFF) 9:16 세로 비율 기준 이미지로 제자리 대기 동작(스트레칭·스마트폰 확인·메모·음료) 영문 프롬프트를 작성해 주세요.\n- 필수 조건: 팔을 올려도 손끝이 안 잘리게 머리 위 여백 확보, 두 발 제자리 고정, 카메라 완전 고정, 자연스러운 루프.`
             },
             {
-              label: '매장·음식 SNS 홍보 숏폼 영상',
+              label: '[영상4] 매장·음식 SNS 홍보 숏폼 영상',
               prompt: `[수행비서 유리 · 매장/음식 SNS 숏폼 홍보 영상 프롬프트 작성]\n대상: ${topic}\n\n인스타그램 릴스·틱톡·유튜브 쇼츠(9:16, 8초)용 시네마틱 음식·매장 홍보 영상 프롬프트(영문 + 한글 자막 카피 3줄 + QR메뉴판 안내 CTA)를 작성해 주세요.`
             },
           ];
