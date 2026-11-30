@@ -1,0 +1,206 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs gyeyeulxa --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "계열사",
+    "en": "Gyeyeulxa"
+  },
+  "phone": "0979 253 371",
+  "address": "Đ. Hoàng Công Chất, Goldmark City, Phú Diễn, Hà Nội 100000 베트남",
+  "hours": "10:00 – 00:00",
+  "source": "가게 찾기용 (계열사 Gyeyeulxa, Hà Nội 100000 베트남)",
+  "cats": [
+    [
+      "special-menu",
+      "Special Menu",
+      null,
+      "스페셜 메뉴"
+    ],
+    [
+      "dry-snacks",
+      "Dry Snacks",
+      null,
+      "드라이 스낵"
+    ],
+    [
+      "signature-menu",
+      "Signature Menu",
+      null,
+      "시그니처 메뉴"
+    ],
+    [
+      "soup-menu",
+      "Soup Menu",
+      null,
+      "수프 메뉴"
+    ],
+    [
+      "chicken-menu",
+      "Chicken Menu",
+      null,
+      "치킨 메뉴"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "계열사 닭갈비 2인분": {
+      "zh": "Gyeyeulxa 辣炒鸡排（2人份）",
+      "vi": "Dak-galbi Gyeyeulxa (gà xào cay kiểu Hàn, 2 xuất)"
+    },
+    "낙지 탕탕이?": {
+      "ko": "낙지 탕탕이",
+      "en": "Sannakji (Chopped Raw Octopus)",
+      "zh": "生拌章鱼",
+      "ja": "タコのたたき（ナクチ・タンタンイ）",
+      "vi": "Bạch tuộc băm sống (Nakji tangtangi)"
+    },
+    "육회": {
+      "vi": "Thịt bò sống trộn kiểu Hàn (Yukhoe)"
+    },
+    "뿌링클 감자튀김": {
+      "vi": "Khoai tây chiên phủ bột phô mai"
+    },
+    "소면사리": {
+      "zh": "细面（素麺）加料"
+    },
+    "오뎅탕": {
+      "ja": "おでん鍋"
+    },
+    "나가사끼 짬뽕탕": {
+      "ja": "長崎ちゃんぽん鍋"
+    },
+    "고추장 석쇠 불고기 2인분": {
+      "en": "Gochujang Grilled Bulgogi (2 servings)",
+      "zh": "辣酱烤肉（2人份）",
+      "ja": "コチュジャン網焼きプルコギ（2人前）",
+      "vi": "Bulgogi nướng sốt gochujang (2 xuất)"
+    },
+    "간장 석쇠 불고기 2인분": {
+      "en": "Soy Sauce Grilled Bulgogi (2 servings)",
+      "zh": "酱油烤肉（2人份）",
+      "ja": "醤油網焼きプルコギ（2人前）",
+      "vi": "Bulgogi nướng xì dầu (2 xuất)"
+    },
+    "버터 콘치즈": {
+      "vi": "Ngô bơ phô mai"
+    },
+    "닭똥집 볶음": {
+      "vi": "Mề gà xào"
+    },
+    "팔당오징어 1마리": {
+      "vi": "Mực Paldang (1 con)"
+    },
+    "오징어 1마리 추가": {
+      "vi": "Thêm 1 con mực"
+    },
+    "먹태구이": {
+      "vi": "Cá minh thái khô (meoktae) nướng",
+      "zh": "烤黑干明太鱼"
+    },
+    "국물 누들떡볶이 2인분": {
+      "vi": "Tokbokki mì nước (2 xuất)"
+    },
+    "순살 반반 치킨": {
+      "vi": "Gà rán không xương nửa nửa (2 vị)"
+    },
+    "순살 양념 치킨": {
+      "vi": "Gà rán không xương sốt cay ngọt kiểu Hàn"
+    },
+    "우동 사리": {
+      "vi": "Mì udon"
+    },
+    "골뱅이 무침": {
+      "vi": "Ốc xoắn trộn cay"
+    },
+    "볶음밥 사리": {
+      "ja": "チャーハン（追加）"
+    },
+    "라면 사리": {
+      "zh": "韩式方便面加料"
+    },
+    "순살 콘치즈 치킨": {
+      "vi": "Gà rán không xương phô mai ngô"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "순살 콘치즈 치킨": "dish1",
+    "계열사 닭갈비 2인분": "dish2",
+    "육회": "dish3",
+    "버터 콘치즈": "dish4",
+    "순살 치킨": "dish5"
+  },
+  "page": {
+    "ko": {
+      "tagline": "치킨·닭갈비·육회, 안주가 맛있는 한식 주점",
+      "chips": [
+        "치킨·안주",
+        "10:00–00:00"
+      ],
+      "team": "하노이 골드마크 시티의 한식 주점 '계열사'입니다. 순살 치킨, 닭갈비, 육회 등 술과 어울리는 안주를 만나 보세요."
+    },
+    "en": {
+      "tagline": "Korean pub with chicken, dak-galbi & yukhoe",
+      "chips": [
+        "Chicken & Snacks",
+        "10:00–00:00"
+      ],
+      "team": "A Korean pub in Goldmark City, Hanoi. Enjoy boneless chicken, dak-galbi, yukhoe and other dishes made for drinks."
+    },
+    "zh": {
+      "tagline": "韩式酒馆：炸鸡、辣炒鸡排、生拌牛肉",
+      "chips": [
+        "炸鸡·下酒菜",
+        "10:00–00:00"
+      ],
+      "team": "位于河内Goldmark City的韩式酒馆。可品尝无骨炸鸡、辣炒鸡排、生拌牛肉等下酒佳肴。"
+    },
+    "ja": {
+      "tagline": "チキン・タッカルビ・ユッケの韓国居酒屋",
+      "chips": [
+        "チキン・おつまみ",
+        "10:00–00:00"
+      ],
+      "team": "ハノイ・ゴールドマークシティの韓国居酒屋。骨なしチキン、タッカルビ、ユッケなどお酒に合う料理をどうぞ。"
+    },
+    "vi": {
+      "tagline": "Quán nhậu Hàn Quốc: gà rán, dak-galbi, yukhoe",
+      "chips": [
+        "Gà & món nhậu",
+        "10:00–00:00"
+      ],
+      "team": "Quán nhậu Hàn Quốc tại Goldmark City, Hà Nội. Thưởng thức gà không xương, dak-galbi, yukhoe và nhiều món nhậu hấp dẫn.",
+      "desc": "Thực đơn của Gyeyeulxa — quán nhậu Hàn Quốc tại Goldmark City, Hà Nội, với gà rán, dak-galbi, yukhoe và các món nhậu."
+    }
+  },
+  "register": {
+    "sub": "하노이 골드마크 시티 · 치킨·닭갈비·안주 한식 주점",
+    "region": "hanoi",
+    "cats": [
+      "korean",
+      "bar",
+      "chicken"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식 주점",
+      "en": "Korean pub",
+      "zh": "韩式酒馆",
+      "ja": "韓国居酒屋",
+      "vi": "Quán nhậu Hàn Quốc"
+    },
+    "keywords": "계열사, Gyeyeulxa, 하노이 한식 주점, 치킨, 닭갈비, 육회, Goldmark City, Phú Diễn, Korean pub Hanoi, quán nhậu Hàn Quốc",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Chicken"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EA%B3%84%EC%97%B4%EC%82%AC+Gyeyeulxa/@21.0444382,105.7665365,21z/data=!4m6!3m5!1s0x3134550069efbe45:0xcf3968a3bfbdbd83!8m2!3d21.0443857!4d105.7669137!16s%2Fg%2F11vyhhz5bm?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

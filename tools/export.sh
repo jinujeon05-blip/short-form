@@ -154,6 +154,7 @@ name() {
     naegohyangbn) echo "내고향 박닌점" ;;
     milakggochi) echo "미락꼬치점" ;;
     janggunziptrunghoa) echo "장군집 중화" ;;
+    gyeyeulxa) echo "계열사" ;;
     *) echo "$1" ;;
   esac
 }

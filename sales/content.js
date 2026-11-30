@@ -303,6 +303,8 @@ window.DEMOS = [
     name: "미락꼬치점 Mirak Skewers", type: { ko: "꼬치·한식 주점", vi: "Quán xiên nướng & nhậu Hàn", en: "Skewer & Korean pub", zh: "烤串韩餐酒馆", ja: "串焼き・韓国居酒屋" } },
   { id: "janggunziptrunghoa", hidden: true, url: "https://janggunziptrunghoa.qrmenuasia.com", shot: "img/demo-janggunziptrunghoa.jpg", qr: "img/qr-janggunziptrunghoa.svg",
     name: "장군집 중화 Janggunzip Trung Hoa", type: { ko: "한식 주점·구이", vi: "Quán nhậu & nướng Hàn Quốc", en: "Korean pub & BBQ", zh: "韩式酒馆烧烤", ja: "韓国居酒屋・焼肉" } },
+  { id: "gyeyeulxa", hidden: true, url: "https://gyeyeulxa.qrmenuasia.com", shot: "img/demo-gyeyeulxa.jpg", qr: "img/qr-gyeyeulxa.svg",
+    name: "계열사 Gyeyeulxa", type: { ko: "한식 주점", vi: "Quán nhậu Hàn Quốc", en: "Korean pub", zh: "韩式酒馆", ja: "韓国居酒屋" } },
 ];
 
 window.T = {

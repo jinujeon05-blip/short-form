@@ -1116,6 +1116,12 @@ window.STORES = [
     type: { ko: "한식 주점·구이", vi: "Quán nhậu & nướng Hàn Quốc", en: "Korean pub & BBQ", zh: "韩式酒馆烧烤", ja: "韓国居酒屋・焼肉" },
     keywords: "장군집 중화, 하노이 장군집, 쭝화 한식, 곱창, 조개구이, Janggunzip, Trung Hoa Korean BBQ, quán nhậu Hàn Quốc Trung Hòa"
   },
+  { id: "gyeyeulxa", name: "계열사 Gyeyeulxa", sub: "하노이 골드마크 시티 · 치킨·닭갈비·안주 한식 주점", url: "https://gyeyeulxa.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["korean","bar","chicken"], tags: ["photos"],
+    address: "Đ. Hoàng Công Chất, Goldmark City, Phú Diễn, Hà Nội 100000 베트남", map: "https://www.google.com/maps/place/%EA%B3%84%EC%97%B4%EC%82%AC+Gyeyeulxa/@21.0444382,105.7665365,21z/data=!4m6!3m5!1s0x3134550069efbe45:0xcf3968a3bfbdbd83!8m2!3d21.0443857!4d105.7669137!16s%2Fg%2F11vyhhz5bm?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식 주점", vi: "Quán nhậu Hàn Quốc", en: "Korean pub", zh: "韩式酒馆", ja: "韓国居酒屋" },
+    keywords: "계열사, Gyeyeulxa, 하노이 한식 주점, 치킨, 닭갈비, 육회, Goldmark City, Phú Diễn, Korean pub Hanoi, quán nhậu Hàn Quốc"
+  },
 ];
 window.SI = {
   ko: {
