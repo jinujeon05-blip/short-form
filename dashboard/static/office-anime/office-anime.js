@@ -5188,14 +5188,14 @@
 
     // ---------------------------------------------------------------- 유리(수행비서) 캡틴 밀착 수행 + 소파 동반 착석 + 복싱짐 거울 앞 운동 벤치 착석!
     const YURI_GYM_BENCH = {
-      id: 'gym_bench', pose: 'bench', x: 137.2, y: 70.2, headTopY: 59.8, clipY: 100.0, h: 162, facing: 'front', stand: [137.2, 72.8]
+      id: 'gym_bench', pose: 'bench', x: 137.2, y: 69.2, headTopY: 56.4, clipY: 100.0, h: 166, facing: 'front', stand: [137.2, 72.8]
     };
     const YURI_CAP_SOFAS = {
       vip_sofa:        { id: 'yuri_vip_sofa',    pose: 'bench', x: 174.0, y: 24.0, headTopY: 14.3, clipY: 23.8,  h: 158, facing: 'front', stand: [173.0, 32.5], msg: '🛋️ 캡틴 옆에서 일정 정리하며 함께 쉴게요~' },
       lounge_top_sofa: { id: 'yuri_lounge_top',  pose: 'bench', x: 169.5, y: 69.5, headTopY: 59.2, clipY: 69.2,  h: 156, facing: 'front', stand: [173.5, 69.5], msg: '☕ 캡틴 옆 소파에 같이 앉아 대기할게요~' },
-      lounge_r_sofa:   { id: 'yuri_lounge_r',    pose: 'bench', x: 192.7, y: 71.2, headTopY: 60.4, clipY: 100.0, h: 158, facing: 'west',  stand: [189.2, 81.5], msg: '🛋️ 창가 소파에서 캡틴 옆에 함께 앉아 있을게요~' },
     };
     let yuriLastTarget = null;
+    let yuriLoungeRefreshAt = 0;
     setInterval(() => {
       const yr = npcs.yuri, cap = npcs.captain;
       if (!yr || !cap || briefingActive || performance.now() < briefingEndingUntil || yr.mode === 'emote' || realBusySet.has('yuri')) return;
@@ -5207,8 +5207,29 @@
           yuriLastTarget = null;
         }
       };
-      // 1) 캡틴이 소파에 앉으면 유리도 바로 옆 소파 자리에 함께 착석!
+      // 1) 캡틴이 창가 오른쪽 소파(lounge_r_sofa)에 앉으면 유리는 스낵바·냉장고에서 음료·간식을 번갈아 즐김!
       const capSofaId = cap.customSeat?.id;
+      if (capSofaId === 'lounge_r_sofa') {
+        standUpYuri();
+        const nowMs = performance.now();
+        if (yr.mode === 'walk' && (yuriLastTarget === 'yuri_snack' || yuriLastTarget === 'yuri_drink')) return;
+        if (nowMs < yuriLoungeRefreshAt) return;
+        const goDrink = (yuriLastTarget === 'yuri_snack');
+        yuriLastTarget = goDrink ? 'yuri_drink' : 'yuri_snack';
+        yuriLoungeRefreshAt = nowMs + 9500;
+        const tx = goDrink ? 186.0 : 176.5, ty = 68.4;
+        const msg = goDrink ? '🥤 냉장고에서 시원한 음료 챙겨 마시는 중이에요~' : '🥐 스낵바에서 커피랑 크루아상 챙겨 먹는 중이에요~';
+        const arriveRefresh = () => {
+          if (briefingActive || (activeTalkNpc && activeTalkNpc.id === 'yuri')) return;
+          yr.mode = 'stand'; yr.dir = 'front';
+          yr.bubble = msg; yr.bubbleType = 'ok';
+          setTimeout(() => { if (yr.bubble === msg) yr.bubble = ''; }, 5000);
+        };
+        if (Math.hypot(yr.x - tx, yr.y - ty) < 1.5) arriveRefresh();
+        else walkNpcSafe('yuri', tx, ty, { bubble: goDrink ? '🥤 시원한 음료 챙기러 가요~' : '🥐 스낵바 간식 챙기러 가요~', onArrive: arriveRefresh });
+        return;
+      }
+      // 2) 캡틴이 VIP 소파·휴게실 위쪽 소파에 앉으면 유리도 바로 옆 소파 자리에 함께 착석!
       const companionSofa = capSofaId ? YURI_CAP_SOFAS[capSofaId] : null;
       if (companionSofa) {
         if (yr.customSeat?.id === companionSofa.id) return;
