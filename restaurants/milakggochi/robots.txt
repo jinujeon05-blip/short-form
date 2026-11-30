@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://milakggochi.qrmenuasia.com/sitemap.xml

@@ -299,6 +299,8 @@ window.DEMOS = [
     name: "홍가네 Hongga Ne", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国料理店", ja: "韓国料理店" } },
   { id: "naegohyangbn", hidden: true, url: "https://naegohyangbn.qrmenuasia.com", shot: "img/demo-naegohyangbn.jpg", qr: "img/qr-naegohyangbn.svg",
     name: "내고향 박닌점 Nae Gohyang Bac Ninh", type: { ko: "한식당 · 순대국", vi: "Nhà hàng Hàn Quốc · canh dồi", en: "Korean restaurant · sundae soup", zh: "韩国餐厅 · 血肠汤", ja: "韓国料理 · スンデクッ" } },
+  { id: "milakggochi", hidden: true, url: "https://milakggochi.qrmenuasia.com", shot: "img/demo-milakggochi.jpg", qr: "img/qr-milakggochi.svg",
+    name: "미락꼬치점 Mirak Skewers", type: { ko: "꼬치·한식 주점", vi: "Quán xiên nướng & nhậu Hàn", en: "Skewer & Korean pub", zh: "烤串韩餐酒馆", ja: "串焼き・韓国居酒屋" } },
 ];
 
 window.T = {

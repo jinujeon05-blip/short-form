@@ -152,6 +152,7 @@ name() {
     cheersbia) echo "치어스 수제비어" ;;
     honggane) echo "홍가네" ;;
     naegohyangbn) echo "내고향 박닌점" ;;
+    milakggochi) echo "미락꼬치점" ;;
     *) echo "$1" ;;
   esac
 }

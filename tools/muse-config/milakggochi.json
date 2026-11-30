@@ -1,0 +1,254 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs milakggochi --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "미락꼬치점",
+    "en": "Mirak Skewers"
+  },
+  "phone": "0394 737 363",
+  "address": "5394+X3H, Võ Cường, Bắc Ninh",
+  "hours": "11:30 – 00:00",
+  "source": "가게 찾기용 (미락 꼬치점, Bắc Ninh)",
+  "cats": [
+    [
+      "skewers",
+      "Skewers",
+      null,
+      "각종 꼬치류"
+    ],
+    [
+      "tossed-salads",
+      "Tossed Salads",
+      null,
+      "무침요리"
+    ],
+    [
+      "hot-pots",
+      "Hot Pots",
+      null,
+      "전골"
+    ],
+    [
+      "stir-fried-dishes",
+      "Stir-Fried Dishes",
+      null,
+      "볶음요리"
+    ],
+    [
+      "grilled-dishes",
+      "Grilled Dishes",
+      null,
+      "구이류"
+    ],
+    [
+      "noodles-and-soups",
+      "Noodles and Soups",
+      null,
+      "면·찌개류"
+    ],
+    [
+      "pre-order-2",
+      "Pre-Order (2 Hours Ahead)",
+      null,
+      "2시간전 예약 메뉴"
+    ],
+    [
+      "drinks-and-alcohol",
+      "Drinks and Alcohol",
+      null,
+      "주류 및 음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "소혈관볶음": {
+      "vi": "Mạch máu tim bò xào cumin",
+      "ja": "牛の心臓血管のクミン炒め"
+    },
+    "조개살볶음": {
+      "vi": "Thịt nghêu xào cay"
+    },
+    "촨바이러우": {
+      "vi": "Thịt ba chỉ luộc ăn kèm cải chua"
+    },
+    "코다리찜": {
+      "zh": "辣炖半干明太鱼",
+      "vi": "Cá minh thái bán khô kho cay"
+    },
+    "동태두부전골(大)": {
+      "vi": "Lẩu cá minh thái đậu phụ (Lớn)",
+      "zh": "雪鱼豆腐锅（大）"
+    },
+    "동태두부전골(中)": {
+      "vi": "Lẩu cá minh thái đậu phụ (Vừa)",
+      "zh": "雪鱼豆腐锅（中）"
+    },
+    "부대찌개(大)": {
+      "zh": "部队锅（大）",
+      "vi": "Lẩu quân đội Hàn Quốc (Lớn)"
+    },
+    "부대찌개(中)": {
+      "zh": "部队锅（中）",
+      "vi": "Lẩu quân đội Hàn Quốc (Vừa)"
+    },
+    "온면": {
+      "vi": "Mỳ nước nóng"
+    },
+    "신라면": {
+      "zh": "辛拉面"
+    },
+    "건두부쌈": {
+      "zh": "干豆腐蘸酱卷菜"
+    },
+    "소양마른고추볶음": {
+      "zh": "干辣椒炒牛肚",
+      "vi": "Sách bò xào ớt khô"
+    },
+    "소양무침": {
+      "zh": "拌牛肚",
+      "vi": "Sách bò nộm"
+    },
+    "소양볶음": {
+      "vi": "Sách bò xào"
+    },
+    "이과두": {
+      "ja": "二鍋頭（ニーグオトウ）"
+    },
+    "설원(大)": {
+      "vi": "Rượu Tuyết Nguyên (Lớn)"
+    },
+    "설원(小)": {
+      "vi": "Rượu Tuyết Nguyên (Nhỏ)"
+    },
+    "백년후두 33°": {
+      "vi": "Rượu Bách Niên Hồ Đồ 33°"
+    },
+    "백년후두 52°": {
+      "vi": "Rượu Bách Niên Hồ Đồ 52°"
+    },
+    "백년후두": {
+      "vi": "Rượu Bách Niên Hồ Đồ"
+    },
+    "정력술": {
+      "vi": "Rượu Jing (rượu thuốc bổ)"
+    },
+    "송이술": {
+      "zh": "松茸酒"
+    },
+    "량피": {
+      "vi": "Mì lạnh Liangpi"
+    },
+    "미꾸라지무침": {
+      "ja": "干しドジョウの和え物"
+    },
+    "해신탕": {
+      "vi": "Gà hầm sâm hải sản"
+    },
+    "철판두부": {
+      "vi": "Đậu phụ áp chảo"
+    },
+    "마파두부": {
+      "vi": "Đậu phụ Tứ Xuyên (Mapo)"
+    },
+    "뻔데기볶음": {
+      "ko": "번데기볶음"
+    }
+  },
+  "skip": [
+    "?"
+  ],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "표고버섯": "dish1",
+    "닭날개": "dish2",
+    "마파두부": "dish3",
+    "철판두부": "dish4",
+    "파계란볶음": "dish5"
+  },
+  "page": {
+    "ko": {
+      "tagline": "박닌 양꼬치·안주 전문점",
+      "chips": [
+        "꼬치구이",
+        "전골·볶음"
+      ],
+      "team": "꼬치와 한식 안주를 함께 즐기는 박닌 미락 꼬치점"
+    },
+    "en": {
+      "tagline": "Skewers & Korean pub dishes in Bac Ninh",
+      "chips": [
+        "Grilled skewers",
+        "Hot pots & stir-fries"
+      ],
+      "team": "Mirak Skewers in Bac Ninh serves grilled skewers and Korean pub dishes."
+    },
+    "zh": {
+      "tagline": "北宁烤串与韩式下酒菜",
+      "chips": [
+        "烤串",
+        "火锅·炒菜"
+      ],
+      "team": "北宁美乐烤串店，提供烤串和韩式下酒菜。"
+    },
+    "ja": {
+      "tagline": "バクニンの串焼き＆韓国居酒屋料理",
+      "chips": [
+        "串焼き",
+        "鍋・炒め物"
+      ],
+      "team": "バクニンのミラク串焼き店。串焼きと韓国のおつまみを楽しめます。"
+    },
+    "vi": {
+      "tagline": "Xiên nướng & món nhậu Hàn Quốc tại Bắc Ninh",
+      "chips": [
+        "Xiên nướng",
+        "Lẩu & món xào"
+      ],
+      "team": "Quán xiên nướng Mirak tại Bắc Ninh phục vụ xiên nướng và món nhậu Hàn Quốc.",
+      "desc": "Thực đơn quán xiên nướng Mirak (Bắc Ninh): xiên nướng, món nộm, lẩu, món xào và đồ uống."
+    }
+  },
+  "register": {
+    "sub": "Korean Skewers · Bắc Ninh",
+    "region": "bacninh",
+    "cats": [
+      "bbq",
+      "korean",
+      "bar"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "꼬치·한식 주점",
+      "en": "Skewer & Korean pub",
+      "zh": "烤串韩餐酒馆",
+      "ja": "串焼き・韓国居酒屋",
+      "vi": "Quán xiên nướng & nhậu Hàn"
+    },
+    "keywords": "미락 꼬치점, 박닌 꼬치, 양꼬치, Mirak Skewers, Bac Ninh skewers, quán xiên nướng Bắc Ninh",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Skewers"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EB%AF%B8%EB%9D%BD+%EA%BC%AC%EC%B9%98%EC%A0%90/@21.1700909,106.0548682,19z/data=!4m6!3m5!1s0x313509d5b0fe5b09:0xfb666b4b03c8c0b7!8m2!3d21.1699421!4d106.0552499!16s%2Fg%2F11fhr6sdvb?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  },
+  "add": {
+    "drinks-and-alcohol": [
+      {
+        "price": 120000,
+        "name": {
+          "ko": "보드카",
+          "en": "Vodka",
+          "zh": "伏特加",
+          "ja": "ウォッカ",
+          "vi": "Rượu Vodka"
+        }
+      }
+    ]
+  }
+}

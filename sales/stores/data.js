@@ -1103,6 +1103,12 @@ window.STORES = [
     type: { ko: "한식당 · 순대국", vi: "Nhà hàng Hàn Quốc · canh dồi", en: "Korean restaurant · sundae soup", zh: "韩国餐厅 · 血肠汤", ja: "韓国料理 · スンデクッ" },
     keywords: "내고향 박닌, 박닌 한식, 박닌 순대국, Nae Gohyang Bac Ninh, Korean restaurant Bac Ninh, nhà hàng Hàn Quốc Bắc Ninh"
   },
+  { id: "milakggochi", name: "미락꼬치점 Mirak Skewers", sub: "Korean Skewers · Bắc Ninh", url: "https://milakggochi.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["bbq","korean","bar"], tags: ["photos"],
+    address: "5394+X3H, Võ Cường, Bắc Ninh", map: "https://www.google.com/maps/place/%EB%AF%B8%EB%9D%BD+%EA%BC%AC%EC%B9%98%EC%A0%90/@21.1700909,106.0548682,19z/data=!4m6!3m5!1s0x313509d5b0fe5b09:0xfb666b4b03c8c0b7!8m2!3d21.1699421!4d106.0552499!16s%2Fg%2F11fhr6sdvb?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "꼬치·한식 주점", vi: "Quán xiên nướng & nhậu Hàn", en: "Skewer & Korean pub", zh: "烤串韩餐酒馆", ja: "串焼き・韓国居酒屋" },
+    keywords: "미락 꼬치점, 박닌 꼬치, 양꼬치, Mirak Skewers, Bac Ninh skewers, quán xiên nướng Bắc Ninh"
+  },
 ];
 window.SI = {
   ko: {
