@@ -34,13 +34,13 @@
       "en": "Seasoned Pork Rib Cap, Gabeurisal (200g)",
       "zh": "调味猪肋盖肉（200g）",
       "ja": "味付け豚のカブリ・ガブリサル（200g）",
-      "vi": "Thịt nạc nối lưng heo sốt Hàn - Gabeurisal (200g)"
+      "vi": "Thịt má lợn sốt Hàn Quốc (200g)"
     },
     "일반 뒷고기": {
       "en": "Hind-leg Pork, Dwet-gogi (200g)",
       "zh": "猪后腿肉（200g）",
       "ja": "ドゥェッゴギ（豚の後ろ脚肉・200g）",
-      "vi": "Thịt đùi sau heo - Dwet-gogi (200g)"
+      "vi": "Thịt gáy (200g)"
     },
     "냉 잔치 국수": {
       "zh": "冷汤面（韩式宴会面）",
@@ -52,7 +52,9 @@
   "setDesc": null,
   "photo": {
     "오징어 숯불 구이": "dish1",
-    "매운 양념 무뼈 닭발": "dish2"
+    "매운 양념 무뼈 닭발": "dish2",
+    "일반 뒷고기": "dish3",
+    "고추장 숙성 오겹살 숯불 구이(大)": "dish4"
   },
   "page": {
     "ko": {
