@@ -1110,6 +1110,12 @@ window.STORES = [
     type: { ko: "중국식 꼬치 전문점", vi: "Quán xiên nướng kiểu Trung", en: "Chinese-style skewer house", zh: "中式烤串专门店", ja: "中華風串焼き専門店" },
     keywords: "미락 꼬치점, 박닌 꼬치, 양꼬치, Mirak Skewers, Bac Ninh skewers, quán xiên nướng Bắc Ninh"
   },
+  { id: "janggunziptrunghoa", name: "장군집 중화 Janggunzip Trung Hoa", sub: "Korean Pub & BBQ · Trung Hòa, Hà Nội", url: "https://janggunziptrunghoa.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["korean","bbq","bar"], tags: ["photos"],
+    address: "34T P. Hoàng Đạo Thúy, Trung Hòa Nhân Chính, Cầu Giấy, Hà Nội 100000 베트남", map: "https://www.google.com/maps/place/Trung+hoa+Janggunzip+%EC%9E%A5%EA%B5%B0%EC%A7%91/@21.0085217,105.8020756,19z/data=!4m6!3m5!1s0x3135ad1dd74a0fcd:0x864b3d257f3c1dee!8m2!3d21.0085217!4d105.8027193!16s%2Fg%2F11fn5n38t1?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식 주점·구이", vi: "Quán nhậu & nướng Hàn Quốc", en: "Korean pub & BBQ", zh: "韩式酒馆烧烤", ja: "韓国居酒屋・焼肉" },
+    keywords: "장군집 중화, 하노이 장군집, 쭝화 한식, 곱창, 조개구이, Janggunzip, Trung Hoa Korean BBQ, quán nhậu Hàn Quốc Trung Hòa"
+  },
 ];
 window.SI = {
   ko: {

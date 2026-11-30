@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b3a9c">
+<title>장군집 중화 Janggunzip Trung Hoa 메뉴</title>
+<meta name="description" content="장군집 중화 Janggunzip Trung Hoa · Thực đơn quán Janggunzip (Trung Hòa, Hà Nội): đồ nướng, món nhậu, sashimi, lẩu sò, lòng bò, gà xào chảo gang và đồ uống. — 34T P. Hoàng Đạo Thúy, Trung Hòa Nhân Chính, Cầu Giấy, Hà Nội 100000">
+<style>
+  :root {
+    --paper: #f6f7fb;
+    --paper-2: #e8ecf6;
+    --band: #1b3a9c;
+    --band-2: #142c78;
+    --ink: #1a2038;
+    --muted: #6a7188;
+    --line: #dde1ee;
+    --rust: #d3382c;
+    --gold: #e0a33a;
+    /* 간판의 베트남 깃발 장식 줄 */
+    --flags: linear-gradient(135deg, var(--rust) 50%, transparent 50%) 0 0 / 22px 12px repeat-x;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+  body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans SC", "Noto Sans JP", sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.4;
+  }
+  :lang(ko) body { word-break: keep-all; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+  /* ── 상단 ── */
+  header { position: relative; overflow: hidden; text-align: center; padding: 12px 0 30px; border-top: 6px solid var(--band); }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: var(--flags); pointer-events: none; }
+  .langs { position: relative; z-index: 1; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+  .langs button { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid #c5cce2; border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { color: #fff; background: var(--band); border-color: var(--band); }
+  .logo { display: block; width: 132px; height: auto; margin: 26px auto 0; }
+  .logo.sign { width: 100%; max-width: 440px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; margin-top: 18px; }
+  h1 { margin: 6px 0 0; color: var(--band); font-size: 40px; font-weight: 800; letter-spacing: 6px; line-height: 1; }
+  .en { margin: 6px 0 0; color: var(--rust); font-size: 18px; font-weight: 700; letter-spacing: 5px; }
+  .tagline { margin: 12px 0 0; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+  .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 14px; position: relative; z-index: 1; }
+  .chips span { font-size: 12.5px; font-weight: 700; color: var(--band-2); background: var(--paper-2); border: 1px solid #c5cce2; border-radius: 999px; padding: 4px 11px; }
+
+  /* ── 카테고리 탭 ── */
+  nav { position: sticky; top: 0; z-index: 10; background: var(--band); box-shadow: 0 4px 12px rgba(20,44,120,.25); }
+  nav .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding-top: 7px; padding-bottom: 7px; }
+  nav .wrap::-webkit-scrollbar { display: none; }
+  nav a { flex: none; color: #dfe6ff; text-decoration: none; font-size: 14px; font-weight: 700; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+  nav a.active { color: #fff; background: var(--rust); }
+
+  /* ── 메뉴 ── */
+  section { padding: 30px 0 6px; }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .head::before, .head::after { content: ""; flex: 1; height: 6px; border-top: 2px solid var(--band); border-bottom: 2px solid var(--band); }
+  h2 { margin: 0; color: var(--band); font-size: 25px; font-weight: 800; letter-spacing: 1px; text-align: center; }
+  h2 small { display: block; margin-top: 3px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .note { margin: 12px 0 0; font-size: 13.5px; color: var(--band-2); background: var(--paper-2); border-left: 3px solid var(--rust); border-radius: 0 10px 10px 0; padding: 8px 12px; }
+  .tip { margin: 14px 0 0; font-size: 13.5px; color: var(--ink); background: #fff; border: 1px dashed #aab4d6; border-radius: 12px; padding: 10px 12px; }
+  .tip b { color: var(--rust); margin-right: 4px; }
+
+  ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  li { display: flex; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  li:last-child { border-bottom: 0; }
+  .thumb { flex: none; width: 96px; height: 72px; border-radius: 12px; overflow: hidden; padding: 0; border: 1px solid var(--line); background: var(--paper); cursor: zoom-in; }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .info { flex: 1; min-width: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
+  .tags span { font-size: 10.5px; font-weight: 800; letter-spacing: .3px; color: #fff; background: var(--rust); border-radius: 3px; padding: 1px 6px; }
+  .tags .best { background: var(--band-2); }
+  .tags .special { background: var(--gold); }
+  .tags .hot { background: #fff; color: #d3382c; border: 1px solid #efb0aa; }
+  .row { display: flex; align-items: baseline; gap: 8px; }
+  .row b { font-size: 17px; font-weight: 800; }
+  .row .unit { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .row .leader { flex: 1; min-width: 10px; border-bottom: 2px dotted #aab4d6; transform: translateY(-4px); }
+  .price { color: var(--rust); font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .price small { font-size: 11px; color: var(--muted); margin-left: 1px; }
+  .sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+  .sizes span { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; }
+  .sizes span i { font-style: normal; font-size: 11px; font-weight: 800; color: #fff; background: var(--band); border-radius: 4px; padding: 0 4px; margin-right: 5px; }
+  .desc { margin-top: 4px; font-size: 13px; color: #5d544b; }
+  .sub { margin-top: 3px; font-size: 13px; color: var(--muted); }
+  .sub.it { font-style: italic; }
+
+  /* ── 가게 정보 ── */
+  footer { margin-top: 40px; background: var(--band); color: #eef1ff; padding: 30px 0 calc(28px + env(safe-area-inset-bottom)); }
+  .quote { text-align: center; font-size: 15px; line-height: 1.7; margin: 0 0 18px; }
+  .quote small { display: block; margin-top: 4px; font-size: 12.5px; opacity: .8; }
+  .pills { display: grid; gap: 10px; }
+  .pill { display: flex; align-items: center; gap: 12px; width: 100%; font: inherit; text-align: left; color: var(--ink); text-decoration: none; background: var(--paper); border: 0; border-radius: 16px; padding: 10px 14px 10px 10px; cursor: pointer; }
+  .pill i { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--band-2); }
+  .pill i svg { width: 20px; height: 20px; color: #fff; }
+  .pill div { flex: 1; min-width: 0; }
+  .pill small { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .pill strong { display: block; font-size: 16px; font-weight: 800; word-break: break-word; }
+  .pill em { flex: none; font-style: normal; font-size: 12px; font-weight: 700; color: var(--rust); }
+  .vnd { text-align: center; margin: 16px 0 0; font-size: 12px; opacity: .8; }
+
+  .zoom { position: fixed; inset: 0; z-index: 30; display: none; place-items: center; padding: 16px; background: rgba(14,22,56,.9); cursor: zoom-out; }
+  .zoom.show { display: grid; }
+  .zoom figure { margin: 0; max-width: 560px; width: 100%; }
+  .zoom img { width: 100%; border-radius: 16px; display: block; background: var(--paper); }
+  .zoom figcaption { margin-top: 10px; text-align: center; font-size: 16px; font-weight: 800; color: #fff; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 40; background: var(--band-2); color: #fff; font-size: 14px; font-weight: 700; padding: 10px 18px; border-radius: 999px; opacity: 0; transition: .2s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<style id="partner-theme">
+  /* 하단 파트너 배너(다산·JS welink) 색을 이 메뉴판에 맞춘다 */
+  :root { --pt-mode: light; --pt-bg: #fff; --pt-ink: #1a2038; --pt-muted: #6a7188; --pt-line: #dde1ee; --pt-accent: #1b3a9c; --pt-btn: #142c78; --pt-btn-ink: #fff; --pt-shadow: 0 6px 16px rgba(20,44,120,.14); }
+</style>
+<!-- seo:start (tools/seo.mjs 가 만듦, 직접 고치지 말 것) -->
+<link rel="canonical" href="https://janggunziptrunghoa.qrmenuasia.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="장군집 중화 Janggunzip Trung Hoa 메뉴">
+<meta property="og:description" content="장군집 중화 Janggunzip Trung Hoa · Thực đơn quán Janggunzip (Trung Hòa, Hà Nội): đồ nướng, món nhậu, sashimi, lẩu sò, lòng bò, gà xào chảo gang và đồ uống. — 34T P. Hoàng Đạo Thúy, Trung Hòa Nhân Chính, Cầu Giấy, Hà Nội 100000">
+<meta property="og:url" content="https://janggunziptrunghoa.qrmenuasia.com/">
+<meta property="og:image" content="https://janggunziptrunghoa.qrmenuasia.com/img/sign.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"장군집 중화 Janggunzip Trung Hoa","url":"https://janggunziptrunghoa.qrmenuasia.com/","address":{"@type":"PostalAddress","streetAddress":"34T P. Hoàng Đạo Thúy, Trung Hòa Nhân Chính, Cầu Giấy, Hà Nội 100000","addressCountry":"VN"},"telephone":"0824381983","image":"https://janggunziptrunghoa.qrmenuasia.com/img/sign.jpg","servesCuisine":["Korean","BBQ"],"hasMenu":{"@type":"Menu","name":"장군집 중화 Janggunzip Trung Hoa menu","inLanguage":["ko","en","zh","ja","vi"],"hasMenuSection":[{"@type":"MenuSection","name":"BBQ Main Menu","hasMenuItem":[{"@type":"MenuItem","name":"Stone Plate Pork Platter (700g)","alternateName":["돌판 돼지 한판(700g)","Thịt lợn nướng chảo gang (700g)","石板猪肉大盘(700g)","石板豚肉大盛り(700g)"],"offers":{"@type":"Offer","price":780000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Stone Plate Pork Half Platter (300g)","alternateName":["돌판 돼지 반판(300g)","Thịt lợn nướng chảo gang nửa phần (300g)","石板猪肉小盘(300g)","石板豚肉小盛り(300g)"],"offers":{"@type":"Offer","price":380000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Prime Beef Platter (550g)","alternateName":["프라임 소고기 한판(550g)","Thịt bò thượng hạng (550g)","特级牛肉大盘(550g)","プライム牛肉大盛り(550g)"],"offers":{"@type":"Offer","price":1390000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Prime Beef Half Platter (300g)","alternateName":["프라임 소고기 반판(300g)","Thịt bò thượng hạng nửa phần (300g)","特级牛肉小盘(300g)","プライム牛肉小盛り(300g)"],"offers":{"@type":"Offer","price":890000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beef & Pork Mixed Platter (700g)","alternateName":["소고기+돼지모듬 한판(700g)","Thịt bò và thịt lợn thập cẩm (700g)","牛猪肉拼盘大盘(700g)","牛・豚盛り合わせ大盛り(700g)"],"offers":{"@type":"Offer","price":1180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beef & Pork Mixed Half Platter (450g)","alternateName":["소고기+돼지모듬 반판(450g)","Thịt bò và thịt lợn thập cẩm nửa phần (450g)","牛猪肉拼盘小盘(450g)","牛・豚盛り合わせ小盛り(450g)"],"offers":{"@type":"Offer","price":790000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Charcoal BBQ","hasMenuItem":[{"@type":"MenuItem","name":"Beef Short Ribs (1 serving, 200g)","alternateName":["소갈비살 1인분(200g)","Sườn không xương","牛肋条肉","牛カルビ（1人前・200g）"],"offers":{"@type":"Offer","price":280000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Premium Beef Chuck (1 serving, 200g)","alternateName":["최고꽃살 1인분(200g)","Thịt thăn bò","板腱肉","最高級肩ロース（1人前・200g）"],"offers":{"@type":"Offer","price":590000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beef Skirt (1 serving, 200g)","alternateName":["안창살 1인분(200g)","Thịt diềm bò","牛隔膜肉","ハラミ（1人前・200g）"],"offers":{"@type":"Offer","price":480000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pork Belly (1 serving, 200g)","alternateName":["삼겹살 1인분(200g)","Ba chỉ nướng","烤五花肉","サムギョプサル（1人前・200g）"],"offers":{"@type":"Offer","price":200000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Smoked Pork Belly (200g)","alternateName":["훈제 삼겹살(200g)","Thịt ba chỉ hun khói","熏制五花肉","燻製サムギョプサル（200g）"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pork Skin (200g)","alternateName":["돼지껍데기(200g)","Da heo","猪皮","豚皮（200g）"],"offers":{"@type":"Offer","price":160000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Stone Plate BBQ","hasMenuItem":[{"@type":"MenuItem","name":"Stone Plate Premium Chuck (300g)","alternateName":["돌판 최고 꽃살(300g)","Thịt thăn bò","石板板腱肉(300g)","石板最高級肩ロース(300g)"],"offers":{"@type":"Offer","price":790000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Stone Plate Marbled Skirt (300g)","alternateName":["돌판 눈꽃 안창살(300g)","Thịt diềm bò","石板雪花牛隔膜肉(300g)","石板雪花ハラミ(300g)"],"offers":{"@type":"Offer","price":590000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Stone Plate Marbled Chuck Flap (300g)","alternateName":["돌판 눈꽃 살치살(300g)","Bẹ vai bò","石板雪花牛肩肉(300g)","石板雪花肩肉(300g)"],"offers":{"@type":"Offer","price":690000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Assorted Beef (600g)","alternateName":["소고기모듬(600g)","Bò tổng hợp","牛肉拼盘(600g)","牛肉盛り合わせ(600g)"],"offers":{"@type":"Offer","price":1390000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Stone Plate Pork Belly (300g)","alternateName":["돌판 삼겹살(300g)","Thịt ba chỉ","石板五花肉(300g)","石板サムギョプサル(300g)"],"offers":{"@type":"Offer","price":290000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Stone Plate Pork Jowl (300g)","alternateName":["돌판 항정살(300g)","Thịt má heo","石板猪颊肉(300g)","石板豚トントロ(300g)"],"offers":{"@type":"Offer","price":320000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Stone Plate Smoked Pork Belly (300g)","alternateName":["돌판 훈제삼겹살(300g)","Thịt ba chỉ hun khói","石板熏五花肉(300g)","石板燻製サムギョプサル(300g)"],"offers":{"@type":"Offer","price":350000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Stone Plate Marinated Pork Ribs (200g)","alternateName":["돌판 모래네 돼지갈비(200g)","Sườn heo ướp truyền thống Hàn Quốc","石板腌猪排骨(200g)","石板味付け豚カルビ(200g)"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Simple Snacks","hasMenuItem":[{"@type":"MenuItem","name":"Charcoal-Grilled Whole Squid with Cheese","alternateName":["참숯 치즈 통오징어 구이","Mực ống nướng than","烤整只鱿鱼","炭火焼きチーズイカ丸ごと"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Charcoal-Grilled Baby Octopus, BBQ Sauce (10 pcs)","alternateName":["참숯 쭈꾸미(BBQ 소스) 10마리","Bạch tuộc nướng than 10 con","烤小章鱼","炭火焼きイイダコ（BBQソース・10匹）"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Charcoal-Grilled Shrimp (5 pcs)","alternateName":["참숯 새우구이 5마리","Tôm nướng than 5 con","烤虾","炭火焼きエビ（5匹）"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Charcoal-Grilled Chicken Skewers (4 pcs)","alternateName":["참숯 닭꼬치 4마리","Gà xiên nướng 4 cái","烤鸡肉串","炭火焼き鶏串（4本）"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Tasting Snacks","hasMenuItem":[{"@type":"MenuItem","name":"Live Octopus Tasting (3 pcs)","alternateName":["산낙지 3마리 맛보기","Bạch tuộc sống","活章鱼","活タコお試し（3匹）"],"offers":{"@type":"Offer","price":280000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beef Tartare Tasting","alternateName":["육회 맛보기","Gỏi bò","生拌牛肉","ユッケお試し"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Skate Samhap Tasting (10 pcs)","alternateName":["홍어 삼합 맛보기 10pic","Cá đuối và thịt luộc ăn cùng kim chi","斑鳐三合","ホンオ三合お試し（10切れ）"],"offers":{"@type":"Offer","price":480000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Clam Soup Tasting","alternateName":["양푼 조개탕맛보기","Canh nghêu nếm thử","蛤蜊汤","アサリ汁お試し"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beef Tartare & Live Octopus Tasting","alternateName":["육회탕탕이맛보기","Gỏi bò bạch tuộc","活长爪章鱼配生拌牛肉","ユッケと活タコお試し"],"offers":{"@type":"Offer","price":280000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Seafood Pancake Tasting","alternateName":["해물파전 맛보기","Bánh hải sản nếm thử","海鲜葱煎饼","海鮮チヂミお試し"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Kimchi Pancake Tasting","alternateName":["김치전 맛보기","Bánh kim chi nếm thử","辣白菜煎饼","キムチチヂミお試し"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Freshwater Shrimp Spicy Soup Tasting","alternateName":["민물 새우매운탕 맛보기","Canh tôm cay","鲜虾辣汤","淡水エビ辛スープお試し"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pompano & Black Sea Bream Sashimi Tasting","alternateName":["병어.흑돔 사시미 맛보기","Gỏi cá chim/cá thác","鲳鱼/黑鲷生鱼片","マナガツオ・クロダイ刺身お試し"],"offers":{"@type":"Offer","price":200000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Specialty Dishes","hasMenuItem":[{"@type":"MenuItem","name":"Blanched Octopus (20 pcs)","alternateName":["문어 숙회 20pic","Gỏi bạch tuộc nguyên con","白灼章鱼(20片)","タコの湯引き（20切れ）"],"offers":{"@type":"Offer","price":480000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Korean Beef Sashimi (1 plate)","alternateName":["한우 육사시미(한접시)","Sasimi bò hàn","韩牛生鱼片(一盘)","韓牛ユクサシミ（一皿）"],"offers":{"@type":"Offer","price":890000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beef Tartare with Sesame Oil","alternateName":["참기름 육회","Gỏi bò sống","香油生拌牛肉","ごま油ユッケ"],"offers":{"@type":"Offer","price":580000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beef Tartare & Live Octopus","alternateName":["육회탕탕이","Gỏi bò bạch tuộc sống","活长爪章鱼配生拌牛肉","ユッケと活タコ"],"offers":{"@type":"Offer","price":600000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Snacks & Soups","hasMenuItem":[{"@type":"MenuItem","name":"Seafood Pancake","alternateName":["해물파전","Bánh hải sản","海鲜葱煎饼","海鮮チヂミ"],"offers":{"@type":"Offer","price":300000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Kimchi Pancake","alternateName":["김치전","Bánh kim chi","辣白菜煎饼","キムチチヂミ"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pollack Soup","alternateName":["동태찌게","Canh cá tuyết (minh thái) kiểu Hàn","明太鱼汤","スケトウダラチゲ"],"offers":{"@type":"Offer","price":480000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Freshwater Shrimp Spicy Soup","alternateName":["민물 새우매운탕","Canh tôm cay","鲜虾辣汤","淡水エビ辛スープ"],"offers":{"@type":"Offer","price":480000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Clam Soup (Pot)","alternateName":["양푼조개탕","Canh nghêu","蛤蜊湯","アサリ汁（ヤンプン）"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mussel Soup","alternateName":["홍합탕","Canh vẹm biển","贻贝汤","ムール貝スープ"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Live Octopus","alternateName":["산낙지","Bạch tuộc sống","活章鱼","活タコ"],"offers":{"@type":"Offer","price":600000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Old-Style Whole Fried Chicken","alternateName":["옛날통닭","Gà chiên truyền thống","传统炸鸡","昔ながらのフライドチキン"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Nacho Snacks","alternateName":["나쵸 스낵","Bim bim NaCho","玉米片小吃","ナチョスナック"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Dried Squid & Peanuts","alternateName":["한치와 땅콩","Mực khô và lạc rang","鱿鱼干和花生","スルメとピーナッツ"],"offers":{"@type":"Offer","price":280000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Dried Filefish & Peanuts","alternateName":["쥐포와 땅콩","Cá bò và lạc rang","鱼脯和花生","カワハギジャーキーとピーナッツ"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Short-Neck Clam Soup","alternateName":["바지락(백합) 조개탕","Canh ngao","花蛤汤","アサリ（ハマグリ）汁"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fish Cake Soup in a Kettle (8 skewers)","alternateName":["주전자 오뎅탕 꼬치8개","Canh chả cá","鱼饼汤（8串）","おでんスープ（8本）"],"offers":{"@type":"Offer","price":220000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pohang Gwamegi (Half Plate)","alternateName":["포항과메기(반접시)","Cá trích khô Pohang nửa đĩa","浦项半干秋刀鱼（半盘）","浦項クァメギ（半皿）"],"offers":{"@type":"Offer","price":490000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pohang Gwamegi (Full Plate)","alternateName":["포항과메기(한접시)","Cá trích khô Pohang một đĩa","浦项半干秋刀鱼（一盘）","浦項クァメギ（一皿）"],"offers":{"@type":"Offer","price":890000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Silkworm Pupae Soup","alternateName":["번데기탕","Canh nhộng","蚕蛹汤","サナギスープ"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Spam & Fried Egg","alternateName":["스팸1개+계란후라이","Spam & Trứng chiên","午餐肉+煎蛋","スパムと目玉焼き"],"offers":{"@type":"Offer","price":290000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Iced Yellow Peach","alternateName":["아이스 황도","Nước đào mát lạnh","冰黄桃","アイス黄桃"],"offers":{"@type":"Offer","price":220000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Tteokbokki (Spicy Rice Cakes)","alternateName":["떡볶이","Bánh gạo cay ngọt","辣炒年糕","トッポギ"],"offers":{"@type":"Offer","price":100000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Spicy Freshwater Shrimp Stew (Yangpun Pot)","alternateName":["양푼민물새우매운탕","Lẩu tôm đồng cay (nồi yangpun)","铜盆淡水虾辣汤","ヤンプン淡水エビ辛鍋"],"offers":{"@type":"Offer","price":200000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mussel Soup (Yangpun Pot)","alternateName":["양푼홍합탕","Canh vẹm xanh (nồi yangpun)","铜盆青口汤","ヤンプンムール貝スープ"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mul Naengmyeon (Cold Noodles)","alternateName":["물냉면","Mì lạnh nước","水冷面","ムルネンミョン（冷麺）"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Clam Kalguksu","alternateName":["조개칼국수","Mì cắt dao nghêu","贝类刀切面","貝のカルグクス"],"offers":{"@type":"Offer","price":160000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Shin Ramyun","alternateName":["신라면","Mì Shin Ramyun","辛拉面","辛ラーメン"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Paldo Bibimmyeon","alternateName":["팔도비빔면","Mì trộn Paldo","八道拌面","パルドビビン麺"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Janggunzip Service Special","hasMenuItem":[{"@type":"MenuItem","name":"Shrimp Crackers","alternateName":["새우깡","Tôm chiên giòn","虾片","エビせん"],"offers":{"@type":"Offer","price":100000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Dried Young Pollack","alternateName":["노가리","Cá khô tuyết","小明太鱼下酒菜","ノガリ"],"offers":{"@type":"Offer","price":350000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Corn Cheese","alternateName":["옥수수콘치즈","Ngô phomai","玉米干酪","コーンチーズ"],"offers":{"@type":"Offer","price":100000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sweet & Sour Tteokbokki","alternateName":["새콤달콤 떡볶이","Bánh gạo chua ngọt","酸甜辣炒年糕","甘酸っぱいトッポギ"],"offers":{"@type":"Offer","price":100000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Sashimi","hasMenuItem":[{"@type":"MenuItem","name":"Pompano Sashimi (20 pcs)","alternateName":["병어돔 사시미 20pic","Sasimi cá chim","银鲳鱼生鱼片(20片)","マナガツオ刺身（20切れ）"],"offers":{"@type":"Offer","price":790000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pompano Sashimi (12 pcs)","alternateName":["병어돔 사시미 12pic","Sasimi cá chim","银鲳鱼生鱼片(12片)","マナガツオ刺身（12切れ）"],"offers":{"@type":"Offer","price":390000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Black Sea Bream Sashimi (20 pcs)","alternateName":["흑돔 사시미 20pic","Gỏi cá thác","黑鲷生鱼片(20片)","クロダイ刺身（20切れ）"],"offers":{"@type":"Offer","price":790000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Black Sea Bream Sashimi (12 pcs)","alternateName":["흑돔 사시미 12pic","Gỏi cá thác","黑鲷生鱼片(12片)","クロダイ刺身（12切れ）"],"offers":{"@type":"Offer","price":390000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Assorted Sashimi","alternateName":["모듬사시미","Sasimi tổng hợp","什锦生鱼片","刺身盛り合わせ"],"offers":{"@type":"Offer","price":890000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Salmon Sashimi (16 pcs)","alternateName":["연어 사시미 16pic","Sasimi cá hồi","三文鱼生鱼片(16片)","サーモン刺身（16切れ）"],"offers":{"@type":"Offer","price":380000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Salmon Sashimi (6 pcs)","alternateName":["연어 사시미 6pic","Sasimi cá hồi","三文鱼生鱼片(6片)","サーモン刺身（6切れ）"],"offers":{"@type":"Offer","price":140000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pompano & Black Sea Bream Sashimi (1 plate)","alternateName":["병어.흑돔 한접시","Gỏi cá chim, Cá thác","鲳鱼·黑鲷（一盘）","マナガツオ・クロダイ刺身（一皿）"],"offers":{"@type":"Offer","price":790000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Salmon Sashimi (5 pcs)","alternateName":["연어 사시미 5Pic","Gỏi cá hồi","鲑鱼(5片)","サーモン刺身（5切れ）"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Salmon Sashimi (9 pcs)","alternateName":["연어 사시미 9Pic","Gỏi cá hồi","鲑鱼(9片)","サーモン刺身（9切れ）"],"offers":{"@type":"Offer","price":240000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Salmon Sashimi (14 pcs)","alternateName":["연어 사시미 14Pic","Gỏi cá hồi","鲑鱼(14片)","サーモン刺身（14切れ）"],"offers":{"@type":"Offer","price":350000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Assorted Sashimi (Large Plate)","alternateName":["모듬사시미 추가 큰접시","Gỏi cá tổng hợp","什锦鱼（大盘）","刺身盛り合わせ追加（大皿）"],"offers":{"@type":"Offer","price":1190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Assorted Sashimi (Regular Plate)","alternateName":["모듬사시미 추가 보통접시","Gỏi cá tổng hợp","什锦鱼（普通盘）","刺身盛り合わせ追加（普通皿）"],"offers":{"@type":"Offer","price":690000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Red Sea Bream Sashimi (2 persons)","alternateName":["참돔 작은접시(2인)","Sashimi cá tráp đỏ (2 người)","真鲷生鱼片（2人）","真鯛刺身（2人）"],"offers":{"@type":"Offer","price":590000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Red Sea Bream Sashimi (Medium Plate, 3 persons)","alternateName":["참돔 중간접시(3인)","Sashimi cá tráp đỏ (Đĩa vừa, 3 người)","真鲷生鱼片（中盘·3人）","真鯛刺身（中皿・3人）"],"offers":{"@type":"Offer","price":790000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Red Sea Bream Sashimi (Large Plate, 4 persons)","alternateName":["참돔 큰접시(4인)","Sashimi cá tráp đỏ (Đĩa lớn, 4 người)","真鲷生鱼片（大盘·4人）","真鯛刺身（大皿・4人）"],"offers":{"@type":"Offer","price":1090000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Abalone from Wando (12 pcs)","alternateName":["전복구이(완도산) 12마리","Bào ngư nướng Wando (12 con)","烤鲍鱼（莞岛产·12只）","アワビ焼き（莞島産・12個）"],"offers":{"@type":"Offer","price":1790000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Assorted Blanched Sea Snails (1 plate)","alternateName":["왕소라모듬숙회 한접시","Ốc biển luộc thập cẩm (1 đĩa)","大海螺什锦白灼（一盘）","大ツブ貝盛り合わせ湯引き（一皿）"],"offers":{"@type":"Offer","price":790000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Clam Hot Pot Sets","hasMenuItem":[{"@type":"MenuItem","name":"Extra Kalguksu Noodles","alternateName":["칼국수 추가","Mì","刀切面","カルグクス追加"],"offers":{"@type":"Offer","price":60000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Cheese (Small)","alternateName":["치즈 추가(小)","Phomai (Nhỏ)","奶酪（小）","チーズ追加（小）"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Cheese (Large)","alternateName":["치즈 추가(大)","Phomai (Lớn)","奶酪（大）","チーズ追加（大）"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Ramen Noodles","alternateName":["라면사리 추가","Mì Ramen","拉面","ラーメン追加"],"offers":{"@type":"Offer","price":60000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Dumplings","alternateName":["만두 추가","Bánh xếp (mandu)","饺子","餃子追加"],"offers":{"@type":"Offer","price":60000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Sujebi (Hand-Torn Noodles)","alternateName":["수제비 추가","Thêm bột sujebi","手撕面片","スジェビ追加"],"offers":{"@type":"Offer","price":60000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Fish Cake","alternateName":["어묵추가","Chả cá","鱼饼","おでん追加"],"offers":{"@type":"Offer","price":100000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"3-Tier Clam Samhap Set A – Premium Special (6–7 persons)","alternateName":["3단 조개삼합 A 프리미엄 특대 스페셜(6~7인)","Set đặc biệt (6-7 người)","三层贝类三合套餐A·特大（6-7人）","3段貝三合セットA・プレミアム特大（6～7人）"],"offers":{"@type":"Offer","price":2080000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"3-Tier Clam Samhap Set B – Large (4–6 persons)","alternateName":["3단 조개삼합 B 대(4~6인)","Set to (4-6 người)","三层贝类三合套餐B·大（4-6人）","3段貝三合セットB・大（4～6人）"],"offers":{"@type":"Offer","price":1790000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"3-Tier Clam Samhap Set C – Medium (3–4 persons)","alternateName":["3단 조개삼합 C 중(3~4인)","Set vừa (3-4 người)","三层贝类三合套餐C·中（3-4人）","3段貝三合セットC・中（3～4人）"],"offers":{"@type":"Offer","price":1490000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"3-Tier Clam Samhap Set D – Small (2–3 persons)","alternateName":["3단 조개삼합 D 소(2~3인)","Set nhỏ (2-3 người)","三层贝类三合套餐D·小（2-3人）","3段貝三合セットD・小（2～3人）"],"offers":{"@type":"Offer","price":890000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Clam Hot Pot Set A – Premium Special (6–7 persons)","alternateName":["국물 해물 조개찜 A 프리미엄 특대 스페셜(6~7인)","Set đặc biệt (6-7 người)","海鲜贝类汤套餐A·特大（6-7人）","貝鍋セットA・プレミアム特大（6～7人）"],"offers":{"@type":"Offer","price":2080000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Clam Hot Pot Set B – Large (4–6 persons)","alternateName":["국물 해물 조개찜 B 대(4~6인)","Set to (4-6 người)","海鲜贝类汤套餐B·大（4-6人）","貝鍋セットB・大（4～6人）"],"offers":{"@type":"Offer","price":1790000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Clam Hot Pot Set C – Medium (3–4 persons)","alternateName":["국물 해물 조개찜 C 중(3~4인)","Set vừa (3-4 người)","海鲜贝类汤套餐C·中（3-4人）","貝鍋セットC・中（3～4人）"],"offers":{"@type":"Offer","price":1490000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Clam Hot Pot Set D – Small (2–3 persons)","alternateName":["국물 해물 조개찜 D 소(2~3인)","Set nhỏ (2-3 người)","海鲜贝类汤套餐D·小（2-3人）","貝鍋セットD・小（2～3人）"],"offers":{"@type":"Offer","price":1080000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"2-Tier Clam & Beef Hot Pot – Extra Large (6–7 persons)","alternateName":["2단 조갈찜 특대(6~7인)","Set đặc biệt (6-7 người)","二层贝类牛骨汤特大（6-7人）","2段貝・牛肉鍋特大（6～7人）"],"offers":{"@type":"Offer","price":2190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"2-Tier Clam & Beef Hot Pot – Large (4–6 persons)","alternateName":["2단 조갈찜 대(4~6인)","Set to (4-6 người)","二层贝类牛骨汤大（4-6人）","2段貝・牛肉鍋大（4～6人）"],"offers":{"@type":"Offer","price":1890000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"2-Tier Clam & Beef Hot Pot – Medium (3–4 persons)","alternateName":["2단 조갈찜 중(3~4인)","Set vừa (3-4 người)","二层贝类牛骨汤中（3-4人）","2段貝・牛肉鍋中（3～4人）"],"offers":{"@type":"Offer","price":1590000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"2-Tier Clam & Beef Hot Pot – Small (2–3 persons)","alternateName":["2단 조갈찜 소(2~3인)","Set nhỏ (2-3 người)","二层贝类牛骨汤小（2-3人）","2段貝・牛肉鍋小（2～3人）"],"offers":{"@type":"Offer","price":890000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Flaming Grilled Clams","hasMenuItem":[{"@type":"MenuItem","name":"Flaming Grilled Clams Set A – 4-Tier Large (5–6 persons)","alternateName":["불타는 조개구이 세트 A 4단 대(5~6인)","Set 4 tầng to (5-6 người)","火焰烤蛤蜊套餐A·4层大（5-6人）","燃える貝焼きセットA・4段大（5～6人）"],"offers":{"@type":"Offer","price":1790000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Flaming Grilled Clams Set B – 3-Tier Medium (3–5 persons)","alternateName":["불타는 조개구이 세트 B 3단 중(3~5인)","Set 3 tầng vừa (3-5 người)","火焰烤蛤蜊套餐B·3层中（3-5人）","燃える貝焼きセットB・3段中（3～5人）"],"offers":{"@type":"Offer","price":1390000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Flaming Grilled Clams Set C – 2-Tier Small (2–3 persons)","alternateName":["불타는 조개구이 세트 C 2단 소(2~3인)","Set 2 tầng nhỏ (2-3 người)","火焰烤蛤蜊套餐C·2层小（2-3人）","燃える貝焼きセットC・2段小（2～3人）"],"offers":{"@type":"Offer","price":890000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Flaming Grilled Clams (Small, 2–3 persons)","alternateName":["불타는 조개구이(小)(2~3인)","Hải sản tháp cẩm nướng (Nhỏ)","火焰烤蛤蜊（小·2-3人）","燃える貝焼き（小・2～3人）"],"offers":{"@type":"Offer","price":890000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Flaming Grilled Clams (Medium, 3–4 persons)","alternateName":["불타는 조개구이(中)(3~4인)","Hải sản tháp cẩm nướng (Vừa)","火焰烤蛤蜊（中·3-4人）","燃える貝焼き（中・3～4人）"],"offers":{"@type":"Offer","price":1190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Flaming Grilled Clams (Large, 4+ persons)","alternateName":["불타는 조개구이(大)(4인~)","Hải sản tháp cẩm nướng (Lớn)","火焰烤蛤蜊（大·4人以上）","燃える貝焼き（大・4人～）"],"offers":{"@type":"Offer","price":1480000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Clams (+)","alternateName":["조개추가+","Thêm ngao+","加贝+","貝追加＋"],"offers":{"@type":"Offer","price":300000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Clams (++)","alternateName":["조개추가++","Thêm ngao ++","加贝++","貝追加＋＋"],"offers":{"@type":"Offer","price":600000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Scallops (8 pcs)","alternateName":["가리비 추가(8개)","Thêm sò điệp","加扇贝","ホタテ追加（8個）"],"offers":{"@type":"Offer","price":390000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Cheese","alternateName":["치즈 추가","Thêm phomai","加奶酪","チーズ追加"],"offers":{"@type":"Offer","price":100000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"More Clams (Small)","alternateName":["조개 더(小)","Thêm ngao (Nhỏ)","加贝（小）","貝追加（小）"],"offers":{"@type":"Offer","price":200000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"More Clams (Large)","alternateName":["조개 더(大)","Thêm ngao (Lớn)","加贝（大）","貝追加（大）"],"offers":{"@type":"Offer","price":400000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"More Scallops","alternateName":["가리비 더","Thêm Sò điệp","加扇贝","ホタテ追加"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Clams 3kg + Clam Kalguksu (2 persons)","alternateName":["조개구이 3kg + 조개칼국수 2인","Ngao nướng 3kg + Mỳ ngao 2 người","烤蛤蜊3kg+蛤蜊刀切面（2人）","貝焼き3kg＋貝カルグクス（2人）"],"offers":{"@type":"Offer","price":1150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Clams 3kg + Clam Kalguksu (3 persons)","alternateName":["조개구이 3kg + 조개칼국수 3인","Ngao nướng 3kg + Mỳ ngao 3 người","烤蛤蜊3kg+蛤蜊刀切面（3人）","貝焼き3kg＋貝カルグクス（3人）"],"offers":{"@type":"Offer","price":1280000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Clams 5kg + Clam Kalguksu (3 persons)","alternateName":["조개구이 5kg + 조개칼국수 3인","Ngao nướng 5kg + Mỳ ngao 3 người","烤蛤蜊5kg+蛤蜊刀切面（3人）","貝焼き5kg＋貝カルグクス（3人）"],"offers":{"@type":"Offer","price":1750000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Clams 5kg + Clam Kalguksu (4 persons)","alternateName":["조개구이 5kg + 조개칼국수 4인","Ngao nướng 5kg + Mỳ ngao 4 người","烤蛤蜊5kg+蛤蜊刀切面（4人）","貝焼き5kg＋貝カルグクス（4人）"],"offers":{"@type":"Offer","price":1850000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Clams + Pompano Sashimi 6pcs + Kalguksu/Cold Noodles, 1 serving (2–3 persons)","alternateName":["조개구이+사시미병어회 6PIC+칼국수/냉면 1인 (2~3인)","Sò nướng + Gỏi cá chim 6 miếng + Mì/mì lạnh 1 người (2-3 người)","烤贝类+银鲳鱼生鱼片6片+刀切面/冷面1人份（2-3人）","貝焼き＋マナガツオ刺身6切れ＋カルグクス／冷麺1人前（2～3人）"],"offers":{"@type":"Offer","price":1190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Clams + Pompano Sashimi 12pcs + Kalguksu/Cold Noodles, 2 servings (4–6 persons)","alternateName":["조개구이+사시미병어회 12PIC+칼국수/냉면 2인 (4~6인)","Sò nướng + Gỏi cá chim 12 miếng + Mì/mì lạnh 2 người (4-6 người)","烤贝类+银鲳鱼生鱼片12片+刀切面/冷面2人份（4-6人）","貝焼き＋マナガツオ刺身12切れ＋カルグクス／冷麺2人前（4～6人）"],"offers":{"@type":"Offer","price":1690000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Clams + Pompano Sashimi 14pcs + Kalguksu/Cold Noodles, 3 servings (5–7 persons)","alternateName":["조개구이+사시미병어회 14PIC+칼국수/냉면 3인 (5~7인)","Sò nướng + Gỏi cá chim 14 miếng + Mì/mì lạnh 3 người (5-7 người)","烤贝类+银鲳鱼生鱼片14片+刀切面/冷面3人份（5-7人）","貝焼き＋マナガツオ刺身14切れ＋カルグクス／冷麺3人前（5～7人）"],"offers":{"@type":"Offer","price":1890000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Clams + Assorted Pork Half Plate 300g + Kalguksu/Cold Noodles, 1 serving (2–3 persons)","alternateName":["조개구이+모듬돼지반판 300g+칼국수/냉면 1인 (2~3인)","Sò nướng + Thịt heo thập cẩm nửa đĩa 300g + Mì/mì lạnh 1 người (2-3 người)","烤贝类+猪肉拼盘半盘300克+刀切面/冷面1人份（2-3人）","貝焼き＋豚盛り合わせハーフ300g＋カルグクス／冷麺1人前（2～3人）"],"offers":{"@type":"Offer","price":1190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Clams + Assorted Pork Full Plate 500g + Kalguksu/Cold Noodles, 2 servings (4–6 persons)","alternateName":["조개구이+모듬돼지한판 500g+칼국수/냉면 2인 (4~6인)","Sò nướng + Thịt heo thập cẩm đĩa đầy 500g + Mì/mì lạnh 2 người (4-6 người)","烤贝类+猪肉拼盘整盘500克+刀切面/冷面2人份（4-6人）","貝焼き＋豚盛り合わせ500g＋カルグクス／冷麺2人前（4～6人）"],"offers":{"@type":"Offer","price":1690000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Clams + Assorted Pork Full Plate 700g + Kalguksu/Cold Noodles, 3 servings (5–7 persons)","alternateName":["조개구이+모듬돼지한판 700g+칼국수/냉면 3인 (5~7인)","Sò nướng + Thịt heo thập cẩm đĩa đầy 700g + Mì/mì lạnh 3 người (5-7 người)","烤贝类+猪肉拼盘整盘700克+刀切面/冷面3人份（5-7人）","貝焼き＋豚盛り合わせ700g＋カルグクス／冷麺3人前（5～7人）"],"offers":{"@type":"Offer","price":1890000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Set / Combo","hasMenuItem":[{"@type":"MenuItem","name":"Sashimi COMBO A (Clam & Beef Hot Pot + Pompano Sashimi 6pcs + Kalguksu/Cold Noodles, 1 serving, 2–3 persons)","alternateName":["사시미 COMBO A (조갈찜+병어회 6PIC+칼국수/냉면 1인, 2~3인)","Combo Sashimi A (Lẩu hải sản + Gỏi cá chim 6 miếng + Mì/mì lạnh 1 người, 2-3 người)","生鱼片套餐A（贝类牛肉锅+银鲳鱼生鱼片6片+刀切面/冷面1人份·2-3人）","刺身コンボA（貝・牛肉鍋＋マナガツオ刺身6切れ＋カルグクス／冷麺1人前・2～3人）"],"offers":{"@type":"Offer","price":1280000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sashimi COMBO B (Clam & Beef Hot Pot + Pompano Sashimi 12pcs + Kalguksu/Cold Noodles, 2 servings, 4–6 persons)","alternateName":["사시미 COMBO B (조갈찜+병어회 12PIC+칼국수/냉면 2인, 4~6인)","Combo Sashimi B (Lẩu hải sản + Gỏi cá chim 12 miếng + Mì/mì lạnh 2 người, 4-6 người)","生鱼片套餐B（贝类牛肉锅+银鲳鱼生鱼片12片+刀切面/冷面2人份·4-6人）","刺身コンボB（貝・牛肉鍋＋マナガツオ刺身12切れ＋カルグクス／冷麺2人前・4～6人）"],"offers":{"@type":"Offer","price":1790000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sashimi COMBO C (Clam & Beef Hot Pot + Pompano Sashimi 14pcs + Kalguksu/Cold Noodles, 3 servings, 5–7 persons)","alternateName":["사시미 COMBO C (조갈찜+병어회 14PIC+칼국수/냉면 3인, 5~7인)","Combo Sashimi C (Lẩu hải sản + Gỏi cá chim 14 miếng + Mì/mì lạnh 3 người, 5-7 người)","生鱼片套餐C（贝类牛肉锅+银鲳鱼生鱼片14片+刀切面/冷面3人份·5-7人）","刺身コンボC（貝・牛肉鍋＋マナガツオ刺身14切れ＋カルグクス／冷麺3人前・5～7人）"],"offers":{"@type":"Offer","price":1990000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pork COMBO A (Clam & Beef Hot Pot + Assorted Pork 300g + Kalguksu/Cold Noodles, 1 serving, 2–3 persons)","alternateName":["돼지모듬 COMBO A (조갈찜+모듬돼지 300g+칼국수/냉면 1인, 2~3인)","Combo Thịt lợn A (Lẩu hải sản + Thịt lợn thập cẩm 300g + Mì/mì lạnh 1 người, 2-3 người)","猪肉拼盘套餐A（贝类牛肉锅+猪肉拼盘300g+刀切面/冷面1人份·2-3人）","豚盛り合わせコンボA（貝・牛肉鍋＋豚盛り合わせ300g＋カルグクス／冷麺1人前・2～3人）"],"offers":{"@type":"Offer","price":1280000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pork COMBO B (Clam & Beef Hot Pot + Assorted Pork 500g + Kalguksu/Cold Noodles, 2 servings, 4–6 persons)","alternateName":["돼지모듬 COMBO B (조갈찜+모듬돼지 500g+칼국수/냉면 2인, 4~6인)","Combo Thịt lợn B (Lẩu hải sản + Thịt lợn thập cẩm 500g + Mì/mì lạnh 2 người, 4-6 người)","猪肉拼盘套餐B（贝类牛肉锅+猪肉拼盘500g+刀切面/冷面2人份·4-6人）","豚盛り合わせコンボB（貝・牛肉鍋＋豚盛り合わせ500g＋カルグクス／冷麺2人前・4～6人）"],"offers":{"@type":"Offer","price":1790000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pork COMBO C (Clam & Beef Hot Pot + Assorted Pork 700g + Kalguksu/Cold Noodles, 3 servings, 5–7 persons)","alternateName":["돼지모듬 COMBO C (조갈찜+모듬돼지 700g+칼국수/냉면 3인, 5~7인)","Combo Thịt lợn C (Lẩu hải sản + Thịt lợn thập cẩm 700g + Mì/mì lạnh 3 người, 5-7 người)","猪肉拼盘套餐C（贝类牛肉锅+猪肉拼盘700g+刀切面/冷面3人份·5-7人）","豚盛り合わせコンボC（貝・牛肉鍋＋豚盛り合わせ700g＋カルグクス／冷麺3人前・5～7人）"],"offers":{"@type":"Offer","price":1990000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"COMBO B Seafood Grill Set","alternateName":["COMBO B 해산물 구이 세트","Set hải sản nướng – nghêu sò","COMBO B 海鲜烤肉套餐","COMBO B 海鮮焼きセット"],"offers":{"@type":"Offer","price":1690000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Grilled Beef Tripe","hasMenuItem":[{"@type":"MenuItem","name":"Hoengseong Korean Beef Tripe – Special Stone Plate","alternateName":["횡성한우 소곱창 돌특판","Lòng Bò Hàn quốc","横城韩牛肥肠·特制石板","横城韓牛ホルモン・特製石板"],"offers":{"@type":"Offer","price":2800000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Hoengseong Korean Beef Tripe – Stone Plate","alternateName":["횡성한우 소곱창 돌한판","Lòng Bò Hàn quốc","横城韩牛肥肠·石板","横城韓牛ホルモン・石板"],"offers":{"@type":"Offer","price":2190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Hoengseong Korean Beef Tripe – Half Stone Plate","alternateName":["횡성한우 소곱창 돌반판","Lòng Bò Hàn quốc","横城韩牛肥肠·半石板","横城韓牛ホルモン・半石板"],"offers":{"@type":"Offer","price":1120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"US Beef Tripe – Stone Plate","alternateName":["미국산 소곱창 돌한판","Lòng Bò Mỹ nướng thượng hạng","美国牛肥肠·石板","アメリカ産牛ホルモン・石板"],"offers":{"@type":"Offer","price":1590000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"US Beef Tripe – Half Stone Plate","alternateName":["미국산 소곱창 돌반판","Lòng Bò Mỹ nướng thượng hạng","美国牛肥肠·半石板","アメリカ産牛ホルモン・半石板"],"offers":{"@type":"Offer","price":980000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Fried Rice","alternateName":["볶음밥 추가","Cơm rang","炒饭","チャーハン追加"],"offers":{"@type":"Offer","price":60000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Korean Beef Tripe Hot Pot","hasMenuItem":[{"@type":"MenuItem","name":"Korean Beef Tripe Hot Pot","alternateName":["한우 소곱창전골","Lẩu lòng bò Hải sản","韩牛肥肠海鲜火锅","韓牛ホルモン鍋"],"offers":{"@type":"Offer","price":1290000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Korean Beef Tripe (200g)","alternateName":["한우곱창 추가(200g)","Thêm lòng bò Hàn Quốc","加韩牛肥肠(200g)","韓牛ホルモン追加(200g)"],"offers":{"@type":"Offer","price":400000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Shrimp","alternateName":["새우 추가","Thêm Tôm","另加鲜虾","エビ追加"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Live Octopus (4 pcs)","alternateName":["산낙지 추가 4마리","Bạch tuộc sống 4 con","另加活长爪章鱼4条","活タコ追加（4匹）"],"offers":{"@type":"Offer","price":380000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Pollack Milt","alternateName":["고니 추가","Thêm tinh cá (sữa cá tuyết)","加鱼白","白子追加"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Fish Eggs","alternateName":["알 추가","Thêm trứng cá","加鱼卵","魚卵追加"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Iron Plate Dakgalbi","hasMenuItem":[{"@type":"MenuItem","name":"Iron Plate Dakgalbi A (2 persons)","alternateName":["철판 닭갈비 A 2인","Dakgalbi 2 người","铁板辣炒鸡A（2人）","鉄板タッカルビA（2人）"],"offers":{"@type":"Offer","price":450000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Iron Plate Dakgalbi B (3 persons)","alternateName":["철판 닭갈비 B 3인","Dakgalbi 3 người","铁板辣炒鸡B（3人）","鉄板タッカルビB（3人）"],"offers":{"@type":"Offer","price":680000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Iron Plate Dakgalbi C (4 persons)","alternateName":["철판 닭갈비 C 4인","Dakgalbi 4 người","铁板辣炒鸡C（4人）","鉄板タッカルビC（4人）"],"offers":{"@type":"Offer","price":890000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Iron Plate Mini Dakgalbi","alternateName":["철판 미니 닭갈비","Dakgalbi nhỏ","铁板迷你辣炒鸡","鉄板ミニタッカルビ"],"offers":{"@type":"Offer","price":200000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Cheese","alternateName":["치즈추가","Thêm phô mai","加芝士","チーズ追加"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Fried Rice","alternateName":["볶음밥 추가","Cơm rang","炒饭","チャーハン追加"],"offers":{"@type":"Offer","price":50000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Extra Add-Ons","hasMenuItem":[{"@type":"MenuItem","name":"Grilled Oysters (5 pcs)","alternateName":["석화 구이(5마리)","Thêm hàu (5 con)","烤生蚝（5只）","焼き牡蠣（5個）"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Oysters (10 pcs)","alternateName":["석화 구이(10마리)","Thêm hàu (10 con)","烤生蚝（10只）","焼き牡蠣（10個）"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Abalone (5 pcs)","alternateName":["전복 추가(5개)","Thêm bào ngư (5 con)","加鲍鱼（5只）","アワビ追加（5個）"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Beef (200g)","alternateName":["소고기 추가 200g","Thêm thịt bò lẩu (200gr)","加牛肉（200g）","牛肉追加（200g）"],"offers":{"@type":"Offer","price":200000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Ramen Tteokbokki","alternateName":["라면 떡볶이","Tokbokki mì ramen","拉面年糕","ラーメントッポギ"],"offers":{"@type":"Offer","price":100000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Glass Noodles","alternateName":["당면 추가","Thêm miến","加粉丝","春雨追加"],"offers":{"@type":"Offer","price":60000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Cheese for Grills","alternateName":["구이/치즈 추가","Thêm phô mai","加芝士（烤）","焼き物用チーズ追加"],"offers":{"@type":"Offer","price":100000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Fish Cake","alternateName":["오뎅 추가","Thêm chả cá","加鱼饼","おでん追加"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Ramyun Noodles","alternateName":["라면사리 추가","Thêm mì gói","加拉面","ラーメンサリ追加"],"offers":{"@type":"Offer","price":60000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Sujebi (Dough Flakes)","alternateName":["수제비 추가","Thêm bột sujebi","加手撕面片","スジェビ追加"],"offers":{"@type":"Offer","price":60000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Drinks & Alcohol","hasMenuItem":[{"@type":"MenuItem","name":"Chamisul Soju","alternateName":["참이슬","Chamisul","真露","チャミスル"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Jinro Is Back Soju","alternateName":["진로이즈백","Rượu Jinro","真露烧酒","ジンロイズバック"],"offers":{"@type":"Offer","price":170000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sero Soju","alternateName":["새로소주","新烧酒","セロソジュ"],"offers":{"@type":"Offer","price":170000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Cheoeumcheoreom Soju","alternateName":["처음처럼","Rượu chumchurum","初饮初乐","チョウムチョロム"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Good Day Soju","alternateName":["좋은데이","Rượu good Day","好天天饮","ジョウンデイ"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beer","alternateName":["맥주","Bia","啤酒","ビール"],"offers":{"@type":"Offer","price":70000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Makgeolli","alternateName":["막걸리","Rượu gạo","浊酒","マッコリ"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fruit Makgeolli","alternateName":["과일막걸리","Rượu gạo hoa quả","水果浊酒","フルーツマッコリ"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Vodka","alternateName":["보드카","Rượu vodka","伏特加","ウォッカ"],"offers":{"@type":"Offer","price":200000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Cheongha (Rice Wine)","alternateName":["청하","Rượu chongha","清酒","チョンハ"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bokbunja (Black Raspberry Wine)","alternateName":["복분자","Rượu Boc Bun Cha","覆盆子","ポップンジャ"],"offers":{"@type":"Offer","price":350000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Baekseju (Herbal Wine)","alternateName":["백세주","Rượu Sâm","百岁酒","ペクセジュ"],"offers":{"@type":"Offer","price":350000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fruit Soju","alternateName":["과일소주","Soju hoa quả","水果烧酒","フルーツソジュ"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Coca-Cola","alternateName":["콜라","可口可乐","コカ・コーラ"],"offers":{"@type":"Offer","price":30000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Coke Zero","alternateName":["제로콜라","零度可口可乐","コークゼロ"],"offers":{"@type":"Offer","price":30000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sprite","alternateName":["스프라이트","雪碧","スプライト"],"offers":{"@type":"Offer","price":30000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fanta","alternateName":["환타","芬达","ファンタ"],"offers":{"@type":"Offer","price":30000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Morning Sunshine (Rice Drink)","alternateName":["아침햇살","Nước gạo","晨曦饮料","朝日（米飲料）"],"offers":{"@type":"Offer","price":50000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Hwayo 17°","alternateName":["화요 17°","花曜17度","ファヨ17度"],"offers":{"@type":"Offer","price":330000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Hwayo 25°","alternateName":["화요 25°","花曜25度","ファヨ25度"],"offers":{"@type":"Offer","price":550000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Jim Beam Highball","alternateName":["짐빔하이볼","Jim Beam","金宾嗨棒","ジムビームハイボール"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Tiger Draft Beer","alternateName":["타이거 생맥주","Bia tươi tiger","虎牌生啤","タイガー生ビール"],"offers":{"@type":"Offer","price":70000,"priceCurrency":"VND"}}]}]}}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+  <span class="corner l"></span><span class="corner r"></span>
+  <div class="wrap">
+    <div class="langs" id="langs"></div>
+    <img class="logo sign" src="img/sign.jpg" alt="">
+    <h1>장군집 중화</h1>
+    <p class="en">Janggunzip Trung Hoa</p>
+    <p class="tagline" id="tagline"></p>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<nav><div class="wrap" id="nav"></div></nav>
+
+<main class="wrap" id="menu"></main>
+
+<footer>
+  <div class="wrap">
+    <p class="quote" id="quote"></p>
+    <div class="pills">
+      <button class="pill" id="wifi" type="button" hidden>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></i>
+        <div><small id="wifiLabel"></small><strong id="wifiText"></strong></div>
+        <em id="wifiCopy"></em>
+      </button>
+      <div class="pill" id="hours" hidden>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></i>
+        <div><small id="hoursLabel"></small><strong id="hoursText"></strong></div>
+      </div>
+      <a class="pill" id="call">
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></i>
+        <div><small id="callLabel"></small><strong id="callText"></strong></div>
+      </a>
+      <a class="pill" id="map" target="_blank" rel="noopener">
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i>
+        <div><small id="mapLabel"></small><strong id="mapText"></strong></div>
+      </a>
+    </div>
+    <p class="vnd" id="foot"></p>
+  </div>
+</footer>
+
+<div class="zoom" id="zoom"><figure><img id="zoomImg" alt=""><figcaption id="zoomCap"></figcaption></figure></div>
+<div class="toast" id="toast"></div>
+
+<script src="menu.js"></script>
+<!-- override:start (tools/analytics.mjs 가 만듦, 직접 고치지 말 것) -->
+<script src="https://qrmenuasia.com/api/override?shop=janggunziptrunghoa"></script>
+<!-- override:end -->
+<script>
+  const LANGS = [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["vi", "Tiếng Việt"]];
+  const UI = {
+    ko: { title: "메뉴", tagline: "중화 한식 주점·구이 전문점", chips: ["구이·곱창", "조개·사시미"],
+      must: "Must Try", best: "BEST", special: "스페셜", spicy: "🌶 매콤", tip: "TIP", market: "시가",
+      quote: "좋은 사람들과 함께하는 맛있는 한 끼,<br>행복한 순간이 되셨으면 진심으로 좋겠습니다.<small>– 하노이 중화에서 참숯구이, 곱창전골, 조개요리, 사시미를 즐기는 장군집 –</small>",
+      copy: "복사", copied: "비밀번호를 복사했어요", hours: "영업시간", call: "전화 · 예약 · 배달", map: "주소 · 지도", vnd: "가격 단위: 베트남 동(VND) · 메뉴·가격은 구글 지도에 올린 메뉴판 기준이며 바뀔 수 있어요" },
+    en: { title: "Menu", tagline: "Korean pub & grill in Trung Hoa, Hanoi", chips: ["BBQ & tripe", "Clams & sashimi"],
+      must: "Must Try", best: "BEST", special: "Special", spicy: "🌶 Spicy", tip: "TIP", market: "Market price",
+      quote: "We sincerely hope your meal with good company<br>becomes a happy moment.<small>– Janggunzip in Trung Hoa, Hanoi serves charcoal BBQ, beef tripe hot pot, clam dishes and sashimi. –</small>",
+      copy: "Copy", copied: "Password copied", hours: "Opening hours", call: "Call · Reservations · Delivery", map: "Address · Map", vnd: "Prices in Vietnamese đồng (VND) · Menu and prices are based on the menu posted on Google Maps and may change" },
+    zh: { title: "菜单", tagline: "河内中和韩式酒馆与烧烤", chips: ["烧烤·牛杂", "贝类·刺身"],
+      must: "必吃", best: "人气", special: "特色", spicy: "🌶 辣", tip: "小贴士", market: "时价",
+      quote: "与好友共享美味的一餐，<br>衷心希望成为您幸福的时刻。<small>– 位于河内中和的将军家，提供炭火烧烤、牛杂火锅、贝类料理和刺身。 –</small>",
+      copy: "复制", copied: "密码已复制", hours: "营业时间", call: "电话 · 预订 · 外送", map: "地址 · 地图", vnd: "价格单位：越南盾（VND）· 菜单和价格以谷歌地图上发布的菜单为准，可能会有变动" },
+    ja: { title: "メニュー", tagline: "ハノイ・チュンホアの韓国居酒屋＆焼肉", chips: ["焼き物・ホルモン", "貝料理・刺身"],
+      must: "Must Try", best: "BEST", special: "スペシャル", spicy: "🌶 辛口", tip: "TIP", market: "時価",
+      quote: "大切な人と囲む美味しいひととき、<br>幸せな時間になりますように。<small>– ハノイのチュンホアにあるジャングンジプ。炭火焼き、牛ホルモン鍋、貝料理、刺身が楽しめます。 –</small>",
+      copy: "コピー", copied: "パスワードをコピーしました", hours: "営業時間", call: "電話・ご予約・デリバリー", map: "住所・地図", vnd: "価格はベトナムドン（VND）です・メニューと価格はGoogleマップに掲載されたメニュー表に基づいており、変更される場合があります" },
+    vi: { title: "Thực đơn", tagline: "Quán nhậu & nướng Hàn Quốc tại Trung Hòa, Hà Nội", chips: ["Nướng & lòng bò", "Sò & sashimi"],
+      must: "Must Try", best: "BEST", special: "Đặc biệt", spicy: "🌶 Cay", tip: "TIP", market: "Liên hệ",
+      quote: "Chúc quý khách có một bữa ăn ngon miệng.<small>– Janggunzip tại Trung Hòa, Hà Nội phục vụ đồ nướng than hoa, lẩu lòng bò, các món sò và sashimi. –</small>",
+      copy: "Sao chép", copied: "Đã sao chép mật khẩu", hours: "Giờ mở cửa", call: "Gọi điện · Đặt bàn · Giao hàng", map: "Địa chỉ · Bản đồ", vnd: "Giá tính bằng VND · Thực đơn và giá theo menu đăng trên Google Maps, có thể thay đổi" },
+  };
+  const SUPPORTED = LANGS.map(([c]) => c);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const storage = (fn) => { try { return fn(localStorage); } catch { return null; } };
+  let observer;
+
+  // 우선순위: ?lang= → 손님이 직접 고른 언어 → 휴대폰 언어 → 영어
+  function detectLang() {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (SUPPORTED.includes(q)) return q;
+    const saved = storage((s) => s.getItem("menu-lang"));
+    if (SUPPORTED.includes(saved)) return saved;
+    for (const l of navigator.languages || [navigator.language]) {
+      const code = (l || "").toLowerCase().split("-")[0];
+      if (SUPPORTED.includes(code)) return code;
+    }
+    return "en";
+  }
+
+  const fmt = (n) => n.toLocaleString("en-US");
+
+  function priceHtml(it, t) {
+    if (it.sizes) return `<div class="sizes">${it.sizes.map(([s, p]) => `<span><i>${s}</i>${fmt(p)}<small>₫</small></span>`).join("")}</div>`;
+    return "";
+  }
+
+  function render(lang) {
+    const t = UI[lang], R = window.RESTAURANT;
+    // 아랫줄: 한국어 화면 → 베트남어(직원용), 그 외 → 한국어
+    const second = lang === "ko" ? "vi" : "ko";
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+    document.title = `${R.brand.ko} ${R.brand.en} · ${t.title}`;
+
+    $("langs").innerHTML = LANGS.map(([c, label]) => `<button type="button" data-lang="${c}" aria-pressed="${c === lang}">${label}</button>`).join("");
+    $("tagline").textContent = t.tagline;
+    $("chips").innerHTML = t.chips.map((c) => `<span>${esc(c)}</span>`).join("");
+    $("nav").innerHTML = MENU.map((cat) => `<a href="#${cat.id}">${esc(cat.name[lang])}</a>`).join("");
+
+    $("menu").innerHTML = MENU.map((cat) => `
+      <section id="${cat.id}">
+        <div class="head"><h2>${esc(cat.name[lang])}${lang !== "vi" ? `<small>${esc(cat.name.vi)}</small>` : `<small>${esc(cat.name.ko)}</small>`}</h2></div>
+        ${cat.note ? `<p class="note">${esc(cat.note[lang])}</p>` : ""}
+        <ul>${cat.items.map((it) => {
+          const tags = [it.tag ? `<span class="${it.tag}">${esc(t[it.tag])}</span>` : "", it.spicy ? `<span class="hot">${esc(t.spicy)}</span>` : ""].join("");
+          const single = it.sizes ? "" : `<span class="leader"></span><span class="price">${it.price == null ? esc(t.market) : `${fmt(it.price)}<small>₫</small>`}</span>`;
+          return `
+          <li>
+            ${it.photo ? `<button class="thumb" type="button" data-photo="${it.photo}" data-cap="${esc(it.name[lang])}"><img src="${it.photo}" alt="${esc(it.name[lang])}" loading="lazy"></button>` : ""}
+            <div class="info">
+              ${tags.trim() ? `<div class="tags">${tags}</div>` : ""}
+              <div class="row"><b>${esc(it.name[lang])}</b>${it.unit ? `<span class="unit">${esc(it.unit)}</span>` : ""}${single}</div>
+              ${priceHtml(it, t)}
+              ${it.desc ? `<div class="desc">${esc(it.desc[lang])}</div>` : ""}
+              <div class="sub ${second === "vi" ? "it" : ""}">${esc(it.name[second])}</div>
+            </div>
+          </li>`; }).join("")}
+        </ul>
+        ${cat.tip ? `<p class="tip"><b>${esc(t.tip)}</b>${esc(cat.tip[lang])}</p>` : ""}
+      </section>`).join("");
+
+    $("quote").innerHTML = t.quote;
+    if (R.wifi) {
+      $("wifi").hidden = false;
+      $("wifiLabel").textContent = `Wi-Fi · ${R.wifi.ssid}`;
+      $("wifiText").textContent = R.wifi.password;
+      $("wifiCopy").textContent = t.copy;
+    }
+    if (R.hours) {
+      $("hours").hidden = false;
+      $("hoursLabel").textContent = t.hours;
+      $("hoursText").textContent = typeof R.hours === "string" ? R.hours : R.hours[lang];
+    }
+    $("callLabel").textContent = t.call;
+    $("callText").textContent = R.phone;
+    $("call").href = "tel:" + R.phone.replace(/[^\d+]/g, "");
+    $("mapLabel").textContent = t.map;
+    $("mapText").textContent = R.address;
+    $("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(R.brand.en + " " + R.address);
+    $("foot").textContent = t.vnd;
+    observeSections();
+  }
+
+  let lang = detectLang();
+  render(lang);
+
+  $("langs").addEventListener("click", (e) => {
+    const c = e.target.closest("button")?.dataset.lang;
+    if (!c || c === lang) return;
+    lang = c;
+    storage((s) => s.setItem("menu-lang", c));
+    render(lang);
+  });
+
+  $("menu").addEventListener("click", (e) => {
+    const b = e.target.closest(".thumb");
+    if (!b) return;
+    $("zoomImg").src = b.dataset.photo;
+    $("zoomCap").textContent = b.dataset.cap;
+    $("zoom").classList.add("show");
+  });
+  $("zoom").addEventListener("click", () => $("zoom").classList.remove("show"));
+
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => el.classList.remove("show"), 1600);
+  }
+  $("wifi").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(RESTAURANT.wifi.password); toast(UI[lang].copied); }
+    catch { toast(RESTAURANT.wifi.password); }
+  });
+
+  // 스크롤 위치에 맞춰 상단 카테고리 강조
+  function observeSections() {
+    observer?.disconnect();
+    observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        document.querySelectorAll("nav a").forEach((a) => {
+          const on = a.getAttribute("href") === "#" + e.target.id;
+          a.classList.toggle("active", on);
+          if (on) a.parentElement.scrollTo({ left: a.offsetLeft - a.parentElement.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth" });
+        });
+      }
+    }, { rootMargin: "-70px 0px -70% 0px" });
+    document.querySelectorAll("main section").forEach((s) => observer.observe(s));
+  }
+</script>
+<script src="dasan.js"></script>
+<script src="stores-link.js"></script>
+<script src="lang-menu.js"></script>
+<script src="qr-home.js"></script>
+<!-- analytics:start (tools/analytics.mjs 가 만듦, 직접 고치지 말 것) -->
+<script>(function(){var q=new URLSearchParams(location.search),ig=0;try{var s=localStorage;if(q.has('notrack'))s.setItem('qm_ignore','1');if(q.has('track'))s.removeItem('qm_ignore');ig=s.getItem('qm_ignore')}catch(e){}if(ig)return;try{navigator.sendBeacon('https://qrmenuasia.com/api/hit',JSON.stringify({h:location.hostname,p:location.pathname,l:document.documentElement.lang,s:q.get('utm_source')||'',r:document.referrer,w:screen.width}))}catch(e){}})()</script>
+<!-- analytics:end -->
+</body>
+</html>

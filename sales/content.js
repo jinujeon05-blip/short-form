@@ -301,6 +301,8 @@ window.DEMOS = [
     name: "내고향 박닌점 Nae Gohyang Bac Ninh", type: { ko: "한식당 · 순대국", vi: "Nhà hàng Hàn Quốc · canh dồi", en: "Korean restaurant · sundae soup", zh: "韩国餐厅 · 血肠汤", ja: "韓国料理 · スンデクッ" } },
   { id: "milakggochi", hidden: true, url: "https://milakggochi.qrmenuasia.com", shot: "img/demo-milakggochi.jpg", qr: "img/qr-milakggochi.svg",
     name: "미락꼬치점 Mirak Skewers", type: { ko: "꼬치·한식 주점", vi: "Quán xiên nướng & nhậu Hàn", en: "Skewer & Korean pub", zh: "烤串韩餐酒馆", ja: "串焼き・韓国居酒屋" } },
+  { id: "janggunziptrunghoa", hidden: true, url: "https://janggunziptrunghoa.qrmenuasia.com", shot: "img/demo-janggunziptrunghoa.jpg", qr: "img/qr-janggunziptrunghoa.svg",
+    name: "장군집 중화 Janggunzip Trung Hoa", type: { ko: "한식 주점·구이", vi: "Quán nhậu & nướng Hàn Quốc", en: "Korean pub & BBQ", zh: "韩式酒馆烧烤", ja: "韓国居酒屋・焼肉" } },
 ];
 
 window.T = {

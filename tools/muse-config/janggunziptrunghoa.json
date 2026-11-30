@@ -1,0 +1,394 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs janggunziptrunghoa --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "장군집 중화",
+    "en": "Janggunzip Trung Hoa"
+  },
+  "phone": "0824 381 983",
+  "address": "34T P. Hoàng Đạo Thúy, Trung Hòa Nhân Chính, Cầu Giấy, Hà Nội 100000",
+  "hours": "14:00 – 23:00",
+  "source": "가게 찾기용 (Trung hoa Janggunzip 장군집, Hà Nội 100000 베트남)",
+  "cats": [
+    [
+      "bbq-main-menu",
+      "BBQ Main Menu",
+      null,
+      "BBQ 메인 메뉴"
+    ],
+    [
+      "charcoal-bbq",
+      "Charcoal BBQ",
+      null,
+      "참숯 구이"
+    ],
+    [
+      "stone-plate-bbq",
+      "Stone Plate BBQ",
+      null,
+      "돌판 구이"
+    ],
+    [
+      "simple-snacks",
+      "Simple Snacks",
+      null,
+      "간단한 안주류"
+    ],
+    [
+      "tasting-snacks",
+      "Tasting Snacks",
+      null,
+      "맛보기 안주"
+    ],
+    [
+      "specialty-dishes",
+      "Specialty Dishes",
+      null,
+      "일품요리"
+    ],
+    [
+      "snacks-and-soups",
+      "Snacks & Soups",
+      null,
+      "단품 안주류·탕류"
+    ],
+    [
+      "janggunzip-service-special",
+      "Janggunzip Service Special",
+      null,
+      "장군집 서비스스페셜"
+    ],
+    [
+      "sashimi",
+      "Sashimi",
+      null,
+      "사시미·회"
+    ],
+    [
+      "clam-hot-pot",
+      "Clam Hot Pot Sets",
+      null,
+      "조개전골·조개찜 세트"
+    ],
+    [
+      "flaming-grilled-clams",
+      "Flaming Grilled Clams",
+      null,
+      "불타는 조개구이"
+    ],
+    [
+      "set-combo",
+      "Set / Combo",
+      null,
+      "SET/COMBO"
+    ],
+    [
+      "grilled-beef-tripe",
+      "Grilled Beef Tripe",
+      null,
+      "소곱창구이"
+    ],
+    [
+      "korean-beef-tripe",
+      "Korean Beef Tripe Hot Pot",
+      null,
+      "한우 소곱창전골"
+    ],
+    [
+      "iron-plate-dakgalbi",
+      "Iron Plate Dakgalbi",
+      null,
+      "철판 닭갈비"
+    ],
+    [
+      "extra-add-ons",
+      "Extra Add-Ons",
+      null,
+      "음식 주문후 추가품목"
+    ],
+    [
+      "drinks-and-alcohol",
+      "Drinks & Alcohol",
+      null,
+      "주류 및 음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "참돔 ?은접시(2인)": {
+      "ko": "참돔 작은접시(2인)"
+    },
+    "고니 추가": {
+      "en": "Extra Pollack Milt",
+      "zh": "加鱼白",
+      "ja": "白子追加",
+      "vi": "Thêm tinh cá (sữa cá tuyết)"
+    },
+    "동태찌게": {
+      "vi": "Canh cá tuyết (minh thái) kiểu Hàn"
+    },
+    "왕소라모듬숙회 한접시": {
+      "vi": "Ốc biển luộc thập cẩm (1 đĩa)"
+    },
+    "수제비 추가": {
+      "zh": "手撕面片",
+      "vi": "Thêm bột sujebi"
+    },
+    "만두 추가": {
+      "vi": "Bánh xếp (mandu)"
+    },
+    "새콤달콤 떡볶이": {
+      "zh": "酸甜辣炒年糕",
+      "vi": "Bánh gạo chua ngọt"
+    },
+    "라면 떡볶이": {
+      "vi": "Tokbokki mì ramen"
+    },
+    "훈제 삼겹살(200g)": {
+      "zh": "熏制五花肉"
+    },
+    "돌판 훈제삼겹살(300g)": {
+      "zh": "石板熏五花肉(300g)"
+    },
+    "홍합탕": {
+      "zh": "贻贝汤"
+    },
+    "포항과메기(반접시)": {
+      "zh": "浦项半干秋刀鱼（半盘）"
+    },
+    "포항과메기(한접시)": {
+      "zh": "浦项半干秋刀鱼（一盘）"
+    }
+  },
+  "skip": [
+    "두부김치",
+    "찜/치즈 추가",
+    "일품진로"
+  ],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "스팸1개+계란후라이": "dish1",
+    "양푼조개탕": "dish2",
+    "떡볶이": "dish3"
+  },
+  "page": {
+    "ko": {
+      "tagline": "중화 한식 주점·구이 전문점",
+      "chips": [
+        "구이·곱창",
+        "조개·사시미"
+      ],
+      "team": "하노이 중화에서 참숯구이, 곱창전골, 조개요리, 사시미를 즐기는 장군집"
+    },
+    "en": {
+      "tagline": "Korean pub & grill in Trung Hoa, Hanoi",
+      "chips": [
+        "BBQ & tripe",
+        "Clams & sashimi"
+      ],
+      "team": "Janggunzip in Trung Hoa, Hanoi serves charcoal BBQ, beef tripe hot pot, clam dishes and sashimi."
+    },
+    "zh": {
+      "tagline": "河内中和韩式酒馆与烧烤",
+      "chips": [
+        "烧烤·牛杂",
+        "贝类·刺身"
+      ],
+      "team": "位于河内中和的将军家，提供炭火烧烤、牛杂火锅、贝类料理和刺身。"
+    },
+    "ja": {
+      "tagline": "ハノイ・チュンホアの韓国居酒屋＆焼肉",
+      "chips": [
+        "焼き物・ホルモン",
+        "貝料理・刺身"
+      ],
+      "team": "ハノイのチュンホアにあるジャングンジプ。炭火焼き、牛ホルモン鍋、貝料理、刺身が楽しめます。"
+    },
+    "vi": {
+      "tagline": "Quán nhậu & nướng Hàn Quốc tại Trung Hòa, Hà Nội",
+      "chips": [
+        "Nướng & lòng bò",
+        "Sò & sashimi"
+      ],
+      "team": "Janggunzip tại Trung Hòa, Hà Nội phục vụ đồ nướng than hoa, lẩu lòng bò, các món sò và sashimi.",
+      "desc": "Thực đơn quán Janggunzip (Trung Hòa, Hà Nội): đồ nướng, món nhậu, sashimi, lẩu sò, lòng bò, gà xào chảo gang và đồ uống."
+    }
+  },
+  "register": {
+    "sub": "Korean Pub & BBQ · Trung Hòa, Hà Nội",
+    "region": "hanoi",
+    "cats": [
+      "korean",
+      "bbq",
+      "bar"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식 주점·구이",
+      "en": "Korean pub & BBQ",
+      "zh": "韩式酒馆烧烤",
+      "ja": "韓国居酒屋・焼肉",
+      "vi": "Quán nhậu & nướng Hàn Quốc"
+    },
+    "keywords": "장군집 중화, 하노이 장군집, 쭝화 한식, 곱창, 조개구이, Janggunzip, Trung Hoa Korean BBQ, quán nhậu Hàn Quốc Trung Hòa",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "BBQ"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/Trung+hoa+Janggunzip+%EC%9E%A5%EA%B5%B0%EC%A7%91/@21.0085217,105.8020756,19z/data=!4m6!3m5!1s0x3135ad1dd74a0fcd:0x864b3d257f3c1dee!8m2!3d21.0085217!4d105.8027193!16s%2Fg%2F11fn5n38t1?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  },
+  "add": {
+    "flaming-grilled-clams": [
+      {
+        "price": 1190000,
+        "name": {
+          "ko": "조개구이+사시미병어회 6PIC+칼국수/냉면 1인 (2~3인)",
+          "en": "Grilled Clams + Pompano Sashimi 6pcs + Kalguksu/Cold Noodles, 1 serving (2–3 persons)",
+          "zh": "烤贝类+银鲳鱼生鱼片6片+刀切面/冷面1人份（2-3人）",
+          "ja": "貝焼き＋マナガツオ刺身6切れ＋カルグクス／冷麺1人前（2～3人）",
+          "vi": "Sò nướng + Gỏi cá chim 6 miếng + Mì/mì lạnh 1 người (2-3 người)"
+        }
+      },
+      {
+        "price": 1690000,
+        "name": {
+          "ko": "조개구이+사시미병어회 12PIC+칼국수/냉면 2인 (4~6인)",
+          "en": "Grilled Clams + Pompano Sashimi 12pcs + Kalguksu/Cold Noodles, 2 servings (4–6 persons)",
+          "zh": "烤贝类+银鲳鱼生鱼片12片+刀切面/冷面2人份（4-6人）",
+          "ja": "貝焼き＋マナガツオ刺身12切れ＋カルグクス／冷麺2人前（4～6人）",
+          "vi": "Sò nướng + Gỏi cá chim 12 miếng + Mì/mì lạnh 2 người (4-6 người)"
+        }
+      },
+      {
+        "price": 1890000,
+        "name": {
+          "ko": "조개구이+사시미병어회 14PIC+칼국수/냉면 3인 (5~7인)",
+          "en": "Grilled Clams + Pompano Sashimi 14pcs + Kalguksu/Cold Noodles, 3 servings (5–7 persons)",
+          "zh": "烤贝类+银鲳鱼生鱼片14片+刀切面/冷面3人份（5-7人）",
+          "ja": "貝焼き＋マナガツオ刺身14切れ＋カルグクス／冷麺3人前（5～7人）",
+          "vi": "Sò nướng + Gỏi cá chim 14 miếng + Mì/mì lạnh 3 người (5-7 người)"
+        }
+      },
+      {
+        "price": 1190000,
+        "name": {
+          "ko": "조개구이+모듬돼지반판 300g+칼국수/냉면 1인 (2~3인)",
+          "en": "Grilled Clams + Assorted Pork Half Plate 300g + Kalguksu/Cold Noodles, 1 serving (2–3 persons)",
+          "zh": "烤贝类+猪肉拼盘半盘300克+刀切面/冷面1人份（2-3人）",
+          "ja": "貝焼き＋豚盛り合わせハーフ300g＋カルグクス／冷麺1人前（2～3人）",
+          "vi": "Sò nướng + Thịt heo thập cẩm nửa đĩa 300g + Mì/mì lạnh 1 người (2-3 người)"
+        }
+      },
+      {
+        "price": 1690000,
+        "name": {
+          "ko": "조개구이+모듬돼지한판 500g+칼국수/냉면 2인 (4~6인)",
+          "en": "Grilled Clams + Assorted Pork Full Plate 500g + Kalguksu/Cold Noodles, 2 servings (4–6 persons)",
+          "zh": "烤贝类+猪肉拼盘整盘500克+刀切面/冷面2人份（4-6人）",
+          "ja": "貝焼き＋豚盛り合わせ500g＋カルグクス／冷麺2人前（4～6人）",
+          "vi": "Sò nướng + Thịt heo thập cẩm đĩa đầy 500g + Mì/mì lạnh 2 người (4-6 người)"
+        }
+      },
+      {
+        "price": 1890000,
+        "name": {
+          "ko": "조개구이+모듬돼지한판 700g+칼국수/냉면 3인 (5~7인)",
+          "en": "Grilled Clams + Assorted Pork Full Plate 700g + Kalguksu/Cold Noodles, 3 servings (5–7 persons)",
+          "zh": "烤贝类+猪肉拼盘整盘700克+刀切面/冷面3人份（5-7人）",
+          "ja": "貝焼き＋豚盛り合わせ700g＋カルグクス／冷麺3人前（5～7人）",
+          "vi": "Sò nướng + Thịt heo thập cẩm đĩa đầy 700g + Mì/mì lạnh 3 người (5-7 người)"
+        }
+      }
+    ],
+    "snacks-and-soups": [
+      {
+        "price": 200000,
+        "name": {
+          "ko": "양푼민물새우매운탕",
+          "en": "Spicy Freshwater Shrimp Stew (Yangpun Pot)",
+          "zh": "铜盆淡水虾辣汤",
+          "ja": "ヤンプン淡水エビ辛鍋",
+          "vi": "Lẩu tôm đồng cay (nồi yangpun)"
+        }
+      },
+      {
+        "price": 180000,
+        "name": {
+          "ko": "양푼홍합탕",
+          "en": "Mussel Soup (Yangpun Pot)",
+          "zh": "铜盆青口汤",
+          "ja": "ヤンプンムール貝スープ",
+          "vi": "Canh vẹm xanh (nồi yangpun)"
+        }
+      },
+      {
+        "price": 150000,
+        "name": {
+          "ko": "물냉면",
+          "en": "Mul Naengmyeon (Cold Noodles)",
+          "zh": "水冷面",
+          "ja": "ムルネンミョン（冷麺）",
+          "vi": "Mì lạnh nước"
+        }
+      },
+      {
+        "price": 160000,
+        "name": {
+          "ko": "조개칼국수",
+          "en": "Clam Kalguksu",
+          "zh": "贝类刀切面",
+          "ja": "貝のカルグクス",
+          "vi": "Mì cắt dao nghêu"
+        }
+      },
+      {
+        "price": 80000,
+        "name": {
+          "ko": "신라면",
+          "en": "Shin Ramyun",
+          "zh": "辛拉面",
+          "ja": "辛ラーメン",
+          "vi": "Mì Shin Ramyun"
+        }
+      },
+      {
+        "price": 80000,
+        "name": {
+          "ko": "팔도비빔면",
+          "en": "Paldo Bibimmyeon",
+          "zh": "八道拌面",
+          "ja": "パルドビビン麺",
+          "vi": "Mì trộn Paldo"
+        }
+      }
+    ],
+    "extra-add-ons": [
+      {
+        "price": 60000,
+        "name": {
+          "ko": "라면사리 추가",
+          "en": "Extra Ramyun Noodles",
+          "zh": "加拉面",
+          "ja": "ラーメンサリ追加",
+          "vi": "Thêm mì gói"
+        }
+      },
+      {
+        "price": 60000,
+        "name": {
+          "ko": "수제비 추가",
+          "en": "Extra Sujebi (Dough Flakes)",
+          "zh": "加手撕面片",
+          "ja": "スジェビ追加",
+          "vi": "Thêm bột sujebi"
+        }
+      }
+    ]
+  }
+}
