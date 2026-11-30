@@ -101,7 +101,7 @@
     hallToAudit:  [[38.5, 46.5], [24.5, 50.0], [24.5, 80.5], [20.0, 82.6], [17.2, 80.4]],
   };
 
-  function loadAll() {
+  function loadAll(onProgress) {
     const imgs = { walk: {}, masks: {} };
     // 실패한 그림은 3번까지 다시 받음(https 주소에서 한꺼번에 요청하다 일부가 끊겨 캐릭터가 사라진 건, 2026-11-27)
     const load = (obj, k, url, tries = 0) => new Promise(res => {
@@ -267,7 +267,13 @@
       };
       for (let w = 0; w < CONC; w++) worker();
     };
-    return Promise.all(coreJobs)
+    let coreDone = 0;
+    const coreTotal = coreJobs.length;
+    const trackedCore = coreJobs.map(p => p.then(() => {
+      coreDone++;
+      if (onProgress) onProgress(coreDone, coreTotal);
+    }));
+    return Promise.all(trackedCore)
       .then(() => toBitmap('bg'))
       .then(() => { setTimeout(drainBg, 50); return imgs; });
   }
@@ -291,6 +297,13 @@
       <div class="oa-stage">
         <div class="oa-rot-wrap">
           <canvas class="oa-canvas" width="${W}" height="${H}"></canvas>
+          <div class="oa-loader" data-loader aria-live="polite">
+            <div class="oa-loader-card">
+              <div class="oa-loader-title">🏢 사무실 여는 중…</div>
+              <div class="oa-loader-bar"><i data-loader-fill style="width:10%"></i></div>
+              <div class="oa-loader-sub" data-loader-sub>핵심 화면 불러오는 중</div>
+            </div>
+          </div>
           <div class="oa-cam" data-cam>
             <div class="oa-hud"></div>
           </div>
@@ -662,8 +675,21 @@
       ctx.imageSmoothingQuality = 'high';
     }
 
+    const loaderEl = root.querySelector('[data-loader]');
+    const loaderFill = root.querySelector('[data-loader-fill]');
+    const loaderSub = root.querySelector('[data-loader-sub]');
     let imgs = { walk: {}, masks: {} };
-    loadAll().then(loaded => { imgs = loaded; });
+    loadAll((done, total) => {
+      const pct = Math.max(10, Math.min(100, Math.round((done / Math.max(1, total)) * 100)));
+      if (loaderFill) loaderFill.style.width = `${pct}%`;
+      if (loaderSub) loaderSub.textContent = `핵심 화면 불러오는 중 (${pct}%)`;
+    }).then(loaded => {
+      imgs = loaded;
+      if (loaderEl) {
+        loaderEl.classList.add('hide');
+        setTimeout(() => { loaderEl.hidden = true; }, 320);
+      }
+    });
 
     const npcs = {};
     for (const [id, cfg] of Object.entries(CHARS)) {
@@ -3858,6 +3884,10 @@
             {
               label: '[영상4] 매장·음식 SNS 홍보 숏폼 영상',
               prompt: `[수행비서 유리 · 매장/음식 SNS 숏폼 홍보 영상 프롬프트 작성]\n대상: ${topic}\n\n인스타그램 릴스·틱톡·유튜브 쇼츠(9:16, 8초)용 시네마틱 음식·매장 홍보 영상 프롬프트(영문 + 한글 자막 카피 3줄 + QR메뉴판 안내 CTA)를 작성해 주세요.`
+            },
+            {
+              label: '[영상5] 캡틴 새로운 10단 콤보 (격투·태권도 Vol.2)',
+              prompt: `[수행비서 유리 · 캡틴 새로운 10단 콤보(Vol.2) 영상 생성 프롬프트]\n대상: ${topic === '<캐릭터 또는 매장명>' ? '캡틴 (네이비 정장 · 버건디 넥타이)' : topic}\n\n첨부한 캡틴 격투 자세 기준 이미지를 넣고 아래 영문 프롬프트를 그대로 사용해 16:9 격투 10단 콤보(Vol.2) 영상을 생성하세요 (Google Flow / Veo 3.1 / Kling / Gemini Video):\nUsing the attached Korean webtoon 2D anime male character as exact reference (keep 100% identical face, short black hair, tailored navy suit, white shirt, burgundy necktie, black dress shoes). Pure flat solid clean light-gray studio background (#E8ECF2), ZERO floor grid, ZERO shadows, ZERO props, ZERO text, ZERO hit-spark VFX. Strictly 100% static locked tripod side-view camera (ZERO zoom, ZERO pan, ZERO camera shake). Wide 16:9 full-body framing with generous empty margins around head and shoes so high kicks and jumps never clip. Facing right in martial-arts guard stance, the character stays centered in-place (minimal horizontal drift) and executes a brand-new, crisp, explosive 10-hit fighting-game martial arts combo in 8 seconds: (1) sharp lead low-kick sweep, (2) snappy left body hook, (3) right body hook, (4) rising explosive uppercut, (5) fast switch knee strike, (6) spinning back-fist, (7) crisp mid-level side thrust kick, (8) lightning spinning back kick, (9) high airborne 360-degree tornado roundhouse kick, (10) dramatic jumping downward axe-kick finisher, landing smoothly back into the exact starting right-facing guard stance. Crisp Korean webtoon cel-shaded 2D animation, clean silhouette edges, smooth fluid fighting-game keyframes.`
             },
           ];
           say('원하는 에셋 프롬프트 유형을 누르면 바로 복사돼요!');
