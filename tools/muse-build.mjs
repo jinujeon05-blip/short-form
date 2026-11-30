@@ -161,10 +161,10 @@ let h = fs.readFileSync(`${SHOP}/index.html`, 'utf8');
 const nl = h.includes('\r\n') ? '\r\n' : '\n';
 h = h.replace(/\r\n/g, '\n');
 const js = (s) => JSON.stringify(s);
-const sub1 = (re, to, what) => { if (!re.test(h)) die(`index.html 에서 ${what} 자리를 못 찾음`); h = h.replace(re, to); };
+const sub1 = (re, to, what, soft) => { if (!re.test(h)) { if (soft) { out.push(`■ 주의: index.html 에서 ${what} 자리를 못 찾아 건너뜀(디자이너가 바꾼 모양 — 손으로 확인)`); return; } die(`index.html 에서 ${what} 자리를 못 찾음`); } h = h.replace(re, to); };
 sub1(/<title>[^<]*<\/title>/, `<title>${B.ko} ${B.en} 메뉴</title>`, '<title>');
 sub1(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${B.ko} ${B.en} · ${P.vi.desc} — ${cfg.address}">`, 'description');
-sub1(/<h1>[^<]*<\/h1>/, `<h1>${B.ko}</h1>`, 'h1');
+sub1(/<h1>[^<]*<\/h1>/, `<h1>${B.ko}</h1>`, 'h1', true);  // 디자이너가 h1 모양을 바꿔도 멈추지 않는다(2026-11-30 꼴통 건)
 sub1(/<p class="en">[^<]*<\/p>/, `<p class="en">${B.en}</p>`, '.en');
 for (const l of L) {
   const a = h.indexOf(`\n    ${l}: { title:`);

@@ -816,7 +816,7 @@ def start_job(tool, shop, desk):
 # 대시보드 지시창에서 보낸 말을 이 PC의 Claude Code(claude -p, 창 없이)로 저장소에서 실행한다.
 # - Pro 구독 로그인으로만 돈다: API 키 환경변수는 지워서 넘긴다(추가 비용 0원).
 # - 외부 연결(MCP: Vercel·드라이브 등)은 끈다 → 배포는 여기서 할 수 없다. push·merge·reset·삭제 명령도 막는다.
-# - 한 번에 하나만. Claude 한도 90% 이상이면 받지 않는다.
+# - 한 번에 하나만. Claude 한도 98% 이상이면 받지 않는다.
 # - 결과는 결재함에 올라오고, '확정'·'답하기'는 같은 대화를 이어서(--resume) 실행한다.
 ORDERS_DIR = HERE / "orders"  # 지시 기록 (git 제외)
 ORDERS, PROCS = {}, {}
@@ -868,8 +868,8 @@ ARGON_RULE = "\n- Argon 사용: 캡틴이 이 지시에 [Argon 사용]을 체크
 # 2026-11-29 가-1(서울곱창 504만 토큰 건): 설정 채우기·문구·등록을 명령 2개(tools/muse-build.mjs)로 묶었다. 비서실장은 판단과 담당 지시만 한다.
 MUSE_RULE = ("\n- 수아 초안 모드(가게 찾기용): 아래 순서만 한다. 다른 문서(new-shop.md·standard.md 포함)·다른 가게 파일·register --example 은 열지 않는다 — 필요한 것은 명령 출력에 다 있다. "
              "① `node tools/muse-build.mjs <가게id> \"<드라이브 폴더>\" \"<수아 html>\"` — 사진 준비·데이터 뽑기·가게 폴더·초안 점검·설정 초안(tools/muse-config/<가게id>.json)까지 한 번에, 채울 칸(TODO)을 알려 준다. 수아 데이터를 node -e 등으로 따로 들여다보지 않는다. "
-             "② muse-build 가 운영 감찰관(agy, 무료)을 뒤에서 이미 켰으니 담당으로 맡기지 않는다(general-purpose·표 만들기 금지). finder 하나만 맡긴다: 모음 이미지 .scratch/<가게id>/sheet.jpg 로 요리 사진 4~6장·간판을 골라 640×480 으로 restaurants/<가게id>/img 에 저장하고, 끝에 `node tools/muse-photo.mjs <가게id> \"메뉴 한국어 이름=dish1\" ...` 로 설정 photo 에 직접 연결하게 한다. 비서실장은 요리·간판 사진을 다시 열어 보지 않는다. "
-             "③ finder 가 끝나면 `node tools/muse-inspect.mjs <가게id> --wait`(최대 9분, Bash timeout 600000)로 감찰관 결과를 한 번 읽고, 설정 파일의 TODO 를 Edit 한 번으로 채운다(문구 5개 언어·register·가격 차이·빠진 메뉴는 fix·add 에). 칸 형식은 muse-build 출력에 있다 — 도구 소스를 뒤지지 않는다. "
+             "② muse-build 가 운영 감찰관(agy, 무료)을 뒤에서 이미 켰으니 담당으로 맡기지 않는다(general-purpose·표 만들기 금지). finder 하나만 맡긴다: 모음 이미지 .scratch/<가게id>/sheet.jpg 로 요리 사진 4~6장·간판을 골라 640×480 으로 restaurants/<가게id>/img 에 저장하고, 끝에 `node tools/muse-photo.mjs <가게id> \"메뉴 한국어 이름=dish1\" ...` 로 설정 photo 에 직접 연결하게 한다. 비서실장은 요리·간판·모음·메뉴판 사진을 다시 열어 보지 않는다(finder 보고와 도구 출력만 믿는다 — 사진은 대화에 남아 매 왕복마다 다시 읽혀 토큰이 커진다, 2026-11-30 꼴통 18장 건). "
+             "③ finder 가 끝나면 `node tools/muse-inspect.mjs <가게id> --wait`(최대 9분, Bash timeout 600000)로 감찰관 결과를 한 번 읽고(출력에 '!! 감찰관 사용 불가'가 있으면 한도 소진이니 기다리거나 다시 돌리지 말고 reviewer 하나에게 '가격 대조만' 맡기며, 보고에 이유(한도 풀리는 시간)를 적는다),설정 파일의 TODO 를 Edit 한 번으로 채운다(문구 5개 언어·register·가격 차이·빠진 메뉴는 fix·add 에). 칸 형식은 muse-build 출력에 있다 — 도구 소스를 뒤지지 않는다. "
 "④ `node tools/muse-build.mjs <가게id> --apply`(변환·점검·index.html 문구·등록·소개서 QR·check-shop). "
              "⑤ designer(스타일만) → reviewer(번역·표준·화면만, 가격 대조는 다시 시키지 않음). 지적은 설정의 fix(이름 바꾸기도 fix 의 ko)·add(빠진 메뉴)에 넣고 --apply 를 다시 돌린다. designer 는 캡처 확인 1회, designer·reviewer 에게는 '고칠 곳만 짧게 돌려 달라'고 시키고, 비서실장은 index.html·menu.js·캡처를 다시 열어 보지 않는다(muse-build 출력의 check-shop 결과로 충분). "
              "menu.js 와 index.html 문구를 직접 고치지 않는다(다시 돌리면 사라진다). 메뉴판 읽기(agy 메뉴 검사관·menu-reader)는 하지 않는다. 수아 초안의 PHOTO_MAP·메뉴 수·'가격 다른 건수'는 믿지 않는다. "
@@ -1399,18 +1399,18 @@ def order_blocked():
     if any(o["status"] in ("running", "stopping") for o in ORDERS.values()):
         return "이전 지시가 아직 실행 중이에요. 끝나거나 멈춘 뒤에 보내 주세요."
     bars = cached("quota", 60, build_quota)["claude"]["bars"]
-    if any(b["used"] >= 90 and not b["stale"] for b in bars):
-        return "Claude 한도가 90%를 넘어 새 일을 받지 않아요(CLAUDE.md: 한도 경고면 멈춤)."
+    if any(b["used"] >= 98 and not b["stale"] for b in bars):
+        return "Claude 한도가 98%를 넘어 새 일을 받지 않아요(CLAUDE.md: 한도 경고면 멈춤)."
     return None
 
 
 # ---------------------------------------------------------------- 예약 실행 (2026-11-01, 캡틴 결정 '가-1·가-2')
-# 캡틴이 지시창에서 직접 고른 예약만 돈다(AI가 스스로 예약을 만들지 않음). '한도 풀리면' = 90% 넘은 한도가 초기화되는 때,
+# 캡틴이 지시창에서 직접 고른 예약만 돈다(AI가 스스로 예약을 만들지 않음). '한도 풀리면' = 98% 넘은 한도가 초기화되는 때,
 # 없으면 Claude 5시간 초기화 때(+1분). 대시보드 서버가 켜져 있어야 시작한다(꺼져 있던 동안 지난 예약은 켜질 때 시작).
 def next_reset():
     q, now = cached("quota", 60, build_quota), time.time()
     bars = [("Claude " + b["label"], b) for b in q["claude"]["bars"]] + [(b["label"] if b["label"].startswith("Gemini") else "Gemini(Neon·Hydrogen·Flash) " + b["label"], b) for b in q["gemini"]["bars"] if not b.get("spare")]
-    hot = [(n, b["resetsAt"]) for n, b in bars if b["used"] >= 90 and b.get("resetsAt") and b["resetsAt"] > now]
+    hot = [(n, b["resetsAt"]) for n, b in bars if b["used"] >= 98 and b.get("resetsAt") and b["resetsAt"] > now]
     if not hot:
         hot = [("Claude 5시간", b["resetsAt"]) for b in q["claude"]["bars"] if b["label"] == "5시간" and b.get("resetsAt") and b["resetsAt"] > now]
     if not hot and any(b["label"] == "5시간" for b in q["claude"]["bars"]):

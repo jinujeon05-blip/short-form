@@ -20,7 +20,8 @@ if (MODE === '--wait') {
     await new Promise((r) => setTimeout(r, 5000));
   }
   const lines = fs.readFileSync(OUT, 'utf8').split('\n').filter((l) => l.trim());
-  console.log((done() ? '■ 감찰관 완료' : '■ 감찰관 아직 진행 중(9분 넘음) — 지금까지') + '\n' + lines.slice(0, 80).map((l) => l.slice(0, 220)).join('\n'));
+  const bad = lines.find((l) => l.startsWith('!! 감찰관 사용 불가'));
+  console.log((bad ? bad + '\n' : '') + (done() ? '■ 감찰관 완료' : '■ 감찰관 아직 진행 중(9분 넘음) — 지금까지') + '\n' + lines.slice(0, 80).map((l) => l.slice(0, 220)).join('\n'));
   process.exit(0);
 }
 
@@ -36,17 +37,31 @@ function ask(g) {
     let out = ''; const p = spawn('agy', ['--mode', 'plan', '--model', 'claude-sonnet-5-5-medium', '-p', prompt], { cwd: path.resolve(dir), windowsHide: true });
     const kill = setTimeout(() => p.kill(), 8 * 60e3);
     p.stdout.on('data', (d) => (out += d)); p.stderr.on('data', (d) => (out += d));
-    p.on('error', (e) => { clearTimeout(kill); res(`실행 실패: ${e.message}`); });
-    p.on('close', (c) => { clearTimeout(kill); res(c === 0 && out.trim() ? out.trim() : '') });
+    p.on('error', (e) => { clearTimeout(kill); res({ text: '', why: `실행 실패: ${e.message}` }); });
+    p.on('close', (c) => {
+      clearTimeout(kill); const t = out.trim();
+      // agy 는 한도가 차도 종료 코드 0 + 오류 문장만 준다 — 이유를 버리지 않고 남긴다(2026-11-30 꼴통 건)
+      const bad = /AGY_ERROR|RESOURCE_EXHAUSTED|quota reached|^error:/im.test(t);
+      res(c === 0 && t && !bad ? { text: t, why: '' } : { text: '', why: (t.split(/\r?\n/).find((l) => /error|quota|RESOURCE/i.test(l)) || t || `종료 코드 ${c}, 출력 없음`).slice(0, 200), quota: /quota|RESOURCE_EXHAUSTED|429/i.test(t) });
+    });
   });
 }
-let next = 0;
+let next = 0, quota = '';
 async function worker() {
   while (next < groups.length) {
     const g = groups[next++];
-    let r = await ask(g); if (!r) r = await ask(g);
-    fs.appendFileSync(OUT, `\n## ${g[0]}~${g[g.length - 1]}\n${r || '(실패: 2번 시도해도 답 없음)'}\n`);
+    if (quota) { fs.appendFileSync(OUT, `
+## ${g[0]}~${g[g.length - 1]}
+(건너뜀: ${quota})
+`); continue; }
+    let r = await ask(g); if (!r.text && !r.quota) r = await ask(g);
+    if (r.quota) quota = r.why;
+    fs.appendFileSync(OUT, `
+## ${g[0]}~${g[g.length - 1]}
+${r.text || `(실패: ${r.why})`}
+`);
   }
 }
 await Promise.all([worker(), worker()]);
+if (quota) fs.appendFileSync(OUT, `\n!! 감찰관 사용 불가(${quota}) → 비서실장은 reviewer 하나에게 '가격 대조만'을 바로 맡길 것(menus 사진 ${files.length}장·menu.js, 재시도·기다림 금지)\n`);
 fs.appendFileSync(OUT, '\n끝\n');
