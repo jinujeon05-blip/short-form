@@ -897,14 +897,14 @@
       agy:        ['call', 'ok', 'done', 'greet', 'work', 'alert', 'chat', 'yes', 'wow', 'rest'],
       auditor:    ['call', 'ok', 'done', 'greet', 'approve', 'warn', 'chat', 'hmm', 'ok2', 'rest'],
       sua:        ['call', 'ok', 'done', 'greet', 'work', 'chat', 'rest', 'aha', 'yay', 'brief'],
-      yuri:       [],
+      yuri:       ['call', 'ok', 'done', 'greet', 'work', 'chat', 'rest', 'aha', 'yay', 'brief'],
       // NANA VINA 정은수 대표님(Fish Audio 남자 성우, 2026-11-26) — 직원 자리 인사는 그 직원 id로
       vip_jung:   ['arrive', 'greet', 'chat', 'coffee', 'claude', 'finder', 'translator', 'staffing', 'sorter', 'wait', 'bye', 'meeting'],
     };
     const voiceKinds = id => VOICE_KINDS[id] || ['call', 'ok', 'done', 'greet'];
     const VOICE_PICK_MAP = {
-      ok:   { inspector: ['ok', 'ok2'], finder: ['ok', 'yes'], translator: ['ok', 'yes'], staffing: ['ok', 'ok2'], sorter: ['ok', 'yes'], agy: ['ok', 'yes'], auditor: ['ok', 'ok2'], sua: ['ok', 'yay'] },
-      done: { claude: ['done', 'nice'], inspector: ['done', 'yay'], finder: ['done', 'snap', 'wow'], translator: ['done', 'aha'], staffing: ['done', 'cheer'], sorter: ['done', 'yay'], reader: ['done', 'yay', 'aha'], agy: ['done', 'wow'], auditor: ['done', 'approve', 'hmm'], sua: ['done', 'aha', 'yay'] },
+      ok:   { inspector: ['ok', 'ok2'], finder: ['ok', 'yes'], translator: ['ok', 'yes'], staffing: ['ok', 'ok2'], sorter: ['ok', 'yes'], agy: ['ok', 'yes'], auditor: ['ok', 'ok2'], sua: ['ok', 'yay'], yuri: ['ok', 'yay'] },
+      done: { claude: ['done', 'nice'], inspector: ['done', 'yay'], finder: ['done', 'snap', 'wow'], translator: ['done', 'aha'], staffing: ['done', 'cheer'], sorter: ['done', 'yay'], reader: ['done', 'yay', 'aha'], agy: ['done', 'wow'], auditor: ['done', 'approve', 'hmm'], sua: ['done', 'aha', 'yay'], yuri: ['done', 'aha', 'yay'] },
       call: { sorter: ['call', 'oh'], vip_jung: ['chat'] },
     };
     async function voice(id, kind, delay = 0, optsV = {}) {
@@ -3757,6 +3757,7 @@
         const ok = await copyText(promptTxt);
         if (inp) inp.value = '';
         SFX.send();
+        voice('yuri', 'ok', 0.15, { interrupt: true });
         return say(ok
           ? `${label}을 복사했어요! 원하시는 AI 채팅창에 바로 붙여넣으세요.`
           : `${label}을 만들었지만 이 화면에선 자동 복사가 막혔어요.`);
@@ -5159,6 +5160,7 @@
           yr.customSeat = YURI_GYM_BENCH;
           yr.bubble = '💪 캡틴 운동하시는 동안 여기서 메모하며 대기할게요!';
           yr.bubbleType = 'ok';
+          voice('yuri', 'rest', 0.2);
           setTimeout(() => { if (yr.bubble?.includes('운동하시는')) yr.bubble = ''; }, 5000);
         };
         if (Math.hypot(yr.x - YURI_GYM_BENCH.stand[0], yr.y - YURI_GYM_BENCH.stand[1]) < 1.5) {
