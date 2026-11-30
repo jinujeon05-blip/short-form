@@ -61,6 +61,8 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 .oa-sk.sk-combo .oa-ico { width: clamp(16px, 1.9cqw, 22px); height: clamp(16px, 1.9cqw, 22px); color: #fef08a; }
 .oa-sk.sk-baek { width: clamp(40px, 4.7cqw, 52px); height: clamp(40px, 4.7cqw, 52px); right: clamp(5px, 0.6cqw, 7px); bottom: clamp(150px, 18.0cqw, 202px); background: radial-gradient(circle at 32% 22%, #38bdf8, #4f46e5 55%, #1e1b4b 100%); border: 2.5px solid #bae6fd; color: #e0f2fe; box-shadow: 0 0 0 2px rgba(30,27,75,0.85), 0 0 18px rgba(56,189,248,0.72), 0 5px 14px rgba(0,0,0,0.6), inset 0 2px 5px rgba(255,255,255,0.45); }
 .oa-sk.sk-baek .oa-ico { width: clamp(16px, 1.9cqw, 22px); height: clamp(16px, 1.9cqw, 22px); color: #bae6fd; }
+.oa-sk.sk-combo3 { width: clamp(40px, 4.7cqw, 52px); height: clamp(40px, 4.7cqw, 52px); right: clamp(5px, 0.6cqw, 7px); bottom: clamp(196px, 23.4cqw, 262px); background: radial-gradient(circle at 32% 22%, #facc15, #a855f7 52%, #3b0764 100%); border: 2.5px solid #fef08a; color: #fef9c3; box-shadow: 0 0 0 2px rgba(59,7,100,0.85), 0 0 18px rgba(168,85,247,0.78), 0 5px 14px rgba(0,0,0,0.6), inset 0 2px 5px rgba(255,255,255,0.45); }
+.oa-sk.sk-combo3 .oa-ico { width: clamp(16px, 1.9cqw, 22px); height: clamp(16px, 1.9cqw, 22px); color: #fef08a; }
 /* RPG 상단 좌측 레벨·퀘스트 HUD (컴팩트) */
 .oa-rpg-hud { position: absolute; left: 8px; top: 8px; z-index: 16; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .oa-rpg-pill { display: inline-flex; align-items: center; gap: 4px; background: rgba(15,23,42,0.82); border: 1px solid rgba(250,204,21,0.45); color: #f8fafc; border-radius: 99px; padding: 2px 7px; font: 800 clamp(8px, 0.85cqw, 10px)/1.2 "Malgun Gothic", sans-serif; backdrop-filter: blur(4px); box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
@@ -395,6 +397,7 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 @media (pointer: coarse), (max-width: 720px), (max-height: 540px) {
   .oa-sk.sk-combo { right: 57px; bottom: 5px; width: 40px; height: 40px; }
   .oa-sk.sk-baek  { right: 2px; bottom: 2px; width: 46px; height: 46px; }
+  .oa-sk.sk-combo3 { right: 57px; bottom: 52px; width: 40px; height: 40px; }
   .oa-sk.sk-main  { right: 100px; bottom: 2px; width: 48px; height: 48px; }
   .oa-sk.sk-cof   { right: 5px; bottom: 104px; }
   .oa-sk.sk-greet { right: 5px; bottom: 150px; }

@@ -172,6 +172,8 @@
         for (let i = 1; i <= 48; i++) qLow(imgs.walk[id].combo, i - 1, `/static/office-anime/assets/walk/captain-combo-${i}.webp?v=combo2`);
         imgs.walk[id].baek = [];
         for (let i = 1; i <= 48; i++) qLow(imgs.walk[id].baek, i - 1, `/static/office-anime/assets/walk/captain-baek-${i}.webp?v=baek3ai`);
+        imgs.walk[id].combo3 = [];
+        for (let i = 1; i <= 48; i++) qLow(imgs.walk[id].combo3, i - 1, `/static/office-anime/assets/walk/captain-combo3-${i}.webp?v=combo3_1`);
       }
       // 전 캐릭터 13명(캡틴·직원 11명·정은수 대표님) 신관 12컷(소파 정면4·측면4·음료2·스낵2)!
       const lngV = (id === 'yuri') ? 'yuri3' : (id === 'sua') ? 'sua1' : (id === 'claude' || id === 'inspector') ? 'swap1' : 'lng3';
@@ -320,7 +322,7 @@
             <button type="button" class="oa-snd-btn" data-bgm-btn title="사무실 BGM 켜기/끄기">🎵 BGM</button>
           </div>
           <div class="oa-dock" data-dock-bar aria-label="직원 빠른 호출">${dockHtml}</div>
-          <div class="oa-ctrl-hint">🎮 WASD·방향키 이동 · 바닥 클릭 · 1 인사 · 3 발차기 · 4 주먹 · 7 화랑 · 8 백두산</div>
+          <div class="oa-ctrl-hint">🎮 WASD·방향키 이동 · 바닥 클릭 · 1 인사 · 3 발차기 · 4 주먹 · 7 화랑 · 8 백두산 · 9 필살(연속 30단)</div>
           <div class="oa-skills" aria-label="액션 스킬창">
             <button type="button" class="oa-sk sk-cof" data-brief-cof title="운영 감찰관 커피 서빙">
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg></i>
@@ -334,7 +336,12 @@
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></i>
               <span>솔로</span>
             </button>
-            <button type="button" class="oa-sk sk-baek" data-cap-baek title="캡틴 백두산 태권도 10단 콤보(8)">
+            <button type="button" class="oa-sk sk-combo3" data-cap-combo3 title="캡틴 신형 격투 10단 콤보(9) · 연속 클릭 시 30단 연계">
+              <em class="oa-key">9</em>
+              <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 5.6L21 8.5l-4.5 4.2 1.2 6.3L12 16l-5.7 3 1.2-6.3L3 8.5l6.4-.9L12 2z"/></svg></i>
+              <span>필살</span>
+            </button>
+            <button type="button" class="oa-sk sk-baek" data-cap-baek title="캡틴 백두산 태권도 10단 콤보(8) · 연속 클릭 시 30단 연계">
               <em class="oa-key">8</em>
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" opacity="0"/><path d="M13 2 4 14h7l-1 8 10-12h-7l1-8Z"/><path d="M18 4l2 2M4 18l2 2"/></svg></i>
               <span>백두산</span>
@@ -1355,8 +1362,9 @@
       // 복싱 짐 샌드백 근접 시 3가지 타격 선택지 제공!
       const dBag = Math.hypot(cap.x - BAG.cx, cap.y - BAG.cy);
       if (dBag <= 14.0) {
-        cands.push({ id: 'bag_baek',  d: dBag,        label: '샌드백 백두산 10콤보', run: () => playCaptainAction('baek') });
-        cands.push({ id: 'bag_combo', d: dBag + 0.01, label: '샌드백 화랑 10콤보',   run: () => playCaptainAction('combo') });
+        cands.push({ id: 'bag_baek',   d: dBag,        label: '샌드백 백두산 10콤보', run: () => playCaptainAction('baek') });
+        cands.push({ id: 'bag_combo',  d: dBag + 0.01, label: '샌드백 화랑 10콤보',   run: () => playCaptainAction('combo') });
+        cands.push({ id: 'bag_combo3', d: dBag + 0.015, label: '샌드백 필살 10콤보',  run: () => playCaptainAction('combo3') });
         cands.push({ id: 'bag_punch', d: dBag + 0.02, label: '샌드백 주먹 연타',     run: () => playCaptainAction('punch') });
       }
       // 본관 캡틴 대표석 근접 시 (서 있을 때만)
@@ -1733,18 +1741,27 @@
       const wset = imgs.walk[n.id];
       if (!wset) return;
       const walking = (n.mode === 'walk');
-      const fightKey = (n.fightKind === 'baek') ? 'baek' : (n.fightKind === 'combo') ? 'combo' : (n.fightKind === 'punch') ? 'punch' : 'kick'; // 발차기·주먹·화랑/백두산 10단 콤보
+      let fightKey = (n.fightKind === 'combo3') ? 'combo3' : (n.fightKind === 'baek') ? 'baek' : (n.fightKind === 'combo') ? 'combo' : (n.fightKind === 'punch') ? 'punch' : 'kick'; // 발차기·주먹·화랑/백두산/필살 30단 연계 콤보
+      const isChainCombo = (fightKey === 'combo' || fightKey === 'baek' || fightKey === 'combo3');
       const kicking = (n.id === 'captain' && n.kickUntil && t < n.kickUntil && wset[fightKey]?.length);
       const emoting = !kicking && (n.mode === 'emote' && n.emote && wset[n.emote]?.length);
       let fIdx = 0;
       if (kicking) {
         const elapsed = Math.max(0, t - (n.kickStart || 0));
-        const fpsK = (fightKey === 'combo' || fightKey === 'baek') ? 13.8 : (fightKey === 'punch' ? 6.2 : 5.2);
-        // 화랑·백두산은 누른 단(comboStage)이 끝나는 프레임까지만 재생하고 그 자리에서 멈춤
-        const lastF = ((fightKey === 'combo' || fightKey === 'baek') && n.comboStage)
-          ? Math.min(wset[fightKey].length, comboStageEndF(n.comboStage)) - 1
-          : wset[fightKey].length - 1;
-        fIdx = Math.min(lastF, Math.floor(elapsed * fpsK));
+        const fpsK = isChainCombo ? COMBO_FPS : (fightKey === 'punch' ? 6.2 : 5.2);
+        if (isChainCombo && n.comboStage) {
+          const chain = n.comboChain || [fightKey];
+          const maxTotalF = chain.length * COMBO_FRAMES;
+          const lastTotalF = Math.min(maxTotalF, comboStageEndF(n.comboStage)) - 1;
+          const totalF = Math.min(lastTotalF, Math.floor(elapsed * fpsK));
+          const segIdx = Math.min(chain.length - 1, Math.floor(totalF / COMBO_FRAMES));
+          const segKey = chain[segIdx];
+          if (wset[segKey]?.length) fightKey = segKey;
+          fIdx = Math.min(wset[fightKey].length - 1, totalF % COMBO_FRAMES);
+        } else {
+          const lastF = wset[fightKey].length - 1;
+          fIdx = Math.min(lastF, Math.floor(elapsed * fpsK));
+        }
       } else if (emoting) {
         const elapsed = Math.max(0, t - (n.emoteStart || 0));
         if (n.id === 'claude' && n.emote === 'dance' && wset.dance?.length === 36) {
@@ -1888,7 +1905,7 @@
 
       const cx = (n.x / 100) * W;
       const cy = (n.y / 100) * H;
-      const targetH = standPx(n.id) * ((kicking && (fightKey === 'combo' || fightKey === 'baek')) ? 1.28 : (n.id === 'sua' && dirKey === 'stretch') ? 1.126 : 1.0);
+      const targetH = standPx(n.id) * ((kicking && (fightKey === 'combo' || fightKey === 'baek' || fightKey === 'combo3')) ? 1.28 : (n.id === 'sua' && dirKey === 'stretch') ? 1.126 : 1.0);
       const sizeK = targetH / 164; // 그림자 크기도 키에 맞춤
       const targetW = targetH * (im.naturalWidth / im.naturalHeight);
       const bob = walking ? Math.sin(n.walkDist * 1.1) * 1.8 : 0;
@@ -2283,63 +2300,80 @@
       spawnBurst(BAG.cx, 58.0, `${word} +15 EXP`, 15);
     }
 
-    // ---- 화랑(7)·백두산(8) 10단 콤보: 클릭 한 번 = 1단 (2026-11-28 캡틴 지시) ----
-    const COMBO_FRAMES = 48, COMBO_STAGES = 10, COMBO_FPS = 13.8, COMBO_GRACE = 0.5;
-    // 단 k가 끝나는 프레임 수(48프레임을 10단으로 나눔: 5·10·14·19·24·29·34·38·43·48)
-    const comboStageEndF = k => Math.round(COMBO_FRAMES * k / COMBO_STAGES);
+    // ---- 화랑(7)·백두산(8)·필살(9) 30단 연계 콤보: 클릭 한 번 = 1단, 연속 클릭 시 10단→20단→30단 자동 연계 (2026-11-30) ----
+    const COMBO_FRAMES = 48, COMBO_STAGES = 10, COMBO_MAX_CHAIN = 30, COMBO_FPS = 13.8, COMBO_GRACE = 0.65;
+    const isComboAction = a => (a === 'combo' || a === 'baek' || a === 'combo3');
+    const comboChainOrder = start => (
+      start === 'baek'   ? ['baek', 'combo3', 'combo']
+      : start === 'combo3' ? ['combo3', 'combo', 'baek']
+      : ['combo', 'baek', 'combo3']
+    );
+    // 단 k(1..30)가 끝나는 누적 프레임 수 (세그먼트당 48프레임 × 3 = 144프레임)
+    const comboStageEndF = k => {
+      const seg = Math.floor((k - 1) / COMBO_STAGES);
+      const loc = ((k - 1) % COMBO_STAGES) + 1;
+      return seg * COMBO_FRAMES + Math.round(COMBO_FRAMES * loc / COMBO_STAGES);
+    };
     const comboStageEndT = k => comboStageEndF(k) / COMBO_FPS;
-    // 샌드백 타격 시각(콤보 시작 기준 ms)·강타 여부 — 단마다 한 번
+    // 샌드백 타격 시각(각 10단 세그먼트 시작 기준 ms)·강타 여부 — 단마다 한 번
     const COMBO_HITS = [[260, false], [540, true], [840, false], [1140, false], [1440, true], [1740, false], [2060, true], [2380, false], [2720, true], [3100, true]];
     function setComboStage(cap, action, stage) {
       const from = cap.comboStage || 0;
-      const to = Math.min(COMBO_STAGES, stage);
-      cap.fightKind = action;
+      const to = Math.min(COMBO_MAX_CHAIN, stage);
+      if (!cap.comboChain) cap.comboChain = comboChainOrder(action);
+      cap.fightKind = cap.comboChain[Math.min(2, Math.floor((to - 1) / COMBO_STAGES))];
       cap.comboStage = to;
       cap.kickUntil = cap.kickStart + comboStageEndT(to) + COMBO_GRACE;
       const nowS = performance.now() / 1000;
+      const segDurS = COMBO_FRAMES / COMBO_FPS;
       for (let k = from + 1; k <= to; k++) {
-        const [ms, heavy] = COMBO_HITS[k - 1];
-        const delay = Math.max(0, cap.kickStart + ms / 1000 - nowS);
+        const seg = Math.floor((k - 1) / COMBO_STAGES);
+        const loc = (k - 1) % COMBO_STAGES;
+        const [ms, heavy] = COMBO_HITS[loc];
+        const delay = Math.max(0, cap.kickStart + seg * segDurS + ms / 1000 - nowS);
         if (Math.hypot(cap.x - BAG.cx, cap.y - BAG.cy) < 11.5) {
           setTimeout(() => {
-            if (cap.comboStage >= k && Math.hypot(npcs.captain.x - BAG.cx, npcs.captain.y - BAG.cy) < 13.5) hitPunchingBag(heavy);
+            if (cap.comboStage >= k && Math.hypot(npcs.captain.x - BAG.cx, npcs.captain.y - BAG.cy) < 13.5) hitPunchingBag(heavy || k === 20 || k === 30);
           }, delay * 1000);
         } else {
-          noiseBurst(0.08, 0.055, delay);
+          noiseBurst(0.08, (k % 10 === 0) ? 0.08 : 0.055, delay);
         }
       }
-      navigator.vibrate?.(to >= COMBO_STAGES ? [15, 40, 35] : 15);
-      if (to >= COMBO_STAGES && from < COMBO_STAGES) {
-        setTimeout(() => spawnBurst(npcs.captain.x, npcs.captain.y - 4, '🔥 10단 콤보!! +80 EXP', 80), Math.max(0, (cap.kickStart + comboStageEndT(to) - nowS) * 1000));
+      navigator.vibrate?.(to >= 30 ? [25, 35, 35, 35, 55] : (to % 10 === 0 ? [15, 40, 35] : 15));
+      if (to >= 10 && from < 10) {
+        setTimeout(() => spawnBurst(npcs.captain.x, npcs.captain.y - 4, '🔥 10단 콤보!! +80 EXP', 80), Math.max(0, (cap.kickStart + comboStageEndT(10) - nowS) * 1000));
+      }
+      if (to >= 20 && from < 20) {
+        setTimeout(() => spawnBurst(npcs.captain.x, npcs.captain.y - 4, '⚡ 20단 하이퍼 콤보!! +150 EXP', 150), Math.max(0, (cap.kickStart + comboStageEndT(20) - nowS) * 1000));
+      }
+      if (to >= 30 && from < 30) {
+        setTimeout(() => spawnBurst(npcs.captain.x, npcs.captain.y - 4, '👑 전설의 30단 울트라 콤보!! +300 EXP', 300), Math.max(0, (cap.kickStart + comboStageEndT(30) - nowS) * 1000));
       }
     }
     function playCaptainAction(action) {
       touchCaptainInput();
       const cap = npcs.captain;
-      // 발차기·주먹·10단 콤보는 다리가 책상에 가려지므로, 대표석(의자)에 있으면 단상 앞 바닥으로 걸어 나온 뒤 시전한다
-      if (action === 'kick' || action === 'punch' || action === 'combo' || action === 'baek') {
+      // 발차기·주먹·10단~30단 콤보는 다리가 책상에 가려지므로, 대표석(의자)에 있으면 단상 앞 바닥으로 걸어 나온 뒤 시전한다
+      if (action === 'kick' || action === 'punch' || isComboAction(action)) {
         const isPunch = action === 'punch';
-        const isBaek  = action === 'baek';
-        const isCombo = (action === 'combo' || isBaek);
+        const isCombo = isComboAction(action);
         // 말풍선 없음(캡틴 지시 2026-11-28) — 동작 애니메이션·효과음·샌드백 타격만
-        // 10단 콤보 = 연속 클릭: 한 번 누르면 1단, 다음 단이 끝나기 전(또는 직후 COMBO_GRACE 안)에 또 누르면 2단·3단… 10단까지
-        // 걷기가 다른 조작(방향키·바닥 클릭)으로 끊겼으면 모아 둔 횟수는 버림
+        // 30단 연계 콤보 = 연속 클릭: 7/8/9 아무 콤보 버튼이나 연속으로 누르면 1단→10단→20단→30단까지 끊김 없이 연계!
         if (cap._comboWalk && !(cap.path.length && cap.onArrive)) cap._comboWalk = null;
-        if (isCombo && cap._comboWalk && cap._comboWalk.action === action) {
-          // 대표석에서 단상 앞으로 걸어 나오는 중에 누른 횟수는 모아 두었다가 도착하면 그 단까지 이어서
-          cap._comboWalk.n = Math.min(COMBO_STAGES, cap._comboWalk.n + 1);
+        if (isCombo && cap._comboWalk) {
+          cap._comboWalk.n = Math.min(COMBO_MAX_CHAIN, cap._comboWalk.n + 1);
           return;
         }
         const nowS = performance.now() / 1000;
-        if (isCombo && cap.fightKind === action && cap.kickUntil && nowS < cap.kickUntil && (cap.comboStage || 0) > 0) {
-          if (cap.comboStage >= COMBO_STAGES) return;
+        if (isCombo && isComboAction(cap.fightKind) && cap.kickUntil && nowS < cap.kickUntil && (cap.comboStage || 0) > 0) {
+          if (cap.comboStage >= COMBO_MAX_CHAIN) return;
           const curEnd = comboStageEndT(cap.comboStage);
           // 그 단이 이미 끝나 멈춰 있던 중이면, 멈춘 자리부터 이어서 재생
           if (nowS - cap.kickStart > curEnd) cap.kickStart = nowS - curEnd;
           setComboStage(cap, action, cap.comboStage + 1);
           return;
         }
-        // 캡틴 이동 중 발차기·주먹·10콤보 지원! 앉아 있을 때만 대표석 앞으로 나온 뒤 동작, 서 있거나 이동 중이면 멈추지 않고 바로 동작!
+        // 캡틴 이동 중 발차기·주먹·콤보 지원! 앉아 있을 때만 대표석 앞으로 나온 뒤 동작, 서 있거나 이동 중이면 멈추지 않고 바로 동작!
         if (!cap._kickWalked && cap.mode === 'idle' &&
             Math.hypot(cap.x - CHARS.captain.home[0], cap.y - CHARS.captain.home[1]) < 4.0) {
           if (isCombo) cap._comboWalk = { action, n: 1 };
@@ -2363,8 +2397,11 @@
         if (cap.mode === 'idle') cap.mode = 'stand';
         if (isCombo) {
           cap.comboStage = 0;
+          cap.comboChain = comboChainOrder(action);
           setComboStage(cap, action, 1);
-          log(isBaek ? '⚡ 캡틴이 백두산 태권도 콤보를 시작했습니다' : '🔥 캡틴이 화랑 태권도 콤보를 시작했습니다');
+          log(action === 'combo3' ? '👑 캡틴이 신형 필살 격투 콤보를 시작했습니다 (연속 입력 시 30단 연계!)'
+            : action === 'baek' ? '⚡ 캡틴이 백두산 태권도 콤보를 시작했습니다 (연속 입력 시 30단 연계!)'
+            : '🔥 캡틴이 화랑 태권도 콤보를 시작했습니다 (연속 입력 시 30단 연계!)');
           return;
         }
         cap.comboStage = 0;
@@ -2507,7 +2544,10 @@
         if (!e.repeat) playCaptainAction('combo'); // 누를 때마다 1단씩(꾹 누름 자동 반복은 세지 않음)
       } else if (k === '8') {
         e.preventDefault();
-        if (!e.repeat) playCaptainAction('baek'); // 누를 때마다 1단씩(꾹 누름 자동 반복은 세지 않음)
+        if (!e.repeat) playCaptainAction('baek'); // 누를 때마다 1단씩(연속 30단 연계)
+      } else if (k === '9') {
+        e.preventDefault();
+        if (!e.repeat) playCaptainAction('combo3'); // 신형 필살 10단 콤보(연속 30단 연계)
       } else if (k === 'f' && nearActions.length) {
         e.preventDefault();
         runNearAction(0);
@@ -4495,7 +4535,7 @@
     root.querySelector('[data-cap-greet]')?.addEventListener('click', () => playCaptainAction('greet'));
     root.querySelector('[data-cap-coffee]')?.addEventListener('click', () => playCaptainAction('coffee'));
     // 모바일 멀티터치(왼손 조이스틱 드래그 + 오른손 발차기 탭)에서 즉시 발동하도록 pointerdown 사용!
-    [['[data-cap-kick]', 'kick'], ['[data-cap-punch]', 'punch'], ['[data-cap-combo]', 'combo'], ['[data-cap-baek]', 'baek']].forEach(([sel, act]) => {
+    [['[data-cap-kick]', 'kick'], ['[data-cap-punch]', 'punch'], ['[data-cap-combo]', 'combo'], ['[data-cap-baek]', 'baek'], ['[data-cap-combo3]', 'combo3']].forEach(([sel, act]) => {
       const btn = root.querySelector(sel);
       if (!btn) return;
       // 연속 클릭 = 콤보 단 올리기: 누를 때마다 한 번씩. 같은 누름의 click(pointerdown 뒤 따라옴)만 걸러 냄
