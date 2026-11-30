@@ -5,7 +5,7 @@ window.RESTAURANT = {
   brand: { ko: "노닥노닥", en: "Nodaknodak" },
   phone: "0963 901 491",
   address: "26 Ng. 304 Đ. Hồ Tùng Mậu, Phú Diễn, Hà Nội 10000 베트남",
-  hours: "10:30 – 14:00",
+  hours: "10:30 – 14:00 / 17:00 – 00:00",
   wifi: null,
 };
 
