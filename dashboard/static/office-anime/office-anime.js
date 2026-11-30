@@ -5202,7 +5202,7 @@
     };
     const YURI_CAP_SOFAS = {
       vip_sofa:        { id: 'yuri_vip_sofa',    pose: 'bench',      x: 174.0, y: 24.0, headTopY: 14.3, clipY: 23.8,  h: 158, facing: 'front', stand: [173.0, 32.5], msg: '🛋️ 캡틴 옆에서 일정 정리하며 함께 쉴게요~' },
-      lounge_top_sofa: { id: 'yuri_lounge_top',  pose: 'sofa_front', x: 169.5, y: 69.5, headTopY: 58.8, clipY: 69.2,  h: 158, facing: 'front', stand: [173.5, 69.5], msg: '☕ 캡틴 옆 소파에 같이 앉아 대기할게요~' },
+      lounge_top_sofa: { id: 'yuri_lounge_top',  pose: 'sofa_front', x: 167.6, y: 69.5, headTopY: 58.8, clipY: 69.2,  h: 158, facing: 'front', stand: [173.5, 69.5], msg: '☕ 캡틴 옆 소파에 같이 앉아 대기할게요~' },
     };
     let yuriLastTarget = null;
     let yuriLoungeRefreshAt = 0;
