@@ -23,7 +23,7 @@
     reader:     { name: '자료 해석 비서', role: '메뉴판 해석',  asset: 'auditor', home: [92.5, 46.5], standPos: [89.4, 48.0], facing: 'back',  scale: 0.96, seat: { x: 92.5, headTopY: 33.5, clipY: 43.9, h: 220 } },
     auditor:    { name: '데이터 감사관', role: '마지막 점검',  asset: 'reader',  home: [17.2, 80.4], standPos: [20.0, 82.6], facing: 'back',  scale: 0.95, seat: { x: 17.2, headTopY: 66.3, clipY: 77.1, h: 220 } },
     sua:        { name: '수아',          role: '뮤즈 AI · 메뉴 초안', home: [173.5, 69.5], standPos: [173.5, 69.5], facing: 'front', scale: 0.95, seat: null },
-    yuri:       { name: '유리',          role: '수행비서 · 홍보', home: [55.5, 22.0], standPos: [55.5, 22.0], facing: 'front', scale: 0.95, seat: null },
+    yuri:       { name: '유리',          role: '수행비서 · 홍보', home: [60.5, 21.0], standPos: null, facing: 'front', scale: 0.95, seat: null },
     vip_jung:   { name: '정은수 대표님', role: 'NANA VINA · VIP', guest: true, home: [50.0, 96.5], standPos: [50.0, 96.5], facing: 'back', scale: 1.0, seat: null },
   };
 
@@ -4128,7 +4128,7 @@
       // 이미 자기 자리에 앉아 있는데 '자리로 돌아가기'가 또 오면(늦게 도착한 타이머) 일어서지 않음 (신관 소파 착석 중엔 정상 출발!)
       if (n.mode === 'idle' && !n.customSeat && c && Math.hypot(tx - c.home[0], ty - c.home[1]) < 0.6) return true;
       // 착석 상태에서 출발할 때는 소파 앞 바닥(customSeat.stand) 또는 의자 옆 바닥(standPos)에서 출발해 절대 벽·책상을 뚫지 않음!
-      const exitPt = (n.customSeat && n.customSeat.stand) ? n.customSeat.stand : ((n.mode === 'idle' && c?.standPos) ? c.standPos : null);
+      const exitPt = (n.customSeat && n.customSeat.stand) ? n.customSeat.stand : ((n.mode === 'idle' && c?.seat && c?.standPos) ? c.standPos : null);
       const sx = exitPt ? exitPt[0] : n.x;
       const sy = exitPt ? exitPt[1] : n.y;
       const pts = findPath(sx, sy, tx, ty);
@@ -5102,19 +5102,56 @@
     }
     scheduleSuaLounge(9000);
 
-    // ---------------------------------------------------------------- 유리(수행비서) 캡틴 밀착 수행 + 복싱짐 거울 앞 운동 벤치 착석!
+    // ---------------------------------------------------------------- 유리(수행비서) 캡틴 밀착 수행 + 소파 동반 착석 + 복싱짐 거울 앞 운동 벤치 착석!
     const YURI_GYM_BENCH = {
       id: 'gym_bench', pose: 'bench', x: 137.5, y: 69.5, headTopY: 57.5, clipY: 100.0, h: 175, facing: 'front', stand: [137.5, 72.5]
+    };
+    const YURI_CAP_SOFAS = {
+      vip_sofa:        { id: 'yuri_vip_sofa',    pose: 'bench', x: 172.0, y: 24.0, headTopY: 13.8, clipY: 23.8,  h: 162, facing: 'front', stand: [173.0, 32.5], msg: '🛋️ 캡틴 옆에서 일정 정리하며 함께 쉴게요~' },
+      lounge_top_sofa: { id: 'yuri_lounge_top',  pose: 'bench', x: 169.5, y: 69.5, headTopY: 58.8, clipY: 69.2,  h: 158, facing: 'front', stand: [173.5, 69.5], msg: '☕ 캡틴 옆 소파에 같이 앉아 대기할게요~' },
+      lounge_r_sofa:   { id: 'yuri_lounge_r',    pose: 'bench', x: 192.7, y: 71.2, headTopY: 60.0, clipY: 100.0, h: 162, facing: 'west',  stand: [189.2, 81.5], msg: '🛋️ 창가 소파에서 캡틴 옆에 함께 앉아 있을게요~' },
     };
     let yuriLastTarget = null;
     setInterval(() => {
       const yr = npcs.yuri, cap = npcs.captain;
       if (!yr || !cap || briefingActive || realBusySet.has('yuri')) return;
       if (activeTalkNpc && activeTalkNpc.id === 'yuri') return;
+      const standUpYuri = () => {
+        if (yr.customSeat) {
+          if (yr.customSeat.stand) { yr.x = yr.customSeat.stand[0]; yr.y = yr.customSeat.stand[1]; }
+          yr.customSeat = null; yr.mode = 'stand';
+          yuriLastTarget = null;
+        }
+      };
+      // 1) 캡틴이 소파에 앉으면 유리도 바로 옆 소파 자리에 함께 착석!
+      const capSofaId = cap.customSeat?.id;
+      const companionSofa = capSofaId ? YURI_CAP_SOFAS[capSofaId] : null;
+      if (companionSofa) {
+        if (yr.customSeat?.id === companionSofa.id) return;
+        if (yr.mode === 'walk' && yuriLastTarget === companionSofa.id) return;
+        standUpYuri();
+        yuriLastTarget = companionSofa.id;
+        const sitSofa = () => {
+          if (briefingActive || (activeTalkNpc && activeTalkNpc.id === 'yuri')) return;
+          if (npcs.captain?.customSeat?.id !== capSofaId) return;
+          yr.x = companionSofa.x; yr.y = companionSofa.y; yr.dir = companionSofa.facing; yr.mode = 'idle';
+          yr.customSeat = companionSofa;
+          yr.bubble = companionSofa.msg; yr.bubbleType = 'ok';
+          setTimeout(() => { if (yr.bubble === companionSofa.msg) yr.bubble = ''; }, 5000);
+        };
+        if (Math.hypot(yr.x - companionSofa.stand[0], yr.y - companionSofa.stand[1]) < 1.5) {
+          sitSofa();
+        } else {
+          walkNpcSafe('yuri', companionSofa.stand[0], companionSofa.stand[1], { onArrive: sitSofa });
+        }
+        return;
+      }
+      // 2) 캡틴이 복싱짐에 들어가면 유리는 거울 앞 운동 벤치에 착석!
       const capInGym = (cap.x >= 104.0 && cap.x <= 148.5 && cap.y >= 49.0 && cap.y <= 87.5);
       if (capInGym) {
         if (yr.customSeat?.id === 'gym_bench') return;
         if (yr.mode === 'walk' && yuriLastTarget === 'gym_bench') return;
+        standUpYuri();
         yuriLastTarget = 'gym_bench';
         const sitBench = () => {
           if (briefingActive || (activeTalkNpc && activeTalkNpc.id === 'yuri')) return;
@@ -5131,32 +5168,25 @@
         }
         return;
       }
-      // 캡틴이 복싱짐 밖으로 나오면 벤치에서 일어나 캡틴을 따라 이동!
-      if (yr.customSeat) {
-        if (yr.customSeat.stand) { yr.x = yr.customSeat.stand[0]; yr.y = yr.customSeat.stand[1]; }
-        yr.customSeat = null; yr.mode = 'stand';
-        yuriLastTarget = null;
-      }
-      // 캡틴이 대표석에 앉아 있으면 단상 옆 대기 위치(55.5, 22.0), 그 외엔 캡틴 옆/뒤 4.8% 거리 수행!
+      // 3) 캡틴이 소파/복싱짐 밖으로 나오면 자리에서 일어나 캡틴을 따라 이동!
+      standUpYuri();
       const capAtDesk = (cap.mode === 'idle' && !cap.customSeat && Math.hypot(cap.x - CHARS.captain.home[0], cap.y - CHARS.captain.home[1]) < 2.5);
-      const refX = capAtDesk ? 55.5 : cap.x;
-      const refY = capAtDesk ? 22.0 : cap.y;
+      const refX = capAtDesk ? 60.5 : cap.x;
+      const refY = capAtDesk ? 21.0 : cap.y;
       const dist = Math.hypot(yr.x - refX, yr.y - refY);
       const wantDist = capAtDesk ? 2.0 : 6.2;
       if (dist <= wantDist) return;
-      // 이미 목표 근처로 걷고 있으면 경로 유지
       if (yr.mode === 'walk' && yr.path?.length) {
         const lastP = yr.path[yr.path.length - 1];
         if (Math.hypot(lastP[0] - refX, lastP[1] - refY) <= 6.0) return;
       }
-      // 캡틴 주변 걸을 수 있는 수행 자리 탐색
       const cands = capAtDesk
-        ? [[55.5, 22.0], [60.5, 21.0]]
+        ? [[60.5, 21.0], [58.5, 22.0]]
         : [[cap.x + 4.8, cap.y], [cap.x - 4.8, cap.y], [cap.x, cap.y + 4.8], [cap.x, cap.y - 4.8], [cap.x + 3.8, cap.y + 3.8], [cap.x - 3.8, cap.y + 3.8]];
       const spot = cands.find(([tx, ty]) => canWalk(tx, ty)) || [cap.x, cap.y];
       yuriLastTarget = `${spot[0].toFixed(1)},${spot[1].toFixed(1)}`;
       walkNpcSafe('yuri', spot[0], spot[1], {
-        onArrive: () => { yr.mode = 'idle'; yr.dir = 'front'; }
+        onArrive: () => { yr.mode = 'stand'; yr.dir = 'front'; }
       });
     }, 550);
 
