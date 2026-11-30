@@ -1,0 +1,264 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs honggane --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "홍가네",
+    "en": "Hongga Ne"
+  },
+  "phone": "0941 003 900",
+  "address": "19 Ng. 238 P. Hoàng Ngân, Trung Hòa Nhân Chính, Yên Hòa, Hà Nội",
+  "hours": "10:00 – 22:00",
+  "source": "가게 찾기용 (홍가네, Hà Nội)",
+  "cats": [
+    [
+      "meals",
+      "Meals",
+      null,
+      "홍가네 식사"
+    ],
+    [
+      "main-dishes",
+      "Main Dishes",
+      null,
+      "홍가네 요리"
+    ],
+    [
+      "hot-pot-and",
+      "Hot Pot and Soup",
+      null,
+      "홍가네 전골 / 탕"
+    ],
+    [
+      "chicken-dishes",
+      "Chicken Dishes",
+      null,
+      "홍가네 닭요리"
+    ],
+    [
+      "combo-sets",
+      "Combo Sets",
+      null,
+      "홍가네 콤보셋트"
+    ],
+    [
+      "lunch-special",
+      "Lunch Special",
+      null,
+      "점심특선"
+    ],
+    [
+      "hot-sets",
+      "Hot Sets",
+      null,
+      "홍가네 핫한 세트 메뉴"
+    ],
+    [
+      "new-menu",
+      "New Menu",
+      null,
+      "신메뉴"
+    ],
+    [
+      "side-menu",
+      "Side Menu",
+      null,
+      "Side Menu"
+    ],
+    [
+      "drinks-and-alcohol",
+      "Drinks and Alcohol",
+      null,
+      "주류"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "해물 청국장": {
+      "zh": "海鲜清曲酱汤"
+    },
+    "보쌈백반": {
+      "zh": "菜包肉套餐"
+    },
+    "오므라이스": {
+      "vi": "Cơm Omurice (Cơm Bọc Trứng)"
+    },
+    "도토리묵밥": {
+      "vi": "Cơm Thạch Sồi (Dotori)"
+    },
+    "가오리찜": {
+      "ja": "エイの蒸し煮"
+    },
+    "보쌈(中)": {
+      "zh": "菜包肉（中）",
+      "vi": "Thịt Heo Luộc Bossam (Vừa)"
+    },
+    "보쌈(大)": {
+      "zh": "菜包肉（大）",
+      "vi": "Thịt Heo Luộc Bossam (Lớn)"
+    },
+    "해물파전": {
+      "vi": "Bánh Hành Hải Sản (Pajeon)"
+    },
+    "부대찌개(+라면사?)(中)": {
+      "ko": "부대찌개(+라면사리)(中)",
+      "en": "Budae Jjigae, Army Stew (+Ramen Noodles) (Medium)",
+      "zh": "部队锅（加拉面）（中）",
+      "ja": "プデチゲ（ラーメン入り）（中）",
+      "vi": "Lẩu Budae, Lẩu Quân Đội (+Mỳ Ramen) (Vừa)"
+    },
+    "부대찌개(+라면사?)(大)": {
+      "ko": "부대찌개(+라면사리)(大)",
+      "en": "Budae Jjigae, Army Stew (+Ramen Noodles) (Large)",
+      "zh": "部队锅（加拉面）（大）",
+      "ja": "プデチゲ（ラーメン入り）（大）",
+      "vi": "Lẩu Budae, Lẩu Quân Đội (+Mỳ Ramen) (Lớn)"
+    },
+    "홍합탕": {
+      "ja": "ムール貝のスープ"
+    },
+    "한방 닭갈비(2인 이상)": {
+      "zh": "韩方辣炒鸡块（2人以上）",
+      "vi": "Gà Xào Cay Thảo Dược (2 Người Trở Lên)"
+    },
+    "한방 치즈 닭갈비(2인 이상)": {
+      "zh": "韩方芝士辣炒鸡块（2人以上）",
+      "vi": "Gà Xào Phô Mai Thảo Dược (2 Người Trở Lên)"
+    },
+    "국물 닭갈비(2인 이상)": {
+      "zh": "汤汁辣炒鸡块（2人以上）",
+      "vi": "Gà Xào Nước (2 Người Trở Lên)"
+    },
+    "닭백숙": {
+      "ja": "タッペクスク"
+    },
+    "A set 한방 닭갈비(2인), 홍합탕": {
+      "zh": "A套餐：韩方辣炒鸡块（2人）+贻贝汤",
+      "ja": "Aセット：ハンバンタッカルビ（2人）、ムール貝のスープ",
+      "vi": "Set A: Gà Xào Cay Thảo Dược (2 Người) và Canh Vẹm"
+    },
+    "B set 한방 닭갈비(2인), 오뎅탕": {
+      "zh": "B套餐：韩方辣炒鸡块（2人）+鱼糕汤",
+      "vi": "Set B: Gà Xào Cay Thảo Dược (2 Người) và Canh Chả Cá"
+    },
+    "C set 한방 닭갈비(2인), 쟁반막국수": {
+      "zh": "C套餐：韩方辣炒鸡块（2人）+托盘荞麦面",
+      "vi": "Set C: Gà Xào Cay Thảo Dược (2 Người) và Mỳ Kiều Mạch Khay"
+    },
+    "D set 쭈꾸미삼겹살(중), 홍합탕": {
+      "ja": "Dセット：チュクミサムギョプサル（中）、ムール貝のスープ"
+    },
+    "E set 동태찜(소), 홍합탕": {
+      "ja": "Eセット：トンテチム（小）、ムール貝のスープ"
+    },
+    "한방 닭갈비(1인), 볶음밥, 음료": {
+      "zh": "韩方辣炒鸡块（1人）+炒饭+饮料",
+      "vi": "Gà Xào Cay Thảo Dược (1 Người), Cơm Rang và Nước Ngọt"
+    },
+    "한방 치즈닭갈비(1인), 볶음밥, 음료": {
+      "zh": "韩方芝士辣炒鸡块（1人）+炒饭+饮料",
+      "vi": "Gà Xào Phô Mai Thảo Dược (1 Người), Cơm Rang và Nước Ngọt"
+    },
+    "SET H3 삼겹살 2인분 물막국수 + 비빔밥 + 갈비탕": {
+      "zh": "H3套餐：五花肉2人份+水荞麦面+拌饭+牛排骨汤"
+    },
+    "굴 보쌈(中)": {
+      "zh": "生蚝菜包肉（中）",
+      "vi": "Thịt Heo Luộc Bossam Hàu (Vừa)"
+    },
+    "굴 보쌈(大)": {
+      "zh": "生蚝菜包肉（大）",
+      "vi": "Thịt Heo Luộc Bossam Hàu (Lớn)"
+    },
+    "시래기 추가시": {
+      "vi": "Thêm Lá Củ Cải Khô (Siraegi)"
+    },
+    "갈비탕": {
+      "zh": "牛排骨汤"
+    }
+  },
+  "skip": [
+    "비빔밥",
+    "아구찜",
+    "소갈비찜",
+    "아구지리탕",
+    "아구매운탕",
+    "SET H3A 닭갈비 ?인분 물막국수 + 비빔밥 + 갈비탕"
+  ],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "해물파전": "dish1",
+    "함박까스": "dish2",
+    "삼겹살(2인이상)": "dish3",
+    "생선구이": "dish4"
+  },
+  "page": {
+    "ko": {
+      "tagline": "하노이 한식 · 닭갈비·전골·삼겹살",
+      "chips": [
+        "한식 전문",
+        "닭갈비·전골"
+      ],
+      "team": "홍가네 메뉴판"
+    },
+    "en": {
+      "tagline": "Korean restaurant in Hanoi · dakgalbi, hot pots, pork belly",
+      "chips": [
+        "Korean cuisine",
+        "Dakgalbi & hot pot"
+      ],
+      "team": "Hongga Ne menu"
+    },
+    "zh": {
+      "tagline": "河内韩餐 · 鸡排、火锅、五花肉",
+      "chips": [
+        "韩国料理",
+        "鸡排·火锅"
+      ],
+      "team": "洪家菜单"
+    },
+    "ja": {
+      "tagline": "ハノイの韓国料理 · タッカルビ・鍋・サムギョプサル",
+      "chips": [
+        "韓国料理",
+        "タッカルビ・鍋"
+      ],
+      "team": "ホンガネ メニュー"
+    },
+    "vi": {
+      "tagline": "Nhà hàng Hàn Quốc tại Hà Nội · gà xào, lẩu, ba chỉ nướng",
+      "chips": [
+        "Món Hàn Quốc",
+        "Gà xào & lẩu"
+      ],
+      "team": "Thực đơn Hongga Ne",
+      "desc": "Nhà hàng Hàn Quốc Hongga Ne tại Hà Nội"
+    }
+  },
+  "register": {
+    "sub": "Korean · Hà Nội",
+    "region": "hanoi",
+    "cats": [
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식당",
+      "en": "Korean restaurant",
+      "zh": "韩国料理店",
+      "ja": "韓国料理店",
+      "vi": "Nhà hàng Hàn Quốc"
+    },
+    "keywords": "홍가네 하노이 한식 닭갈비 전골 삼겹살 Hongga Ne Hanoi Korean restaurant",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Hot pot"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%ED%99%8D%EA%B0%80%EB%84%A4/@21.0095908,105.8018363,20z/data=!4m6!3m5!1s0x3135aca0fc0c7231:0x3b67ddf197a75c4!8m2!3d21.0097175!4d105.8018733!16s%2Fg%2F11f38577ct?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

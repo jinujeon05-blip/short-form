@@ -1091,6 +1091,12 @@ window.STORES = [
     type: { ko: "수제맥주 펍", vi: "Quán bia thủ công", en: "Craft beer pub", zh: "精酿啤酒酒吧", ja: "クラフトビールバー" },
     keywords: "치어스 수제비어, 미딩 맥주집, 하노이 수제맥주, Cheers Craft Beer Hanoi, craft beer Mỹ Đình, bia thủ công Mỹ Đình"
   },
+  { id: "honggane", name: "홍가네 Hongga Ne", sub: "Korean · Hà Nội", url: "https://honggane.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["korean"], tags: ["photos"],
+    address: "19 Ng. 238 P. Hoàng Ngân, Trung Hòa Nhân Chính, Yên Hòa, Hà Nội", map: "https://www.google.com/maps/place/%ED%99%8D%EA%B0%80%EB%84%A4/@21.0095908,105.8018363,20z/data=!4m6!3m5!1s0x3135aca0fc0c7231:0x3b67ddf197a75c4!8m2!3d21.0097175!4d105.8018733!16s%2Fg%2F11f38577ct?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国料理店", ja: "韓国料理店" },
+    keywords: "홍가네 하노이 한식 닭갈비 전골 삼겹살 Hongga Ne Hanoi Korean restaurant"
+  },
 ];
 window.SI = {
   ko: {

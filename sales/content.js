@@ -295,6 +295,8 @@ window.DEMOS = [
     name: "소담 So Dam", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国料理餐厅", ja: "韓国料理店" } },
   { id: "cheersbia", hidden: true, url: "https://cheersbia.qrmenuasia.com", shot: "img/demo-cheersbia.jpg", qr: "img/qr-cheersbia.svg",
     name: "치어스 수제비어 Cheers Craft Beer", type: { ko: "수제맥주 펍", vi: "Quán bia thủ công", en: "Craft beer pub", zh: "精酿啤酒酒吧", ja: "クラフトビールバー" } },
+  { id: "honggane", hidden: true, url: "https://honggane.qrmenuasia.com", shot: "img/demo-honggane.jpg", qr: "img/qr-honggane.svg",
+    name: "홍가네 Hongga Ne", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国料理店", ja: "韓国料理店" } },
 ];
 
 window.T = {

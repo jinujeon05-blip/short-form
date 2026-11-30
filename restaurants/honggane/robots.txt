@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://honggane.qrmenuasia.com/sitemap.xml

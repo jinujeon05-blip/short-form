@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#262626">
+<title>홍가네 Hongga Ne 메뉴</title>
+<meta name="description" content="홍가네 Hongga Ne · Nhà hàng Hàn Quốc Hongga Ne tại Hà Nội — 19 Ng. 238 P. Hoàng Ngân, Trung Hòa Nhân Chính, Yên Hòa, Hà Nội">
+<style>
+  :root {
+    --paper: #fbfaf8;
+    --paper-2: #efedea;
+    --band: #262626;
+    --band-2: #1a1a1a;
+    --ink: #1f1d1b;
+    --muted: #6f6a64;
+    --line: #e4e1dc;
+    --rust: #c8202a;
+    --gold: #6b4a2f;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+  body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans SC", "Noto Sans JP", sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.4;
+  }
+  :lang(ko) body { word-break: keep-all; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+  /* ── 상단 ── */
+  header { position: relative; overflow: hidden; text-align: center; padding: 12px 0 26px; border-bottom: 7px solid var(--band); }
+  .corner { display: none; }
+  .langs { position: relative; z-index: 1; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+  .langs button { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: rgba(255,255,255,.6); border: 1px solid #cfcac3; border-radius: 4px; padding: 5px 11px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { color: #fff; background: var(--band); border-color: var(--band); }
+  .logo { display: block; width: 132px; height: auto; margin: 26px auto 0; }
+  .logo.sign { width: 100%; max-width: 440px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; margin-top: 18px; }
+  h1 { margin: 8px 0 0; font-size: 42px; font-weight: 900; letter-spacing: 6px; color: var(--rust); line-height: 1; }
+  .en { margin: 6px 0 0; font-size: 17px; font-weight: 800; letter-spacing: 6px; text-transform: uppercase; }
+  .tagline { margin: 12px 0 0; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+  .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 14px; position: relative; z-index: 1; }
+  .chips span { font-size: 12.5px; font-weight: 700; color: var(--band-2); background: var(--paper-2); border: 1px solid #d6d2cc; border-radius: 3px; padding: 4px 11px; }
+
+  /* ── 카테고리 탭 ── */
+  nav { position: sticky; top: 0; z-index: 10; background: var(--band); box-shadow: 0 4px 12px rgba(0,0,0,.22); }
+  nav .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding-top: 7px; padding-bottom: 7px; }
+  nav .wrap::-webkit-scrollbar { display: none; }
+  nav a { flex: none; color: #e6e3de; text-decoration: none; font-size: 14px; font-weight: 700; padding: 8px 12px; border-radius: 3px; white-space: nowrap; }
+  nav a.active { color: #fff; background: var(--rust); }
+
+  /* ── 메뉴 ── */
+  section { padding: 30px 0 6px; }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .head::before, .head::after { content: ""; flex: 1; height: 3px; background: var(--band); }
+  h2 { margin: 0; font-size: 25px; color: var(--band); font-weight: 800; letter-spacing: 1px; text-align: center; }
+  h2 small { display: block; margin-top: 3px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .note { margin: 12px 0 0; font-size: 13.5px; color: var(--band-2); background: var(--paper-2); border-left: 4px solid var(--rust); border-radius: 0; padding: 8px 12px; }
+  .tip { margin: 14px 0 0; font-size: 13.5px; color: var(--ink); background: #fff; border: 1px dashed #bdb7ae; border-radius: 4px; padding: 10px 12px; }
+  .tip b { color: var(--rust); margin-right: 4px; }
+
+  ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  li { display: flex; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  li:last-child { border-bottom: 0; }
+  .thumb { flex: none; width: 96px; height: 72px; border-radius: 6px; overflow: hidden; padding: 0; border: 1px solid var(--line); background: var(--paper); cursor: zoom-in; }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .info { flex: 1; min-width: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
+  .tags span { font-size: 10.5px; font-weight: 800; letter-spacing: .3px; color: #fff; background: var(--rust); border-radius: 3px; padding: 1px 6px; }
+  .tags .best { background: var(--band-2); }
+  .tags .special { background: var(--gold); }
+  .tags .hot { background: #fff; color: #c2402a; border: 1px solid #e6b3a6; }
+  .row { display: flex; align-items: baseline; gap: 8px; }
+  .row b { font-size: 17px; font-weight: 800; }
+  .row .unit { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .row .leader { flex: 1; min-width: 10px; border-bottom: 2px dotted #bdb7ae; transform: translateY(-4px); }
+  .price { font-size: 16px; font-weight: 800; color: #fff; background: var(--band); padding: 1px 9px; transform: skewX(-8deg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .price small { font-size: 11px; color: var(--muted); margin-left: 1px; }
+  .sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+  .sizes span { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 2px 8px; }
+  .sizes span i { font-style: normal; font-size: 11px; font-weight: 800; color: #fff; background: var(--band); border-radius: 4px; padding: 0 4px; margin-right: 5px; }
+  .desc { margin-top: 4px; font-size: 13px; color: #5d544b; }
+  .sub { margin-top: 3px; font-size: 13px; color: var(--muted); }
+  .sub.it { font-style: italic; }
+
+  /* ── 가게 정보 ── */
+  footer { margin-top: 40px; background: var(--band); border-top: 6px solid var(--rust); color: #f1eee9; padding: 30px 0 calc(28px + env(safe-area-inset-bottom)); }
+  .quote { text-align: center; font-size: 15px; line-height: 1.7; margin: 0 0 18px; }
+  .quote small { display: block; margin-top: 4px; font-size: 12.5px; opacity: .8; }
+  .pills { display: grid; gap: 10px; }
+  .pill { display: flex; align-items: center; gap: 12px; width: 100%; font: inherit; text-align: left; color: var(--ink); text-decoration: none; background: var(--paper); border: 0; border-radius: 6px; padding: 10px 14px 10px 10px; cursor: pointer; }
+  .pill i { flex: none; width: 40px; height: 40px; border-radius: 4px; display: grid; place-items: center; background: var(--rust); }
+  .pill i svg { width: 20px; height: 20px; color: #fff; }
+  .pill div { flex: 1; min-width: 0; }
+  .pill small { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .pill strong { display: block; font-size: 16px; font-weight: 800; word-break: break-word; }
+  .pill em { flex: none; font-style: normal; font-size: 12px; font-weight: 700; color: var(--rust); }
+  .vnd { text-align: center; margin: 16px 0 0; font-size: 12px; opacity: .8; }
+
+  .zoom { position: fixed; inset: 0; z-index: 30; display: none; place-items: center; padding: 16px; background: rgba(20,18,16,.9); cursor: zoom-out; }
+  .zoom.show { display: grid; }
+  .zoom figure { margin: 0; max-width: 560px; width: 100%; }
+  .zoom img { width: 100%; border-radius: 16px; display: block; background: var(--paper); }
+  .zoom figcaption { margin-top: 10px; text-align: center; font-size: 16px; font-weight: 800; color: #fff; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 40; background: var(--band-2); color: #fff; font-size: 14px; font-weight: 700; padding: 10px 18px; border-radius: 999px; opacity: 0; transition: .2s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<style id="partner-theme">
+  /* 하단 파트너 배너(다산·JS welink) 색을 이 메뉴판에 맞춘다 */
+  :root { --pt-mode: light; --pt-bg: #fff; --pt-ink: #1f1d1b; --pt-muted: #6f6a64; --pt-line: #e4e1dc; --pt-accent: #c8202a; --pt-btn: #262626; --pt-btn-ink: #fff; --pt-shadow: 0 6px 16px rgba(0,0,0,.12); }
+</style>
+<!-- seo:start (tools/seo.mjs 가 만듦, 직접 고치지 말 것) -->
+<link rel="canonical" href="https://honggane.qrmenuasia.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="홍가네 Hongga Ne 메뉴">
+<meta property="og:description" content="홍가네 Hongga Ne · Nhà hàng Hàn Quốc Hongga Ne tại Hà Nội — 19 Ng. 238 P. Hoàng Ngân, Trung Hòa Nhân Chính, Yên Hòa, Hà Nội">
+<meta property="og:url" content="https://honggane.qrmenuasia.com/">
+<meta property="og:image" content="https://honggane.qrmenuasia.com/img/sign.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"홍가네 Hongga Ne","url":"https://honggane.qrmenuasia.com/","address":{"@type":"PostalAddress","streetAddress":"19 Ng. 238 P. Hoàng Ngân, Trung Hòa Nhân Chính, Yên Hòa, Hà Nội","addressCountry":"VN"},"telephone":"0941003900","image":"https://honggane.qrmenuasia.com/img/sign.jpg","servesCuisine":["Korean","Hot pot"],"hasMenu":{"@type":"Menu","name":"홍가네 Hongga Ne menu","inLanguage":["ko","en","zh","ja","vi"],"hasMenuSection":[{"@type":"MenuSection","name":"Meals","hasMenuItem":[{"@type":"MenuItem","name":"Tray Makguksu (Buckwheat Noodles)","alternateName":["쟁반막국수","Mỳ Kiều Mạch Khay","托盘荞麦面","チェバンマッククス"],"offers":{"@type":"Offer","price":300000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Jjolmyeon (Spicy Chewy Noodles)","alternateName":["쫄면","Mỳ Cay Jjolmyeon","劲道辣拌面","チョルミョン"],"offers":{"@type":"Offer","price":160000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pork Cutlet","alternateName":["돈까스","Thịt Heo Chiên Xù","炸猪排","トンカツ"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Cheese Pork Cutlet","alternateName":["치즈 돈까스","Thịt Heo Chiên Xù Phô Mai","芝士炸猪排","チーズトンカツ"],"offers":{"@type":"Offer","price":200000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Hamburg Steak Cutlet","alternateName":["함박까스","Thịt Bò Viên Chiên Xù","炸汉堡肉饼","ハンバーグカツ"],"offers":{"@type":"Offer","price":190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Seafood Cheonggukjang (Fermented Soybean Soup)","alternateName":["해물 청국장","Canh Tương Đậu Hải Sản","海鲜清曲酱汤","海鮮チョングッチャン"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bossam Set Meal","alternateName":["보쌈백반","Cơm Bossam","菜包肉套餐","ポッサム定食"],"offers":{"@type":"Offer","price":230000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Cold Makguksu (Buckwheat Noodles in Broth)","alternateName":["물막국수","Mỳ Kiều Mạch Nước","水荞麦面","ムルマッククス"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Clam Sujebi (Hand-Torn Noodle Soup)","alternateName":["바지락수제비","Canh Bột Xé Ngao","花蛤面片汤","バジラックスジェビ"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Clam Kalguksu (Knife-Cut Noodle Soup)","alternateName":["바지락칼국수","Mỳ Ngao Cắt Tay","花蛤刀切面","バジラッカルグクス"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Kimchi Sujebi","alternateName":["김치수제비","Canh Bột Xé Kim Chi","泡菜面片汤","キムチスジェビ"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Omelette Rice","alternateName":["오므라이스","Cơm Omurice (Cơm Bọc Trứng)","蛋包饭","オムライス"],"offers":{"@type":"Offer","price":160000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Octopus Rice Bowl in Stone Pot","alternateName":["뚝배기 낙지덮밥","Cơm Bạch Tuộc Nồi Đất","石锅章鱼盖饭","トゥッペギナクチトッパプ"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Fish","alternateName":["생선구이","Cá Nướng","烤鱼","焼き魚"],"offers":{"@type":"Offer","price":230000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"River Snail Ssam Bap (2+ People)","alternateName":["우렁쌈밥(2인이상)","Cơm Cuộn Ốc (2 Người Trở Lên)","田螺包饭（2人以上）","ウロンサムパプ（2人以上）"],"offers":{"@type":"Offer","price":200000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Kimchi Stew","alternateName":["김치찌개","Canh Kim Chi","泡菜汤","キムチチゲ"],"offers":{"@type":"Offer","price":160000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Yukgaejang (Spicy Beef Soup)","alternateName":["육개장","Canh Bò Cay Yukgaejang","辣牛肉汤","ユッケジャン"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Rice Cake and Dumpling Soup","alternateName":["떡만두국","Canh Bánh Gạo và Sủi Cảo","年糕饺子汤","トックマンドゥグク"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Acorn Jelly Rice Bowl","alternateName":["도토리묵밥","Cơm Thạch Sồi (Dotori)","橡子凉粉饭","トトリムクパプ"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Soft Tofu Stew","alternateName":["순두부찌개","Canh Đậu Hũ Non","嫩豆腐汤","スンドゥブチゲ"],"offers":{"@type":"Offer","price":170000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Soybean Paste Stew","alternateName":["된장찌개","Canh Tương Đậu","大酱汤","テンジャンチゲ"],"offers":{"@type":"Offer","price":160000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bean Sprout Soup with Rice","alternateName":["콩나물국밥","Cơm Canh Giá Đỗ","豆芽汤饭","コンナムルクッパプ"],"offers":{"@type":"Offer","price":160000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Steamed Egg","alternateName":["계란찜","Trứng Hấp","蒸鸡蛋","ケランジム"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bulgogi Bibimbap","alternateName":["불고기비빔밥","Cơm Trộn Thịt Bò Bulgogi","烤肉拌饭","プルコギビビンバ"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Spam and Egg","alternateName":["스팸,계란","Spam và Trứng","午餐肉煎蛋","スパム、卵"],"offers":{"@type":"Offer","price":130000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Kimbap and Ramen","alternateName":["김밥,라면","Cơm Cuộn và Mỳ Ramen","紫菜包饭拉面","キムパプ、ラーメン"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Main Dishes","hasMenuItem":[{"@type":"MenuItem","name":"Steamed Skate","alternateName":["가오리찜","Cá Đuối Hấp","蒸鳐鱼","エイの蒸し煮"],"offers":{"@type":"Offer","price":450000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Stir-Fried Webfoot Octopus and Pork Belly (Medium)","alternateName":["쭈꾸미삼겹살(中)","Bạch Tuộc và Thịt Ba Chỉ Xào (Vừa)","炒章鱼五花肉（中）","チュクミサムギョプサル（中）"],"offers":{"@type":"Offer","price":500000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Stir-Fried Webfoot Octopus and Pork Belly (Large)","alternateName":["쭈꾸미삼겹살(大)","Bạch Tuộc và Thịt Ba Chỉ Xào (Lớn)","炒章鱼五花肉（大）","チュクミサムギョプサル（大）"],"offers":{"@type":"Offer","price":700000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Pork Belly (2+ People)","alternateName":["삼겹살(2인이상)","Thịt Ba Chỉ Nướng (2 Người Trở Lên)","烤五花肉（2人以上）","サムギョプサル（2人以上）"],"offers":{"@type":"Offer","price":230000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Pork Jowl","alternateName":["항정살","Thịt Má Heo Nướng","烤猪颈肉","ハンジョンサル"],"offers":{"@type":"Offer","price":280000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bulgogi in Stone Pot","alternateName":["뚝배기 불고기","Thịt Bò Bulgogi Nồi Đất","石锅烤肉","トゥッペギプルコギ"],"offers":{"@type":"Offer","price":200000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bossam (Boiled Pork Belly) (Medium)","alternateName":["보쌈(中)","Thịt Heo Luộc Bossam (Vừa)","菜包肉（中）","ポッサム（中）"],"offers":{"@type":"Offer","price":500000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bossam (Boiled Pork Belly) (Large)","alternateName":["보쌈(大)","Thịt Heo Luộc Bossam (Lớn)","菜包肉（大）","ポッサム（大）"],"offers":{"@type":"Offer","price":700000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Stir-Fried Spicy Pork","alternateName":["제육볶음","Thịt Heo Xào Cay","辣炒猪肉","チェユクポックム"],"offers":{"@type":"Offer","price":500000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Tofu and Kimchi","alternateName":["두부김치","Đậu Hũ Kim Chi","豆腐泡菜","トゥブキムチ"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Seafood Pancake","alternateName":["해물파전","Bánh Hành Hải Sản (Pajeon)","海鲜葱饼","ヘムルパジョン"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Steamed Pollack (Small)","alternateName":["동태찜(小)","Cá Minh Thái Hấp (Nhỏ)","蒸明太鱼（小）","トンテチム（小）"],"offers":{"@type":"Offer","price":750000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Steamed Pollack (Medium)","alternateName":["동태찜(中)","Cá Minh Thái Hấp (Vừa)","蒸明太鱼（中）","トンテチム（中）"],"offers":{"@type":"Offer","price":850000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Steamed Pollack (Large)","alternateName":["동태찜(大)","Cá Minh Thái Hấp (Lớn)","蒸明太鱼（大）","トンテチム（大）"],"offers":{"@type":"Offer","price":950000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Hot Pot and Soup","hasMenuItem":[{"@type":"MenuItem","name":"Bulgogi Hot Pot (Medium)","alternateName":["불고기전골(中)","Lẩu Thịt Bò Bulgogi (Vừa)","烤肉火锅（中）","プルコギチョンゴル（中）"],"offers":{"@type":"Offer","price":600000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bulgogi Hot Pot (Large)","alternateName":["불고기전골(大)","Lẩu Thịt Bò Bulgogi (Lớn)","烤肉火锅（大）","プルコギチョンゴル（大）"],"offers":{"@type":"Offer","price":850000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pollack Soup (Medium)","alternateName":["동태탕(中)","Canh Cá Minh Thái (Vừa)","明太鱼汤（中）","トンテタン（中）"],"offers":{"@type":"Offer","price":550000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pollack Soup (Large)","alternateName":["동태탕(大)","Canh Cá Minh Thái (Lớn)","明太鱼汤（大）","トンテタン（大）"],"offers":{"@type":"Offer","price":800000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Budae Jjigae, Army Stew (+Ramen Noodles) (Medium)","alternateName":["부대찌개(+라면사리)(中)","Lẩu Budae, Lẩu Quân Đội (+Mỳ Ramen) (Vừa)","部队锅（加拉面）（中）","プデチゲ（ラーメン入り）（中）"],"offers":{"@type":"Offer","price":550000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Budae Jjigae, Army Stew (+Ramen Noodles) (Large)","alternateName":["부대찌개(+라면사리)(大)","Lẩu Budae, Lẩu Quân Đội (+Mỳ Ramen) (Lớn)","部队锅（加拉面）（大）","プデチゲ（ラーメン入り）（大）"],"offers":{"@type":"Offer","price":800000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pork Back Rib and Kimchi Hot Pot (Small)","alternateName":["등갈비 김치 전골(小)","Lẩu Sườn Heo Kim Chi (Nhỏ)","排骨泡菜火锅（小）","トゥンカルビキムチチョンゴル（小）"],"offers":{"@type":"Offer","price":420000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pork Back Rib and Kimchi Hot Pot (Medium)","alternateName":["등갈비 김치 전골(中)","Lẩu Sườn Heo Kim Chi (Vừa)","排骨泡菜火锅（中）","トゥンカルビキムチチョンゴル（中）"],"offers":{"@type":"Offer","price":540000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pork Back Rib and Kimchi Hot Pot (Large)","alternateName":["등갈비 김치 전골(大)","Lẩu Sườn Heo Kim Chi (Lớn)","排骨泡菜火锅（大）","トゥンカルビキムチチョンゴル（大）"],"offers":{"@type":"Offer","price":700000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mussel Soup","alternateName":["홍합탕","Canh Vẹm","贻贝汤","ムール貝のスープ"],"offers":{"@type":"Offer","price":500000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fish Cake Soup (Small)","alternateName":["오뎅탕(小)","Canh Chả Cá (Nhỏ)","鱼糕汤（小）","オデンタン（小）"],"offers":{"@type":"Offer","price":300000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fish Cake Soup (Medium)","alternateName":["오뎅탕(中)","Canh Chả Cá (Vừa)","鱼糕汤（中）","オデンタン（中）"],"offers":{"@type":"Offer","price":500000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Chicken Dishes","hasMenuItem":[{"@type":"MenuItem","name":"Herbal Dakgalbi, Spicy Stir-Fried Chicken (2+ People)","alternateName":["한방 닭갈비(2인 이상)","Gà Xào Cay Thảo Dược (2 Người Trở Lên)","韩方辣炒鸡块（2人以上）","ハンバンタッカルビ（2人以上）"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Herbal Cheese Dakgalbi (2+ People)","alternateName":["한방 치즈 닭갈비(2인 이상)","Gà Xào Phô Mai Thảo Dược (2 Người Trở Lên)","韩方芝士辣炒鸡块（2人以上）","ハンバンチーズタッカルビ（2人以上）"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Dakgalbi in Broth (2+ People)","alternateName":["국물 닭갈비(2인 이상)","Gà Xào Nước (2 Người Trở Lên)","汤汁辣炒鸡块（2人以上）","クッムルタッカルビ（2人以上）"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Spicy Braised Chicken (Medium)","alternateName":["닭도리탕(中)","Gà Hầm Cay (Vừa)","辣炖鸡（中）","タットリタン（中）"],"offers":{"@type":"Offer","price":700000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Spicy Braised Chicken (Large)","alternateName":["닭도리탕(大)","Gà Hầm Cay (Lớn)","辣炖鸡（大）","タットリタン（大）"],"offers":{"@type":"Offer","price":1000000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Whole Chicken Soup","alternateName":["닭백숙","Gà Luộc Nguyên Con","整鸡汤","タッペクスク"],"offers":{"@type":"Offer","price":900000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Herbal Ginseng Chicken Soup","alternateName":["한방삼계탕","Gà Tần Sâm Thảo Dược","韩方参鸡汤","ハンバンサムゲタン"],"offers":{"@type":"Offer","price":230000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Combo Sets","hasMenuItem":[{"@type":"MenuItem","name":"Set A: Herbal Dakgalbi (2 People) and Mussel Soup","alternateName":["A set 한방 닭갈비(2인), 홍합탕","Set A: Gà Xào Cay Thảo Dược (2 Người) và Canh Vẹm","A套餐：韩方辣炒鸡块（2人）+贻贝汤","Aセット：ハンバンタッカルビ（2人）、ムール貝のスープ"],"offers":{"@type":"Offer","price":800000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Set B: Herbal Dakgalbi (2 People) and Fish Cake Soup","alternateName":["B set 한방 닭갈비(2인), 오뎅탕","Set B: Gà Xào Cay Thảo Dược (2 Người) và Canh Chả Cá","B套餐：韩方辣炒鸡块（2人）+鱼糕汤","Bセット：ハンバンタッカルビ（2人）、オデンタン"],"offers":{"@type":"Offer","price":800000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Set C: Herbal Dakgalbi (2 People) and Tray Makguksu","alternateName":["C set 한방 닭갈비(2인), 쟁반막국수","Set C: Gà Xào Cay Thảo Dược (2 Người) và Mỳ Kiều Mạch Khay","C套餐：韩方辣炒鸡块（2人）+托盘荞麦面","Cセット：ハンバンタッカルビ（2人）、チェバンマッククス"],"offers":{"@type":"Offer","price":650000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Set D: Stir-Fried Webfoot Octopus and Pork Belly (Medium) and Mussel Soup","alternateName":["D set 쭈꾸미삼겹살(중), 홍합탕","Set D: Bạch Tuộc và Thịt Ba Chỉ Xào (Vừa) và Canh Vẹm","D套餐：炒章鱼五花肉（中）+贻贝汤","Dセット：チュクミサムギョプサル（中）、ムール貝のスープ"],"offers":{"@type":"Offer","price":900000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Set E: Steamed Pollack (Small) and Mussel Soup","alternateName":["E set 동태찜(소), 홍합탕","Set E: Cá Minh Thái Hấp (Nhỏ) và Canh Vẹm","E套餐：蒸明太鱼（小）+贻贝汤","Eセット：トンテチム（小）、ムール貝のスープ"],"offers":{"@type":"Offer","price":1000000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Set F: Steamed Pollack (Small) and Fish Cake Soup","alternateName":["F set 동태찜(소), 오뎅탕","Set F: Cá Minh Thái Hấp (Nhỏ) và Canh Chả Cá","F套餐：蒸明太鱼（小）+鱼糕汤","Fセット：トンテチム（小）、オデンタン"],"offers":{"@type":"Offer","price":1100000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Lunch Special","hasMenuItem":[{"@type":"MenuItem","name":"Herbal Dakgalbi (1 Person), Fried Rice and Drink","alternateName":["한방 닭갈비(1인), 볶음밥, 음료","Gà Xào Cay Thảo Dược (1 Người), Cơm Rang và Nước Ngọt","韩方辣炒鸡块（1人）+炒饭+饮料","ハンバンタッカルビ（1人）、ポックムパプ、ドリンク"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Herbal Cheese Dakgalbi (1 Person), Fried Rice and Drink","alternateName":["한방 치즈닭갈비(1인), 볶음밥, 음료","Gà Xào Phô Mai Thảo Dược (1 Người), Cơm Rang và Nước Ngọt","韩方芝士辣炒鸡块（1人）+炒饭+饮料","ハンバンチーズタッカルビ（1人）、ポックムパプ、ドリンク"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Hot Sets","hasMenuItem":[{"@type":"MenuItem","name":"Set H1: Pork Belly (2 Servings) and Cold Makguksu","alternateName":["SET H1 삼겹살 2인분 물막국수","Set H1: Thịt Ba Chỉ (2 Suất) và Mỳ Kiều Mạch Nước","H1套餐：五花肉2人份+水荞麦面","H1セット：サムギョプサル2人前、ムルマッククス"],"offers":{"@type":"Offer","price":580000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Set H2: Pork Belly (2 Servings), Cold Makguksu and Bibimbap","alternateName":["SET H2 삼겹살 2인분 물막국수 + 비빔밥","Set H2: Thịt Ba Chỉ (2 Suất), Mỳ Kiều Mạch Nước và Cơm Trộn","H2套餐：五花肉2人份+水荞麦面+拌饭","H2セット：サムギョプサル2人前、ムルマッククス、ビビンバ"],"offers":{"@type":"Offer","price":720000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Set H3: Pork Belly (2 Servings), Cold Makguksu, Bibimbap and Galbitang","alternateName":["SET H3 삼겹살 2인분 물막국수 + 비빔밥 + 갈비탕","Set H3: Thịt Ba Chỉ (2 Suất), Mỳ Kiều Mạch Nước, Cơm Trộn và Canh Sườn Bò","H3套餐：五花肉2人份+水荞麦面+拌饭+牛排骨汤","H3セット：サムギョプサル2人前、ムルマッククス、ビビンバ、カルビタン"],"offers":{"@type":"Offer","price":950000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"New Menu","hasMenuItem":[{"@type":"MenuItem","name":"Oyster Bossam (Medium)","alternateName":["굴 보쌈(中)","Thịt Heo Luộc Bossam Hàu (Vừa)","生蚝菜包肉（中）","クルポッサム（中）"],"offers":{"@type":"Offer","price":800000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Oyster Bossam (Large)","alternateName":["굴 보쌈(大)","Thịt Heo Luộc Bossam Hàu (Lớn)","生蚝菜包肉（大）","クルポッサム（大）"],"offers":{"@type":"Offer","price":1000000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Gamjatang, Pork Spine Soup (Medium)","alternateName":["감자탕(中)","Canh Xương Heo Hầm Khoai Tây (Vừa)","土豆排骨汤（中）","カムジャタン（中）"],"offers":{"@type":"Offer","price":540000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Gamjatang, Pork Spine Soup (Large)","alternateName":["감자탕(大)","Canh Xương Heo Hầm Khoai Tây (Lớn)","土豆排骨汤（大）","カムジャタン（大）"],"offers":{"@type":"Offer","price":800000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Dried Radish Greens","alternateName":["시래기 추가시","Thêm Lá Củ Cải Khô (Siraegi)","加干萝卜缨","シレギ追加"],"offers":{"@type":"Offer","price":50000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pork Bone Hangover Soup","alternateName":["뼈다귀 해장국","Canh Xương Heo Giải Rượu","猪骨解酒汤","ピョダグィヘジャングク"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Seolleongtang, Ox Bone Soup","alternateName":["설렁탕","Canh Xương Bò Seolleongtang","牛骨汤","ソルロンタン"],"offers":{"@type":"Offer","price":160000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fish Roe Soup","alternateName":["알탕","Canh Trứng Cá","鱼籽汤","アルタン"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Kongguksu, Cold Soybean Noodles","alternateName":["콩국수","Mỳ Đậu Nành Lạnh","豆浆冷面","コングクス"],"offers":{"@type":"Offer","price":160000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Yeolmu Guksu, Young Radish Kimchi Noodles","alternateName":["열무국수","Mỳ Kim Chi Củ Cải Non","嫩萝卜泡菜面","ヨルムグクス"],"offers":{"@type":"Offer","price":160000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Galbitang, Beef Short Rib Soup","alternateName":["갈비탕","Canh Sườn Bò","牛排骨汤","カルビタン"],"offers":{"@type":"Offer","price":200000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fried Shrimp","alternateName":["새우튀김","Tôm Chiên Xù","炸虾","セウティギム"],"offers":{"@type":"Offer","price":280000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Side Menu","hasMenuItem":[{"@type":"MenuItem","name":"Spicy Tteokbokki (Rice Cakes)","alternateName":["매운 떡볶이","Bánh Gạo Cay","辣炒年糕","辛いトッポギ"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Non-Spicy Tteokbokki","alternateName":["안 매운 떡볶이","Bánh Gạo Không Cay","不辣炒年糕","辛くないトッポギ"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Cheese Tteokbokki","alternateName":["치즈 떡볶이","Bánh Gạo Phô Mai","芝士炒年糕","チーズトッポギ"],"offers":{"@type":"Offer","price":170000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beef Kimbap","alternateName":["소고기 김밥","Cơm Cuộn Bò","牛肉紫菜包饭","牛肉キムパプ"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fish Kimbap","alternateName":["생선 김밥","Cơm Cuộn Cá","鱼肉紫菜包饭","魚キムパプ"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Vegetable Kimbap","alternateName":["야채 김밥","Cơm Cuộn Rau","蔬菜紫菜包饭","野菜キムパプ"],"offers":{"@type":"Offer","price":60000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Drinks and Alcohol","hasMenuItem":[{"@type":"MenuItem","name":"Soju","alternateName":["소주","烧酒","ソジュ"],"offers":{"@type":"Offer","price":140000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Baekseju","alternateName":["백세주","百岁酒","ペクセジュ"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bokbunja (Raspberry Wine)","alternateName":["복분자","Rượu Mâm Xôi Bokbunja","覆盆子酒","ポップンジャ"],"offers":{"@type":"Offer","price":300000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Hongcho (Vinegar Drink)","alternateName":["홍초","Nước Giấm Hongcho","红醋饮","ホンチョ"],"offers":{"@type":"Offer","price":60000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beer","alternateName":["맥주","Bia","啤酒","ビール"],"offers":{"@type":"Offer","price":60000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Makgeolli","alternateName":["막걸리","马格利酒","マッコリ"],"offers":{"@type":"Offer","price":160000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Tsingtao Beer","alternateName":["칭다오 맥주","Bia Tsingtao","青岛啤酒","チンタオビール"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Vodka","alternateName":["보드카","伏特加","ウォッカ"],"offers":{"@type":"Offer","price":130000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Soft Drink","alternateName":["음료","Nước Ngọt","饮料","ソフトドリンク"],"offers":{"@type":"Offer","price":20000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Condition (Hangover Drink)","alternateName":["컨디션","Nước Giải Rượu Condition","解酒饮品","コンディション"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}}]}]}}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+  <span class="corner l"></span><span class="corner r"></span>
+  <div class="wrap">
+    <div class="langs" id="langs"></div>
+    <img class="logo sign" src="img/sign.jpg" alt="">
+    <h1>홍가네</h1>
+    <p class="en">Hongga Ne</p>
+    <p class="tagline" id="tagline"></p>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<nav><div class="wrap" id="nav"></div></nav>
+
+<main class="wrap" id="menu"></main>
+
+<footer>
+  <div class="wrap">
+    <p class="quote" id="quote"></p>
+    <div class="pills">
+      <button class="pill" id="wifi" type="button" hidden>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></i>
+        <div><small id="wifiLabel"></small><strong id="wifiText"></strong></div>
+        <em id="wifiCopy"></em>
+      </button>
+      <div class="pill" id="hours" hidden>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></i>
+        <div><small id="hoursLabel"></small><strong id="hoursText"></strong></div>
+      </div>
+      <a class="pill" id="call">
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></i>
+        <div><small id="callLabel"></small><strong id="callText"></strong></div>
+      </a>
+      <a class="pill" id="map" target="_blank" rel="noopener">
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i>
+        <div><small id="mapLabel"></small><strong id="mapText"></strong></div>
+      </a>
+    </div>
+    <p class="vnd" id="foot"></p>
+  </div>
+</footer>
+
+<div class="zoom" id="zoom"><figure><img id="zoomImg" alt=""><figcaption id="zoomCap"></figcaption></figure></div>
+<div class="toast" id="toast"></div>
+
+<script src="menu.js"></script>
+<!-- override:start (tools/analytics.mjs 가 만듦, 직접 고치지 말 것) -->
+<script src="https://qrmenuasia.com/api/override?shop=honggane"></script>
+<!-- override:end -->
+<script>
+  const LANGS = [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["vi", "Tiếng Việt"]];
+  const UI = {
+    ko: { title: "메뉴", tagline: "하노이 한식 · 닭갈비·전골·삼겹살", chips: ["한식 전문", "닭갈비·전골"],
+      must: "Must Try", best: "BEST", special: "스페셜", spicy: "🌶 매콤", tip: "TIP", market: "시가",
+      quote: "좋은 사람들과 함께하는 맛있는 한 끼,<br>행복한 순간이 되셨으면 진심으로 좋겠습니다.<small>– 홍가네 메뉴판 –</small>",
+      copy: "복사", copied: "비밀번호를 복사했어요", hours: "영업시간", call: "전화 · 예약 · 배달", map: "주소 · 지도", vnd: "가격 단위: 베트남 동(VND) · 메뉴·가격은 구글 지도에 올린 메뉴판 기준이며 바뀔 수 있어요" },
+    en: { title: "Menu", tagline: "Korean restaurant in Hanoi · dakgalbi, hot pots, pork belly", chips: ["Korean cuisine", "Dakgalbi & hot pot"],
+      must: "Must Try", best: "BEST", special: "Special", spicy: "🌶 Spicy", tip: "TIP", market: "Market price",
+      quote: "We sincerely hope your meal with good company<br>becomes a happy moment.<small>– Hongga Ne menu –</small>",
+      copy: "Copy", copied: "Password copied", hours: "Opening hours", call: "Call · Reservations · Delivery", map: "Address · Map", vnd: "Prices in Vietnamese đồng (VND) · Menu and prices are based on the menu posted on Google Maps and may change" },
+    zh: { title: "菜单", tagline: "河内韩餐 · 鸡排、火锅、五花肉", chips: ["韩国料理", "鸡排·火锅"],
+      must: "必吃", best: "人气", special: "特色", spicy: "🌶 辣", tip: "小贴士", market: "时价",
+      quote: "与好友共享美味的一餐，<br>衷心希望成为您幸福的时刻。<small>– 洪家菜单 –</small>",
+      copy: "复制", copied: "密码已复制", hours: "营业时间", call: "电话 · 预订 · 外送", map: "地址 · 地图", vnd: "价格单位：越南盾（VND）· 菜单和价格以谷歌地图上发布的菜单为准，可能会有变动" },
+    ja: { title: "メニュー", tagline: "ハノイの韓国料理 · タッカルビ・鍋・サムギョプサル", chips: ["韓国料理", "タッカルビ・鍋"],
+      must: "Must Try", best: "BEST", special: "スペシャル", spicy: "🌶 辛口", tip: "TIP", market: "時価",
+      quote: "大切な人と囲む美味しいひととき、<br>幸せな時間になりますように。<small>– ホンガネ メニュー –</small>",
+      copy: "コピー", copied: "パスワードをコピーしました", hours: "営業時間", call: "電話・ご予約・デリバリー", map: "住所・地図", vnd: "価格はベトナムドン（VND）です・メニューと価格はGoogleマップに掲載されたメニュー表に基づいており、変更される場合があります" },
+    vi: { title: "Thực đơn", tagline: "Nhà hàng Hàn Quốc tại Hà Nội · gà xào, lẩu, ba chỉ nướng", chips: ["Món Hàn Quốc", "Gà xào & lẩu"],
+      must: "Must Try", best: "BEST", special: "Đặc biệt", spicy: "🌶 Cay", tip: "TIP", market: "Liên hệ",
+      quote: "Chúc quý khách có một bữa ăn ngon miệng.<small>– Thực đơn Hongga Ne –</small>",
+      copy: "Sao chép", copied: "Đã sao chép mật khẩu", hours: "Giờ mở cửa", call: "Gọi điện · Đặt bàn · Giao hàng", map: "Địa chỉ · Bản đồ", vnd: "Giá tính bằng VND · Thực đơn và giá theo menu đăng trên Google Maps, có thể thay đổi" },
+  };
+  const SUPPORTED = LANGS.map(([c]) => c);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const storage = (fn) => { try { return fn(localStorage); } catch { return null; } };
+  let observer;
+
+  // 우선순위: ?lang= → 손님이 직접 고른 언어 → 휴대폰 언어 → 영어
+  function detectLang() {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (SUPPORTED.includes(q)) return q;
+    const saved = storage((s) => s.getItem("menu-lang"));
+    if (SUPPORTED.includes(saved)) return saved;
+    for (const l of navigator.languages || [navigator.language]) {
+      const code = (l || "").toLowerCase().split("-")[0];
+      if (SUPPORTED.includes(code)) return code;
+    }
+    return "en";
+  }
+
+  const fmt = (n) => n.toLocaleString("en-US");
+
+  function priceHtml(it, t) {
+    if (it.sizes) return `<div class="sizes">${it.sizes.map(([s, p]) => `<span><i>${s}</i>${fmt(p)}<small>₫</small></span>`).join("")}</div>`;
+    return "";
+  }
+
+  function render(lang) {
+    const t = UI[lang], R = window.RESTAURANT;
+    // 아랫줄: 한국어 화면 → 베트남어(직원용), 그 외 → 한국어
+    const second = lang === "ko" ? "vi" : "ko";
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+    document.title = `${R.brand.ko} ${R.brand.en} · ${t.title}`;
+
+    $("langs").innerHTML = LANGS.map(([c, label]) => `<button type="button" data-lang="${c}" aria-pressed="${c === lang}">${label}</button>`).join("");
+    $("tagline").textContent = t.tagline;
+    $("chips").innerHTML = t.chips.map((c) => `<span>${esc(c)}</span>`).join("");
+    $("nav").innerHTML = MENU.map((cat) => `<a href="#${cat.id}">${esc(cat.name[lang])}</a>`).join("");
+
+    $("menu").innerHTML = MENU.map((cat) => `
+      <section id="${cat.id}">
+        <div class="head"><h2>${esc(cat.name[lang])}${lang !== "vi" ? `<small>${esc(cat.name.vi)}</small>` : `<small>${esc(cat.name.ko)}</small>`}</h2></div>
+        ${cat.note ? `<p class="note">${esc(cat.note[lang])}</p>` : ""}
+        <ul>${cat.items.map((it) => {
+          const tags = [it.tag ? `<span class="${it.tag}">${esc(t[it.tag])}</span>` : "", it.spicy ? `<span class="hot">${esc(t.spicy)}</span>` : ""].join("");
+          const single = it.sizes ? "" : `<span class="leader"></span><span class="price">${it.price == null ? esc(t.market) : `${fmt(it.price)}<small>₫</small>`}</span>`;
+          return `
+          <li>
+            ${it.photo ? `<button class="thumb" type="button" data-photo="${it.photo}" data-cap="${esc(it.name[lang])}"><img src="${it.photo}" alt="${esc(it.name[lang])}" loading="lazy"></button>` : ""}
+            <div class="info">
+              ${tags.trim() ? `<div class="tags">${tags}</div>` : ""}
+              <div class="row"><b>${esc(it.name[lang])}</b>${it.unit ? `<span class="unit">${esc(it.unit)}</span>` : ""}${single}</div>
+              ${priceHtml(it, t)}
+              ${it.desc ? `<div class="desc">${esc(it.desc[lang])}</div>` : ""}
+              <div class="sub ${second === "vi" ? "it" : ""}">${esc(it.name[second])}</div>
+            </div>
+          </li>`; }).join("")}
+        </ul>
+        ${cat.tip ? `<p class="tip"><b>${esc(t.tip)}</b>${esc(cat.tip[lang])}</p>` : ""}
+      </section>`).join("");
+
+    $("quote").innerHTML = t.quote;
+    if (R.wifi) {
+      $("wifi").hidden = false;
+      $("wifiLabel").textContent = `Wi-Fi · ${R.wifi.ssid}`;
+      $("wifiText").textContent = R.wifi.password;
+      $("wifiCopy").textContent = t.copy;
+    }
+    if (R.hours) {
+      $("hours").hidden = false;
+      $("hoursLabel").textContent = t.hours;
+      $("hoursText").textContent = typeof R.hours === "string" ? R.hours : R.hours[lang];
+    }
+    $("callLabel").textContent = t.call;
+    $("callText").textContent = R.phone;
+    $("call").href = "tel:" + R.phone.replace(/[^\d+]/g, "");
+    $("mapLabel").textContent = t.map;
+    $("mapText").textContent = R.address;
+    $("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(R.brand.en + " " + R.address);
+    $("foot").textContent = t.vnd;
+    observeSections();
+  }
+
+  let lang = detectLang();
+  render(lang);
+
+  $("langs").addEventListener("click", (e) => {
+    const c = e.target.closest("button")?.dataset.lang;
+    if (!c || c === lang) return;
+    lang = c;
+    storage((s) => s.setItem("menu-lang", c));
+    render(lang);
+  });
+
+  $("menu").addEventListener("click", (e) => {
+    const b = e.target.closest(".thumb");
+    if (!b) return;
+    $("zoomImg").src = b.dataset.photo;
+    $("zoomCap").textContent = b.dataset.cap;
+    $("zoom").classList.add("show");
+  });
+  $("zoom").addEventListener("click", () => $("zoom").classList.remove("show"));
+
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => el.classList.remove("show"), 1600);
+  }
+  $("wifi").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(RESTAURANT.wifi.password); toast(UI[lang].copied); }
+    catch { toast(RESTAURANT.wifi.password); }
+  });
+
+  // 스크롤 위치에 맞춰 상단 카테고리 강조
+  function observeSections() {
+    observer?.disconnect();
+    observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        document.querySelectorAll("nav a").forEach((a) => {
+          const on = a.getAttribute("href") === "#" + e.target.id;
+          a.classList.toggle("active", on);
+          if (on) a.parentElement.scrollTo({ left: a.offsetLeft - a.parentElement.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth" });
+        });
+      }
+    }, { rootMargin: "-70px 0px -70% 0px" });
+    document.querySelectorAll("main section").forEach((s) => observer.observe(s));
+  }
+</script>
+<script src="dasan.js"></script>
+<script src="stores-link.js"></script>
+<script src="lang-menu.js"></script>
+<script src="qr-home.js"></script>
+<!-- analytics:start (tools/analytics.mjs 가 만듦, 직접 고치지 말 것) -->
+<script>(function(){var q=new URLSearchParams(location.search),ig=0;try{var s=localStorage;if(q.has('notrack'))s.setItem('qm_ignore','1');if(q.has('track'))s.removeItem('qm_ignore');ig=s.getItem('qm_ignore')}catch(e){}if(ig)return;try{navigator.sendBeacon('https://qrmenuasia.com/api/hit',JSON.stringify({h:location.hostname,p:location.pathname,l:document.documentElement.lang,s:q.get('utm_source')||'',r:document.referrer,w:screen.width}))}catch(e){}})()</script>
+<!-- analytics:end -->
+</body>
+</html>
