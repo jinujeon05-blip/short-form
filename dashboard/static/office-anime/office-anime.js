@@ -2531,7 +2531,8 @@
         const [tx, ty] = n.path[0];
         const dx = tx - n.x, dy = ty - n.y;
         const dist = Math.hypot(dx, dy);
-        const step = n.speed * dt;
+        const spdMult = (briefingActive && n.id === 'sua') ? 1.75 : 1.0;
+        const step = n.speed * spdMult * dt;
         if (dist <= step + 0.2) {
           n.walkDist += dist;
           n.x = tx; n.y = ty; n.path.shift();
@@ -3789,16 +3790,51 @@
           }
           return;
         }
+        if (text === '유리 에셋 프롬프트' || /프롬프트|영상|에셋/i.test(text)) {
+          const topic = (text === '유리 에셋 프롬프트' ? typed : text) || '<캐릭터 또는 매장명>';
+          const presets = [
+            {
+              label: '캐릭터 걷기·인사 영상 (9:16 순백)',
+              prompt: `[수행비서 유리 · 2D 애니 캐릭터 걷기/인사 영상 프롬프트 작성]\n대상: ${topic}\n\n첨부한 순백(#FFFFFF) 9:16 기준 이미지를 유지하며 Google Flow / Veo 3.1 Fast / Kling 3.0용 영문 프롬프트를 작성해 주세요.\n- 필수 조건: 순백 단색 배경(#FFFFFF), 소품·그림자·그라데이션 없음, 카메라 완전 고정(줌/패닝 금지), 머리~구두 끝까지 여백 넉넉한 전신, 자연스러운 반복 루프(treadmill walk 또는 45도 인사).`
+            },
+            {
+              label: '상태창 16:9 프로필 영상 (황금 러그 고정)',
+              prompt: `[수행비서 유리 · 상태창 16:9 프로필 영상 프롬프트 작성]\n대상: ${topic}\n\nUI 없는 status-bg-pc 황금 러그 위 16:9 단일 기준 이미지를 유지하는 영문 프롬프트를 작성해 주세요.\n- 필수 조건: strictly 100% static locked tripod camera (ZERO zoom, ZERO push-in, ZERO pan), 배경·의상·얼굴 변형 금지, 부드러운 눈 깜빡임·미소·작은 손인사 후 시작 자세로 자연스럽게 복귀하는 루프.`
+            },
+            {
+              label: '신관 대기·스트레칭·휴식 동작 (9:16)',
+              prompt: `[수행비서 유리 · 신관 제자리 대기/휴식 동작 프롬프트 작성]\n대상: ${topic}\n\n순백(#FFFFFF) 9:16 세로 비율 기준 이미지로 제자리 대기 동작(스트레칭·스마트폰 확인·메모·음료) 영문 프롬프트를 작성해 주세요.\n- 필수 조건: 팔을 올려도 손끝이 안 잘리게 머리 위 여백 확보, 두 발 제자리 고정, 카메라 완전 고정, 자연스러운 루프.`
+            },
+            {
+              label: '매장·음식 SNS 홍보 숏폼 영상',
+              prompt: `[수행비서 유리 · 매장/음식 SNS 숏폼 홍보 영상 프롬프트 작성]\n대상: ${topic}\n\n인스타그램 릴스·틱톡·유튜브 쇼츠(9:16, 8초)용 시네마틱 음식·매장 홍보 영상 프롬프트(영문 + 한글 자막 카피 3줄 + QR메뉴판 안내 CTA)를 작성해 주세요.`
+            },
+          ];
+          say('원하는 에셋 프롬프트 유형을 누르면 바로 복사돼요!');
+          if (listEl) {
+            listEl.innerHTML = presets.map((pr, idx) =>
+              `<button type="button" class="oa-f-choice" data-yuri-preset="${idx}">${escHtml(pr.label)}</button>`
+            ).join('');
+            listEl.hidden = false;
+            listEl.querySelectorAll('[data-yuri-preset]').forEach(btn => {
+              btn.addEventListener('click', async () => {
+                const pr = presets[Number(btn.dataset.yuriPreset)];
+                const ok = await copyText(pr.prompt);
+                if (inp) inp.value = '';
+                SFX.send();
+                voice('yuri', 'ok', 0.15, { interrupt: true });
+                say(ok
+                  ? `"${pr.label}" 프롬프트 지시문을 복사했어요! AI 채팅창에 바로 붙여넣으세요.`
+                  : '지시문을 만들었지만 이 화면에선 자동 복사가 막혔어요.');
+              });
+            });
+          }
+          return;
+        }
         hideList();
         const topic = (text.startsWith('유리 ') ? typed : text) || '<가게명 또는 주제>';
-        let promptTxt = '', label = '';
-        if (text === '유리 에셋 프롬프트' || /프롬프트|영상|에셋/i.test(text)) {
-          label = '에셋 이미지·영상 프롬프트 지시문';
-          promptTxt = `[수행비서 유리 · 에셋 이미지/영상 상세 프롬프트 작성 지시]\n요청 주제: ${topic}\n\n1) 한국 웹툰 2D 애니 스타일 기준 이미지 프롬프트 (영문 + 한글)\n2) Google Flow / Veo 3.1 / Kling 3.0용 카메라 고정 영상 프롬프트 (비율 9:16 또는 16:9 명시, 순백 배경 #FFFFFF 또는 상태창 16:9 황금 러그 고정)\n3) 잘림·배경 흔들림 방지 주의사항까지 한 번에 정리해 주세요.`;
-        } else {
-          label = '이미지 보정 지시문';
-          promptTxt = `[수행비서 유리 · 이미지 디테일 보정 지시]\n대상 이미지/주제: ${topic}\n\n원본 구도와 피사체(얼굴·음식 색감·텍스트)는 유지하면서 선명도·조명·색감 밸런스·배경 깔끔함을 고화질로 디테일하게 보정해 주세요. 과도한 변형이나 글자 깨짐은 금지합니다.`;
-        }
+        const label = '이미지 보정 지시문';
+        const promptTxt = `[수행비서 유리 · 이미지 디테일 보정 지시]\n대상 이미지/주제: ${topic}\n\n원본 구도와 피사체(얼굴·음식 색감·텍스트)는 유지하면서 선명도·조명·색감 밸런스·배경 깔끔함을 고화질로 디테일하게 보정해 주세요. 과도한 변형이나 글자 깨짐은 금지합니다.`;
         const ok = await copyText(promptTxt);
         if (inp) inp.value = '';
         SFX.send();
