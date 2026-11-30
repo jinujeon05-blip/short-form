@@ -393,14 +393,33 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 .oa-full .oa-f-form button { font-size: 2.8cqh; }
 
 /* ===== 모바일 스킬 휠(2026-11-28 캡틴 지시) — 화랑은 인사 옛자리, 백두산은 맨 오른쪽 아래(보고해 옛자리), 보고해는 백두산 옛자리,
-   서빙은 화랑 옛자리, 인사는 백두산 PC 자리(맨 위). 버튼 수는 PC와 같은 9개 ===== */
+   서빙은 화랑 옛자리, 인사는 백두산 PC 자리(맨 위). 11-30 필살(9) 추가로 아래에서 다시 배치, 버튼 수는 PC와 같은 10개 ===== */
 @media (pointer: coarse), (max-width: 720px), (max-height: 540px) {
-  .oa-sk.sk-combo { right: 57px; bottom: 5px; width: 40px; height: 40px; }
-  .oa-sk.sk-baek  { right: 2px; bottom: 2px; width: 46px; height: 46px; }
-  .oa-sk.sk-combo3 { right: 57px; bottom: 52px; width: 40px; height: 40px; }
-  .oa-sk.sk-main  { right: 100px; bottom: 2px; width: 48px; height: 48px; }
-  .oa-sk.sk-cof   { right: 5px; bottom: 104px; }
-  .oa-sk.sk-greet { right: 5px; bottom: 150px; }
+  /* 2026-11-30 다시 배치(9 필살이 4 주먹·댄스 밑에 깔리던 것 고침): 엄지가 닿는 오른쪽 아래 모서리부터
+     1줄 = 8 백두산(모서리)·7 화랑(왼쪽)·9 필살(위) — 콤보 3개를 가장 가깝고 크게,
+     2줄 = 보고해·4 주먹·3 발차기, 3줄 = 솔로·댄스·인사·서빙. 버튼 사이 최소 6px */
+  .oa-sk.sk-baek   { right: 2px;   bottom: 2px;   width: 46px; height: 46px; }
+  .oa-sk.sk-combo  { right: 56px;  bottom: 4px;   width: 44px; height: 44px; }
+  .oa-sk.sk-combo3 { right: 4px;   bottom: 56px;  width: 44px; height: 44px; }
+  .oa-sk.sk-main   { right: 108px; bottom: 2px;   width: 48px; height: 48px; }
+  .oa-sk.sk-punch  { right: 58px;  bottom: 56px;  width: 38px; height: 38px; }
+  .oa-sk.sk-kick   { right: 6px;   bottom: 108px; width: 38px; height: 38px; }
+  .oa-sk.sk-solo   { right: 108px; bottom: 58px;  width: 36px; height: 36px; }
+  .oa-sk.sk-dance  { right: 58px;  bottom: 102px; width: 36px; height: 36px; }
+  .oa-sk.sk-greet  { right: 104px; bottom: 102px; width: 36px; height: 36px; }
+  .oa-sk.sk-cof    { right: 7px;   bottom: 154px; width: 36px; height: 36px; }
   /* 메뉴가 열려 스킬 휠이 보일 때 직원 얼굴 줄 끝이 백두산 밑에 깔리지 않게(얼굴 줄은 옆으로 밀어 봄) */
   .oa-stage.oa-menu-open .oa-dock { max-width: min(60%, calc(114% - 330px)); }
 }
+/* 콤보 HIT 카운터(2026-11-30): 캡틴 머리 위 큰 숫자, 10·20·30단마다 색·크기 단계 상승 */
+.oa-hit { position: absolute; transform: translate(-50%, -100%); z-index: 22; pointer-events: none; display: flex; align-items: baseline; gap: 0.18em; white-space: nowrap; font: italic 900 clamp(18px, 2.6cqw, 34px)/1 "Malgun Gothic", sans-serif; color: #fff7ed; -webkit-text-stroke: 1.5px #7c2d12; paint-order: stroke fill; text-shadow: 0 3px 0 #7c2d12, 0 0 14px rgba(251,146,60,0.85); letter-spacing: -0.02em; }
+.oa-hit[hidden] { display: none; }
+.oa-hit b { font-size: 1.55em; color: #fde047; }
+.oa-hit span { font-size: 0.82em; }
+.oa-hit.lv1 { font-size: clamp(21px, 3.0cqw, 40px); text-shadow: 0 3px 0 #7c2d12, 0 0 18px rgba(250,204,21,0.95); }
+.oa-hit.lv2 { font-size: clamp(24px, 3.4cqw, 46px); -webkit-text-stroke-color: #1e1b4b; text-shadow: 0 3px 0 #1e1b4b, 0 0 20px rgba(56,189,248,0.95); }
+.oa-hit.lv2 b { color: #7dd3fc; }
+.oa-hit.lv3 { font-size: clamp(27px, 3.9cqw, 54px); -webkit-text-stroke-color: #3b0764; text-shadow: 0 3px 0 #3b0764, 0 0 24px rgba(192,132,252,1), 0 0 40px rgba(250,204,21,0.7); }
+.oa-hit.lv3 b { color: #fef08a; }
+.oa-hit.pop { animation: oaHitPop 0.22s cubic-bezier(.2,1.6,.4,1); }
+@keyframes oaHitPop { 0% { transform: translate(-50%, -100%) scale(1.55); } 100% { transform: translate(-50%, -100%) scale(1); } }

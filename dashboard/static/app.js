@@ -182,10 +182,11 @@ function mountOfficeGame() {
       autoDemo: false,
       getInfo: gameNpcInfo,
       onOpenDetail: id => openPanel(id),
-      onOpenOrder: id => {
+      onOpenOrder: (id, focus) => {
         if (!id) return;
         if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
         openPanel('order:' + id);
+        if (focus) setTimeout(() => focusOrderPart(focus), 120);
       },
       onReplyOrder: async ({ id, text = '', approve = false }) => {
         if (!id) return { error: '결재 대상 ID가 없습니다.' };
@@ -392,7 +393,7 @@ function renderOrderPanel(oid) {
   const running = o.status === 'running' || o.status === 'stopping';
   const dep = o.deploy?.length ? (o.deployState === 'running'
     ? `<h5>배포 진행</h5><ul class="steps">${(o.deployLog || []).map(s => `<li>${esc(s)}</li>`).join('') || '<li>시작하는 중…</li>'}</ul>`
-    : o.deployState === 'done' ? '' : `<div class="reply"><h5>배포</h5><p><b>배포할 가게:</b> ${o.deploy.map(s => `${esc(s)}.qrmenuasia.com`).join(', ')}</p>
+    : o.deployState === 'done' ? '' : `<div class="reply" id="deploy-box"><h5>배포</h5><p><b>배포할 가게:</b> ${o.deploy.map(s => `${esc(s)}.qrmenuasia.com`).join(', ')}</p>
       ${o.deployState === 'fail' ? `<p class="send-err">지난 배포가 멈췄어요: ${esc(deployErr(o))}<br>이유를 해결한 뒤 다시 누르세요(main이 빠진 것은 이제 서버가 직접 합쳐요).</p>` : ''}
       ${S.vercel ? `<button class="btn approve" id="deploy-go">배포 확정</button>` : '<p class="muted">Vercel 토큰이 아직 없어 배포 버튼이 꺼져 있어요(docs/dashboard.md \'Vercel 토큰 넣기\').</p>'}
       <p class="muted">작업 브랜치를 깃허브에 올리고(main 아님) 그 커밋으로 배포합니다. 가게 찾기용이면 가게 찾기 목록(qrmenu-intro)도 같이 배포해요. 배포 1번마다 Vercel 빌드 비용이 조금 듭니다.</p></div>`) : '';
@@ -1096,6 +1097,16 @@ function collectorHtml() {
       ${j.log?.length ? `<pre>${esc(j.log.join('\n'))}</pre>` : ''}</div>` : ''}
     ${c.history?.length ? `<ul class="recent">${c.history.map(h => `<li>${esc(h.name || h.folder)} <code>${esc(h.at)} · ${h.count}장</code></li>`).join('')}</ul>` : ''}
     <p class="muted">수집 시작·저장은 수집기 화면에서 합니다. 대시보드는 상태만 읽습니다.</p>`;
+}
+// 비서실장 배지 바로가기(2026-11-30): 'deploy' = 배포 확정 칸, 'reply' = 답변 입력칸으로 바로 이동·강조
+function focusOrderPart(focus) {
+  const el = focus === 'deploy' ? ($('#deploy-box') || $('#reply-text')) : $('#reply-text');
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const box = el.closest('.reply') || el;
+  box.classList.remove('jump-hl'); void box.offsetWidth; box.classList.add('jump-hl');
+  setTimeout(() => box.classList.remove('jump-hl'), 2200);
+  if (focus === 'reply') { try { el.focus({ preventScroll: true }); } catch {} }
 }
 function openPanel(id) { S.open = id; renderPanel(); $('#panel').classList.add('open'); $('#dim').classList.add('open'); $('#panel').setAttribute('aria-hidden', 'false'); }
 function closePanel() { S.open = null; $('#panel').classList.remove('open'); $('#dim').classList.remove('open'); $('#panel').setAttribute('aria-hidden', 'true'); }

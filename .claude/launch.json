@@ -44,6 +44,18 @@
       ],
       "port": 8899,
       "autoPort": false
+    },
+    {
+      "name": "dashboard-test",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "dashboard/server.py"
+      ],
+      "env": {
+        "DASH_PORT": "8897"
+      },
+      "port": 8897,
+      "autoPort": false
     }
   ]
 }

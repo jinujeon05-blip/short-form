@@ -101,15 +101,23 @@
     hallToAudit:  [[38.5, 46.5], [24.5, 50.0], [24.5, 80.5], [20.0, 82.6], [17.2, 80.4]],
   };
 
+  // loadAll이 받는 그림 주소(ob= 붙이기 전) — '그림 새로 받기'가 이 그림들은 새 주소로 받으니 따로 다시 받지 않음
+  const LOAD_URLS = new Set();
   function loadAll(onProgress) {
     const imgs = { walk: {}, masks: {} };
     // 실패한 그림은 3번까지 다시 받음(https 주소에서 한꺼번에 요청하다 일부가 끊겨 캐릭터가 사라진 건, 2026-11-27)
-    const load = (obj, k, url, tries = 0) => new Promise(res => {
+    // '그림 새로 받기' 버튼을 누른 뒤엔 그림 주소 끝에 ob=<시각>을 붙여 폰에 남은 옛 그림 대신 새로 받음(2026-11-30)
+    let assetBust = '';
+    try { assetBust = localStorage.getItem('oa_asset_bust') || ''; } catch {}
+    const withBust = u => (assetBust && u.startsWith('/static/office-anime/assets/')) ? u + (u.includes('?') ? '&' : '?') + 'ob=' + assetBust : u;
+    const load = (obj, k, url0, tries = 0) => new Promise(res => {
+      LOAD_URLS.add(url0);
+      const url = withBust(url0);
       const im = new Image();
       im.onload = () => { obj[k] = im; res(); };
       im.onerror = () => {
         if (tries >= 3) return res();
-        setTimeout(() => load(obj, k, url, tries + 1).then(res), 600 * (tries + 1) + Math.random() * 400);
+        setTimeout(() => load(obj, k, url0, tries + 1).then(res), 600 * (tries + 1) + Math.random() * 400);
       };
       im.src = url;
     });
@@ -316,6 +324,7 @@
             <button type="button" class="oa-cam-btn on" data-cam-btn title="게임 카메라(캡틴 확대 추적) / 전체 보기 전환">🗺 전체 보기</button>
             <button type="button" class="oa-cam-btn" data-wing-btn title="오른쪽 신관(복싱짐·회의실·휴게실) ↔ 본관 이동">🥊 신관·복싱짐</button>
             <button type="button" class="oa-cam-btn" data-relax-btn title="신관 회의실 의자 · VIP 소파 · 휴게실 소파 · 냉장고 음료 순회 체험">🛋️ 휴식·음료</button>
+            <button type="button" class="oa-cam-btn" data-cache-btn title="폰에 저장된 사무실 그림만 비우고 새로 받기(새 그림을 추가했을 때)">그림 새로 받기</button>
           </div>
           <div class="oa-snd-bar">
             <button type="button" class="oa-snd-btn on" data-sfx-btn title="게임 효과음 켜기/끄기">🔊 효과음</button>
@@ -399,6 +408,48 @@
     try { menuInit = localStorage.getItem('oa_menu_open') === '1'; } catch {}
     setMenu(menuInit);
     menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!stage.classList.contains('oa-menu-open')); });
+    // 모바일 캐시 초기화(2026-11-30 캡틴 요청): 저장된 사무실 그림(서비스워커 보관함 + 브라우저 캐시)만 비우고 새로 받은 뒤 다시 열기
+    // 로그인·설정(localStorage)·대시보드 데이터는 건드리지 않는다
+    const cacheBtn = root.querySelector('[data-cache-btn]');
+    cacheBtn?.addEventListener('click', async e => {
+      e.stopPropagation();
+      if (cacheBtn.disabled) return;
+      if (!confirm('폰에 저장된 사무실 그림만 지우고 새로 받을까요? (설정·대화 기록은 그대로예요)')) return;
+      cacheBtn.disabled = true;
+      cacheBtn.textContent = '비우는 중…';
+      // 지우기 전에 보관함에 든 주소를 모아 둠(브라우저 기록은 250개까지만 남아서 그것만 믿지 않음)
+      let seen = [];
+      try {
+        if (window.caches) {
+          const keys = (await caches.keys()).filter(k => k.startsWith('oa-assets-'));
+          for (const k of keys) seen.push(...(await (await caches.open(k)).keys()).map(r => r.url));
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      } catch {}
+      // 스프라이트(loadAll)는 새 ob= 주소로 받음. 그 밖에 이미 받은 사무실 그림(얼굴 사진 등)은 브라우저 캐시를 건너뛰고 다시 받아 덮어씀
+      const stamp = String(Date.now());
+      try { localStorage.setItem('oa_asset_bust', stamp); } catch {}
+      try { seen.push(...performance.getEntriesByType('resource').map(r => r.name)); } catch {}
+      const urls = [...new Set(seen.filter(u => {
+        try {
+          const x = new URL(u);
+          return x.origin === location.origin && x.pathname.startsWith('/static/office-anime/assets/')
+            && !x.searchParams.has('ob') && !LOAD_URLS.has(x.pathname + x.search);
+        } catch { return false; }
+      }))];
+      let done = 0;
+      const next = async () => {
+        while (urls.length) {
+          const u = urls.shift();
+          try { await fetch(u, { cache: 'reload' }); } catch {}
+          done++;
+          if (done % 5 === 0) cacheBtn.textContent = `새로 받는 중 ${done}`;
+        }
+      };
+      await Promise.all(Array.from({ length: 6 }, next));
+      cacheBtn.textContent = '다시 여는 중…';
+      setTimeout(() => location.reload(), 300);
+    });
     const camEl = root.querySelector('[data-cam]');
     const camBtn = root.querySelector('[data-cam-btn]');
     const wingBtn = root.querySelector('[data-wing-btn]');
@@ -409,7 +460,16 @@
     const dockBtns = {};
     root.querySelectorAll('[data-dock]').forEach(btn => {
       dockBtns[btn.dataset.dock] = btn;
-      btn.addEventListener('click', () => openTalkModal(btn.dataset.dock));
+      btn.addEventListener('click', () => {
+        // 비서실장 배지 바로가기(2026-11-30 캡틴 요청): 파랑 '배' → 배포 확인 창, 주황 '!' → 추가 확인·답변 창
+        const dq = activeQuests[btn.dataset.dock];
+        if (dq && dq.kind === 'detail' && dq.orderId && opts.onOpenOrder && (dq.type === 'deploy' || dq.type === 'exc')) {
+          SFX.tap();
+          opts.onOpenOrder(dq.orderId, dq.type === 'deploy' ? 'deploy' : 'reply');
+          return;
+        }
+        openTalkModal(btn.dataset.dock);
+      });
     });
     // 캡틴 확대 추적 게임 카메라 (기본값: follow 1.85배 확대 추적, 보고 중엔 단상 앞 2.4배 확대)
     let camMode = 'follow';
@@ -1322,7 +1382,8 @@
          <button type="button" class="oa-cr-item i3" data-cr="sit">🪑 대표석 복귀</button>
        </div>
        <div class="oa-stamp-fx" data-stamp-fx hidden><span>✅ 결재 완료</span></div>
-       <div class="oa-flash-fx" data-flash-fx hidden></div>`;
+       <div class="oa-flash-fx" data-flash-fx hidden></div>
+       <div class="oa-hit" data-cap-hit hidden><b data-hit-n>1</b><span>HIT!</span></div>`;
     const stampFxEl = hud.querySelector('[data-stamp-fx]');
     const flashFxEl = hud.querySelector('[data-flash-fx]');
     function triggerCameraFlash() {
@@ -1392,6 +1453,10 @@
       runNearAction(Number(btn.dataset.nearI) || 0);
     });
     const capHpEl = hud.querySelector('[data-cap-hp]');
+    // 콤보 HIT 카운터(2026-11-30 캡틴 요청): 화랑·백두산·필살 연계 콤보 중 캡틴 머리 위에 실제 재생된 단 수를 크게 표시
+    const capHitEl = hud.querySelector('[data-cap-hit]');
+    const capHitNum = hud.querySelector('[data-hit-n]');
+    let capHitShown = 0;
     const capHp5h = hud.querySelector('[data-hp-5h]');
     const capHpWk = hud.querySelector('[data-hp-wk]');
     const capRingEl = hud.querySelector('[data-cap-ring]');
@@ -3128,6 +3193,29 @@
           : Math.max(5.0, cap.y - (capStanding ? standPct('captain') + 0.6 : 12.2));
         capHpEl.style.left = `${cap.x}%`;
         capHpEl.style.top  = `${hpTop}%`;
+        if (capHitEl) {
+          const nowH = performance.now() / 1000;
+          const comboOn = isComboAction(cap.fightKind) && cap.comboStage > 0 && cap.kickUntil && nowH < cap.kickUntil;
+          if (comboOn) {
+            // 화면에서 실제로 재생된 단까지만 센다(눌러 둔 단을 미리 세지 않음)
+            const elF = Math.floor(Math.max(0, nowH - (cap.kickStart || nowH)) * COMBO_FPS);
+            let shown = 1;
+            while (shown < cap.comboStage && comboStageEndF(shown) <= elF) shown++;
+            if (shown !== capHitShown) {
+              capHitShown = shown;
+              capHitNum.textContent = String(shown);
+              capHitEl.className = 'oa-hit' + (shown >= 30 ? ' lv3' : shown >= 20 ? ' lv2' : shown >= 10 ? ' lv1' : '');
+              void capHitEl.offsetWidth;
+              capHitEl.classList.add('pop');
+            }
+            capHitEl.hidden = false;
+            capHitEl.style.left = `${cap.x}%`;
+            capHitEl.style.top = `${Math.max(9.0, cap.y - standPct('captain') * 1.28 - 1.2)}%`;
+          } else if (!capHitEl.hidden) {
+            capHitEl.hidden = true;
+            capHitShown = 0;
+          }
+        }
         if (capStatusEl) {
           capStatusEl.style.left = `${cap.x}%`;
           capStatusEl.style.top  = `${Math.max(0.8, hpTop - 4.0)}%`;
