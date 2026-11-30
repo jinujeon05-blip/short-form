@@ -1,0 +1,147 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs naegohyangbn --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "내고향 박닌점",
+    "en": "Nae Gohyang Bac Ninh"
+  },
+  "phone": "0917 523 177",
+  "address": "349 Nguyễn Cao, Võ Cường, Bắc Ninh",
+  "hours": "08:00 – 14:00",
+  "source": "가게 찾기용 (내고향 (박닌점) NHÀ HÀNG NAE GOHYANG (BẮC NINH), Bắc Ninh)",
+  "cats": [
+    [
+      "stone-pot-sundae",
+      "Stone Pot Sundae Soup",
+      null,
+      "내고향 돌솥 순대국"
+    ],
+    [
+      "drinks-and-alcohol",
+      "Drinks and Alcohol",
+      null,
+      "주류 및 음료"
+    ],
+    [
+      "takeaway",
+      "Takeaway",
+      null,
+      "포장"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "돌솥 순대국": {
+      "zh": "石锅血肠汤饭",
+      "vi": "Cơm thố canh dồi (lòng) nồi đá",
+      "ja": "石鍋スンデクッパ"
+    },
+    "공기밥 순대국": {
+      "zh": "血肠汤配白饭",
+      "vi": "Canh dồi kèm cơm trắng",
+      "ja": "スンデクッパ（ご飯付き）"
+    },
+    "편육": {
+      "zh": "韩式白切猪肉(压制)",
+      "vi": "Thịt lợn luộc ép (Pyeonyuk)"
+    },
+    "순대+편육": {
+      "zh": "猪血肠 + 韩式白切猪肉",
+      "vi": "Combo dồi + thịt lợn luộc ép"
+    },
+    "곱창 순대 볶음": {
+      "zh": "辣炒猪肠血肠"
+    },
+    "술국": {
+      "zh": "下酒汤",
+      "vi": "Canh nhậu (Sul-guk)"
+    },
+    "모듬 수육": {
+      "zh": "什锦水煮猪肉",
+      "vi": "Thịt lợn luộc thập cẩm"
+    },
+    "막걸리": {
+      "vi": "Rượu gạo Hàn Quốc"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "돌솥 순대국": "dish1",
+    "공기밥 순대국": "dish2",
+    "순대": "dish3",
+    "편육": "dish4",
+    "곱창 순대 볶음": "dish5",
+    "모듬 수육": "dish6"
+  },
+  "page": {
+    "ko": {
+      "tagline": "돌솥 순대국 전문 · 박닌",
+      "chips": [
+        "돌솥 순대국",
+        "순대·수육"
+      ],
+      "team": "한국식 돌솥 순대국을 내는 박닌의 한식당입니다."
+    },
+    "en": {
+      "tagline": "Stone-pot sundae soup in Bac Ninh",
+      "chips": [
+        "Stone-pot sundae soup",
+        "Sundae & boiled pork"
+      ],
+      "team": "A Korean restaurant in Bac Ninh serving stone-pot sundae soup."
+    },
+    "zh": {
+      "tagline": "北宁石锅血肠汤专门店",
+      "chips": [
+        "石锅血肠汤",
+        "血肠·白切肉"
+      ],
+      "team": "北宁的韩国餐厅，主打石锅血肠汤。"
+    },
+    "ja": {
+      "tagline": "バクニンの石鍋スンデクッパ専門店",
+      "chips": [
+        "石鍋スンデクッパ",
+        "スンデ・茹で豚"
+      ],
+      "team": "バクニンで石鍋スンデクッを出す韓国料理店です。"
+    },
+    "vi": {
+      "tagline": "Canh dồi nồi đá tại Bắc Ninh",
+      "chips": [
+        "Canh dồi nồi đá",
+        "Dồi & thịt luộc"
+      ],
+      "team": "Nhà hàng Hàn Quốc tại Bắc Ninh chuyên canh dồi nồi đá.",
+      "desc": "Thực đơn canh dồi nồi đá, dồi, thịt luộc và đồ uống của nhà hàng Nae Gohyang Bắc Ninh."
+    }
+  },
+  "register": {
+    "sub": "돌솥 순대국 · 순대 · 수육",
+    "region": "bacninh",
+    "cats": [
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식당 · 순대국",
+      "en": "Korean restaurant · sundae soup",
+      "zh": "韩国餐厅 · 血肠汤",
+      "ja": "韓国料理 · スンデクッ",
+      "vi": "Nhà hàng Hàn Quốc · canh dồi"
+    },
+    "keywords": "내고향 박닌, 박닌 한식, 박닌 순대국, Nae Gohyang Bac Ninh, Korean restaurant Bac Ninh, nhà hàng Hàn Quốc Bắc Ninh",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Sundae soup"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EB%82%B4%EA%B3%A0%ED%96%A5+(%EB%B0%95%EB%8B%8C%EC%A0%90)+NH%C3%80+H%C3%80NG+NAE+GOHYANG+(B%E1%BA%AEC+NINH)/@21.1720026,106.0552033,17z/data=!3m1!4b1!4m6!3m5!1s0x313509003a811c75:0xab7c791da52d9b0c!8m2!3d21.1720026!4d106.0552033!16s%2Fg%2F11wtx2gxfb?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

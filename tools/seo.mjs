@@ -206,6 +206,7 @@ const SHOPS = {
   sodam: { type: 'Restaurant', cuisine: ['Korean', 'Hotpot'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   cheersbia: { type: 'Restaurant', cuisine: ['Korean', 'Pub'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   honggane: { type: 'Restaurant', cuisine: ['Korean', 'Hot pot'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
+  naegohyangbn: { type: 'Restaurant', cuisine: ['Korean', 'Sundae soup'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
 };
 
 const today = new Date().toISOString().slice(0, 10);

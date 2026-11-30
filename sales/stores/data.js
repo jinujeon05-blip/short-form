@@ -1097,6 +1097,12 @@ window.STORES = [
     type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国料理店", ja: "韓国料理店" },
     keywords: "홍가네 하노이 한식 닭갈비 전골 삼겹살 Hongga Ne Hanoi Korean restaurant"
   },
+  { id: "naegohyangbn", name: "내고향 박닌점 Nae Gohyang Bac Ninh", sub: "돌솥 순대국 · 순대 · 수육", url: "https://naegohyangbn.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["korean"], tags: ["photos"],
+    address: "349 Nguyễn Cao, Võ Cường, Bắc Ninh", map: "https://www.google.com/maps/place/%EB%82%B4%EA%B3%A0%ED%96%A5+(%EB%B0%95%EB%8B%8C%EC%A0%90)+NH%C3%80+H%C3%80NG+NAE+GOHYANG+(B%E1%BA%AEC+NINH)/@21.1720026,106.0552033,17z/data=!3m1!4b1!4m6!3m5!1s0x313509003a811c75:0xab7c791da52d9b0c!8m2!3d21.1720026!4d106.0552033!16s%2Fg%2F11wtx2gxfb?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당 · 순대국", vi: "Nhà hàng Hàn Quốc · canh dồi", en: "Korean restaurant · sundae soup", zh: "韩国餐厅 · 血肠汤", ja: "韓国料理 · スンデクッ" },
+    keywords: "내고향 박닌, 박닌 한식, 박닌 순대국, Nae Gohyang Bac Ninh, Korean restaurant Bac Ninh, nhà hàng Hàn Quốc Bắc Ninh"
+  },
 ];
 window.SI = {
   ko: {

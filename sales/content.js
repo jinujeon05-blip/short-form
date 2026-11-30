@@ -297,6 +297,8 @@ window.DEMOS = [
     name: "치어스 수제비어 Cheers Craft Beer", type: { ko: "수제맥주 펍", vi: "Quán bia thủ công", en: "Craft beer pub", zh: "精酿啤酒酒吧", ja: "クラフトビールバー" } },
   { id: "honggane", hidden: true, url: "https://honggane.qrmenuasia.com", shot: "img/demo-honggane.jpg", qr: "img/qr-honggane.svg",
     name: "홍가네 Hongga Ne", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国料理店", ja: "韓国料理店" } },
+  { id: "naegohyangbn", hidden: true, url: "https://naegohyangbn.qrmenuasia.com", shot: "img/demo-naegohyangbn.jpg", qr: "img/qr-naegohyangbn.svg",
+    name: "내고향 박닌점 Nae Gohyang Bac Ninh", type: { ko: "한식당 · 순대국", vi: "Nhà hàng Hàn Quốc · canh dồi", en: "Korean restaurant · sundae soup", zh: "韩国餐厅 · 血肠汤", ja: "韓国料理 · スンデクッ" } },
 ];
 
 window.T = {

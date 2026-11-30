@@ -151,6 +151,7 @@ name() {
     sodam) echo "소담" ;;
     cheersbia) echo "치어스 수제비어" ;;
     honggane) echo "홍가네" ;;
+    naegohyangbn) echo "내고향 박닌점" ;;
     *) echo "$1" ;;
   esac
 }
