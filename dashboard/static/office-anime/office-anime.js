@@ -128,12 +128,21 @@
       { slug: 'biobeauty',      name: '바이오&뷰티',   sub: 'K-뷰티 · 화장품' },
     ];
     imgs.tv = {};
-    const jobs = [
+    // 🚀 2단계 즉시 로딩(2026-11-30 모바일 검은 화면 해결):
+    // 1단계(coreJobs, 약 35장): 본관 배경·본관 가구·캐릭터 첫 프레임만 먼저 받아 즉시 화면 표시!
+    // 2단계(bgHigh → bgLow, 나머지 ~700장): 화면이 뜬 뒤 10개씩 나눠 백그라운드 스트리밍 로딩!
+    const coreJobs = [
       load(imgs, 'bg', '/static/office-anime/assets/bg-office.webp?v=hq4k9'),
-      load(imgs, 'bgRight', '/static/office-anime/assets/bg-office-right.webp?v=wing6'),
-      load(imgs, 'punchBag', '/static/office-anime/assets/masks/punching-bag.webp?v=wing2'),
-      ...TV_STORES.map(st => load(imgs.tv, st.slug, `/static/office-anime/assets/tv/${st.slug}.webp?v=tv2`)),
     ];
+    const bgHigh = [
+      () => load(imgs, 'bgRight', '/static/office-anime/assets/bg-office-right.webp?v=wing6').then(() => toBitmap('bgRight')),
+      () => load(imgs, 'punchBag', '/static/office-anime/assets/masks/punching-bag.webp?v=wing2'),
+    ];
+    const bgLow = [
+      ...TV_STORES.map(st => () => load(imgs.tv, st.slug, `/static/office-anime/assets/tv/${st.slug}.webp?v=tv2`)),
+    ];
+    const qHigh = (obj, k, url) => bgHigh.push(() => load(obj, k, url));
+    const qLow = (obj, k, url) => bgLow.push(() => load(obj, k, url));
     imgs.tvStores = TV_STORES;
     for (const [id, cfg] of Object.entries(CHARS)) {
       imgs.walk[id] = { east: [], front: [], back: [], se: [], ne: [], greet: [], coffee: [], kick: [], praise: [], stamp: [], water: [], clean: [], dance: [], sweep: [], brew: [], carry: [], serve: [], bow: [], sideBow: [], photo: [], review: [], inspect: [], analyze: [], cheer: [], stretch: [], talk: [], thumb: [] };
@@ -149,85 +158,94 @@
       for (const dir of dirs) {
         for (let i = 1; i <= 12; i++) {
           const v = (id === 'yuri') ? 'yuri2' : (id === 'sua') ? 'sua1' : (id === 'claude' && dir === 'bow') ? 'bow3ai' : (id === 'claude' || id === 'inspector') ? 'swap1' : (id === 'vip_jung') ? 'vip3' : (dir === 'praise' || dir === 'stamp' || dir === 'bow') ? 'new2' : id === 'captain' ? (dir === 'kick' ? 'kick2' : 'cap8dir2') : (dir === 'brew' || dir === 'carry' || dir === 'serve') ? 'cof3' : (dir === 'se' || dir === 'ne') ? 'diag1' : (dir === 'water' || dir === 'clean' || dir === 'dance' || dir === 'sweep') ? 'act3' : ((id === 'translator' && dir === 'east') || (id === 'sorter' && (dir === 'east' || dir === 'back'))) ? 'fix26' : 'orig2k';
-          jobs.push(load(imgs.walk[id][dir], i - 1, `/static/office-anime/assets/walk/${assetId}-${dir}-${i}.webp?v=${v}_df4`));
+          const url = `/static/office-anime/assets/walk/${assetId}-${dir}-${i}.webp?v=${v}_df4`;
+          if (!cfg.guest && dir === 'front' && i === 1) coreJobs.push(load(imgs.walk[id][dir], i - 1, url));
+          else if (dir === 'front' || dir === 'east' || dir === 'back') qHigh(imgs.walk[id][dir], i - 1, url);
+          else qLow(imgs.walk[id][dir], i - 1, url);
         }
       }
       // 캡틴 주먹 격투(복싱 연속 공격) 15프레임 + 화랑 스타일 태권도 10단 콤보 48프레임!
       if (id === 'captain') {
         imgs.walk[id].punch = [];
-        for (let i = 1; i <= 15; i++) jobs.push(load(imgs.walk[id].punch, i - 1, `/static/office-anime/assets/walk/captain-punch-${i}.webp?v=punch1_df3`));
+        for (let i = 1; i <= 15; i++) qLow(imgs.walk[id].punch, i - 1, `/static/office-anime/assets/walk/captain-punch-${i}.webp?v=punch1_df3`);
         imgs.walk[id].combo = [];
-        for (let i = 1; i <= 48; i++) jobs.push(load(imgs.walk[id].combo, i - 1, `/static/office-anime/assets/walk/captain-combo-${i}.webp?v=combo2`));
+        for (let i = 1; i <= 48; i++) qLow(imgs.walk[id].combo, i - 1, `/static/office-anime/assets/walk/captain-combo-${i}.webp?v=combo2`);
         imgs.walk[id].baek = [];
-        for (let i = 1; i <= 48; i++) jobs.push(load(imgs.walk[id].baek, i - 1, `/static/office-anime/assets/walk/captain-baek-${i}.webp?v=baek3ai`));
+        for (let i = 1; i <= 48; i++) qLow(imgs.walk[id].baek, i - 1, `/static/office-anime/assets/walk/captain-baek-${i}.webp?v=baek3ai`);
       }
       // 전 캐릭터 13명(캡틴·직원 11명·정은수 대표님) 신관 12컷(소파 정면4·측면4·음료2·스낵2)!
       const lngV = (id === 'yuri') ? 'yuri3' : (id === 'sua') ? 'sua1' : (id === 'claude' || id === 'inspector') ? 'swap1' : 'lng3';
       imgs.walk[id].sofa_front = [];
-      for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].sofa_front, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_front-${i}.webp?v=${lngV}`));
+      for (let i = 1; i <= 4; i++) qLow(imgs.walk[id].sofa_front, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_front-${i}.webp?v=${lngV}`);
       imgs.walk[id].sofa_left = [];
-      for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].sofa_left, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_left-${i}.webp?v=${lngV}`));
+      for (let i = 1; i <= 4; i++) qLow(imgs.walk[id].sofa_left, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_left-${i}.webp?v=${lngV}`);
       imgs.walk[id].drink = [];
-      for (let i = 1; i <= 2; i++) jobs.push(load(imgs.walk[id].drink, i - 1, `/static/office-anime/assets/walk/${assetId}-drink-${i}.webp?v=${lngV}`));
+      for (let i = 1; i <= 2; i++) qLow(imgs.walk[id].drink, i - 1, `/static/office-anime/assets/walk/${assetId}-drink-${i}.webp?v=${lngV}`);
       imgs.walk[id].snack = [];
-      for (let i = 1; i <= 2; i++) jobs.push(load(imgs.walk[id].snack, i - 1, `/static/office-anime/assets/walk/${assetId}-snack-${i}.webp?v=${lngV}`));
+      for (let i = 1; i <= 2; i++) qLow(imgs.walk[id].snack, i - 1, `/static/office-anime/assets/walk/${assetId}-snack-${i}.webp?v=${lngV}`);
       // 전 직원(캡틴·외부 손님 제외) 정중 인사 12프레임 로드 (id 기준 파일명 — reader↔auditor 일치!)
       if (id !== 'captain' && id !== 'claude' && !cfg.guest) {
         const bowV = (id === 'yuri') ? 'yuri1' : (id === 'sua') ? 'sua1' : (id === 'inspector') ? 'bow3ai' : 'bow1_df3';
-        for (let i = 1; i <= 12; i++) jobs.push(load(imgs.walk[id].bow, i - 1, `/static/office-anime/assets/walk/${id}-bow-${i}.webp?v=${bowV}`));
+        for (let i = 1; i <= 12; i++) qLow(imgs.walk[id].bow, i - 1, `/static/office-anime/assets/walk/${id}-bow-${i}.webp?v=${bowV}`);
       }
       // 운영 감찰관 옆으로 정중 인사 12프레임 (정은수 대표님 대화 후 전용; 보고해는 뒷모습 bow 사용)
       if (id === 'inspector') {
-        for (let i = 1; i <= 12; i++) jobs.push(load(imgs.walk[id].sideBow, i - 1, `/static/office-anime/assets/walk/inspector-sidebow-${i}.webp?v=bow2`));
+        for (let i = 1; i <= 12; i++) qLow(imgs.walk[id].sideBow, i - 1, `/static/office-anime/assets/walk/inspector-sidebow-${i}.webp?v=bow2`);
       }
       // 시각 정보 비서 스튜디오 카메라 촬영 12프레임
       if (id === 'finder') {
-        for (let i = 1; i <= 12; i++) jobs.push(load(imgs.walk[id].photo, i - 1, `/static/office-anime/assets/walk/finder-photo-${i}.webp?v=bow1_df3`));
+        for (let i = 1; i <= 12; i++) qLow(imgs.walk[id].photo, i - 1, `/static/office-anime/assets/walk/finder-photo-${i}.webp?v=bow1_df3`);
       }
       // 수석 번역관(review)·메뉴 검사관(inspect)·자료 해석 비서 4종(analyze/cheer/coffee/stretch) 특기 동작 12프레임
       if (id === 'translator') {
-        for (let i = 1; i <= 12; i++) jobs.push(load(imgs.walk[id].review, i - 1, `/static/office-anime/assets/walk/translator-review-${i}.webp?v=act4_df3`));
+        for (let i = 1; i <= 12; i++) qLow(imgs.walk[id].review, i - 1, `/static/office-anime/assets/walk/translator-review-${i}.webp?v=act4_df3`);
       }
       if (id === 'agy') {
-        for (let i = 1; i <= 12; i++) jobs.push(load(imgs.walk[id].inspect, i - 1, `/static/office-anime/assets/walk/agy-inspect-${i}.webp?v=act4_df3`));
+        for (let i = 1; i <= 12; i++) qLow(imgs.walk[id].inspect, i - 1, `/static/office-anime/assets/walk/agy-inspect-${i}.webp?v=act4_df3`);
       }
       if (id === 'reader') {
         for (const act of ['analyze', 'cheer', 'coffee', 'stretch']) {
-          for (let i = 1; i <= 12; i++) jobs.push(load(imgs.walk[id][act], i - 1, `/static/office-anime/assets/walk/reader-${act}-${i}.webp?v=act4_df3`));
+          for (let i = 1; i <= 12; i++) qLow(imgs.walk[id][act], i - 1, `/static/office-anime/assets/walk/reader-${act}-${i}.webp?v=act4_df3`);
         }
       }
       // 수아 신관 제자리 대기 스트레칭 24프레임
       if (id === 'sua') {
         imgs.walk[id].stretch = [];
-        for (let i = 1; i <= 24; i++) jobs.push(load(imgs.walk[id].stretch, i - 1, `/static/office-anime/assets/walk/sua-stretch-${i}.webp?v=sua1`));
+        for (let i = 1; i <= 24; i++) qLow(imgs.walk[id].stretch, i - 1, `/static/office-anime/assets/walk/sua-stretch-${i}.webp?v=sua1`);
       }
       // 유리 수행비서 대기 24프레임 + 복싱짐 거울 앞 운동 벤치 착석 4컷
       if (id === 'yuri') {
         imgs.walk[id].wait = [];
-        for (let i = 1; i <= 24; i++) jobs.push(load(imgs.walk[id].wait, i - 1, `/static/office-anime/assets/walk/yuri-wait-${i}.webp?v=yuri1`));
+        for (let i = 1; i <= 24; i++) qLow(imgs.walk[id].wait, i - 1, `/static/office-anime/assets/walk/yuri-wait-${i}.webp?v=yuri1`);
         imgs.walk[id].bench = [];
-        for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].bench, i - 1, `/static/office-anime/assets/walk/yuri-bench-${i}.webp?v=yuri2`));
+        for (let i = 1; i <= 4; i++) qLow(imgs.walk[id].bench, i - 1, `/static/office-anime/assets/walk/yuri-bench-${i}.webp?v=yuri2`);
       }
       // 전 직원 책상 맞춤 앉은 업무 동작(외부 손님·좌석 없는 신관 활동 직원 제외)
       if (!cfg.guest && cfg.seat) {
         imgs.walk[id].seat = [];
         const seatCnt = (id === 'claude') ? 24 : (id === 'staffing') ? 8 : 4;
         const seatV = (id === 'claude') ? 'seatvid3ai' : (id === 'inspector' || id === 'reader') ? 'seat3ai' : 'seat2_df3';
-        for (let i = 1; i <= seatCnt; i++) jobs.push(load(imgs.walk[id].seat, i - 1, `/static/office-anime/assets/walk/${id}-seat-${i}.webp?v=${seatV}`));
+        for (let i = 1; i <= seatCnt; i++) {
+          const url = `/static/office-anime/assets/walk/${id}-seat-${i}.webp?v=${seatV}`;
+          if (i === 1) coreJobs.push(load(imgs.walk[id].seat, i - 1, url));
+          else qHigh(imgs.walk[id].seat, i - 1, url);
+        }
       }
       // 비서실장 댄스 36프레임 (구 운영감찰관 캐릭터 교체 반영!)
       if (id === 'claude') {
         imgs.walk[id].dance = [];
-        for (let i = 1; i <= 36; i++) jobs.push(load(imgs.walk[id].dance, i - 1, `/static/office-anime/assets/walk/claude-dance-${i}.webp?v=swap1`));
+        for (let i = 1; i <= 36; i++) qLow(imgs.walk[id].dance, i - 1, `/static/office-anime/assets/walk/claude-dance-${i}.webp?v=swap1`);
       }
       // 운영 감찰관 구 책상 업무(백업 유지)
       if (id === 'inspector') {
         imgs.walk[id].write = [];
-        for (let i = 1; i <= 12; i++) jobs.push(load(imgs.walk[id].write, i - 1, `/static/office-anime/assets/walk/inspector-write-${i}.webp?v=swap1`));
+        for (let i = 1; i <= 12; i++) qLow(imgs.walk[id].write, i - 1, `/static/office-anime/assets/walk/inspector-write-${i}.webp?v=swap1`);
       }
     }
     for (const p of PROPS) {
-      jobs.push(load(imgs.masks, p.key, `/static/office-anime/assets/masks/${p.key}.webp?v=hq4k3`));
+      const url = `/static/office-anime/assets/masks/${p.key}.webp?v=hq4k3`;
+      if (p.x0 < 100) coreJobs.push(load(imgs.masks, p.key, url));
+      else qHigh(imgs.masks, p.key, url);
     }
     // 📱 폰 앱(안드로이드 크롬)에서 캐릭터가 사라지는 문제(2026-11-27): 3996×2248 배경 2장(풀면 장당 약 36MB)을
     // 매 프레임 <img> 그대로 그리면 브라우저 그림 풀기 공간(디코드 캐시)이 넘쳐, 뒤에 그리는 캐릭터 그림이 빠짐.
@@ -237,9 +255,21 @@
       if (!im || typeof createImageBitmap !== 'function') return;
       try { imgs[key] = await createImageBitmap(im); } catch {}
     };
-    return Promise.all(jobs)
-      .then(() => Promise.all([toBitmap('bg'), toBitmap('bgRight')]))
-      .then(() => imgs);
+    const drainBg = () => {
+      const queue = [...bgHigh, ...bgLow];
+      let idx = 0;
+      const CONC = 10;
+      const worker = async () => {
+        while (idx < queue.length) {
+          const fn = queue[idx++];
+          try { await fn(); } catch {}
+        }
+      };
+      for (let w = 0; w < CONC; w++) worker();
+    };
+    return Promise.all(coreJobs)
+      .then(() => toBitmap('bg'))
+      .then(() => { setTimeout(drainBg, 50); return imgs; });
   }
 
   // 게임 안 글자에서 이모지 빼기(캡틴 지시 2026-11-27)
@@ -1761,13 +1791,16 @@
         const arrP = wset[n.customSeat.pose];
         im = arrP[Math.floor(t * 0.72) % arrP.length];
         seatPose = false;
-      } else if (seated && !capSipping && activeSeat && wset.seat?.length >= 4 && wset.seat.every(Boolean)) {
-        const cnt = wset.seat.length;
-        const stepSec = (cnt >= 12) ? (working ? 0.24 : 0.38) : (working ? 1.45 : (isConfSeat ? 2.2 : 2.85));
-        const phase = (activeSeat.x * 0.37 + activeSeat.headTopY * 0.19);
-        const k = Math.floor((t + phase) / stepSec) % cnt;
-        im = wset.seat[k];
-        seatPose = true;
+      } else if (seated && !capSipping && activeSeat && wset.seat?.length) {
+        const loadedSeats = wset.seat.filter(Boolean);
+        if (loadedSeats.length) {
+          const cnt = loadedSeats.length;
+          const stepSec = (cnt >= 12) ? (working ? 0.24 : 0.38) : (working ? 1.45 : (isConfSeat ? 2.2 : 2.85));
+          const phase = (activeSeat.x * 0.37 + activeSeat.headTopY * 0.19);
+          const k = Math.floor((t + phase) / stepSec) % cnt;
+          im = loadedSeats[k];
+          seatPose = true;
+        }
       }
 
       if (seated && activeSeat) {
@@ -2960,8 +2993,8 @@
         const headY = standing ? (n.y - standPct(id)) : (curSeat?.headTopY ?? (n.y - 12.0));
         if (q && qEl && !(n.bubble && (n.bubbleType === 'ok' || (n.bubbleType === 'meet' && activeTalkNpc === n)))) {
           qEl.hidden = false;
-          qEl.textContent = q.type === 'exc' ? '!' : '?';
-          qEl.className = `oa-quest ${q.type === 'exc' ? 'exc' : 'ask'}`;
+          qEl.textContent = q.type === 'deploy' ? '배' : (q.type === 'exc' ? '!' : '?');
+          qEl.className = `oa-quest ${q.type === 'deploy' ? 'deploy' : (q.type === 'exc' ? 'exc' : 'ask')}`;
           qEl.style.left = `${n.x}%`;
           qEl.style.top = `${Math.max(3.5, headY - (standing ? 1.4 : 1.2))}%`;
         } else if (qEl) {
@@ -3000,16 +3033,23 @@
           tagEls[id].classList.remove('speaking');
           bubEls[id].hidden = true;
         }
-        // 하단 직원 호출 프로필 바 상태 동기화 (작업 중·완료·퀘스트)
+        // 하단 직원 호출 프로필 바 상태 동기화 (작업 중·완료·배포확인·추가수정·퀘스트)
         const dBtn = dockBtns[id];
         if (dBtn) {
           dBtn.classList.toggle('work', tagEls[id].classList.contains('work'));
           dBtn.classList.toggle('done', tagEls[id].classList.contains('done'));
           dBtn.classList.toggle('calling', activeTalkNpc?.id === id);
+          dBtn.classList.toggle('deploy', q?.type === 'deploy');
+          dBtn.classList.toggle('fix', q?.type === 'exc');
           const dq = dBtn.querySelector('.oa-dock-q');
           if (dq) {
-            if (q) { dq.hidden = false; dq.textContent = q.type === 'exc' ? '!' : '?'; dq.className = `oa-dock-q ${q.type}`; }
-            else { dq.hidden = true; }
+            if (q) {
+              dq.hidden = false;
+              dq.textContent = q.type === 'deploy' ? '배' : (q.type === 'exc' ? '!' : '?');
+              dq.className = `oa-dock-q ${q.type}`;
+            } else {
+              dq.hidden = true;
+            }
           }
         }
       }
@@ -4556,14 +4596,20 @@
         }
       }
       const nextQ = {};
-      // 1) 결재 대기 또는 배포 대기 -> 비서실장 머리 위 노란 '!'
+      // 1) 배포 확인 대기(파랑 '배') vs 추가·수정 확인 필요(주황 '!') 구분 표시
       const waitOrder = pendingApprovals[0];
       if (waitOrder) {
         const wTitle = (waitOrder.title || waitOrder.text || '결재·배포 건').replace(/\s+/g, ' ').slice(0, 20);
-        nextQ.claude = {
+        const isDeployAsk = !waitOrder.approval && !waitOrder.needAnswer && waitOrder.status !== 'wait'
+          && !!(waitOrder.deploy?.length && waitOrder.deployState !== 'done' && waitOrder.deployState !== 'running');
+        nextQ.claude = isDeployAsk ? {
+          type: 'deploy', kind: 'detail', orderId: waitOrder.id,
+          title: `배포 확인 대기: "${wTitle}"`,
+          actionLabel: '🚀 배포 확인'
+        } : {
           type: 'exc', kind: 'detail', orderId: waitOrder.id,
-          title: `결재/배포 대기: "${wTitle}"`,
-          actionLabel: '✅ 결재창 열기'
+          title: `추가·수정 확인 필요: "${wTitle}"`,
+          actionLabel: '✏️ 확인·수정 열기'
         };
       }
       // 2) 드라이브 새 가게(메뉴판 사진 있음) -> 선별팀 팀장 머리 위 노란 '!'
