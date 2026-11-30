@@ -23,6 +23,7 @@
     reader:     { name: '자료 해석 비서', role: '메뉴판 해석',  asset: 'auditor', home: [92.5, 46.5], standPos: [89.4, 48.0], facing: 'back',  scale: 0.96, seat: { x: 92.5, headTopY: 33.5, clipY: 43.9, h: 220 } },
     auditor:    { name: '데이터 감사관', role: '마지막 점검',  asset: 'reader',  home: [17.2, 80.4], standPos: [20.0, 82.6], facing: 'back',  scale: 0.95, seat: { x: 17.2, headTopY: 66.3, clipY: 77.1, h: 220 } },
     sua:        { name: '수아',          role: '뮤즈 AI · 메뉴 초안', home: [173.5, 69.5], standPos: [173.5, 69.5], facing: 'front', scale: 0.95, seat: null },
+    yuri:       { name: '유리',          role: '수행비서 · 홍보', home: [55.5, 22.0], standPos: [55.5, 22.0], facing: 'front', scale: 0.95, seat: null },
     vip_jung:   { name: '정은수 대표님', role: 'NANA VINA · VIP', guest: true, home: [50.0, 96.5], standPos: [50.0, 96.5], facing: 'back', scale: 1.0, seat: null },
   };
 
@@ -147,7 +148,7 @@
       const assetId = cfg.asset || id;
       for (const dir of dirs) {
         for (let i = 1; i <= 12; i++) {
-          const v = (id === 'sua') ? 'sua1' : (id === 'claude' && dir === 'bow') ? 'bow3ai' : (id === 'claude' || id === 'inspector') ? 'swap1' : (id === 'vip_jung') ? 'vip3' : (dir === 'praise' || dir === 'stamp' || dir === 'bow') ? 'new2' : id === 'captain' ? (dir === 'kick' ? 'kick2' : 'cap8dir2') : (dir === 'brew' || dir === 'carry' || dir === 'serve') ? 'cof3' : (dir === 'se' || dir === 'ne') ? 'diag1' : (dir === 'water' || dir === 'clean' || dir === 'dance' || dir === 'sweep') ? 'act3' : ((id === 'translator' && dir === 'east') || (id === 'sorter' && (dir === 'east' || dir === 'back'))) ? 'fix26' : 'orig2k';
+          const v = (id === 'yuri') ? 'yuri1' : (id === 'sua') ? 'sua1' : (id === 'claude' && dir === 'bow') ? 'bow3ai' : (id === 'claude' || id === 'inspector') ? 'swap1' : (id === 'vip_jung') ? 'vip3' : (dir === 'praise' || dir === 'stamp' || dir === 'bow') ? 'new2' : id === 'captain' ? (dir === 'kick' ? 'kick2' : 'cap8dir2') : (dir === 'brew' || dir === 'carry' || dir === 'serve') ? 'cof3' : (dir === 'se' || dir === 'ne') ? 'diag1' : (dir === 'water' || dir === 'clean' || dir === 'dance' || dir === 'sweep') ? 'act3' : ((id === 'translator' && dir === 'east') || (id === 'sorter' && (dir === 'east' || dir === 'back'))) ? 'fix26' : 'orig2k';
           jobs.push(load(imgs.walk[id][dir], i - 1, `/static/office-anime/assets/walk/${assetId}-${dir}-${i}.webp?v=${v}_df4`));
         }
       }
@@ -160,19 +161,21 @@
         imgs.walk[id].baek = [];
         for (let i = 1; i <= 48; i++) jobs.push(load(imgs.walk[id].baek, i - 1, `/static/office-anime/assets/walk/captain-baek-${i}.webp?v=baek3ai`));
       }
-      // 전 캐릭터 12명(캡틴·직원 10명·정은수 대표님) 신관 12컷(소파 정면4·측면4·음료2·스낵2)!
-      const lngV = (id === 'sua') ? 'sua1' : (id === 'claude' || id === 'inspector') ? 'swap1' : 'lng3';
-      imgs.walk[id].sofa_front = [];
-      for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].sofa_front, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_front-${i}.webp?v=${lngV}`));
-      imgs.walk[id].sofa_left = [];
-      for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].sofa_left, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_left-${i}.webp?v=${lngV}`));
-      imgs.walk[id].drink = [];
-      for (let i = 1; i <= 2; i++) jobs.push(load(imgs.walk[id].drink, i - 1, `/static/office-anime/assets/walk/${assetId}-drink-${i}.webp?v=${lngV}`));
-      imgs.walk[id].snack = [];
-      for (let i = 1; i <= 2; i++) jobs.push(load(imgs.walk[id].snack, i - 1, `/static/office-anime/assets/walk/${assetId}-snack-${i}.webp?v=${lngV}`));
+      // 전 캐릭터(유리 제외) 신관 12컷(소파 정면4·측면4·음료2·스낵2)!
+      if (id !== 'yuri') {
+        const lngV = (id === 'sua') ? 'sua1' : (id === 'claude' || id === 'inspector') ? 'swap1' : 'lng3';
+        imgs.walk[id].sofa_front = [];
+        for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].sofa_front, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_front-${i}.webp?v=${lngV}`));
+        imgs.walk[id].sofa_left = [];
+        for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].sofa_left, i - 1, `/static/office-anime/assets/walk/${assetId}-sofa_left-${i}.webp?v=${lngV}`));
+        imgs.walk[id].drink = [];
+        for (let i = 1; i <= 2; i++) jobs.push(load(imgs.walk[id].drink, i - 1, `/static/office-anime/assets/walk/${assetId}-drink-${i}.webp?v=${lngV}`));
+        imgs.walk[id].snack = [];
+        for (let i = 1; i <= 2; i++) jobs.push(load(imgs.walk[id].snack, i - 1, `/static/office-anime/assets/walk/${assetId}-snack-${i}.webp?v=${lngV}`));
+      }
       // 전 직원(캡틴·외부 손님 제외) 정중 인사 12프레임 로드 (id 기준 파일명 — reader↔auditor 일치!)
       if (id !== 'captain' && id !== 'claude' && !cfg.guest) {
-        const bowV = (id === 'sua') ? 'sua1' : (id === 'inspector') ? 'bow3ai' : 'bow1_df3';
+        const bowV = (id === 'yuri') ? 'yuri1' : (id === 'sua') ? 'sua1' : (id === 'inspector') ? 'bow3ai' : 'bow1_df3';
         for (let i = 1; i <= 12; i++) jobs.push(load(imgs.walk[id].bow, i - 1, `/static/office-anime/assets/walk/${id}-bow-${i}.webp?v=${bowV}`));
       }
       // 운영 감찰관 옆으로 정중 인사 12프레임 (정은수 대표님 대화 후 전용; 보고해는 뒷모습 bow 사용)
@@ -199,6 +202,13 @@
       if (id === 'sua') {
         imgs.walk[id].stretch = [];
         for (let i = 1; i <= 24; i++) jobs.push(load(imgs.walk[id].stretch, i - 1, `/static/office-anime/assets/walk/sua-stretch-${i}.webp?v=sua1`));
+      }
+      // 유리 수행비서 대기 24프레임 + 복싱짐 거울 앞 운동 벤치 착석 4컷
+      if (id === 'yuri') {
+        imgs.walk[id].wait = [];
+        for (let i = 1; i <= 24; i++) jobs.push(load(imgs.walk[id].wait, i - 1, `/static/office-anime/assets/walk/yuri-wait-${i}.webp?v=yuri1`));
+        imgs.walk[id].bench = [];
+        for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].bench, i - 1, `/static/office-anime/assets/walk/yuri-bench-${i}.webp?v=yuri1`));
       }
       // 전 직원 책상 맞춤 앉은 업무 동작(외부 손님·좌석 없는 신관 활동 직원 제외)
       if (!cfg.guest && cfg.seat) {
@@ -240,8 +250,8 @@
 
   function create(root, opts = {}) {
     let realBusySet = new Set(); // 대시보드에서 실제로 일하는 중인 직원(syncReal이 채움) — 위쪽 함수들이 먼저 쓰므로 맨 앞에 둠
-    const DOCK_IDS = ['claude', 'finder', 'agy', 'reader', 'inspector', 'auditor', 'translator', 'staffing', 'sorter', 'sua'];
-    const DOCK_SHORT = { claude: '비서', finder: '시각', agy: '검사', reader: '해석', inspector: '감찰', auditor: '감사', translator: '번역', staffing: '인력', sorter: '선별', sua: '수아' };
+    const DOCK_IDS = ['claude', 'yuri', 'finder', 'agy', 'reader', 'inspector', 'auditor', 'translator', 'staffing', 'sorter', 'sua'];
+    const DOCK_SHORT = { claude: '비서', yuri: '유리', finder: '시각', agy: '검사', reader: '해석', inspector: '감찰', auditor: '감사', translator: '번역', staffing: '인력', sorter: '선별', sua: '수아' };
     const dockHtml = DOCK_IDS.map(id => {
       const c = CHARS[id];
       return `<button type="button" class="oa-dock-btn" data-dock="${id}" title="${c.name}(${c.role}) 캡틴 앞으로 호출">
@@ -887,6 +897,7 @@
       agy:        ['call', 'ok', 'done', 'greet', 'work', 'alert', 'chat', 'yes', 'wow', 'rest'],
       auditor:    ['call', 'ok', 'done', 'greet', 'approve', 'warn', 'chat', 'hmm', 'ok2', 'rest'],
       sua:        ['call', 'ok', 'done', 'greet', 'work', 'chat', 'rest', 'aha', 'yay', 'brief'],
+      yuri:       [],
       // NANA VINA 정은수 대표님(Fish Audio 남자 성우, 2026-11-26) — 직원 자리 인사는 그 직원 id로
       vip_jung:   ['arrive', 'greet', 'chat', 'coffee', 'claude', 'finder', 'translator', 'staffing', 'sorter', 'wait', 'bye', 'meeting'],
     };
@@ -1706,16 +1717,20 @@
       }
 
       const suaIdleStretch = (n.id === 'sua' && n.mode === 'idle' && !n.customSeat && !walking && !emoting && wset.stretch?.length === 24 && (t % 12.5) < 5.2);
+      const yuriIdleWait = (n.id === 'yuri' && (n.mode === 'idle' || n.mode === 'stand') && !n.customSeat && !walking && !emoting && wset.wait?.length === 24 && (t % 11.0) < 5.6);
       if (suaIdleStretch) {
         fIdx = Math.min(23, Math.floor((t % 12.5) * (24 / 5.2)));
+      } else if (yuriIdleWait) {
+        fIdx = Math.min(23, Math.floor((t % 11.0) * (24 / 5.6)));
       }
 
       let dirKey = 'front', flipX = false;
       if (kicking) {
         dirKey = fightKey;
         flipX = (n.dir === 'west' || n.dir === 'sw' || n.dir === 'nw');
-      } else if (emoting) { dirKey = n.emote; flipX = (n.dir === 'west'); }
+      } else if (emoting) { dirKey = n.emote; flipX = (n.dir === 'west' && !(n.id === 'yuri' && n.emote === 'bow')); }
       else if (suaIdleStretch) { dirKey = 'stretch'; }
+      else if (yuriIdleWait) { dirKey = 'wait'; }
       else if (walking && n.walkOverride && wset[n.walkOverride]?.length) {
         dirKey = n.walkOverride;
         flipX = (n.dir === 'west' || n.dir === 'sw' || n.dir === 'nw');
@@ -3064,6 +3079,7 @@
       auditor:    { greet: '배포 전 최종 점검할까요?', quick: [['최종 데이터 감사', '📊 전체 메뉴 데이터 최종 감사'], ['링크·사진 점검', '🔗 배포 링크·이미지 깨짐 점검'], ['감사 보고서 제출', '📋 감사 완료 보고서 제출']] },
       // 수아 업무 버튼(2026-11-29 캡틴 지시): 대시보드 '수아' 탭과 같은 일. 입력창에 폴더 이름·가게id를 적고 누른다(museAction)
       sua:        { greet: '캡틴, 메뉴판 초안 맡겨 주세요!', quick: [['지시문 만들기', '수아 지시문 만들기'], ['초안 처리', '수아 초안 처리'], ['비서실장에게 넘기기', '수아 초안 넘기기']] },
+      yuri:       { greet: '캡틴, 홍보글이나 프롬프트 바로 도와드릴까요?', quick: [['SNS·블로그 홍보글', '유리 SNS 홍보글'], ['에셋 프롬프트 작성', '유리 에셋 프롬프트'], ['이미지 보정 지시', '유리 이미지 보정']] },
       vip_jung:   { greet: '아우님! 커피 한잔 할까?', quick: [['커피 대접', '☕ 형님 커피 한 잔 대접하기'], ['사무실 안내', '🤝 직원들 둘러보시게 안내']] },
     };
 
@@ -3075,6 +3091,7 @@
       translator: { bgVideo: 'status/translator-full.mp4?v=2' },
       auditor:    { bgVideo: 'status/auditor-full.mp4?v=2' },
       sua:        { bgVideo: 'status/sua-full.mp4?v=2' },
+      yuri:       { bgVideo: 'status/yuri-full.mp4?v=1' },
       // 운영 감찰관: 배경이 들어 있는 16:9 영상(전체 배경 영상)
       inspector:  { bgVideo: 'status/inspector-full.mp4?v=2' },
       // 시각 정보 비서: 초록 배경을 지운 투명 영상(webm 알파)을 상태창 배경 위에 얹음
@@ -3682,6 +3699,7 @@
           return;
         }
         if (hit === 'sua' || text === '수아 초안 넘기기') { await museAction(text, resEl); return; }
+        if (hit === 'yuri') { await yuriAction(text, resEl); return; }
         if (hit === 'claude' && text.includes('커피')) {
           activeTalkNpc = null; n.pausedState = null; modalBack.hidden = true; serveCoffee(); return;
         }
@@ -3712,6 +3730,37 @@
       };
 
       // 수아 업무(대시보드 수아 탭과 같은 서버 기능 /api/muse*, 2026-11-29). 지시문은 복사만 하고 뮤즈에 보내기는 캡틴이 직접(외부 발송)
+      const yuriAction = async (text, resEl) => {
+        const inp = modal.querySelector('input[name="msg"]');
+        const typed = (inp?.value || '').trim();
+        const say = t => { resEl.hidden = false; resEl.textContent = t; placeModal(); };
+        const copyText = async str => {
+          try { await navigator.clipboard.writeText(str); return true; } catch {}
+          const ta = document.createElement('textarea');
+          ta.value = str; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+          document.body.appendChild(ta); ta.select();
+          let ok = false; try { ok = document.execCommand('copy'); } catch {}
+          ta.remove(); return ok;
+        };
+        const topic = (text.startsWith('유리 ') ? typed : text) || '<가게명 또는 주제>';
+        let promptTxt = '', label = '';
+        if (text === '유리 SNS 홍보글' || /홍보|블로그|sns/i.test(text)) {
+          label = 'SNS·블로그 홍보글 지시문';
+          promptTxt = `[수행비서 유리 · QR메뉴 SNS·블로그 홍보 작성 지시]\n대상: ${topic}\n\n1) 네이버 블로그용 소개글 (제목 3안 + 본문 800자 + 핵심 해시태그 10개)\n2) 인스타그램·스레드·페이스북용 짧은 홍보 문구 3종 (이모지·CTA 포함)\n3) 사장님/손님 공감 포인트(5개국어 자동 번역 QR메뉴판, 사진 보며 바로 주문)를 자연스럽게 녹여서 작성해 주세요.`;
+        } else if (text === '유리 에셋 프롬프트' || /프롬프트|영상|에셋/i.test(text)) {
+          label = '에셋 이미지·영상 프롬프트 지시문';
+          promptTxt = `[수행비서 유리 · 에셋 이미지/영상 상세 프롬프트 작성 지시]\n요청 주제: ${topic}\n\n1) 한국 웹툰 2D 애니 스타일 기준 이미지 프롬프트 (영문 + 한글)\n2) Google Flow / Veo 3.1 / Kling 3.0용 카메라 고정 영상 프롬프트 (비율 9:16 또는 16:9 명시, 순백 배경 #FFFFFF 또는 상태창 16:9 황금 러그 고정)\n3) 잘림·배경 흔들림 방지 주의사항까지 한 번에 정리해 주세요.`;
+        } else {
+          label = '이미지 보정 지시문';
+          promptTxt = `[수행비서 유리 · 이미지 디테일 보정 지시]\n대상 이미지/주제: ${topic}\n\n원본 구도와 피사체(얼굴·음식 색감·텍스트)는 유지하면서 선명도·조명·색감 밸런스·배경 깔끔함을 고화질로 디테일하게 보정해 주세요. 과도한 변형이나 글자 깨짐은 금지합니다.`;
+        }
+        const ok = await copyText(promptTxt);
+        if (inp) inp.value = '';
+        SFX.send();
+        return say(ok
+          ? `${label}을 복사했어요! 원하시는 AI 채팅창에 바로 붙여넣으세요.`
+          : `${label}을 만들었지만 이 화면에선 자동 복사가 막혔어요.`);
+      };
       modal._museWaitDraft = null;
       modal._museConfirm = null;
       if (hit === 'sua') fetch('/api/muse', { cache: 'no-store' }).catch(() => {});
@@ -4112,7 +4161,8 @@
 
       const cap = npcs.captain;
       const cl = npcs.claude;
-      const staffIds = Object.keys(CHARS).filter(id => id !== 'captain' && id !== 'claude' && !CHARS[id].guest);
+      const yr = npcs.yuri;
+      const staffIds = Object.keys(CHARS).filter(id => id !== 'captain' && id !== 'claude' && id !== 'yuri' && !CHARS[id].guest);
 
       // 캡틴은 대표석으로 착석(또는 단상 중앙)하며 지시
       cap.path = []; cap.onArrive = null;
@@ -4122,9 +4172,9 @@
       cap.bubbleType = 'meet';
       log('📋 캡틴: "전원 보고해!" — 전체 업무 보고 시작');
 
-      // 비서실장: 단상 좌측(x=39.5, y=21.0)으로 올라가 남쪽(front)을 보며 진행!
+      // 비서실장: 단상 좌측(x=39.5, y=21.0), 수행비서 유리: 단상 우측(x=60.5, y=21.0)!
       let arrived = 0;
-      const need = 1 + staffIds.length;
+      const need = 1 + (yr ? 1 : 0) + staffIds.length;
 
       const beginSequence = () => {
         if (!briefingActive) return;
@@ -4172,13 +4222,23 @@
         if (++arrived === need) beginSequence();
       };
 
-      // 비서실장 단상 이동 (좌측 계단 경유 A* 길찾기)
+      // 비서실장 단상 좌측 이동 (좌측 계단 경유 A* 길찾기)
       cl.emote = null; cl.emoteLoop = false;
       walkNpcSafe('claude', 39.5, 21.0, {
         force: true,
         bubble: '📋 단상에서 보고 진행 준비 중…',
         onArrive: () => { cl.x = 39.5; cl.y = 21.0; cl.mode = 'stand'; cl.dir = 'front'; cl.bubble = ''; onOneArrived(); }
       });
+
+      // 수행비서 유리: 단상 우측(x=60.5, y=21.0)으로 올라가 캡틴 오른편 보좌!
+      if (yr) {
+        yr.emote = null; yr.emoteLoop = false; yr.customSeat = null;
+        walkNpcSafe('yuri', 60.5, 21.0, {
+          force: true,
+          bubble: '📋 단상 오른편 보좌 이동 중…',
+          onArrive: () => { yr.x = 60.5; yr.y = 21.0; yr.mode = 'stand'; yr.dir = 'front'; yr.bubble = ''; onOneArrived(); }
+        });
+      }
 
       // 모든 직원 9명 균등 정렬 (y=29.8%, x=37.2..62.8 정중앙 대칭 3.2% 균일 간격 + 도착 시 정확한 좌표 스냅!)
       const count = staffIds.length;
@@ -4207,30 +4267,30 @@
 
       const cap = npcs.captain;
       const cl = npcs.claude;
-      const staffIds = Object.keys(CHARS).filter(id => id !== 'captain' && id !== 'claude' && !CHARS[id].guest);
+      const staffIds = Object.keys(CHARS).filter(id => id !== 'captain' && id !== 'claude' && id !== 'yuri' && !CHARS[id].guest);
 
       cap.bubble = '✋ 오늘은 여기까지 하지. 모두 수고했다!';
       cap.bubbleType = 'meet';
       voice('captain', 'end', 0, { interrupt: true });
       log('✋ 캡틴: "오늘은 여기까지 하지." — 보고 종료');
 
-      // 0.7초 뒤 전 직원 9명 전원 12프레임 실제 영상 정중 인사 (0.04초 미세 시차로 자연스럽게!)
+      // 0.7초 뒤 전 직원 전원 12프레임 실제 영상 정중 인사 (0.04초 미세 시차로 자연스럽게!)
       briefTimers.push(setTimeout(() => {
         const nowS = performance.now() / 1000;
-        const allStaff = ['claude', ...staffIds];
+        const allStaff = ['claude', ...(npcs.yuri ? ['yuri'] : []), ...staffIds];
         const midIdx = Math.floor(staffIds.length / 2);
         const lastIdx = staffIds.length - 1;
         for (const sid of allStaff) {
           const n = npcs[sid];
           n.path = []; n.onArrive = null;
           const idx = staffIds.indexOf(sid);
-          const stagger = sid === 'claude' ? 0 : (idx >= 0 ? idx * 0.045 : 0);
+          const stagger = (sid === 'claude' || sid === 'yuri') ? 0 : (idx >= 0 ? idx * 0.045 : 0);
           // 말풍선 겹침 방지: 단상 비서실장 + 대열 중앙 대표 1명 총 2곳에만 깔끔하게 표시!
           const endBub = (sid === 'claude') ? '🙇 수고하셨습니다, 캡틴!'
             : (idx === midIdx) ? '🙇 네, 알겠습니다 캡틴!'
             : '';
           if (imgs.walk[sid]?.bow?.length === 12) {
-            n.dir = (sid === 'claude') ? 'east' : 'back';
+            n.dir = (sid === 'claude') ? 'east' : (sid === 'yuri') ? 'west' : 'back';
             n.mode = 'emote'; n.emote = 'bow'; n.emoteLoop = false;
             n.emoteStart = nowS + stagger;
             n.bubble = endBub;
@@ -4502,7 +4562,7 @@
 
     function stroll() {
       if (briefingActive) return;
-      const idleIds = Object.keys(CHARS).filter(id => id !== 'captain' && id !== 'claude' && npcs[id]?.mode === 'idle');
+      const idleIds = Object.keys(CHARS).filter(id => id !== 'captain' && id !== 'claude' && id !== 'yuri' && !CHARS[id].guest && npcs[id]?.mode === 'idle');
       if (!idleIds.length) return;
       const pick = idleIds[Math.floor(Math.random() * idleIds.length)];
       walkNpcSafe(pick, 15.5, 22.0, {
@@ -5041,6 +5101,64 @@
       else doStandStretch();
     }
     scheduleSuaLounge(9000);
+
+    // ---------------------------------------------------------------- 유리(수행비서) 캡틴 밀착 수행 + 복싱짐 거울 앞 운동 벤치 착석!
+    const YURI_GYM_BENCH = {
+      id: 'gym_bench', pose: 'bench', x: 137.5, y: 69.5, headTopY: 57.5, clipY: 100.0, h: 175, facing: 'front', stand: [137.5, 72.5]
+    };
+    let yuriLastTarget = null;
+    setInterval(() => {
+      const yr = npcs.yuri, cap = npcs.captain;
+      if (!yr || !cap || briefingActive || realBusySet.has('yuri')) return;
+      if (activeTalkNpc && activeTalkNpc.id === 'yuri') return;
+      const capInGym = (cap.x >= 104.0 && cap.x <= 148.5 && cap.y >= 49.0 && cap.y <= 87.5);
+      if (capInGym) {
+        if (yr.customSeat?.id === 'gym_bench') return;
+        if (yr.mode === 'walk' && yuriLastTarget === 'gym_bench') return;
+        yuriLastTarget = 'gym_bench';
+        const sitBench = () => {
+          if (briefingActive || (activeTalkNpc && activeTalkNpc.id === 'yuri')) return;
+          yr.x = YURI_GYM_BENCH.x; yr.y = YURI_GYM_BENCH.y; yr.dir = 'front'; yr.mode = 'idle';
+          yr.customSeat = YURI_GYM_BENCH;
+          yr.bubble = '💪 캡틴 운동하시는 동안 여기서 메모하며 대기할게요!';
+          yr.bubbleType = 'ok';
+          setTimeout(() => { if (yr.bubble?.includes('운동하시는')) yr.bubble = ''; }, 5000);
+        };
+        if (Math.hypot(yr.x - YURI_GYM_BENCH.stand[0], yr.y - YURI_GYM_BENCH.stand[1]) < 1.5) {
+          sitBench();
+        } else {
+          walkNpcSafe('yuri', YURI_GYM_BENCH.stand[0], YURI_GYM_BENCH.stand[1], { onArrive: sitBench });
+        }
+        return;
+      }
+      // 캡틴이 복싱짐 밖으로 나오면 벤치에서 일어나 캡틴을 따라 이동!
+      if (yr.customSeat) {
+        if (yr.customSeat.stand) { yr.x = yr.customSeat.stand[0]; yr.y = yr.customSeat.stand[1]; }
+        yr.customSeat = null; yr.mode = 'stand';
+        yuriLastTarget = null;
+      }
+      // 캡틴이 대표석에 앉아 있으면 단상 옆 대기 위치(55.5, 22.0), 그 외엔 캡틴 옆/뒤 4.8% 거리 수행!
+      const capAtDesk = (cap.mode === 'idle' && !cap.customSeat && Math.hypot(cap.x - CHARS.captain.home[0], cap.y - CHARS.captain.home[1]) < 2.5);
+      const refX = capAtDesk ? 55.5 : cap.x;
+      const refY = capAtDesk ? 22.0 : cap.y;
+      const dist = Math.hypot(yr.x - refX, yr.y - refY);
+      const wantDist = capAtDesk ? 2.0 : 6.2;
+      if (dist <= wantDist) return;
+      // 이미 목표 근처로 걷고 있으면 경로 유지
+      if (yr.mode === 'walk' && yr.path?.length) {
+        const lastP = yr.path[yr.path.length - 1];
+        if (Math.hypot(lastP[0] - refX, lastP[1] - refY) <= 6.0) return;
+      }
+      // 캡틴 주변 걸을 수 있는 수행 자리 탐색
+      const cands = capAtDesk
+        ? [[55.5, 22.0], [60.5, 21.0]]
+        : [[cap.x + 4.8, cap.y], [cap.x - 4.8, cap.y], [cap.x, cap.y + 4.8], [cap.x, cap.y - 4.8], [cap.x + 3.8, cap.y + 3.8], [cap.x - 3.8, cap.y + 3.8]];
+      const spot = cands.find(([tx, ty]) => canWalk(tx, ty)) || [cap.x, cap.y];
+      yuriLastTarget = `${spot[0].toFixed(1)},${spot[1].toFixed(1)}`;
+      walkNpcSafe('yuri', spot[0], spot[1], {
+        onArrive: () => { yr.mode = 'idle'; yr.dir = 'front'; }
+      });
+    }, 550);
 
     // ---------------------------------------------------------------- NANA VINA 정은수 대표님(VIP 손님) 자동 방문·커피·직원 순회·퇴장 반복 루프!
     if (npcs.vip_jung) {
