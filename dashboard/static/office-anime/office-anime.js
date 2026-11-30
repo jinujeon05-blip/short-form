@@ -67,6 +67,14 @@
     { key: 'conf-chair-3',       x0: 155.70, y0: 23.40, x1: 160.30, y1: 31.80, sortY: 31.60 },
   ];
 
+  // 신관 대회의실 벽 앞 세로 디스플레이 2대(2026-11-30 캡틴 요청): 정식 가게 음식 사진이 세로 화면에서 돌아감
+  // 그림 = ChatGPT 생성(초록 화면) → 투명 배경·초록 번짐 제거 보정(assets/display/). scr = 그림 안 화면 자리(0~1 비율)
+  // 배경 그림은 건드리지 않고 위에 얹음. 왼쪽 = 스탠드형(대회의실 왼쪽 화분 사이), 오른쪽 = 홀로그램(대형 TV 오른쪽)
+  const DISPLAYS = [
+    { key: 'dispKiosk', cx: 130.78, by: 21.3, h: 14.0, asp: 0.3603, scr: [0.0456, 0.0236, 0.9544, 0.6455], mode: 'kiosk', off: 0 },
+    { key: 'dispHolo',  cx: 161.81, by: 20.2, h: 13.0, asp: 0.4546, scr: [0.0645, 0.0322, 0.9387, 0.7370], mode: 'holo',  off: 6 },
+  ];
+
   const SIGNS = [
     { text: '미디어 관제실',     x: 14.5, y: 23.9, bg: '#15803d' },
     { text: '디지털 메뉴 통제실', x: 85.0, y: 23.9, bg: '#dc2626' },
@@ -75,7 +83,7 @@
     { text: '인력 공급팀',       x: 63.6, y: 49.4, bg: '#0284c7' },
     { text: '선별팀',           x: 88.5, y: 49.4, bg: '#ea580c' },
     // 오른쪽 4K 신관(x 100~200): 대회의실·VIP 접견실, 복싱 짐, 직원 휴게실
-    { text: '대회의실 · VIP 접견실', x: 158.0, y: 10.6, bg: '#0f766e' },
+    { text: '대회의실 · VIP 접견실', x: 155.5, y: 10.6, bg: '#0f766e' }, // 2026-11-30 158.0→155.5(홀로그램 디스플레이 안 가리게)
     { text: '트레이닝 · 복싱 짐',    x: 124.0, y: 49.4, bg: '#b91c1c' },
     { text: '직원 휴게실 · 라운지',  x: 176.0, y: 49.4, bg: '#059669' },
   ];
@@ -136,6 +144,7 @@
       { slug: 'biobeauty',      name: '바이오&뷰티',   sub: 'K-뷰티 · 화장품' },
     ];
     imgs.tv = {};
+    imgs.disp = {};
     // 🚀 2단계 즉시 로딩(2026-11-30 모바일 검은 화면 해결):
     // 1단계(coreJobs, 약 35장): 본관 배경·본관 가구·캐릭터 첫 프레임만 먼저 받아 즉시 화면 표시!
     // 2단계(bgHigh → bgLow, 나머지 ~700장): 화면이 뜬 뒤 10개씩 나눠 백그라운드 스트리밍 로딩!
@@ -148,6 +157,9 @@
     ];
     const bgLow = [
       ...TV_STORES.map(st => () => load(imgs.tv, st.slug, `/static/office-anime/assets/tv/${st.slug}.webp?v=tv2`)),
+      () => load(imgs, 'dispKiosk', '/static/office-anime/assets/display/kiosk.webp?v=d1'),
+      () => load(imgs, 'dispHolo', '/static/office-anime/assets/display/holo.webp?v=d1'),
+      ...TV_STORES.map(st => () => load(imgs.disp, st.slug, `/static/office-anime/assets/display/${st.slug}.webp?v=d1`)),
     ];
     const qHigh = (obj, k, url) => bgHigh.push(() => load(obj, k, url));
     const qLow = (obj, k, url) => bgLow.push(() => load(obj, k, url));
@@ -2209,6 +2221,8 @@
       { x0: 121.8, y0: 10.0, x1: 124.8, y1: 30.0 }, // 왼쪽 짧은 벽 (아래쪽 완전 개방!)
       { x0: 190.5, y0: 10.0, x1: 196.0, y1: 30.2 }, // 오른쪽 짧은 벽
       { x0: 138.0, y0: 20.5, x1: 163.5, y1: 31.4 }, // 대회의실 원목 테이블·의자
+      { x0: 129.0, y0: 19.0, x1: 132.6, y1: 21.9 }, // 세로 디스플레이(스탠드형) 받침
+      { x0: 160.0, y0: 19.0, x1: 163.6, y1: 20.8 }, // 세로 디스플레이(홀로그램) 받침
       { x0: 170.0, y0: 16.0, x1: 185.5, y1: 29.5 }, // VIP 가죽 소파·티테이블
       // 트레이닝 · 복싱 짐 (오른쪽 아래 출입구 y 74.5~85.0 활짝 열림!)
       { x0: 100.0, y0: 48.5, x1: 148.0, y1: 65.5 }, // 윗벽 + 거울 + 덤벨 랙 + 샌드백 기둥
@@ -3054,9 +3068,124 @@
         }
       }
 
+      // 신관 세로 디스플레이 2대: 받침 그림 + 화면 안 정식 가게 슬라이드(4.5초마다 서서히 바뀜)
+      const drawDisplay = d => {
+        const im = imgs[d.key];
+        if (!im) return;
+        const h = (d.h / 100) * H, w = h * d.asp;
+        const cx = (d.cx / 100) * W, by = (d.by / 100) * H;
+        const x = cx - w / 2, y = by - h;
+        ctx.save();
+        ctx.fillStyle = d.mode === 'holo' ? 'rgba(56,189,248,0.20)' : 'rgba(0,0,0,0.22)';
+        ctx.beginPath(); ctx.ellipse(cx, by - 2, w * 0.52, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        ctx.drawImage(im, x, y, w, h);
+        const stores = imgs.tvStores || [];
+        if (!stores.length) return;
+        const sx = x + d.scr[0] * w, sy = y + d.scr[1] * h;
+        const sw = (d.scr[2] - d.scr[0]) * w, sh = (d.scr[3] - d.scr[1]) * h;
+        const holo = d.mode === 'holo';
+        const PER = 4.5, FADE = 0.8, n = stores.length;
+        const k = Math.floor(t / PER), ph = t - k * PER;
+        ctx.save();
+        ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 2); ctx.clip();
+        const bgG = ctx.createLinearGradient(sx, sy, sx, sy + sh);
+        bgG.addColorStop(0, holo ? '#06263a' : '#0b1a3a');
+        bgG.addColorStop(1, holo ? '#031420' : '#050b1c');
+        ctx.fillStyle = bgG; ctx.fillRect(sx, sy, sw, sh);
+        const hdrH = sh * 0.09;
+        const fit = (txt, weight, size, maxW) => {
+          ctx.font = `${weight} ${size}px "Malgun Gothic", sans-serif`;
+          const mw = ctx.measureText(txt).width;
+          if (mw > maxW) ctx.font = `${weight} ${(size * maxW / mw).toFixed(2)}px "Malgun Gothic", sans-serif`;
+        };
+        const slide = (idx, alpha, st) => {
+          const s = stores[idx];
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          const px = sx, py = sy + hdrH, pw = sw, phH = sh * 0.6;
+          const pim = imgs.disp?.[s.slug] || imgs.tv?.[s.slug];
+          if (pim) {
+            const iw = pim.width || pim.naturalWidth, ih = pim.height || pim.naturalHeight;
+            const zoom = 1 + 0.07 * Math.min(1, st / PER);
+            const sc = Math.max(pw / iw, phH / ih) * zoom;
+            const dw = iw * sc, dh = ih * sc;
+            ctx.save();
+            ctx.beginPath(); ctx.rect(px, py, pw, phH); ctx.clip();
+            ctx.drawImage(pim, px + (pw - dw) / 2, py + (phH - dh) / 2, dw, dh);
+            const fadeG = ctx.createLinearGradient(0, py + phH * 0.6, 0, py + phH);
+            fadeG.addColorStop(0, 'rgba(5,11,28,0)');
+            fadeG.addColorStop(1, holo ? 'rgba(3,20,32,0.95)' : 'rgba(5,11,28,0.95)');
+            ctx.fillStyle = fadeG; ctx.fillRect(px, py, pw, phH);
+            ctx.restore();
+          }
+          // 정식 배지 + 가게 이름 + 지역·업종
+          const tx = sx + sw * 0.08, by0 = py + phH + sh * 0.035;
+          const bw = sw * 0.3, bh = sh * 0.06;
+          ctx.fillStyle = 'rgba(250,204,21,0.22)';
+          ctx.beginPath(); ctx.roundRect(tx, by0, bw, bh, 2); ctx.fill();
+          ctx.strokeStyle = 'rgba(250,204,21,0.8)'; ctx.lineWidth = 0.6; ctx.stroke();
+          ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+          fit('정식', 800, bh * 0.72, bw * 0.9);
+          ctx.fillStyle = '#fef08a';
+          ctx.fillText('정식', tx + bw / 2, by0 + bh * 0.55);
+          ctx.textAlign = 'left';
+          fit(s.name, 800, sh * 0.085, sw * 0.84);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(s.name, tx, by0 + bh + sh * 0.065);
+          fit(s.sub, 600, sh * 0.058, sw * 0.84);
+          ctx.fillStyle = holo ? '#67e8f9' : '#93c5fd';
+          ctx.fillText(s.sub, tx, by0 + bh + sh * 0.15);
+          ctx.restore();
+        };
+        const cur = (k + d.off) % n;
+        if (ph < FADE && k > 0) {
+          slide((k - 1 + d.off) % n, 1, ph + PER);
+          slide(cur, ph / FADE, ph);
+        } else slide(cur, 1, ph);
+        // 위 띠: QR MENU 글씨
+        ctx.fillStyle = holo ? 'rgba(8,145,178,0.55)' : 'rgba(4,11,26,0.85)';
+        ctx.fillRect(sx, sy, sw, hdrH);
+        ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+        fit('QR MENU', 800, hdrH * 0.62, sw * 0.8);
+        ctx.fillStyle = holo ? '#e0f7ff' : '#fde047';
+        ctx.fillText('QR MENU', sx + sw / 2, sy + hdrH * 0.55);
+        // 아래: 미니 QR 기호 + 넘김 점
+        const qs = sw * 0.17, qx = sx + sw - qs - sw * 0.07, qy = sy + sh - qs - sh * 0.03;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.roundRect(qx, qy, qs, qs, 1.5); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        const c = qs / 7;
+        ctx.fillRect(qx + c, qy + c, c * 2, c * 2); ctx.fillRect(qx + c * 4, qy + c, c * 2, c * 2);
+        ctx.fillRect(qx + c, qy + c * 4, c * 2, c * 2); ctx.fillRect(qx + c * 4.2, qy + c * 4.2, c, c); ctx.fillRect(qx + c * 5.3, qy + c * 5.3, c, c);
+        const dots = Math.min(n, 6), act = cur % dots;
+        for (let i = 0; i < dots; i++) {
+          ctx.fillStyle = i === act ? (holo ? '#67e8f9' : '#fde047') : 'rgba(255,255,255,0.3)';
+          ctx.beginPath(); ctx.arc(sx + sw * 0.1 + i * sw * 0.075, qy + qs / 2, sw * 0.022, 0, Math.PI * 2); ctx.fill();
+        }
+        if (holo) {
+          // 홀로그램: 푸른 빛 + 흐르는 가로줄 + 살짝 깜빡임
+          ctx.fillStyle = 'rgba(56,189,248,0.10)'; ctx.fillRect(sx, sy, sw, sh);
+          ctx.fillStyle = 'rgba(165,243,252,0.07)';
+          const off = (t * 10) % 3;
+          for (let ly = sy + off; ly < sy + sh; ly += 3) ctx.fillRect(sx, ly, sw, 0.8);
+          const band = sy + ((t * 0.35) % 1) * sh;
+          const bG = ctx.createLinearGradient(0, band - 8, 0, band + 8);
+          bG.addColorStop(0, 'rgba(165,243,252,0)'); bG.addColorStop(0.5, 'rgba(165,243,252,0.16)'); bG.addColorStop(1, 'rgba(165,243,252,0)');
+          ctx.fillStyle = bG; ctx.fillRect(sx, band - 8, sw, 16);
+        } else {
+          // 스탠드형: 유리 반사광
+          const gl = ctx.createLinearGradient(sx, sy, sx + sw, sy + sh * 0.6);
+          gl.addColorStop(0, 'rgba(255,255,255,0.14)'); gl.addColorStop(0.4, 'rgba(255,255,255,0.02)'); gl.addColorStop(0.41, 'rgba(255,255,255,0)');
+          ctx.fillStyle = gl; ctx.fillRect(sx, sy, sw, sh);
+        }
+        ctx.restore();
+      };
+
       // 통합 Y-깊이(앞/뒤 가림) 정렬: 모든 캐릭터와 모든 책상·의자 전경 마스크 + 신관 샌드백을 발 위치(y) 순으로 그림!
       const drawList = [
         ...Object.values(npcs).map(n => ({ y: n.y, draw: () => drawNpc(n, t) })),
+        ...(viewX1 > W ? DISPLAYS.map(d => ({ y: d.by, draw: () => drawDisplay(d) })) : []),
         ...PROPS.map(p => ({
           y: p.sortY,
           draw: () => {
