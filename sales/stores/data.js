@@ -21,6 +21,7 @@ window.CATS = {
   western: { icon: "🍔", ko: "버거 · 양식", vi: "Burger · Món Âu Mỹ", en: "Burgers & Western", zh: "汉堡 · 西餐", ja: "バーガー・洋食" },
   seafood: { icon: "🦐", ko: "해산물 · 회", vi: "Hải sản · Gỏi cá", en: "Seafood & sashimi", zh: "海鲜 · 刺身", ja: "海鮮・刺身" },
   chinese: { icon: "🥟", ko: "중식 · 짜장 · 짬뽕", vi: "Món Hoa kiểu Hàn", en: "Korean-Chinese", zh: "韩式中餐", ja: "韓国式中華" },
+  cnskewer: { icon: "🍢", ko: "중국식 · 꼬치", vi: "Xiên nướng kiểu Trung", en: "Chinese-style skewers", zh: "中式烤串", ja: "中華風串焼き" },
   japanese: { icon: "🍣", ko: "일식", vi: "Món Nhật", en: "Japanese food", zh: "日料", ja: "日本料理" },
   vietnamese: { icon: "🥢", ko: "베트남식", vi: "Món Việt", en: "Vietnamese food", zh: "越南菜", ja: "ベトナム料理" },
   bar:    { icon: "🍸", ko: "바 · 술집", vi: "Bar · Quán nhậu", en: "Bar & drinks", zh: "酒吧", ja: "バー・居酒屋" },
@@ -370,7 +371,7 @@ window.STORES = [
     type: { ko: "한국식 포장마차 · 꼬치 · 탕 · 볶음 · 술안주", vi: "Quán nhậu kiểu Hàn — xiên nướng, lẩu, món xào, đồ nhắm", en: "Korean pocha (pub) · Skewers · Stews · Stir-fries · Bar snacks", zh: "韩式路边摊酒馆 · 串烧 · 汤锅 · 炒菜 · 下酒菜", ja: "韓国式屋台酒場・串焼き・鍋・炒め物・おつまみ" },
     keywords: "종로포차 종로 포차 종로포장마차 종로 포장마차 jongro pocha jongno pocha nhà hàng jongno pocha quán nhậu hàn quốc 하노이 hà nội từ liêm tu liem đình thôn dinh thon ngõ 39/70 đình thôn 44 mỹ đình my dinh 포차 포장마차 술집 안주 한식 닭꼬치 염통꼬치 삼겹팽이꼬치 오뎅탕 홍합탕 닭도리탕 동태탕 닭똥집 쭈꾸미볶음 낙지볶음 제육볶음 소시지야채볶음 쥐포 마른오징어 먹태 새우부추전 김치전 비빔만두 모듬튀김 순살치킨 돈까스 국물닭발 신라면 두부김치 계란말이 과일화채 콘치즈 황도 2층 룸 xiên nướng lẩu chả cá chân gà mực khô 0983920600 098 392 0600" },
   { id: "chingu", name: "친구 양꼬치 CHINGU", sub: "양꼬치 · 양갈비 · 마라탕 · 중화요리 · 세트", url: "https://chingu.qrmenuasia.com", listing: true,
-    region: "hanoi", cats: ["chinese", "bar"], tags: ["photos"],
+    region: "hanoi", cats: ["cnskewer", "bar"], tags: ["photos"],
     address: "Ngõ 1 Đồng Me / 10 Trần Văn Lai, Từ Liêm, Hà Nội",
     type: { ko: "양꼬치 전문점 · 중화요리 · 마라탕", vi: "Chuyên xiên cừu nướng · Món Trung Hoa · Malathang", en: "Lamb skewer house · Chinese dishes · Mala soup", zh: "羊肉串专门店 · 中餐 · 麻辣烫", ja: "羊串専門店・中華料理・マーラータン" },
     keywords: "친구 양꼬치 친구양꼬치 친구 양꼬치 전문점 chingu nhà hàng chingu xiên cừu nướng 하노이 hà nội từ liêm tu liem trần văn lai tran van lai đồng me dong me mễ trì me tri 양꼬치 양갈비 꼬치 마라탕 마라샹궈 꿔바로우 마파두부 지삼선 라즈지 중국집 중화요리 칭따오 연태고량주 세트메뉴 xiên cừu mala lẩu món trung quốc 0332247678 033 224 7678" },
@@ -390,7 +391,7 @@ window.STORES = [
     type: { ko: "한정식 · 숯불갈비 · 전골 · 탕", vi: "Nhà hàng Hàn Quốc · Sườn nướng than hoa · Lẩu · Canh", en: "Korean restaurant · Charcoal galbi · Hot pots · Soups", zh: "韩国料理 · 炭火烤排骨 · 火锅 · 汤", ja: "韓国料理・炭火カルビ・鍋・スープ" },
     keywords: "비원 biwon bi won nhà hàng biwon nhà hàng hàn quốc 한식 한식당 한정식 숯불갈비 하노이 hà nội từ liêm tu liem the garden the manor mễ trì me tri mỹ đình my dinh 소고기 꽃살 생갈비 양념갈비 불고기 갈비살 돼지갈비 삼겹살 낙곱전골 불낙전골 곱창전골 도가니수육 닭볶음탕 감자탕 돌솥비빔밥 비빔밥 낙지덮밥 알밥 황태구이 뚝배기불고기 꼬리곰탕 설렁탕 갈비탕 육개장 삼계탕 뼈해장국 도가니탕 미역국 떡국 물냉면 비빔냉면 냉면 된장찌개 김치찌개 잔치국수 누룽지 thịt bò nướng sườn bò nướng than hoa lẩu canh mì lạnh cơm trộn 02462823300 024 6282 3300" },
   { id: "wangdaepo", name: "왕대포 꼬치구이 WANG DEA PHO", sub: "양꼬치 · 소갈비살 꼬치 · 마라 · 볶음요리 · 세트", url: "https://wangdaepo.qrmenuasia.com", listing: true,
-    region: "hanoi", cats: ["chinese", "bar"], tags: ["photos"],
+    region: "hanoi", cats: ["cnskewer", "bar"], tags: ["photos"],
     address: "16 P. Trần Văn Lai, Từ Liêm, Hà Nội",
     type: { ko: "연변식 양꼬치 · 꼬치구이 · 마라 · 중화요리", vi: "Xiên cừu nướng · Xiên nướng · Món cay tê · Món Hoa", en: "Lamb skewers · BBQ skewers · Mala · Chinese dishes", zh: "延边羊肉串 · 烧烤 · 麻辣 · 中餐", ja: "延辺式ラム串・串焼き・麻辣・中華料理" },
     keywords: "왕대포 꼬치구이 왕대포꼬치구이 왕대포 wang dea pho wang dae po wangdaepo nhà hàng wang dea pho nhà hàng hàn quốc 양꼬치 양꼬치집 연변 꼬치 꼬치구이 하노이 hà nội từ liêm tu liem trần văn lai tran van lai mỹ đình my dinh 미딩 양갈비 양갈비살 특색양꼬치 마라양꼬치 카레양꼬치 소갈비살 양념소갈비살 닭꼬치 닭연골 닭날개 닭발 닭똥집 LA갈비 꽃살 장어구이 소곱창 소대창 삼겹살꼬치 새우꼬치 쭈꾸미 오징어 우삼겹 버섯꼬치 마라롱샤 마라새우 마라샹궈 마라탕 마라샤브 꿔바로우 마파두부 라즈지 어향육사 경장육사 향라육사 마약먹태 세트 xiên cừu nướng thịt cừu xiên nướng dẻ sườn cừu sườn bò lẩu xiên malatang tôm hùm đất cay tê đậu phụ sốt cay 羊肉串 烧烤 麻辣烫 麻辣香锅 锅包肉 麻婆豆腐 延边烧烤 0327800789 032 7800 789" },
@@ -1104,9 +1105,9 @@ window.STORES = [
     keywords: "내고향 박닌, 박닌 한식, 박닌 순대국, Nae Gohyang Bac Ninh, Korean restaurant Bac Ninh, nhà hàng Hàn Quốc Bắc Ninh"
   },
   { id: "milakggochi", name: "미락꼬치점 Mirak Skewers", sub: "Korean Skewers · Bắc Ninh", url: "https://milakggochi.qrmenuasia.com", listing: true,
-    region: "bacninh", cats: ["bbq","korean","bar"], tags: ["photos"],
+    region: "bacninh", cats: ["cnskewer","bar"], tags: ["photos"],
     address: "5394+X3H, Võ Cường, Bắc Ninh", map: "https://www.google.com/maps/place/%EB%AF%B8%EB%9D%BD+%EA%BC%AC%EC%B9%98%EC%A0%90/@21.1700909,106.0548682,19z/data=!4m6!3m5!1s0x313509d5b0fe5b09:0xfb666b4b03c8c0b7!8m2!3d21.1699421!4d106.0552499!16s%2Fg%2F11fhr6sdvb?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
-    type: { ko: "꼬치·한식 주점", vi: "Quán xiên nướng & nhậu Hàn", en: "Skewer & Korean pub", zh: "烤串韩餐酒馆", ja: "串焼き・韓国居酒屋" },
+    type: { ko: "중국식 꼬치 전문점", vi: "Quán xiên nướng kiểu Trung", en: "Chinese-style skewer house", zh: "中式烤串专门店", ja: "中華風串焼き専門店" },
     keywords: "미락 꼬치점, 박닌 꼬치, 양꼬치, Mirak Skewers, Bac Ninh skewers, quán xiên nướng Bắc Ninh"
   },
 ];
