@@ -148,7 +148,7 @@
       const assetId = cfg.asset || id;
       for (const dir of dirs) {
         for (let i = 1; i <= 12; i++) {
-          const v = (id === 'yuri') ? 'yuri1' : (id === 'sua') ? 'sua1' : (id === 'claude' && dir === 'bow') ? 'bow3ai' : (id === 'claude' || id === 'inspector') ? 'swap1' : (id === 'vip_jung') ? 'vip3' : (dir === 'praise' || dir === 'stamp' || dir === 'bow') ? 'new2' : id === 'captain' ? (dir === 'kick' ? 'kick2' : 'cap8dir2') : (dir === 'brew' || dir === 'carry' || dir === 'serve') ? 'cof3' : (dir === 'se' || dir === 'ne') ? 'diag1' : (dir === 'water' || dir === 'clean' || dir === 'dance' || dir === 'sweep') ? 'act3' : ((id === 'translator' && dir === 'east') || (id === 'sorter' && (dir === 'east' || dir === 'back'))) ? 'fix26' : 'orig2k';
+          const v = (id === 'yuri') ? 'yuri2' : (id === 'sua') ? 'sua1' : (id === 'claude' && dir === 'bow') ? 'bow3ai' : (id === 'claude' || id === 'inspector') ? 'swap1' : (id === 'vip_jung') ? 'vip3' : (dir === 'praise' || dir === 'stamp' || dir === 'bow') ? 'new2' : id === 'captain' ? (dir === 'kick' ? 'kick2' : 'cap8dir2') : (dir === 'brew' || dir === 'carry' || dir === 'serve') ? 'cof3' : (dir === 'se' || dir === 'ne') ? 'diag1' : (dir === 'water' || dir === 'clean' || dir === 'dance' || dir === 'sweep') ? 'act3' : ((id === 'translator' && dir === 'east') || (id === 'sorter' && (dir === 'east' || dir === 'back'))) ? 'fix26' : 'orig2k';
           jobs.push(load(imgs.walk[id][dir], i - 1, `/static/office-anime/assets/walk/${assetId}-${dir}-${i}.webp?v=${v}_df4`));
         }
       }
@@ -208,7 +208,7 @@
         imgs.walk[id].wait = [];
         for (let i = 1; i <= 24; i++) jobs.push(load(imgs.walk[id].wait, i - 1, `/static/office-anime/assets/walk/yuri-wait-${i}.webp?v=yuri1`));
         imgs.walk[id].bench = [];
-        for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].bench, i - 1, `/static/office-anime/assets/walk/yuri-bench-${i}.webp?v=yuri1`));
+        for (let i = 1; i <= 4; i++) jobs.push(load(imgs.walk[id].bench, i - 1, `/static/office-anime/assets/walk/yuri-bench-${i}.webp?v=yuri2`));
       }
       // 전 직원 책상 맞춤 앉은 업무 동작(외부 손님·좌석 없는 신관 활동 직원 제외)
       if (!cfg.guest && cfg.seat) {
@@ -5105,12 +5105,12 @@
 
     // ---------------------------------------------------------------- 유리(수행비서) 캡틴 밀착 수행 + 소파 동반 착석 + 복싱짐 거울 앞 운동 벤치 착석!
     const YURI_GYM_BENCH = {
-      id: 'gym_bench', pose: 'bench', x: 137.5, y: 69.5, headTopY: 57.5, clipY: 100.0, h: 175, facing: 'front', stand: [137.5, 72.5]
+      id: 'gym_bench', pose: 'bench', x: 137.2, y: 70.2, headTopY: 59.8, clipY: 100.0, h: 162, facing: 'front', stand: [137.2, 72.8]
     };
     const YURI_CAP_SOFAS = {
-      vip_sofa:        { id: 'yuri_vip_sofa',    pose: 'bench', x: 172.0, y: 24.0, headTopY: 13.8, clipY: 23.8,  h: 162, facing: 'front', stand: [173.0, 32.5], msg: '🛋️ 캡틴 옆에서 일정 정리하며 함께 쉴게요~' },
-      lounge_top_sofa: { id: 'yuri_lounge_top',  pose: 'bench', x: 169.5, y: 69.5, headTopY: 58.8, clipY: 69.2,  h: 158, facing: 'front', stand: [173.5, 69.5], msg: '☕ 캡틴 옆 소파에 같이 앉아 대기할게요~' },
-      lounge_r_sofa:   { id: 'yuri_lounge_r',    pose: 'bench', x: 192.7, y: 71.2, headTopY: 60.0, clipY: 100.0, h: 162, facing: 'west',  stand: [189.2, 81.5], msg: '🛋️ 창가 소파에서 캡틴 옆에 함께 앉아 있을게요~' },
+      vip_sofa:        { id: 'yuri_vip_sofa',    pose: 'bench', x: 174.0, y: 24.0, headTopY: 14.3, clipY: 23.8,  h: 158, facing: 'front', stand: [173.0, 32.5], msg: '🛋️ 캡틴 옆에서 일정 정리하며 함께 쉴게요~' },
+      lounge_top_sofa: { id: 'yuri_lounge_top',  pose: 'bench', x: 169.5, y: 69.5, headTopY: 59.2, clipY: 69.2,  h: 156, facing: 'front', stand: [173.5, 69.5], msg: '☕ 캡틴 옆 소파에 같이 앉아 대기할게요~' },
+      lounge_r_sofa:   { id: 'yuri_lounge_r',    pose: 'bench', x: 192.7, y: 71.2, headTopY: 60.4, clipY: 100.0, h: 158, facing: 'west',  stand: [189.2, 81.5], msg: '🛋️ 창가 소파에서 캡틴 옆에 함께 앉아 있을게요~' },
     };
     let yuriLastTarget = null;
     setInterval(() => {
