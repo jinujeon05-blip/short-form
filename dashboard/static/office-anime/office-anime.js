@@ -23,7 +23,7 @@
     reader:     { name: '자료 해석 비서', role: '메뉴판 해석',  asset: 'auditor', home: [92.5, 46.5], standPos: [89.4, 48.0], facing: 'back',  scale: 0.96, seat: { x: 92.5, headTopY: 33.5, clipY: 43.9, h: 220 } },
     auditor:    { name: '데이터 감사관', role: '마지막 점검',  asset: 'reader',  home: [17.2, 80.4], standPos: [20.0, 82.6], facing: 'back',  scale: 0.95, seat: { x: 17.2, headTopY: 66.3, clipY: 77.1, h: 220 } },
     sua:        { name: '수아',          role: '뮤즈 AI · 메뉴 초안', home: [173.5, 69.5], standPos: [173.5, 69.5], facing: 'front', scale: 0.95, seat: null },
-    yuri:       { name: '유리',          role: '수행비서 · 홍보', home: [61.2, 22.0], standPos: null, facing: 'front', scale: 0.95, seat: null },
+    yuri:       { name: '유리',          role: '수행비서 · 홍보', home: [60.4, 18.6], standPos: null, facing: 'front', scale: 0.95, seat: null },
     vip_jung:   { name: '정은수 대표님', role: 'NANA VINA · VIP', guest: true, home: [50.0, 96.5], standPos: [50.0, 96.5], facing: 'back', scale: 1.0, seat: null },
   };
 
@@ -1717,7 +1717,7 @@
       }
 
       const suaIdleStretch = (n.id === 'sua' && n.mode === 'idle' && !n.customSeat && !walking && !emoting && wset.stretch?.length === 24 && (t % 12.5) < 5.2);
-      const yuriIdleWait = (n.id === 'yuri' && (n.mode === 'idle' || n.mode === 'stand') && !n.customSeat && !walking && !emoting && wset.wait?.length === 24 && (t % 11.0) < 5.6);
+      const yuriIdleWait = (n.id === 'yuri' && !briefingActive && (n.mode === 'idle' || n.mode === 'stand') && !n.customSeat && !walking && !emoting && wset.wait?.length === 24 && (t % 11.0) < 5.6);
       if (suaIdleStretch) {
         fIdx = Math.min(23, Math.floor((t % 12.5) * (24 / 5.2)));
       } else if (yuriIdleWait) {
@@ -4104,6 +4104,7 @@
     const briefStartBtn = root.querySelector('[data-brief-start]');
     const briefStopBtn  = root.querySelector('[data-brief-stop]');
     let briefingActive = false;
+    let briefingEndingUntil = 0;
     let briefTimers = [];
 
     const YESTERDAY_REPORTS = {
@@ -4261,6 +4262,7 @@
     function endBriefing() {
       if (!briefingActive) return;
       briefingActive = false;
+      briefingEndingUntil = performance.now() + 4200;
       clearBriefTimers();
       briefStartBtn.hidden = false;
       briefStopBtn.hidden = true;
@@ -5115,7 +5117,7 @@
     let yuriLastTarget = null;
     setInterval(() => {
       const yr = npcs.yuri, cap = npcs.captain;
-      if (!yr || !cap || briefingActive || realBusySet.has('yuri')) return;
+      if (!yr || !cap || briefingActive || performance.now() < briefingEndingUntil || yr.mode === 'emote' || realBusySet.has('yuri')) return;
       if (activeTalkNpc && activeTalkNpc.id === 'yuri') return;
       const standUpYuri = () => {
         if (yr.customSeat) {
@@ -5173,8 +5175,8 @@
       // 3) 캡틴이 소파/복싱짐 밖으로 나오면 자리에서 일어나 캡틴을 따라 이동!
       standUpYuri();
       const capAtDesk = (!cap.customSeat && Math.hypot(cap.x - CHARS.captain.home[0], cap.y - CHARS.captain.home[1]) < 3.0);
-      const refX = capAtDesk ? 61.2 : cap.x;
-      const refY = capAtDesk ? 22.0 : cap.y;
+      const refX = capAtDesk ? 60.4 : cap.x;
+      const refY = capAtDesk ? 18.6 : cap.y;
       const dist = Math.hypot(yr.x - refX, yr.y - refY);
       const wantDist = capAtDesk ? 1.0 : 6.2;
       if (dist <= wantDist) return;
@@ -5183,12 +5185,12 @@
         if (Math.hypot(lastP[0] - refX, lastP[1] - refY) <= (capAtDesk ? 1.5 : 6.0)) return;
       }
       const cands = capAtDesk
-        ? [[61.2, 22.0], [60.8, 22.2]]
+        ? [[60.4, 18.6], [60.8, 19.2]]
         : [[cap.x + 4.8, cap.y], [cap.x - 4.8, cap.y], [cap.x, cap.y + 4.8], [cap.x, cap.y - 4.8], [cap.x + 3.8, cap.y + 3.8], [cap.x - 3.8, cap.y + 3.8]];
       const spot = cands.find(([tx, ty]) => canWalk(tx, ty)) || [cap.x, cap.y];
       yuriLastTarget = `${spot[0].toFixed(1)},${spot[1].toFixed(1)}`;
       walkNpcSafe('yuri', spot[0], spot[1], {
-        onArrive: () => { if (capAtDesk) { yr.x = 61.2; yr.y = 22.0; } yr.mode = 'stand'; yr.dir = 'front'; }
+        onArrive: () => { if (capAtDesk) { yr.x = 60.4; yr.y = 18.6; } yr.mode = 'stand'; yr.dir = 'front'; }
       });
     }, 550);
 
