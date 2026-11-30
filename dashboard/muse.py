@@ -247,14 +247,19 @@ def guess_id(name):
 def state():
     log = _log()
     items = inbox()
+    pend = pending_folders()
+    pend_n = {_norm(f) for f in pend}
     for it in items:
         it["guessId"] = guess_id(it["name"])
         it["done"] = any(r.get("file") == it["path"] and r.get("fileMtime") == it["mtime"] for r in log.values())
+        # 폴더가 '제작 전' 목록에 없으면 이미 만든 가게(다른 경로로 만든 것 포함) — 사무실 '초안 처리'가 뒤로 보낸다(2026-11-30)
+        fol = it["path"].replace("\\", "/").split("/")[-2] if it["where"] == "드라이브" else re.sub(r"_?메뉴판.*$", "", it["name"])
+        it["built"] = _norm(fol) not in pend_n
     try:
         tpl_ok = bool(prompt_template())
     except Exception:
         tpl_ok = False
-    return {"folders": drive_folders(), "pendingFolders": pending_folders(), "inbox": items, "log": log, "templateOk": tpl_ok,
+    return {"folders": drive_folders(), "pendingFolders": pend, "inbox": items, "log": log, "templateOk": tpl_ok,
             "downloads": str(_downloads()), "drive": str(_drive())}
 
 

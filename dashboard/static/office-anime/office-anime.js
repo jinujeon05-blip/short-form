@@ -3776,22 +3776,44 @@
         if (isProcBtn || modal._museWaitDraft || (candId && !/[가-힣]/.test(text))) {
           const d = await jget('/api/muse');
           if (d.error) return say(`못 읽었어요: ${d.error}`);
-          const pendingDrafts = (d.inbox || []).filter(x => !x.done);
-          if (isProcBtn || modal._museWaitDraft || pendingDrafts.length) {
-            if (!pendingDrafts.length) {
+          const all = d.inbox || [];
+          // 안 만든 가게 초안 먼저, 이미 만든 가게·처리한 초안은 뒤로(2026-11-30 캡틴: 처리할 가게를 고를 수 있게)
+          const rank = x => (x.built ? 2 : 0) + (x.done ? 1 : 0);
+          const drafts = all.slice().sort((a, b) => rank(a) - rank(b) || b.mtime - a.mtime);
+          if (isProcBtn || modal._museWaitDraft || drafts.length) {
+            if (!drafts.length) {
               modal._museWaitDraft = null;
               hideList();
-              return say('새로 받은 초안이 없어요. 수아가 드라이브 가게 폴더나 내려받기 폴더에 ...메뉴판.html 을 저장하면 처리할 수 있어요.');
+              return say('받은 초안이 없어요. 수아가 드라이브 가게 폴더나 내려받기 폴더에 ...메뉴판.html 을 저장하면 처리할 수 있어요.');
             }
-            const it = (modal._museWaitDraft && pendingDrafts.find(x => x.path === modal._museWaitDraft.path)) || pendingDrafts[0];
-            const id = candId || it.guessId;
-            if (!id) {
-              modal._museWaitDraft = it;
-              hideList();
-              if (inp) inp.placeholder = '영문 가게id 입력 (예: sodam)';
-              return ask(`새 초안 ${it.name} 이 있어요. 아래 칸에 영문 가게id(예: sodam)를 적고 지시 전달을 눌러 주세요.`);
+            // 1) 고른 초안이 있으면 그것을 처리(영문 가게id는 입력칸 → 추측 순서)
+            const waiting = modal._museWaitDraft && drafts.find(x => x.path === modal._museWaitDraft.path);
+            if (waiting) {
+              const id = candId || waiting.guessId;
+              if (!id) { if (inp) inp.focus(); return ask(`${waiting.name} 처리할 영문 가게id(예: naegohyang-bn)를 적고 지시 전달을 눌러 주세요.`); }
+              return runProcess(waiting, id);
             }
-            return runProcess(it, id);
+            // 2) 초안 목록 버튼: 누르면 그 가게 처리(id를 입력칸에 미리 적어 둔 경우도 사용)
+            say(`처리할 초안을 골라 주세요 (${drafts.length}개). 안 만든 가게가 위에 있어요.`);
+            if (listEl) {
+              listEl.innerHTML = drafts.map((x, i) => {
+                const tag = x.built ? ' · 이미 제작됨' : (x.done ? ' · 처리함' : '');
+                return `<button type="button" class="oa-f-choice" data-muse-draft="${i}">${escHtml(folderOf(x))}${tag}</button>`;
+              }).join('');
+              listEl.hidden = false;
+              listEl.querySelectorAll('[data-muse-draft]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                  const x = drafts[+btn.dataset.museDraft];
+                  const id = cleanShopId(inp?.value) || x.guessId;
+                  if (id) return runProcess(x, id);
+                  modal._museWaitDraft = x;
+                  hideList();
+                  if (inp) { inp.value = ''; inp.placeholder = '영문 가게id 입력 (예: naegohyang-bn)'; }
+                  ask(`${folderOf(x)} 처리할 영문 가게id(예: naegohyang-bn)를 아래 칸에 적고 지시 전달을 눌러 주세요.`);
+                });
+              });
+            }
+            return;
           }
         }
 
