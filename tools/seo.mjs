@@ -213,6 +213,7 @@ const SHOPS = {
   ggoltong: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   nodaknodak: { type: 'Restaurant', cuisine: ['Korean', 'Fried Chicken'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   seoulsottukkeung: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
+  yewon: { type: 'Restaurant', cuisine: ['Korean', 'Chinese'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
 };
 
 const today = new Date().toISOString().slice(0, 10);

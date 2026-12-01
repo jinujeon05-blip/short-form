@@ -158,6 +158,7 @@ name() {
     ggoltong) echo "꼴통" ;;
     nodaknodak) echo "노닥노닥" ;;
     seoulsottukkeung) echo "서울솥뚜껑" ;;
+    yewon) echo "예원" ;;
     *) echo "$1" ;;
   esac
 }

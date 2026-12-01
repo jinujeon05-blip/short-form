@@ -1,0 +1,177 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs yewon --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "예원",
+    "en": "Yewon Chinese Restaurant"
+  },
+  "phone": "0376 012 286",
+  "address": "244 Đ. Hoàng Công Chất, Phú Diễn, Hà Nội",
+  "hours": "",
+  "source": "가게 찾기용 (중화 요리 예원 - 하노이점, Hà Nội)",
+  "cats": [
+    [
+      "noodles",
+      "Noodles",
+      null,
+      "면요리"
+    ],
+    [
+      "rice-dishes",
+      "Rice Dishes",
+      null,
+      "밥요리"
+    ],
+    [
+      "set-menus",
+      "Set Menus",
+      null,
+      "SET (메뉴)"
+    ],
+    [
+      "signature-dishes",
+      "Signature Dishes",
+      null,
+      "일품요리"
+    ],
+    [
+      "drinks-and-alcohol",
+      "Drinks & Alcohol",
+      null,
+      "주류"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "간짜장": {
+      "vi": "Mỳ Tương Đen Xào Khô"
+    },
+    "삼선 간짜장": {
+      "vi": "Mỳ Tương Đen Xào Khô Hải Sản"
+    },
+    "쟁반짬뽕": {
+      "vi": "Mỳ Hải Sản Cay Khay Lớn"
+    },
+    "쟁반짜장": {
+      "vi": "Mỳ Tương Đen Xào Khay Lớn"
+    },
+    "우삼겹짬뽕밥": {
+      "vi": "Cơm Súp Hải Sản Cay Ba Chỉ Bò"
+    },
+    "고추잡채밥": {
+      "en": "Gochu-japchae Rice (Pork & Peppers over Rice)",
+      "zh": "青椒肉丝饭",
+      "vi": "Cơm Thịt Xào Ớt Chuông"
+    },
+    "고추잡채": {
+      "en": "Gochu-japchae (Stir-Fried Pork & Peppers)",
+      "zh": "青椒肉丝"
+    },
+    "크림새우(小)": {
+      "vi": "Tôm Sốt Kem (Nhỏ)"
+    },
+    "크림새우(中)": {
+      "vi": "Tôm Sốt Kem (Vừa)"
+    },
+    "해물누룽지탕": {
+      "vi": "Súp Cơm Cháy Hải Sản"
+    },
+    "난자완스": {
+      "zh": "南煎丸子"
+    },
+    "양장피(小)": {
+      "zh": "杂菜拌粉皮（小）"
+    },
+    "양장피(中)": {
+      "zh": "杂菜拌粉皮（中）"
+    },
+    "하얀짬뽕": {
+      "zh": "白汤海鲜面"
+    },
+    "특고기짬뽕": {
+      "zh": "特级肉辣面"
+    },
+    "이즈백": {
+      "zh": "IS BACK 烧酒"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "짜장면": "dish1",
+    "수제군만두": "dish2",
+    "차돌박이 짬뽕": "dish3",
+    "굴짬뽕": "dish4"
+  },
+  "page": {
+    "ko": {
+      "tagline": "정통 한국식 중화요리 · 짜장·짬뽕·탕수육",
+      "chips": [
+        "짜장·짬뽕",
+        "탕수육·일품요리"
+      ],
+      "team": "하노이 푸디엔의 한국식 중화요리 전문점 예원의 메뉴판입니다."
+    },
+    "en": {
+      "tagline": "Korean-Chinese cuisine · Jajang, Jjamppong & Tangsuyuk",
+      "chips": [
+        "Jajang & Jjamppong",
+        "Tangsuyuk & Specialties"
+      ],
+      "team": "Menu of Yewon, a Korean-Chinese restaurant in Phu Dien, Hanoi."
+    },
+    "zh": {
+      "tagline": "韩式中餐 · 炸酱面·辣海鲜面·糖醋肉",
+      "chips": [
+        "炸酱面·辣面",
+        "糖醋肉·招牌菜"
+      ],
+      "team": "河内富演韩式中餐厅예원的菜单。"
+    },
+    "ja": {
+      "tagline": "韓国式中華料理 · ジャージャー麺・チャンポン・酢豚",
+      "chips": [
+        "ジャージャー麺・チャンポン",
+        "タンスユク・一品料理"
+      ],
+      "team": "ハノイ・フーディエンにある韓国式中華料理店「イェウォン」のメニューです。"
+    },
+    "vi": {
+      "tagline": "Món Hoa kiểu Hàn · Mỳ tương đen, mỳ hải sản cay, thịt heo sốt chua ngọt",
+      "chips": [
+        "Mỳ tương đen & mỳ hải sản cay",
+        "Tangsuyuk & món đặc biệt"
+      ],
+      "team": "Thực đơn của Yewon, nhà hàng món Hoa kiểu Hàn tại Phú Diễn, Hà Nội.",
+      "desc": "Thực đơn nhà hàng món Hoa kiểu Hàn Yewon tại Phú Diễn, Hà Nội: mỳ tương đen, mỳ hải sản cay, tangsuyuk, cơm chiên và nhiều món đặc biệt."
+    }
+  },
+  "register": {
+    "sub": "짜장면 · 짬뽕 · 탕수육 · 볶음밥 · 일품요리",
+    "region": "hanoi",
+    "cats": [
+      "chinese",
+      "noodle"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한국식 중화요리 전문점",
+      "en": "Korean-Chinese restaurant",
+      "zh": "韩式中餐厅",
+      "ja": "韓国式中華料理店",
+      "vi": "Nhà hàng món Hoa kiểu Hàn"
+    },
+    "keywords": "예원 하노이 중화요리 짜장면 짬뽕 탕수육, Yewon Hanoi Korean Chinese restaurant, Phú Diễn, nhà hàng món Hoa kiểu Hàn",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Chinese"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EC%A4%91%ED%99%94+%EC%9A%94%EB%A6%AC+%EC%98%88%EC%9B%90+-+%ED%95%98%EB%85%B8%EC%9D%B4%EC%A0%90/@21.044397,105.7666323,21z/data=!4m6!3m5!1s0x31345508366dad2d:0xedc61569b51e5d33!8m2!3d21.0443999!4d105.7667883!16s%2Fg%2F11sw06qp04?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

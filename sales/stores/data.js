@@ -1140,6 +1140,12 @@ window.STORES = [
     type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国餐厅", ja: "韓国料理店" },
     keywords: "서울솥뚜껑, 솥뚜껑 삼겹살, 하노이 한식, Phú Diễn, Korean BBQ Hanoi"
   },
+  { id: "yewon", name: "예원 Yewon Chinese Restaurant", sub: "짜장면 · 짬뽕 · 탕수육 · 볶음밥 · 일품요리", url: "https://yewon.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["chinese","noodle"], tags: ["photos"],
+    address: "244 Đ. Hoàng Công Chất, Phú Diễn, Hà Nội", map: "https://www.google.com/maps/place/%EC%A4%91%ED%99%94+%EC%9A%94%EB%A6%AC+%EC%98%88%EC%9B%90+-+%ED%95%98%EB%85%B8%EC%9D%B4%EC%A0%90/@21.044397,105.7666323,21z/data=!4m6!3m5!1s0x31345508366dad2d:0xedc61569b51e5d33!8m2!3d21.0443999!4d105.7667883!16s%2Fg%2F11sw06qp04?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한국식 중화요리 전문점", vi: "Nhà hàng món Hoa kiểu Hàn", en: "Korean-Chinese restaurant", zh: "韩式中餐厅", ja: "韓国式中華料理店" },
+    keywords: "예원 하노이 중화요리 짜장면 짬뽕 탕수육, Yewon Hanoi Korean Chinese restaurant, Phú Diễn, nhà hàng món Hoa kiểu Hàn"
+  },
 ];
 window.SI = {
   ko: {
