@@ -5,6 +5,7 @@
 //       4) node tools/muse-lint.mjs <가게id>      → 언어 섞임·빈 칸·중복·가격 이상을 자동 점검
 // 설정 파일이 없으면 --init 으로 뼈대를 만든다(분류 이름·영문은 수아 값 그대로, 나머지는 비어 있음).
 // 주의: 다시 돌리면 menu.js 를 손으로 고친 부분이 사라진다 → 손 수정은 설정의 fix 에 넣는다.
+// fix: { "<수아 한국어 이름>": { ko?,en?,zh?,ja?,vi?, price? } } — 가격도 고칠 수 있다. 안 걸린 fix·skip·photo·notes 나 모르는 칸은 오류로 멈춘다(2026-12-01).
 import fs from 'node:fs';
 const ID = process.argv[2];
 const INIT = process.argv.includes('--init');
@@ -46,27 +47,41 @@ window.RESTAURANT = {
 
 window.MENU = [
 `;
+// 설정에 적었는데 아무 메뉴에도 안 걸린 것은 조용히 넘기지 않고 멈춘다(2026-12-01 미딩초심 두루치기 가격 fix 미적용 건).
+const used = { fix: new Set(), skip: new Set(), photo: new Set(), notes: new Set() };
+const FIX_KEYS = [...L, 'price'];
+const errs = [];
+for (const [k, v] of Object.entries(fix)) {
+  const bad = Object.keys(v || {}).filter((f) => !FIX_KEYS.includes(f));
+  if (bad.length) errs.push(`fix["${k}"] 에 모르는 칸 ${bad.join(',')} (쓸 수 있는 칸: ${FIX_KEYS.join(',')})`);
+  if (v && v.price != null && !(Number(v.price) > 0)) errs.push(`fix["${k}"].price 가 숫자가 아님: ${v.price}`);
+}
 D.MENU.forEach((c, i) => {
   const [id = `cat${i + 1}`, en, viFix] = cats[i] || [];
   const name = { ko: c.ko, en: en || c.en, zh: c.zh, ja: c.ja, vi: viFix || c.vi };
   out += `  {\n    id: ${q(id)},\n    name: ${T(name)},\n`;
-  if (notes[c.ko]) out += `    note: ${T(notes[c.ko])},\n`;
+  if (notes[c.ko]) { used.notes.add(c.ko); out += `    note: ${T(notes[c.ko])},\n`; }
   out += '    items: [\n';
   const bigOf = {}; // 큰 쪽 줄은 건너뛰고 작은 쪽에 sizes 로 합친다
   sizePairs.forEach((p) => { bigOf[p.small] = p; });
   c.items.forEach((it) => {
-    if (skip.some((s) => it.ko.startsWith(s))) return;
+    const sk = skip.filter((s) => it.ko.startsWith(s));
+    if (sk.length) { sk.forEach((s) => used.skip.add(s)); return; }
     if (sizePairs.some((p) => it.ko.startsWith(p.big))) return;
     const nm = {};
     for (const l of L) nm[l] = (l !== 'ko' && it[l] === '—') ? '' : it[l];
-    Object.assign(nm, fix[it.ko] || {});
+    const fx = fix[it.ko];
+    if (fx) used.fix.add(it.ko);
+    const { price: fixPrice, ...fxName } = fx || {};
+    Object.assign(nm, fxName);
+    if (photo[it.ko]) used.photo.add(it.ko);
     let name2 = nm, extra;
     const pair = sizePairs.find((p) => it.ko.startsWith(p.small));
     if (pair) {
       const big = c.items.find((x) => x.ko.startsWith(pair.big));
       name2 = pair.name;
       extra = `sizes: [["S", ${num(it.price)}], ["L", ${num(big.price)}]]`;
-    } else extra = `price: ${num(it.price)}`;
+    } else extra = `price: ${fixPrice != null ? Number(fixPrice) : num(it.price)}`;
     if (setDesc && name2.vi && name2.vi.length > 90) { name2 = { ...name2, vi: setDesc.viShort || name2.vi.slice(0, 40) }; extra += `, desc: ${T(setDesc)}`; }
     const unit = /\/1인/.test(it.price) ? ', unit: "/1P"' : '';
     const b = (D.BADGES || {})[it.ko];
@@ -89,5 +104,13 @@ Object.entries(newCats).forEach(([id, nm]) => {
   out += '    ],\n  },\n';
 });
 out += '];\n';
+for (const [name, keys] of [['fix', Object.keys(fix)], ['skip', skip], ['photo', Object.keys(photo)], ['notes', Object.keys(notes)]]) {
+  const miss = keys.filter((k) => !used[name].has(k));
+  if (miss.length) errs.push(`${name} 에 적었지만 맞는 메뉴(분류)가 없음: ${miss.join(' | ')} — 수아 초안의 한국어 이름과 글자까지 같아야 함`);
+}
+if (errs.length) {
+  console.error('\x1b[31m설정 오류 — menu.js 를 쓰지 않고 멈춤\x1b[0m\n- ' + errs.join('\n- '));
+  process.exit(1);
+}
 fs.writeFileSync(`restaurants/${ID}/menu.js`, out);
 console.log('ok', ID, out.length, '자');

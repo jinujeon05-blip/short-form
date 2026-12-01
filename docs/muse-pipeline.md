@@ -55,7 +55,7 @@
 3. 한 메시지에서 finder(사진 4~6장·간판 → `img/`)와 운영 감찰관(agy 안 Claude Sonnet, `.scratch/<가게id>/menus` 5장 이하씩, 무료)을 같이 맡긴다.
 4. 설정 파일의 TODO를 **한 번에** 채운다: `brand.en`, `page.<언어>.tagline·chips·team`(+`page.vi.desc`), `register`(sub·cats·type·keywords·cuisine), `photo`(메뉴 한국어 이름 → img 파일 이름). 감찰관이 찾은 것: 이름·번역 바꾸기는 `fix`(ko 도 바꿀 수 있음), 빠진 메뉴는 `add: {<분류 id>: [{price, name:{5개 언어}}]}`.
 5. `node tools/muse-build.mjs <가게id> --apply` — TODO 가 남았거나 photo 사진이 없으면 멈춘다. 변환(muse-to-menu)·점검(muse-lint)·index.html 문구(제목·설명·h1·영문·소개·칩·인사말 5개 언어)·등록 정보(.scratch/<가게id>/register.json → register-shop)·소개서 QR(없을 때만)·check-shop. 몇 번을 다시 돌려도 같은 결과.
-6. designer(스타일만) → reviewer(번역·표준·화면만). 지적은 설정 `fix`·`add`에 넣고 5번을 다시. **menu.js·index.html 문구를 직접 고치지 않는다**(다시 돌리면 사라짐 — 서울곱창 오드레기·전골 이름이 설정에 없던 건).
+6. designer(스타일만) → reviewer(번역·표준·화면만). 지적은 설정 `fix`(이름·가격 `price`)·`add`에 넣고 5번을 다시. **menu.js·index.html 문구를 직접 고치지 않는다**(다시 돌리면 사라짐 — 서울곱창 오드레기·전골 이름이 설정에 없던 건).
 7. 커밋(설정 파일 포함). 배포는 캡틴이 결재함 [배포 확정].
 - 시험(2026-11-29 서울곱창): 설정을 지운 상태에서 1단계 2.5초, 지난번 값으로 TODO 를 채워 --apply 약 38초 → 커밋된 menu.js·index.html·가게 찾기 파일과 **diff 0**. 자동으로 채운 전화·주소·영업시간·skip 2개도 손으로 넣었던 값과 같았다.
 - **2차 절감(2026-11-29 소담 259만 건, 캡틴 '추천')**: 소담은 새 규칙대로 갔지만 비서실장이 100번 움직였다(사진 8장 다시 열기 12번·감찰관 표 만들기 6번·도구 소스 뒤지기 5번·reviewer 뒤 index.html·menu.js·캡처 다시 열기 10번). 그래서 ① `muse-build` 1단계가 **운영 감찰관(`tools/muse-inspect.mjs`, agy 5장씩 2개 동시)을 뒤에서 바로 켠다** — 결과는 `node tools/muse-inspect.mjs <가게id> --wait`(general-purpose 담당·표 만들기 불필요), ② finder 는 사진을 저장한 뒤 `node tools/muse-photo.mjs <가게id> "메뉴 한국어 이름=dish1" ...` 로 설정 photo 를 직접 연결(비서실장이 사진을 다시 안 연다), ③ 1단계 출력에 설정 칸 형식 예시, ④ designer 캡처 확인 1회·designer/reviewer 는 고칠 곳만 짧게, 비서실장은 화면 파일을 다시 열지 않음(MUSE_RULE 반영, 서버 다시 켜야 적용). **미확인**: 새 흐름으로 실제 가게를 만들어 본 사용량(다음 수아 가게에서 비교).
