@@ -313,6 +313,8 @@ window.DEMOS = [
     name: "서울솥뚜껑 Seoul Sottukkeung", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国餐厅", ja: "韓国料理店" } },
   { id: "yewon", hidden: true, url: "https://yewon.qrmenuasia.com", shot: "img/demo-yewon.jpg", qr: "img/qr-yewon.svg",
     name: "예원 Yewon Chinese Restaurant", type: { ko: "한국식 중화요리 전문점", vi: "Nhà hàng món Hoa kiểu Hàn", en: "Korean-Chinese restaurant", zh: "韩式中餐厅", ja: "韓国式中華料理店" } },
+  { id: "chosim", hidden: true, url: "https://chosim.qrmenuasia.com", shot: "img/demo-chosim.jpg", qr: "img/qr-chosim.svg",
+    name: "미딩초심 Chosim Korean BBQ", type: { ko: "한식 고깃집", vi: "Nhà hàng thịt nướng Hàn Quốc", en: "Korean BBQ restaurant", zh: "韩式烤肉店", ja: "韓国焼肉店" } },
 ];
 
 window.T = {

@@ -1,0 +1,185 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs chosim --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "미딩초심",
+    "en": "Chosim Korean BBQ"
+  },
+  "phone": "0372 022 140",
+  "address": "Lô 107 TT3, Từ Liêm, Hà Nội",
+  "hours": "11:00 – 23:00",
+  "source": "가게 찾기용 (미딩초심 / Chosim Restaurant / Nhà hàng Chosim, Hà Nội)",
+  "cats": [
+    [
+      "premium-beef",
+      "Premium Beef",
+      null,
+      "고급 소고기"
+    ],
+    [
+      "premium-seasoned-beef",
+      "Premium Seasoned Beef",
+      null,
+      "고급 양념 소고기"
+    ],
+    [
+      "fresh-hanwoo-beef",
+      "Fresh Hanwoo Beef",
+      null,
+      "생 소고기(한우)"
+    ],
+    [
+      "hanwoo-beef",
+      "Hanwoo Beef",
+      null,
+      "소고기(한우)"
+    ],
+    [
+      "iberico-bellota-pork",
+      "Iberico Bellota Pork",
+      null,
+      "이베리코 베요타 돼지고기"
+    ],
+    [
+      "fresh-pork",
+      "Fresh Pork",
+      null,
+      "생돼지고기"
+    ],
+    [
+      "special-and-main",
+      "Special & Main Dishes",
+      null,
+      "특선메뉴 & 식사메뉴"
+    ],
+    [
+      "side-dishes",
+      "Side Dishes",
+      null,
+      "사이드메뉴"
+    ],
+    [
+      "dessert",
+      "Dessert",
+      null,
+      "후식"
+    ],
+    [
+      "drinks-and-alcohol",
+      "Drinks & Alcohol",
+      null,
+      "음료 및 주류"
+    ],
+    [
+      "korean-fruit-soju",
+      "Korean Fruit Soju",
+      null,
+      "한국 과일소주"
+    ],
+    [
+      "japanese-highball",
+      "Japanese Highball",
+      null,
+      "일본 하이볼"
+    ],
+    [
+      "holiday-premium-meat",
+      "Holiday Premium Meat Sets",
+      null,
+      "명절특선 정육세트"
+    ],
+    [
+      "new-menu",
+      "New Menu",
+      null,
+      "신메뉴"
+    ],
+    [
+      "seasonal-menu",
+      "Seasonal Menu",
+      null,
+      "계절메뉴"
+    ]
+  ],
+  "notes": {},
+  "fix": {},
+  "skip": [
+    "된장찌개"
+  ],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "육전 물밀면": "dish1",
+    "찐만두": "dish2"
+  },
+  "page": {
+    "ko": {
+      "tagline": "한우·이베리코 숯불 고기집",
+      "chips": [
+        "한우 생고기",
+        "이베리코 베요타"
+      ],
+      "team": "미딩초심 메뉴판입니다. 한우와 이베리코 고기, 식사·주류 메뉴를 보실 수 있어요."
+    },
+    "en": {
+      "tagline": "Charcoal-grilled Hanwoo & Iberico BBQ",
+      "chips": [
+        "Fresh Hanwoo",
+        "Iberico Bellota"
+      ],
+      "team": "This is the Chosim menu. Browse Hanwoo and Iberico meats, meals and drinks."
+    },
+    "zh": {
+      "tagline": "韩牛·伊比利亚炭火烤肉",
+      "chips": [
+        "韩牛鲜肉",
+        "伊比利亚黑猪"
+      ],
+      "team": "这里是Chosim菜单，可查看韩牛、伊比利亚猪肉、主食和酒水。"
+    },
+    "ja": {
+      "tagline": "韓牛・イベリコの炭火焼肉",
+      "chips": [
+        "韓牛の生肉",
+        "イベリコ・ベジョータ"
+      ],
+      "team": "Chosimのメニューです。韓牛・イベリコ豚、食事、ドリンクをご覧いただけます。"
+    },
+    "vi": {
+      "tagline": "Thịt nướng than hoa Hanwoo & Iberico",
+      "chips": [
+        "Bò Hanwoo tươi",
+        "Heo Iberico Bellota"
+      ],
+      "team": "Đây là thực đơn Chosim. Xem thịt bò Hanwoo, heo Iberico, món ăn và đồ uống.",
+      "desc": "Thực đơn nhà hàng thịt nướng Hàn Quốc Chosim ở Từ Liêm, Hà Nội: bò Hanwoo, heo Iberico, món chính và đồ uống."
+    }
+  },
+  "register": {
+    "sub": "한우·이베리코 숯불 고기집",
+    "region": "hanoi",
+    "cats": [
+      "bbq",
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식 고깃집",
+      "en": "Korean BBQ restaurant",
+      "zh": "韩式烤肉店",
+      "ja": "韓国焼肉店",
+      "vi": "Nhà hàng thịt nướng Hàn Quốc"
+    },
+    "keywords": "미딩초심 Chosim 하노이 한식 고기집 한우 이베리코 Korean BBQ Hanoi Từ Liêm",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EB%AF%B8%EB%94%A9%EC%B4%88%EC%8B%AC+%2F+Chosim+Restaurant+%2F+Nh%C3%A0+h%C3%A0ng+Chosim/@21.0158375,105.7762624,20z/data=!4m6!3m5!1s0x3134552aa18253e9:0x9e1805d74b5e5bf7!8m2!3d21.0159021!4d105.7763226!16s%2Fg%2F11h04bs95c?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

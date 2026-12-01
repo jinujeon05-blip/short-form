@@ -159,6 +159,7 @@ name() {
     nodaknodak) echo "노닥노닥" ;;
     seoulsottukkeung) echo "서울솥뚜껑" ;;
     yewon) echo "예원" ;;
+    chosim) echo "미딩초심" ;;
     *) echo "$1" ;;
   esac
 }

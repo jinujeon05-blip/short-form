@@ -1146,6 +1146,12 @@ window.STORES = [
     type: { ko: "한국식 중화요리 전문점", vi: "Nhà hàng món Hoa kiểu Hàn", en: "Korean-Chinese restaurant", zh: "韩式中餐厅", ja: "韓国式中華料理店" },
     keywords: "예원 하노이 중화요리 짜장면 짬뽕 탕수육, Yewon Hanoi Korean Chinese restaurant, Phú Diễn, nhà hàng món Hoa kiểu Hàn"
   },
+  { id: "chosim", name: "미딩초심 Chosim Korean BBQ", sub: "한우·이베리코 숯불 고기집", url: "https://chosim.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bbq","korean"], tags: ["photos"],
+    address: "Lô 107 TT3, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/%EB%AF%B8%EB%94%A9%EC%B4%88%EC%8B%AC+%2F+Chosim+Restaurant+%2F+Nh%C3%A0+h%C3%A0ng+Chosim/@21.0158375,105.7762624,20z/data=!4m6!3m5!1s0x3134552aa18253e9:0x9e1805d74b5e5bf7!8m2!3d21.0159021!4d105.7763226!16s%2Fg%2F11h04bs95c?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식 고깃집", vi: "Nhà hàng thịt nướng Hàn Quốc", en: "Korean BBQ restaurant", zh: "韩式烤肉店", ja: "韓国焼肉店" },
+    keywords: "미딩초심 Chosim 하노이 한식 고기집 한우 이베리코 Korean BBQ Hanoi Từ Liêm"
+  },
 ];
 window.SI = {
   ko: {
