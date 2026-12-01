@@ -1134,6 +1134,12 @@ window.STORES = [
     type: { ko: "치킨집·포차", vi: "Gà rán & quán nhậu Hàn Quốc", en: "Korean chicken & pocha", zh: "韩式炸鸡·酒馆", ja: "韓国チキン・ポチャ" },
     keywords: "노닥노닥, 노닥포차, 하노이 치킨, 푸디엔 한식, Nodaknodak, Korean fried chicken Hanoi, gà rán Hàn Quốc Phú Diễn"
   },
+  { id: "seoulsottukkeung", name: "서울솥뚜껑 Seoul Sottukkeung", sub: "Hà Nội · Phú Diễn · Korean BBQ", url: "https://seoulsottukkeung.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bbq"], tags: ["photos"],
+    address: "244 Đ. Hoàng Công Chất, Phú Diễn, Hà Nội", map: "https://www.google.com/maps/place/%EC%84%9C%EC%9A%B8%EC%86%A5%EB%9A%9C%EA%BB%91/@21.0443277,105.7663243,21z/data=!4m6!3m5!1s0x31345591444e5f07:0x9f372fd1a7d670e5!8m2!3d21.0445192!4d105.7665073!16s%2Fg%2F11yqnshlwx?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国餐厅", ja: "韓国料理店" },
+    keywords: "서울솥뚜껑, 솥뚜껑 삼겹살, 하노이 한식, Phú Diễn, Korean BBQ Hanoi"
+  },
 ];
 window.SI = {
   ko: {

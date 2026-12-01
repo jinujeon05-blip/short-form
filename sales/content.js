@@ -309,6 +309,8 @@ window.DEMOS = [
     name: "꼴통 Ggoltong", type: { ko: "한식 숯불 고기집", vi: "Quán thịt nướng than Hàn Quốc", en: "Korean charcoal BBQ", zh: "韩式炭火烤肉店", ja: "韓国炭火焼肉店" } },
   { id: "nodaknodak", hidden: true, url: "https://nodaknodak.qrmenuasia.com", shot: "img/demo-nodaknodak.jpg", qr: "img/qr-nodaknodak.svg",
     name: "노닥노닥 Nodaknodak", type: { ko: "치킨집·포차", vi: "Gà rán & quán nhậu Hàn Quốc", en: "Korean chicken & pocha", zh: "韩式炸鸡·酒馆", ja: "韓国チキン・ポチャ" } },
+  { id: "seoulsottukkeung", hidden: true, url: "https://seoulsottukkeung.qrmenuasia.com", shot: "img/demo-seoulsottukkeung.jpg", qr: "img/qr-seoulsottukkeung.svg",
+    name: "서울솥뚜껑 Seoul Sottukkeung", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国餐厅", ja: "韓国料理店" } },
 ];
 
 window.T = {

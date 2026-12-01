@@ -26,7 +26,7 @@ if (INIT) {
 }
 
 const C = JSON.parse(fs.readFileSync(CFG_PATH, 'utf8'));
-const { cats = [], notes = {}, fix = {}, skip = [], sizePairs = [], setDesc = null, photo = {}, add = {} } = C;
+const { cats = [], notes = {}, fix = {}, skip = [], sizePairs = [], setDesc = null, photo = {}, add = {}, newCats = {} } = C;
 // add: { <분류 id>: [{ price, name: {ko,en,zh,ja,vi}, tag?, photo? }] } — 수아 초안에 없는 메뉴(사진으로 확인한 것)를 분류 끝에 붙인다.
 // menu.js 를 직접 고치면 다시 돌릴 때 사라진다(2026-11-29 서울곱창 오드레기 건) → 이름 바꾸기는 fix(ko 도 바꿀 수 있음), 추가는 add.
 const q = (s) => JSON.stringify(s);
@@ -80,6 +80,12 @@ D.MENU.forEach((c, i) => {
     const ph = x.photo ? `, photo: "img/${x.photo}.jpg"` : '';
     out += `      { price: ${Number(x.price)}${tag}${ph},\n        name: ${T(x.name)} },\n`;
   });
+  out += '    ],\n  },\n';
+});
+// newCats: { <새 분류 id>: {ko,en,zh,ja,vi} } — 수아 초안에 없는 분류(예: 심야 메뉴)를 맨 끝에 만들고 add 로 채운다.
+Object.entries(newCats).forEach(([id, nm]) => {
+  out += `  {\n    id: ${q(id)},\n    name: ${T(nm)},\n    items: [\n`;
+  (add[id] || []).forEach((x) => { out += `      { price: ${Number(x.price)},\n        name: ${T(x.name)} },\n`; });
   out += '    ],\n  },\n';
 });
 out += '];\n';

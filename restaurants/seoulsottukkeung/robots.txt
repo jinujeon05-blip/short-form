@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://seoulsottukkeung.qrmenuasia.com/sitemap.xml

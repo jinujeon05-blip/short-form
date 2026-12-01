@@ -1,0 +1,219 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs seoulsottukkeung --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "서울솥뚜껑",
+    "en": "Seoul Sottukkeung"
+  },
+  "phone": "0812 060 031",
+  "address": "244 Đ. Hoàng Công Chất, Phú Diễn, Hà Nội",
+  "hours": "11:00 – 23:00",
+  "source": "가게 찾기용 (서울솥뚜껑, Hà Nội)",
+  "cats": [
+    [
+      "grilled-meat",
+      "Grilled Meat",
+      null,
+      "고기류"
+    ],
+    [
+      "noodles",
+      "Noodles",
+      null,
+      "면류"
+    ],
+    [
+      "stews-and-rice",
+      "Stews & Rice Dishes",
+      null,
+      "찌개류 및 식사류"
+    ],
+    [
+      "highballs",
+      "Highballs",
+      null,
+      "하이볼류"
+    ],
+    [
+      "beer",
+      "Beer",
+      null,
+      "맥주류"
+    ],
+    [
+      "soju",
+      "Soju",
+      null,
+      "소주류"
+    ],
+    [
+      "soft-drinks",
+      "Soft Drinks",
+      null,
+      "음료"
+    ]
+  ],
+  "notes": {},
+  "add": {
+    "late-night": [
+      {
+        "price": 250000,
+        "name": {
+          "ko": "김치 제육볶음",
+          "en": "Stir-fried Pork with Kimchi",
+          "zh": "泡菜炒猪肉",
+          "ja": "キムチ豚炒め",
+          "vi": "Thịt heo xào Kimchi"
+        }
+      },
+      {
+        "price": 80000,
+        "name": {
+          "ko": "두부추가",
+          "en": "Extra Tofu",
+          "zh": "加豆腐",
+          "ja": "豆腐追加",
+          "vi": "Thêm Đậu phụ"
+        }
+      },
+      {
+        "price": 150000,
+        "name": {
+          "ko": "소갈비살 짜파게티",
+          "en": "Chapaghetti with Beef Short Rib",
+          "zh": "牛小排炸酱拌面",
+          "ja": "牛カルビ入りチャパゲティ",
+          "vi": "Mì trộn Chapaghetti với sườn non bò"
+        }
+      },
+      {
+        "price": 250000,
+        "name": {
+          "ko": "우삼겹 숙주볶음",
+          "en": "Stir-fried Beef Brisket with Bean Sprouts",
+          "zh": "牛五花炒豆芽",
+          "ja": "牛バラともやしの炒め",
+          "vi": "Thịt ba chỉ bò xào Giá đỗ"
+        }
+      },
+      {
+        "price": 150000,
+        "name": {
+          "ko": "냄비 오뎅탕",
+          "en": "Fish Cake Hot Pot",
+          "zh": "锅装鱼饼汤",
+          "ja": "鍋おでん",
+          "vi": "Canh Chả Cá"
+        }
+      }
+    ]
+  },
+  "fix": {
+    "불닭볶음면": {
+      "vi": "Mì gà cay Buldak (Samyang)"
+    },
+    "선양": {
+      "zh": "鲜阳烧酒（Seonyang）"
+    },
+    "선양 오크": {
+      "zh": "鲜阳橡木烧酒"
+    },
+    "소갈비살 (150g)": {
+      "zh": "牛小排（150g）",
+      "en": "Boneless Beef Short Rib (150g)"
+    },
+    "삼겹살 (150g)": {
+      "vi": "Ba chỉ heo (150g)"
+    },
+    "목살 (150g)": {
+      "vi": "Thịt cổ heo (150g)"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "물냉면": "dish1",
+    "비빔냉면": "dish2",
+    "삼겹살 (150g)": "dish3",
+    "된장찌개": "dish4"
+  },
+  "page": {
+    "ko": {
+      "tagline": "솥뚜껑 삼겹살과 냉면, 찌개까지",
+      "chips": [
+        "솥뚜껑 삼겹살",
+        "냉면 · 찌개"
+      ],
+      "team": "하노이 푸지엔에서 솥뚜껑 고기구이와 냉면, 찌개를 즐길 수 있는 한식당입니다."
+    },
+    "en": {
+      "tagline": "Cast-iron lid BBQ, cold noodles and stews",
+      "chips": [
+        "Cast-iron lid BBQ",
+        "Noodles & Stews"
+      ],
+      "team": "A Korean restaurant in Phu Dien, Hanoi serving pork grilled on a cast-iron lid, cold noodles and hearty stews."
+    },
+    "zh": {
+      "tagline": "锅盖烤肉、冷面与韩式炖锅",
+      "chips": [
+        "锅盖烤五花肉",
+        "冷面 · 炖锅"
+      ],
+      "team": "位于河内富演的韩国餐厅，提供锅盖烤肉、冷面和各式韩式炖锅。"
+    },
+    "ja": {
+      "tagline": "鉄蓋焼きサムギョプサルと冷麺、チゲ",
+      "chips": [
+        "鉄蓋焼き肉",
+        "冷麺・チゲ"
+      ],
+      "team": "ハノイ・フージエンにある韓国料理店。鉄蓋で焼く肉料理、冷麺、チゲが楽しめます。"
+    },
+    "vi": {
+      "tagline": "Thịt nướng nắp vạc, mì lạnh và các món lẩu canh",
+      "chips": [
+        "Thịt nướng nắp vạc",
+        "Mì lạnh · Canh lẩu"
+      ],
+      "team": "Nhà hàng Hàn Quốc ở Phú Diễn, Hà Nội với thịt nướng trên nắp vạc gang, mì lạnh và các món canh hầm.",
+      "desc": "Menu Seoul Sottukkeung tại Phú Diễn, Hà Nội: thịt ba chỉ nướng nắp vạc, mì lạnh, canh hầm, soju và bia."
+    }
+  },
+  "register": {
+    "sub": "Hà Nội · Phú Diễn · Korean BBQ",
+    "region": "hanoi",
+    "cats": [
+      "bbq"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식당",
+      "en": "Korean restaurant",
+      "zh": "韩国餐厅",
+      "ja": "韓国料理店",
+      "vi": "Nhà hàng Hàn Quốc"
+    },
+    "keywords": "서울솥뚜껑, 솥뚜껑 삼겹살, 하노이 한식, Phú Diễn, Korean BBQ Hanoi",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EC%84%9C%EC%9A%B8%EC%86%A5%EB%9A%9C%EA%BB%91/@21.0443277,105.7663243,21z/data=!4m6!3m5!1s0x31345591444e5f07:0x9f372fd1a7d670e5!8m2!3d21.0445192!4d105.7665073!16s%2Fg%2F11yqnshlwx?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  },
+  "newCats": {
+    "late-night": {
+      "ko": "심야 추가메뉴",
+      "en": "Late-Night Menu",
+      "zh": "夜宵加菜",
+      "ja": "深夜追加メニュー",
+      "vi": "Thực đơn đêm khuya"
+    }
+  }
+}

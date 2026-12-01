@@ -157,6 +157,7 @@ name() {
     gyeyeulxa) echo "계열사" ;;
     ggoltong) echo "꼴통" ;;
     nodaknodak) echo "노닥노닥" ;;
+    seoulsottukkeung) echo "서울솥뚜껑" ;;
     *) echo "$1" ;;
   esac
 }
