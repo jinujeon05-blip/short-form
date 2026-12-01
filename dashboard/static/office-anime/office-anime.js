@@ -159,7 +159,7 @@
       load(imgs, 'bg', '/static/office-anime/assets/bg-office.webp?v=hq4k9'),
     ];
     const bgHigh = [
-      () => load(imgs, 'bgLeft',  '/static/office-anime/assets/bg-office-left.webp?v=west3').then(() => toBitmap('bgLeft')),
+      () => load(imgs, 'bgLeft',  '/static/office-anime/assets/bg-office-left.webp?v=west4').then(() => toBitmap('bgLeft')),
       () => load(imgs, 'westMap', '/static/office-anime/assets/west-map-vn-kr.webp?v=1'),
       () => load(imgs, 'bgRight', '/static/office-anime/assets/bg-office-right.webp?v=wing6').then(() => toBitmap('bgRight')),
       () => load(imgs, 'punchBag', '/static/office-anime/assets/masks/punching-bag.webp?v=wing2'),
@@ -2550,7 +2550,7 @@
       { x0:  -12.0, y0: 26.0, x1:  -0.5, y1: 50.0 }, // 관제판 오른쪽 화분·우측 벽
       { x0:  -91.0, y0: 51.0, x1: -59.0, y1: 85.0 }, // AI 메뉴판 제작 공방 파티션·QR 선반·수아 책상·의자
       { x0:  -60.5, y0: 61.0, x1: -56.0, y1: 74.0 }, // 공방 우측 모서리 화분
-      { x0:   -8.0, y0: 76.0, x1:  -0.5, y1: 89.0 }, // 우하단 화분 (하단 y 89.5~97.5 통로 개방!)
+      // (우하단 큰 화분은 배경에서 지워서 막힘 영역도 뺌: 2026-12-01 캡틴 요청)
     ];
     function canWalk(x, y) {
       if (x < -98.0 || x > 198.0 || y < 15.6 || y > 97.5) return false;
