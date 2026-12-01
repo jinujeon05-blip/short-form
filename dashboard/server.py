@@ -872,7 +872,7 @@ MUSE_RULE = ("\n- 수아 초안 모드(가게 찾기용): 아래 순서만 한�
              "③ finder 가 끝나면 `node tools/muse-inspect.mjs <가게id> --wait`(최대 9분, Bash timeout 600000)로 감찰관 결과를 한 번 읽고(출력에 '!! 감찰관 사용 불가'가 있으면 한도 소진이니 기다리거나 다시 돌리지 말고 reviewer 하나에게 '가격 대조만' 맡기며, 보고에 이유(한도 풀리는 시간)를 적는다),설정 파일의 TODO 를 Edit 한 번으로 채운다(문구 5개 언어·register·가격 차이·빠진 메뉴는 fix·add 에). 칸 형식은 muse-build 출력에 있다 — 도구 소스를 뒤지지 않는다. "
 "④ `node tools/muse-build.mjs <가게id> --apply`(변환·점검·index.html 문구·등록·소개서 QR·check-shop). "
              "⑤ designer(스타일만) → reviewer(번역·표준·화면만, 가격 대조는 다시 시키지 않음). 지적은 설정의 fix(이름 바꾸기도 fix 의 ko)·add(빠진 메뉴)에 넣고 --apply 를 다시 돌린다. designer 는 캡처 확인 1회, designer·reviewer 에게는 '고칠 곳만 짧게 돌려 달라'고 시키고, 비서실장은 index.html·menu.js·캡처를 다시 열어 보지 않는다(muse-build 출력의 check-shop 결과로 충분). "
-             "menu.js 와 index.html 문구를 직접 고치지 않는다(다시 돌리면 사라진다). 메뉴판 읽기(agy 메뉴 검사관·menu-reader)는 하지 않는다. 수아 초안의 PHOTO_MAP·메뉴 수·'가격 다른 건수'는 믿지 않는다. "
+             "도구 오류면 멈춘다: muse-build·muse-to-menu·muse-inspect·muse-photo·check-shop 등 tools/ 의 도구가 오류를 내거나 초안을 처리하지 못하면(새 분류·모르는 칸 등) 도구 소스를 열거나 고치지 않는다. 설정 fix·add 로 1번만 피해 보고, 안 되면 그 자리에서 멈추고 커밋하지 않은 채 맨 끝 줄을 '결재: 도구 오류 — <도구 이름> <오류 한 줄>, 도구를 따로 고친 뒤 이 가게 다시 실행'으로 쓴다(2026-12-01 서울솥뚜껑 도구 고치기 88만 토큰 건). menu.js 와 index.html 문구를 직접 고치지 않는다(다시 돌리면 사라진다). 메뉴판 읽기(agy 메뉴 검사관·menu-reader)는 하지 않는다. 수아 초안의 PHOTO_MAP·메뉴 수·'가격 다른 건수'는 믿지 않는다. "
              "정식(계약) 가게면 muse-build 대신 docs/muse-pipeline.md 3장 순서로 한다. 보고에 '수아 초안 사용'과 lint 오류·경고 수를 한 줄로 쓴다.")
 ORDER_ALLOW = ["Read", "Edit", "Write", "Glob", "Grep", "Agent", "TodoWrite",
                "Bash(node:*)", "Bash(python:*)", "Bash(python3:*)", "Bash(sh tools/*)", "Bash(bash _shared/*)",
