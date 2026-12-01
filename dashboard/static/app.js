@@ -220,9 +220,9 @@ function mountOfficeGame() {
         if (t) { t.click(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       },
       onSendOrder: async ({ text, when, argon }) => {
-        const r = await post('/api/order', { text, when, argon });
+        const r = await postOrderAsk({ text, when, argon });
         if (r.error) return r;
-        toast(when ? '예약했습니다. 그때 비서실장이 시작해요.' : '지시를 보냈습니다. 비서실장이 실행을 시작해요.');
+        toast(r.reply ? '결재 답으로 보냈습니다. 같은 대화로 이어서 실행해요.' : when ? '예약했습니다. 그때 비서실장이 시작해요.' : '지시를 보냈습니다. 비서실장이 실행을 시작해요.');
         S.talkSel = r.id;
         $('#talk-pick').dataset.key = '';
         await loadOrders();
@@ -442,6 +442,49 @@ const local = () => ['127.0.0.1', 'localhost'].includes(location.hostname);
 async function post(path, body) {
   return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Dashboard': '1' }, body: JSON.stringify(body) }).then(r => r.json());
 }
+// 결재를 기다리는 지시가 있을 때 새 지시를 보내면 먼저 묻는다(2026-12-01 캡틴 나-1, 찹스 결재 답이 새 지시로 따로 돌아 가게를 몰랐던 건).
+// 서버 /api/order 가 409 + pending 을 주면 → [결재 답으로 보내기(가게별)] / [새 지시로 보내기] / [취소]
+function askPending(pending) {
+  return new Promise(done => {
+    const bg = document.createElement('div');
+    bg.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:16px';
+    const box = document.createElement('div');
+    box.style.cssText = 'background:#fff;color:#0f172a;border-radius:14px;max-width:520px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.25);font-size:14px;line-height:1.5';
+    const h = document.createElement('div');
+    h.style.cssText = 'font-weight:700;font-size:16px;margin-bottom:6px';
+    h.textContent = '결재를 기다리는 지시가 있어요';
+    const p = document.createElement('div');
+    p.style.cssText = 'color:#475569;margin-bottom:12px';
+    p.textContent = '이 글이 아래 결재에 대한 답이면 그 지시를 골라 주세요. 같은 대화로 이어져서 어느 가게 일인지 압니다.';
+    box.append(h, p);
+    const btn = (label, sub, val, primary) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.style.cssText = `display:block;width:100%;text-align:left;margin-top:8px;padding:10px 12px;border-radius:10px;cursor:pointer;border:1px solid ${primary ? '#2563eb' : '#cbd5e1'};background:${primary ? '#eff6ff' : '#fff'};color:#0f172a;font:inherit`;
+      const t = document.createElement('div'); t.style.fontWeight = '600'; t.textContent = label;
+      b.append(t);
+      if (sub) { const u = document.createElement('div'); u.style.cssText = 'color:#64748b;font-size:12px;margin-top:2px'; u.textContent = sub; b.append(u); }
+      b.onclick = () => { bg.remove(); done(val); };
+      box.append(b);
+    };
+    pending.forEach((o, i) => btn(`결재 답으로 보내기: ${o.title.slice(0, 60)}`, o.approval ? '결재: ' + o.approval.slice(0, 90) : '', o.id, i === 0));
+    btn('새 지시로 보내기', '앞 결재와 상관없는 새 일', 'new', false);
+    btn('취소', '', null, false);
+    bg.onclick = e => { if (e.target === bg) { bg.remove(); done(null); } };
+    bg.append(box);
+    document.body.append(bg);
+  });
+}
+// 새 지시 보내기(결재 대기 중이면 묻고, 답으로 고르면 /api/order/reply 로 그 대화를 잇는다). 돌려주는 r.reply = 결재 답으로 보냈는지
+async function postOrderAsk(body) {
+  let r = await post('/api/order', body);
+  if (!r.pending) return r;
+  const pick = await askPending(r.pending);
+  if (pick === null) return { error: '보내지 않았어요(취소)', cancelled: true };
+  if (pick === 'new') return post('/api/order', { ...body, asNew: true });
+  r = await post('/api/order/reply', { id: pick, text: body.text, approve: false, when: '' });
+  return r.error ? r : { ...r, id: pick, reply: true };
+}
 // 보내기·예약이 안 된 이유는 알림(1.8초)만으로는 놓친다(2026-11-01 9:22 예약 건) → 버튼 아래에 남겨 둔다
 function sendErr(p, msg) {
   const el = $(`#${p}-err`);
@@ -455,12 +498,13 @@ async function sendOrder() {
   const w = whenValue('order');
   if (w.error) return sendErr('order', w.error);
   $('#order-send').disabled = true;
-  const r = await post('/api/order', { text, when: w.when, argon: $('#order-argon').checked }).catch(() => ({ error: '대시보드 서버에 닿지 않았어요(검은 창이 꺼졌는지 확인)' }));
+  const r = await postOrderAsk({ text, when: w.when, argon: $('#order-argon').checked }).catch(() => ({ error: '대시보드 서버에 닿지 않았어요(검은 창이 꺼졌는지 확인)' }));
   $('#order-send').disabled = false;
+  if (r.cancelled) return sendErr('order', '');
   if (r.error) return sendErr('order', r.error);
   sendErr('order', '');
   ta.value = '';
-  toast(w.when ? '예약했습니다. 그때 비서실장이 시작해요.' : '지시를 보냈습니다. 비서실장이 실행을 시작해요.');
+  toast(r.reply ? '결재 답으로 보냈습니다. 같은 대화로 이어서 실행해요.' : w.when ? '예약했습니다. 그때 비서실장이 시작해요.' : '지시를 보냈습니다. 비서실장이 실행을 시작해요.');
   $('#order-when').value = ''; $('#order-argon').checked = false; whenHint('order');
   S.talkSel = r.id; $('#talk-pick').dataset.key = '';
   await loadOrders();

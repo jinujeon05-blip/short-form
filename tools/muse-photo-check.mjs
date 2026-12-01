@@ -16,6 +16,15 @@ const DATA = `.scratch/${ID}/muse_data.json`, MENU = `restaurants/${ID}/menu.js`
 if (!fs.existsSync(DATA)) { console.log(`수아 사진 점검: ${DATA} 없음 — 수아 초안 가게가 아니면 건너뜀`); process.exit(0); }
 const D = JSON.parse(fs.readFileSync(DATA, 'utf8'));
 if (D.HTML_PHOTOS === undefined) die(`${DATA} 가 옛 추출본(사진을 GALLERY 이름으로만 찾던 때) — node tools/muse-extract.mjs ${ID} "<수아 html>" 로 다시 뽑는다`);
+// 수아가 넣은 맨 위 그림(로고·간판)이 메뉴판 맨 위에 그대로 있는지(2026-12-01 캡틴 가-1, 찹스 서호점 로고를 무시하고 드라이브 간판을 찾던 건)
+if (D.TOP) {
+  const used = `.scratch/${ID}/top/used.txt`; // muse-build 1단계가 정한 맨 위 파일(이름 없는 그림은 재서 로고·간판을 정함)
+  if (!fs.existsSync(used)) die(`수아 맨 위 그림을 아직 안 넣음(${used} 없음) → node tools/muse-build.mjs ${ID} "<드라이브 폴더>" 1단계를 다시`);
+  const want = fs.readFileSync(used, 'utf8').trim();
+  const html = fs.existsSync(`restaurants/${ID}/index.html`) ? fs.readFileSync(`restaurants/${ID}/index.html`, 'utf8') : '';
+  if (!new RegExp(`<img class="logo[^"]*" src="${want}"`).test(html)) die(`수아 맨 위 그림을 ${want} 로 넣었는데 index.html 맨 위가 ${want} 가 아님 → 가게 폴더를 new-shop 의 ${want.includes("logo") ? "logo" : "sign"} 방식으로 다시 만들거나 캡틴에게 묻는다(드라이브 간판으로 바꾸지 않는다)`);
+  if (!fs.existsSync(`restaurants/${ID}/${want}`)) die(`${want} 파일 없음 → node tools/muse-build.mjs ${ID} "<드라이브 폴더>" 1단계를 다시(수아 맨 위 그림을 넣는다)`);
+}
 const G = D.GALLERY || [];
 if (!G.length) { console.log(`수아 사진 점검: 수아 HTML 에 메뉴 사진 0장 — 통과`); process.exit(0); }
 if (!fs.existsSync(MENU)) die(`${MENU} 없음`);

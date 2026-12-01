@@ -884,6 +884,7 @@ MUSE_BASE = """이 지시는 캡틴(사용자)이 대시보드 'Jinwoo 에이전
 - 사용량 한도 경고가 뜨면 바로 멈추고 어디까지 했는지 보고한다. 실패는 2번까지만 다시 해 보고, 그래도 안 되면 원인·남은 일·추천을 한 줄로 쓴다.
 - 확인하지 않은 것을 '됐다'고 쓰지 않는다. 실행·캡처로 본 것만 완료, 나머지는 '미확인'.
 - 화면은 가마솥 구조 그대로 두고 색·장식·문구·메뉴 데이터만 가게에 맞춘다(꾸미기는 designer, 비서실장은 직접 안 꾸밈). 가마솥 모양(왼쪽 띠·물결 무늬 등)은 따르지 않는다. 표준에 없는 요소(맨 아래 사진·별도 문구 상자·캡틴이 정하지 않은 문장)는 넣지 않는다. 글꼴은 하나. 요리 사진은 640×480(4:3) 꽉 차게, 흰 여백 없이. AI 가 만든 음식 사진은 쓰지 않는다.
+- 맨 위 그림은 로고가 있으면 로고(img/logo.png), 없을 때만 간판 사진(img/sign.jpg). 수아 HTML 에 맨 위 그림(LOGO·SIGN 칸 또는 이름 없는 첫 <img>)이 있으면 muse-build 가 이미 넣었다 — 드라이브에서 간판을 다시 찾거나 '간판 없음'으로 묻지 않는다. muse-build 가 '로고인지 간판인지 애매함'으로 멈출 때만 캡틴에게 그 둘 중 하나를 묻는다(2026-12-01 찹스 서호점 건).
 - 내 가게 폴더와 등록 도구가 바꾼 파일만 커밋한다. 다른 가게·공통 파일(restaurants/_shared, sales/stores/index.html)은 고치지 않는다. 커밋은 `node tools/muse-finish.mjs <가게id>` 로만 한다(점검·파일 고르기·커밋을 한 번에, 다른 세션 작업은 건드리지 않음 — `git restore` 로 남의 변경을 되돌리지 않는다). 커밋만 하고 push 하지 않는다.
 - 드라이브 사진은 동기화 폴더 G:\\내 드라이브\\QR메뉴판 에서 읽는다(외부 연결 커넥터는 없다).
 - 토큰은 왕복 횟수에서 나온다(왕복마다 대화 전체를 다시 읽음): 서로 기다릴 필요 없는 명령·담당 호출은 한 메시지에 같이 보내고, 긴 출력은 `| tail`·`| cut -c1-200`으로 줄인다. 담당을 기다릴 때 ls·sleep·상태 확인을 하지 않는다(끝나면 알림이 온다). 백그라운드 실행은 쓰지 않는다.
@@ -1523,6 +1524,16 @@ def scheduler():
                 threading.Thread(target=run_order, args=(due, text), daemon=True).start()
         except Exception as e:
             print("예약 확인 오류:", e)
+
+
+def pending_approvals():
+    """결재를 기다리는 지시(캡틴 답이 필요한 것) — 최근 것부터 3개.
+    새 지시를 보낼 때 이게 있으면 화면이 '결재 답으로 보낼까요, 새 지시로 보낼까요?'를 먼저 묻는다
+    (2026-12-01 캡틴 나-1: 찹스 결재에 대한 답 "LOGO 사진이 들어가 있잖아"가 새 지시로 따로 돌아 가게를 몰랐던 건)."""
+    with ORDER_LOCK:
+        ws = [o for o in ORDERS.values() if o.get("status") == "done" and o.get("approval")]
+    ws.sort(key=lambda o: float(o.get("createdAt") or 0), reverse=True)
+    return [{"id": o["id"], "title": o.get("title") or "", "approval": o.get("approval") or ""} for o in ws[:3]]
 
 
 def start_order(text, via, when=None, argon=False):
@@ -2430,6 +2441,10 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/api/order", "/api/order/reply", "/api/order/stop"):
             via = "phone" if isinstance(self, RemoteHandler) else "pc"
             when = body.get("when") or None  # 예약: 'reset'(한도 풀리면) 또는 초 단위 시각
+            if path == "/api/order" and not when and not body.get("asNew"):
+                pend = pending_approvals()
+                if pend:  # 결재 대기 중 → 화면이 먼저 '결재 답인지 새 지시인지' 묻게 한다(나-1)
+                    return self.json({"error": "결재를 기다리는 지시가 있어요. 결재 답인지 새 지시인지 골라 주세요.", "pending": pend}, 409)
             if path == "/api/order":
                 o, err = start_order(str(body.get("text", "")), via, when, bool(body.get("argon")))
             elif path == "/api/order/reply":

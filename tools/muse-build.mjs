@@ -2,7 +2,7 @@
 //
 //   1) node tools/muse-build.mjs <가게id> "<드라이브 폴더>" [수아 html]
 //      사진 준비(photos.py prep: 복사·모음 이미지·감찰관용 줄인 사진) → 수아 데이터 뽑기(muse-extract)
-//      → 가게 폴더(new-shop listing sign) → 수아 초안 점검(muse-lint --raw)
+//      → 가게 폴더(new-shop listing logo|sign — 수아 맨 위 그림이 있으면 그것, 없을 때만 드라이브 간판) → 수아 초안 점검(muse-lint --raw)
 //      → 설정 파일 tools/muse-config/<가게id>.json 초안(가게 정보·분류 id·가격 없는 메뉴 skip 을 미리 채움)
 //      → 빈 칸("TODO")만 요약해 보여 준다.
 //   2) AI 가 설정 파일의 TODO 만 한 번에 채운다(문구 5개 언어·등록 정보·사진 연결·번역 fix).
@@ -23,7 +23,9 @@ process.chdir(ROOT);
 const DRIVE = 'G:\\내 드라이브\\QR메뉴판';
 const L = ['ko', 'en', 'zh', 'ja', 'vi'];
 const TODO = 'TODO';
-const [ID, ARG2, ARG3] = process.argv.slice(2);
+// --top=logo|sign : 수아 맨 위 그림이 로고인지 간판인지 캡틴 답(그림을 재서 애매할 때만 묻는다)
+const TOP_ARG = (process.argv.find((a) => /^--top=(logo|sign)$/.test(a)) || '').slice(6) || null;
+const [ID, ARG2, ARG3] = process.argv.slice(2).filter((a) => !a.startsWith('--top='));
 const APPLY = ARG2 === '--apply';
 const die = (m) => { console.error('멈춤: ' + m); process.exit(1); };
 if (!/^[a-z0-9]+$/.test(ID || '') || (!APPLY && !ARG2)) {
@@ -96,11 +98,36 @@ if (!APPLY) {
   [c, o] = run('node', ['tools/muse-extract.mjs', ID, html]);
   if (c) die('수아 데이터 뽑기 실패: ' + short(o, 3));
   out.push('■ 수아 데이터: ' + short(o, 1));
+  // 수아가 넣은 맨 위 그림(TOP: 로고·간판)이 있으면 그것으로 가게를 만든다 — 드라이브에서 간판을 찾지 않는다
+  // (2026-12-01 캡틴 가-1, 찹스 서호점: 수아 로고를 '간판 후보'로 두고 finder 가 간판을 못 찾아 멈춤)
+  const TOP = readJSON(`${WORK}/muse_data.json`).TOP || null;
+  let topKind = TOP ? (TOP_ARG || TOP.kind) : 'sign', topNote = '';
+  if (topKind === 'auto') {
+    // 이름 없는 그림: 흰 바탕·단순한 색이면 로고, 사진이면 간판. 기준 = 8색으로 줄였을 때 가장 많은 2색의 비율
+    // (기존 가게 재 보기 2026-12-01: 간판 121장 중 118장 ≤0.36, 로고 40장 중 24장 ≥0.5 · 찹스 로고 0.64, Maii·Olive 간판 0.29·0.28)
+    [c, o] = run('python', ['-W', 'ignore', '-c', 'import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert("RGBA");bg=Image.new("RGBA",im.size,(255,255,255,255));bg.alpha_composite(im);q=bg.convert("RGB").resize((80,60)).quantize(8);n=sorted(q.getcolors(),reverse=True);print(round(sum(x for x,_ in n[:2])/4800,2))', `${WORK}/${TOP.file}`]);
+    const v = Number(o.trim());
+    if (c || isNaN(v)) die('수아 맨 위 그림 재기 실패: ' + short(o, 3));
+    if (v >= 0.5) topKind = 'logo'; else if (v <= 0.36) topKind = 'sign';
+    else die(`수아 맨 위 그림(${WORK}/${TOP.file})이 로고인지 간판 사진인지 애매함(값 ${v}) — 캡틴에게 "로고인가요, 간판 사진인가요?"를 묻고 답대로 같은 명령 끝에 --top=logo 또는 --top=sign 을 붙여 다시. 드라이브 간판으로 바꾸지 않는다`);
+    topNote = `, 그림을 재서 ${topKind === 'logo' ? '로고' : '간판'}(값 ${v}) — 틀리면 캡틴 답대로 --top=logo|sign`;
+  }
+  const topFile = topKind === 'logo' ? 'img/logo.png' : 'img/sign.jpg';
   if (!fs.existsSync(SHOP)) {
-    [c, o] = run('node', ['tools/new-shop.mjs', ID, 'listing', 'sign']);
+    [c, o] = run('node', ['tools/new-shop.mjs', ID, 'listing', topKind]);
     if (c) die('가게 폴더 만들기 실패: ' + short(o, 3));
-    out.push(`■ 가게 폴더: ${SHOP} 새로 만듦(가게 찾기용·간판 사진)`);
+    out.push(`■ 가게 폴더: ${SHOP} 새로 만듦(가게 찾기용·맨 위 ${topKind === 'logo' ? '로고' : '간판 사진'})`);
   } else out.push(`■ 가게 폴더: ${SHOP} 이미 있음(그대로 씀)`);
+  if (TOP) {
+    const usesTop = fs.readFileSync(`${SHOP}/index.html`, 'utf8').includes(`src="${topFile}"`);
+    if (!usesTop) die(`수아 맨 위 그림은 ${topKind === 'logo' ? '로고' : '간판'}인데 이미 있는 ${SHOP} 맨 위가 ${topFile} 가 아님 — 폴더를 지울지 캡틴에게 묻는다(드라이브 간판으로 바꾸지 않는다)`);
+    // 로고 = PNG(가로 최대 600), 간판 = JPG — 그림 내용은 그대로(자르지 않음)
+    [c, o] = run('python', ['-c', 'import sys;from PIL import Image;im=Image.open(sys.argv[1]);w=sys.argv[3]=="logo";im=im.convert("RGBA" if w else "RGB");im.thumbnail((600 if w else 1280,10000));im.save(sys.argv[2],**({} if w else {"quality":92}));print(im.size)',
+      `${WORK}/${TOP.file}`, `${SHOP}/${topFile}`, topKind]);
+    if (c) die('수아 맨 위 그림 넣기 실패: ' + short(o, 3));
+    fs.writeFileSync(`${WORK}/top/used.txt`, topFile); // muse-photo-check 가 --apply·muse-finish 때 맨 위가 이 파일인지 본다
+    out.push(`■ 맨 위 그림: 수아 ${topKind === 'logo' ? '로고' : '간판'}(${TOP.from}${topNote}) → ${SHOP}/${topFile} ${o.trim()} — 드라이브 간판은 찾지 않음`);
+  }
   [c, o] = run('node', ['tools/muse-lint.mjs', ID, '--raw']);
   out.push('■ 수아 초안 점검(--raw):\n' + short(o, 8).replace(/^/gm, '  '));
 
@@ -134,7 +161,7 @@ if (!APPLY) {
       register: {
         sub: TODO, region: regionOf(addr), cats: [TODO], tags: ['photos'],
         type: Object.fromEntries(L.map((l) => [l, TODO])),
-        keywords: TODO, schema: 'Restaurant', cuisine: ['Korean', TODO], og: 'img/sign.jpg',
+        keywords: TODO, schema: 'Restaurant', cuisine: ['Korean', TODO], og: topFile,
         map: info.maps_url || '', listing: true, storesRow: '',
       },
     });
@@ -166,12 +193,15 @@ if (!APPLY) {
     out.push(`■ 운영 감찰관(agy 가격 대조): 뒤에서 시작함 → 결과는 node tools/muse-inspect.mjs ${ID} --wait (담당 맡길 필요 없음)`);
   } else out.push('■ 운영 감찰관: 이미 끝남 → node tools/muse-inspect.mjs ' + ID + ' --wait');
   out.push('■ 칸 형식: page.<언어> = {tagline:"한 줄", chips:["칩1","칩2"], team:"팀 소개"} · register.cats = 가게 종류 키(메뉴 분류 id 아님, 이 중에서: ' + storeCats().join(' ') + ') · register.type.<언어> = "한식당" 같은 종류 · fix = {"메뉴 한국어 이름": {"en":"..",...}} · add = {"분류id":[{price, name:{ko,en,zh,ja,vi}}]} · photo 는 직접 쓰지 말고 photos.py pick 으로');
+  // 맨 위 그림을 수아가 넣었으면 간판은 고르지 않는다(sg = '"번호=sign"' 칸을 빼고, 할 일이 없으면 finder 도 안 맡김)
+  const sg = TOP ? '' : ' "번호=sign"', sgW = TOP ? '' : '·간판';
   const finderJob = nGal >= 4
-    ? `간판 번호만 골라 python tools/photos.py pick ${ID} "번호=sign" 한 줄(요리 사진은 수아 대표 사진 ${nGal}장을 이미 넣었으니 고르지 않음)`
+    ? (TOP ? '' : `간판 번호만 골라 python tools/photos.py pick ${ID} "번호=sign" 한 줄(요리 사진은 수아 대표 사진 ${nGal}장을 이미 넣었으니 고르지 않음)`)
     : nGal
-      ? `요리 ${4 - nGal}~${6 - nGal}장·간판 번호를 골라 python tools/photos.py pick ${ID} --add "번호=메뉴 한국어 이름" ... "번호=sign" 한 줄(수아 대표 사진 ${nGal}장은 그대로 두고 뒤에 붙음 — --add 꼭 붙임)`
-      : `요리 4~6장·간판 번호를 골라 python tools/photos.py pick ${ID} "번호=메뉴 한국어 이름" ... "번호=sign" 한 줄`;
-  out.push(`다음: finder 하나만 맡긴다(모음 이미지 ${WORK}/sheet.jpg 한 장만 보고 ${finderJob} — 자르기·저장·연결까지 됨, 메뉴 이름 목록은 python tools/photos.py pick ${ID}). 사진 파일은 비서실장이 다시 열어 보지 않는다. 그동안 감찰관은 알아서 돈다 → 설정 TODO 를 한 번에 채우고 --apply`);
+      ? `요리 ${4 - nGal}~${6 - nGal}장${sgW} 번호를 골라 python tools/photos.py pick ${ID} --add "번호=메뉴 한국어 이름" ...${sg} 한 줄(수아 대표 사진 ${nGal}장은 그대로 두고 뒤에 붙음 — --add 꼭 붙임)`
+      : `요리 4~6장${sgW} 번호를 골라 python tools/photos.py pick ${ID} "번호=메뉴 한국어 이름" ...${sg} 한 줄`;
+  if (!finderJob) out.push(`다음: 사진은 다 들어감(수아 메뉴 사진 ${nGal}장·수아 ${topKind === 'logo' ? '로고' : '간판'}) — finder 는 맡기지 않는다. 사진 파일은 비서실장이 다시 열어 보지 않는다. 그동안 감찰관은 알아서 돈다 → 설정 TODO 를 한 번에 채우고 --apply`);
+  else out.push(`다음: finder 하나만 맡긴다(모음 이미지 ${WORK}/sheet.jpg 한 장만 보고 ${finderJob} — 자르기·저장·연결까지 됨, 메뉴 이름 목록은 python tools/photos.py pick ${ID}). 사진 파일은 비서실장이 다시 열어 보지 않는다. 그동안 감찰관은 알아서 돈다 → 설정 TODO 를 한 번에 채우고 --apply`);
   console.log(out.join('\n'));
   process.exit(0);
 }
@@ -233,7 +263,7 @@ const nMenu = sb.window.MENU.reduce((s, x) => s + x.items.length, 0);
 const R = cfg.register;
 const reg = {
   ko: B.ko, name: `${B.ko} ${B.en}`, ...R,
-  storesRow: R.storesRow || `${B.ko} ${B.en} — ${R.sub} (${cfg.address}, ${cfg.phone}, ${cfg.hours}) — **가게 찾기용**(${new Date().toISOString().slice(0, 10)}). 맨 위는 간판 사진. 메뉴 ${nMenu}개. 뮤즈(수아) 초안 + muse-build`,
+  storesRow: R.storesRow || `${B.ko} ${B.en} — ${R.sub} (${cfg.address}, ${cfg.phone}, ${cfg.hours}) — **가게 찾기용**(${new Date().toISOString().slice(0, 10)}). 맨 위는 ${/logo\.png/.test(fs.readFileSync(`${SHOP}/index.html`, 'utf8').match(/<img class="logo[^"]*" src="([^"]+)"/)?.[1] || '') ? '로고' : '간판 사진'}. 메뉴 ${nMenu}개. 뮤즈(수아) 초안 + muse-build`,
 };
 fs.mkdirSync(WORK, { recursive: true });
 writeJSON(`${WORK}/register.json`, reg);

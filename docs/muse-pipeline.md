@@ -69,6 +69,8 @@
 - 정식(계약) 가게는 muse-build 를 쓰지 않고 3장 순서(로고·QR 카드·SNS 등 정식 결과물).
 - 토큰 기록: 서울곱창(옛 순서, 실측) **504만** = 비서실장 379만 · finder 75만 · reviewer 28만 · designer 23만. 목표: 새 순서로 다음 가게에서 실측 200만 이하. 아래 목향·기사식당 숫자(36만 안팎)는 다시 읽은 양(cache read)이 빠진 숫자라 실제는 훨씬 크다(서울곱창 보고도 같은 방식으로 30만이라 적었다).
 
+- **맨 위 그림(2026-12-01 찹스 서호점 건, 캡틴 가-1)**: 수아 HTML 의 `const LOGO`·`const SIGN` 칸 또는 이름 없는 첫 `<img>` 를 muse-build 1단계가 그대로 `img/logo.png`(로고)·`img/sign.jpg`(간판)로 넣는다. 이름이 없으면 그림을 재서(8색 중 두 색 비율 ≥0.5 로고, ≤0.36 간판) 정하고, 애매하면 멈춰 캡틴에게 묻고 `--top=logo|sign` 을 붙여 다시 돌린다. 이때 finder 는 간판을 고르지 않는다. 수아 HTML 사진이 메뉴 사진·맨 위 그림 어디에도 안 쓰이면 muse-extract 가 멈춘다.
+
 ## 6. 목향 결과 (기록)
 - 폴더 `restaurants/mokhyang`, 메뉴 112개(S/L 합침), 사진 7장(전·잡채·장어구이·양갈비·냉면·버섯전골·삼겹살), 맨 위는 간판 사진.
 - 커밋 `20fcd94`(owner-panel) → Vercel 프로젝트 `mokhyang-menu` 첫 배포(`dpl_EjLj5B1Bpw1Hg2FWAE2SzCPqewYg`), `qrmenu-intro` 같은 커밋 재배포(`dpl_4DxoDyFUMWo7hZub4Gqv3XzpSmV2`), 도메인 `mokhyang.qrmenuasia.com`.
