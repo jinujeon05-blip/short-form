@@ -71,8 +71,9 @@
   // 그림 = ChatGPT 생성(초록 화면) → 투명 배경·초록 번짐 제거 보정(assets/display/). scr = 그림 안 화면 자리(0~1 비율)
   // 배경 그림은 건드리지 않고 위에 얹음. 왼쪽 = 스탠드형(대회의실 왼쪽 화분 사이), 오른쪽 = 홀로그램(대형 TV 오른쪽)
   const DISPLAYS = [
-    { key: 'dispKiosk', cx: 130.78, by: 21.3, h: 14.0, asp: 0.3603, scr: [0.0456, 0.0236, 0.9544, 0.6455], mode: 'kiosk', off: 0 },
-    { key: 'dispHolo',  cx: 161.81, by: 20.2, h: 13.0, asp: 0.4546, scr: [0.0645, 0.0322, 0.9387, 0.7370], mode: 'holo',  off: 6 },
+    // 2026-12-01 캡틴 요청: 홀로그램 제거, 스탠드형 2대를 캡틴 책상 양옆에 — 왼쪽 = 음식 사진, 오른쪽 = 가게 소개
+    { key: 'dispKiosk', cx: 41.3, by: 14.6, h: 12.6, asp: 0.3603, scr: [0.0456, 0.0236, 0.9544, 0.6455], mode: 'kiosk', view: 'food',  off: 0 },
+    { key: 'dispKiosk', cx: 59.1, by: 14.6, h: 12.6, asp: 0.3603, scr: [0.0456, 0.0236, 0.9544, 0.6455], mode: 'kiosk', view: 'store', off: 6 },
   ];
 
   const SIGNS = [
@@ -2221,8 +2222,8 @@
       { x0: 121.8, y0: 10.0, x1: 124.8, y1: 30.0 }, // 왼쪽 짧은 벽 (아래쪽 완전 개방!)
       { x0: 190.5, y0: 10.0, x1: 196.0, y1: 30.2 }, // 오른쪽 짧은 벽
       { x0: 138.0, y0: 20.5, x1: 163.5, y1: 31.4 }, // 대회의실 원목 테이블·의자
-      { x0: 129.0, y0: 19.0, x1: 132.6, y1: 21.9 }, // 세로 디스플레이(스탠드형) 받침
-      { x0: 160.0, y0: 19.0, x1: 163.6, y1: 20.8 }, // 세로 디스플레이(홀로그램) 받침
+      { x0: 40.0, y0: 13.6, x1: 42.8, y1: 14.8 }, // 캡틴 왼쪽 디스플레이 받침
+      { x0: 57.8, y0: 13.6, x1: 60.4, y1: 14.8 }, // 캡틴 오른쪽 디스플레이 받침
       { x0: 170.0, y0: 16.0, x1: 185.5, y1: 29.5 }, // VIP 가죽 소파·티테이블
       // 트레이닝 · 복싱 짐 (오른쪽 아래 출입구 y 74.5~85.0 활짝 열림!)
       { x0: 100.0, y0: 48.5, x1: 148.0, y1: 65.5 }, // 윗벽 + 거울 + 덤벨 랙 + 샌드백 기둥
@@ -2737,9 +2738,9 @@
         cap.mode = 'stand';
       } else if (!briefingActive && modalBack.hidden && !cap.path.length && !cap.customSeat &&
                  !(cap.kickUntil && t < cap.kickUntil) &&
-                 (cap.mode === 'idle' || cap.mode === 'stand') &&
+                 cap.mode === 'stand' && // 2026-12-01 캡틴 요청: 앉아 있을 땐 자동 커피 안 마심(서 있을 때만)
                  (t - lastCapInput >= 10.0)) {
-        // 10초 이상 캡틴 미조작 시 커피 마시기 무한 루프 (조작할 때까지 유지!)
+        // 서 있는 캡틴이 10초 이상 미조작이면 커피 마시기 무한 루프 (조작할 때까지 유지!)
         cap.idleCoffee = true;
         cap.idleCoffeeSeated = (cap.mode === 'idle');
         cap.mode = 'emote';
@@ -3074,12 +3075,17 @@
         if (!im) return;
         const h = (d.h / 100) * H, w = h * d.asp;
         const cx = (d.cx / 100) * W, by = (d.by / 100) * H;
-        const x = cx - w / 2, y = by - h;
+        // 2026-12-01 캡틴 요청: 받침 위치는 그대로 두고 화면만 크게 — 받침 기둥 부분(아래 30%)은 납작하게 줄여 그림 윗부분이 화면 밖으로 안 잘리게
+        const TOP = 0.7, POLE = 0.2;
+        const visH = h * (TOP + (1 - TOP) * POLE);
+        const x = cx - w / 2, y = by - visH;
         ctx.save();
         ctx.fillStyle = d.mode === 'holo' ? 'rgba(56,189,248,0.20)' : 'rgba(0,0,0,0.22)';
         ctx.beginPath(); ctx.ellipse(cx, by - 2, w * 0.52, 5, 0, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
-        ctx.drawImage(im, x, y, w, h);
+        const iw0 = im.width || im.naturalWidth, ih0 = im.height || im.naturalHeight;
+        ctx.drawImage(im, 0, 0, iw0, ih0 * TOP, x, y, w, h * TOP);
+        ctx.drawImage(im, 0, ih0 * TOP, iw0, ih0 * (1 - TOP), x, y + h * TOP, w, h * (1 - TOP) * POLE);
         const stores = imgs.tvStores || [];
         if (!stores.length) return;
         const sx = x + d.scr[0] * w, sy = y + d.scr[1] * h;
@@ -3103,8 +3109,10 @@
           const s = stores[idx];
           ctx.save();
           ctx.globalAlpha = alpha;
-          const px = sx, py = sy + hdrH, pw = sw, phH = sh * 0.6;
-          const pim = imgs.disp?.[s.slug] || imgs.tv?.[s.slug];
+          const food = d.view === 'food';
+          const px = sx, py = sy + hdrH, pw = sw, phH = food ? sh - hdrH : sh * 0.42;
+          // 음식 화면 = 음식 사진, 가게 화면 = 정식 가게 로고·간판 그림(대형 TV와 같은 그림)
+          const pim = food ? (imgs.disp?.[s.slug] || imgs.tv?.[s.slug]) : (imgs.tv?.[s.slug] || imgs.disp?.[s.slug]);
           if (pim) {
             const iw = pim.width || pim.naturalWidth, ih = pim.height || pim.naturalHeight;
             const zoom = 1 + 0.07 * Math.min(1, st / PER);
@@ -3119,8 +3127,9 @@
             ctx.fillStyle = fadeG; ctx.fillRect(px, py, pw, phH);
             ctx.restore();
           }
+          if (food) { ctx.restore(); return; }
           // 정식 배지 + 가게 이름 + 지역·업종
-          const tx = sx + sw * 0.08, by0 = py + phH + sh * 0.035;
+          const tx = sx + sw * 0.08, by0 = py + phH + sh * 0.06;
           const bw = sw * 0.3, bh = sh * 0.06;
           ctx.fillStyle = 'rgba(250,204,21,0.22)';
           ctx.beginPath(); ctx.roundRect(tx, by0, bw, bh, 2); ctx.fill();
@@ -3130,12 +3139,12 @@
           ctx.fillStyle = '#fef08a';
           ctx.fillText('정식', tx + bw / 2, by0 + bh * 0.55);
           ctx.textAlign = 'left';
-          fit(s.name, 800, sh * 0.085, sw * 0.84);
+          fit(s.name, 800, sh * 0.11, sw * 0.84);
           ctx.fillStyle = '#ffffff';
-          ctx.fillText(s.name, tx, by0 + bh + sh * 0.065);
+          ctx.fillText(s.name, tx, by0 + bh + sh * 0.09);
           fit(s.sub, 600, sh * 0.058, sw * 0.84);
           ctx.fillStyle = holo ? '#67e8f9' : '#93c5fd';
-          ctx.fillText(s.sub, tx, by0 + bh + sh * 0.15);
+          ctx.fillText(s.sub, tx, by0 + bh + sh * 0.19);
           ctx.restore();
         };
         const cur = (k + d.off) % n;
@@ -3152,12 +3161,7 @@
         ctx.fillText('QR MENU', sx + sw / 2, sy + hdrH * 0.55);
         // 아래: 미니 QR 기호 + 넘김 점
         const qs = sw * 0.17, qx = sx + sw - qs - sw * 0.07, qy = sy + sh - qs - sh * 0.03;
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.roundRect(qx, qy, qs, qs, 1.5); ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        const c = qs / 7;
-        ctx.fillRect(qx + c, qy + c, c * 2, c * 2); ctx.fillRect(qx + c * 4, qy + c, c * 2, c * 2);
-        ctx.fillRect(qx + c, qy + c * 4, c * 2, c * 2); ctx.fillRect(qx + c * 4.2, qy + c * 4.2, c, c); ctx.fillRect(qx + c * 5.3, qy + c * 5.3, c, c);
+        // 2026-12-01 캡틴 요청: 우측 하단 미니 QR 기호는 뺌(넘김 점만 남김)
         const dots = Math.min(n, 6), act = cur % dots;
         for (let i = 0; i < dots; i++) {
           ctx.fillStyle = i === act ? (holo ? '#67e8f9' : '#fde047') : 'rgba(255,255,255,0.3)';
@@ -3185,7 +3189,7 @@
       // 통합 Y-깊이(앞/뒤 가림) 정렬: 모든 캐릭터와 모든 책상·의자 전경 마스크 + 신관 샌드백을 발 위치(y) 순으로 그림!
       const drawList = [
         ...Object.values(npcs).map(n => ({ y: n.y, draw: () => drawNpc(n, t) })),
-        ...(viewX1 > W ? DISPLAYS.map(d => ({ y: d.by, draw: () => drawDisplay(d) })) : []),
+        ...DISPLAYS.filter(d => d.cx <= 100 || viewX1 > W).map(d => ({ y: d.by, draw: () => drawDisplay(d) })),
         ...PROPS.map(p => ({
           y: p.sortY,
           draw: () => {

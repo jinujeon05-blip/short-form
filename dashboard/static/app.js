@@ -828,7 +828,7 @@ async function loadUsage() {
 }
 
 // ---------------------------------------------------------------- 할당량
-const level = p => p >= 90 ? ['stop', 'b-stop', '새 일 금지'] : p >= 80 ? ['warn', 'b-warn', '조심'] : ['', 'b-ok', '여유'];
+const level = p => p >= 98 ? ['stop', 'b-stop', '새 일 금지'] : p >= 80 ? ['warn', 'b-warn', '조심'] : ['', 'b-ok', '여유'];
 function dur(sec) {
   if (sec == null) return '';
   const d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60);
