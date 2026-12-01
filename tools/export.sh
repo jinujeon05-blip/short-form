@@ -160,6 +160,7 @@ name() {
     seoulsottukkeung) echo "서울솥뚜껑" ;;
     yewon) echo "예원" ;;
     chosim) echo "미딩초심" ;;
+    pizza4psauco) echo "Pizza 4P's Au Co" ;;
     *) echo "$1" ;;
   esac
 }

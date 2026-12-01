@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f4a38">
+<title>Pizza 4P's Au Co Pizza 4P's Au Co 메뉴</title>
+<meta name="description" content="Pizza 4P's Au Co Pizza 4P's Au Co · Thực đơn Pizza 4P's Au Co (Tây Hồ, Hà Nội): pizza, mì Ý, burrata, salad, tráng miệng và rượu vang. — 1A Đ. Âu Cơ, Tây Hồ, Hà Nội 11207 베트남">
+<style>
+  :root {
+    --paper: #fbfaf6;
+    --paper-2: #eef0e6;
+    --band: #2f4a38;
+    --band-2: #243a2b;
+    --ink: #232820;
+    --muted: #747b6c;
+    --line: #e1e4d8;
+    --rust: #1f5fbf;
+    --gold: #b79a52;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+  body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans SC", "Noto Sans JP", sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.4;
+  }
+  :lang(ko) body { word-break: keep-all; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+  /* ── 상단 ── */
+  header { position: relative; overflow: hidden; text-align: center; padding: 12px 0 30px; border-bottom: 3px solid var(--band); }
+   .langs { position: relative; z-index: 1; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+  .langs button { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: rgba(255,255,255,.6); border: 1px solid #cfc4b2; border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { color: #fff; background: var(--band); border-color: var(--band); }
+  .logo { display: block; width: 132px; height: auto; margin: 26px auto 0; }
+  .logo.sign { width: 100%; max-width: 440px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; margin-top: 18px; }
+  h1 span { color: var(--gold); font-weight: 700; }
+  h1 { margin: 6px 0 0; font-size: 26px; font-weight: 500; letter-spacing: 3px; white-space: nowrap; text-transform: uppercase; line-height: 1; }
+  .en { margin: 6px 0 0; font-size: 15px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; }
+  .tagline { margin: 12px 0 0; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+  .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 14px; position: relative; z-index: 1; }
+  .chips span { font-size: 12.5px; font-weight: 700; color: var(--band-2); background: var(--paper-2); border: 1px solid #d8cdbb; border-radius: 999px; padding: 4px 11px; }
+
+  /* ── 카테고리 탭 ── */
+  nav { position: sticky; top: 0; z-index: 10; background: var(--band); box-shadow: 0 4px 12px rgba(30,45,34,.18); }
+  nav .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding-top: 7px; padding-bottom: 7px; }
+  nav .wrap::-webkit-scrollbar { display: none; }
+  nav a { flex: none; color: #e6ecdc; text-decoration: none; font-size: 14px; font-weight: 700; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+  nav a.active { color: var(--band-2); background: var(--paper); }
+
+  /* ── 메뉴 ── */
+  section { padding: 30px 0 6px; }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .head::before, .head::after { content: ""; flex: 1; height: 1px; background: var(--band); opacity: .5; }
+  h2 { margin: 0; font-size: 23px; font-weight: 600; letter-spacing: 3px; text-align: center; }
+  h2 small { display: block; margin-top: 3px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .note { margin: 12px 0 0; font-size: 13.5px; color: var(--band-2); background: var(--paper-2); border-left: 3px solid var(--band); border-radius: 0 10px 10px 0; padding: 8px 12px; }
+  .tip { margin: 14px 0 0; font-size: 13.5px; color: var(--ink); background: #fff; border: 1px dashed #cdbfa9; border-radius: 12px; padding: 10px 12px; }
+  .tip b { color: var(--rust); margin-right: 4px; }
+
+  ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  li { display: flex; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  li:last-child { border-bottom: 0; }
+  .thumb { flex: none; width: 96px; height: 72px; border-radius: 12px; overflow: hidden; padding: 0; border: 1px solid var(--line); background: var(--paper); cursor: zoom-in; }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .info { flex: 1; min-width: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
+  .tags span { font-size: 10.5px; font-weight: 800; letter-spacing: .3px; color: #fff; background: var(--rust); border-radius: 3px; padding: 1px 6px; }
+  .tags .best { background: var(--band-2); }
+  .tags .special { background: var(--gold); }
+  .tags .hot { background: #fff; color: #c2402a; border: 1px solid #e6b3a6; }
+  .row { display: flex; align-items: baseline; gap: 8px; }
+  .row b { font-size: 17px; font-weight: 800; }
+  .row .unit { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .row .leader { flex: 1; min-width: 10px; border-bottom: 2px dotted #cdbfa9; transform: translateY(-4px); }
+  .price { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .price small { font-size: 11px; color: var(--muted); margin-left: 1px; }
+  .sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+  .sizes span { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; }
+  .sizes span i { font-style: normal; font-size: 11px; font-weight: 800; color: #fff; background: var(--band); border-radius: 4px; padding: 0 4px; margin-right: 5px; }
+  .desc { margin-top: 4px; font-size: 13px; color: #5d544b; }
+  .sub { margin-top: 3px; font-size: 13px; color: var(--muted); }
+  .sub.it { font-style: italic; }
+
+  /* ── 가게 정보 ── */
+  footer { margin-top: 40px; background: var(--band); color: #eef2e4; padding: 30px 0 calc(28px + env(safe-area-inset-bottom)); }
+  .quote { text-align: center; font-size: 15px; line-height: 1.7; margin: 0 0 18px; }
+  .quote small { display: block; margin-top: 4px; font-size: 12.5px; opacity: .8; }
+  .pills { display: grid; gap: 10px; }
+  .pill { display: flex; align-items: center; gap: 12px; width: 100%; font: inherit; text-align: left; color: var(--ink); text-decoration: none; background: var(--paper); border: 0; border-radius: 16px; padding: 10px 14px 10px 10px; cursor: pointer; }
+  .pill i { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--band-2); }
+  .pill i svg { width: 20px; height: 20px; color: #fff; }
+  .pill div { flex: 1; min-width: 0; }
+  .pill small { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .pill strong { display: block; font-size: 16px; font-weight: 800; word-break: break-word; }
+  .pill em { flex: none; font-style: normal; font-size: 12px; font-weight: 700; color: var(--rust); }
+  .vnd { text-align: center; margin: 16px 0 0; font-size: 12px; opacity: .8; }
+
+  .zoom { position: fixed; inset: 0; z-index: 30; display: none; place-items: center; padding: 16px; background: rgba(43,38,34,.88); cursor: zoom-out; }
+  .zoom.show { display: grid; }
+  .zoom figure { margin: 0; max-width: 560px; width: 100%; }
+  .zoom img { width: 100%; border-radius: 16px; display: block; background: var(--paper); }
+  .zoom figcaption { margin-top: 10px; text-align: center; font-size: 16px; font-weight: 800; color: #fff; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 40; background: var(--band-2); color: #fff; font-size: 14px; font-weight: 700; padding: 10px 18px; border-radius: 999px; opacity: 0; transition: .2s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<style id="partner-theme">
+  /* 하단 파트너 배너(다산·JS welink) 색을 이 메뉴판에 맞춘다 */
+  :root { --pt-mode: light; --pt-bg: #fff; --pt-ink: #232820; --pt-muted: #747b6c; --pt-line: #e1e4d8; --pt-accent: #2f4a38; --pt-btn: #1f5fbf; --pt-btn-ink: #fff; --pt-shadow: 0 6px 16px rgba(30,45,34,.12); }
+</style>
+<!-- seo:start (tools/seo.mjs 가 만듦, 직접 고치지 말 것) -->
+<link rel="canonical" href="https://pizza4psauco.qrmenuasia.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pizza 4P's Au Co Pizza 4P's Au Co 메뉴">
+<meta property="og:description" content="Pizza 4P's Au Co Pizza 4P's Au Co · Thực đơn Pizza 4P's Au Co (Tây Hồ, Hà Nội): pizza, mì Ý, burrata, salad, tráng miệng và rượu vang. — 1A Đ. Âu Cơ, Tây Hồ, Hà Nội 11207 베트남">
+<meta property="og:url" content="https://pizza4psauco.qrmenuasia.com/">
+<meta property="og:image" content="https://pizza4psauco.qrmenuasia.com/img/sign.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Pizza 4P's Au Co Pizza 4P's Au Co","url":"https://pizza4psauco.qrmenuasia.com/","address":{"@type":"PostalAddress","streetAddress":"1A Đ. Âu Cơ, Tây Hồ, Hà Nội 11207 베트남","addressCountry":"VN"},"telephone":"02836220500","image":"https://pizza4psauco.qrmenuasia.com/img/sign.jpg","servesCuisine":["Italian","Pizza"],"hasMenu":{"@type":"Menu","name":"Pizza 4P's Au Co Pizza 4P's Au Co menu","inLanguage":["ko","en","zh","ja","vi"],"hasMenuSection":[{"@type":"MenuSection","name":"Salads","hasMenuItem":[{"@type":"MenuItem","name":"Salmon Avocado Salad with Ricotta Cheese","alternateName":["연어 아보카도 샐러드 (리코타 치즈)","Salad cá hồi, bơ và phô mai Ricotta","三文鱼牛油果沙拉（配乳清干酪）","サーモンアボカドサラダ（リコッタチーズ）"],"offers":{"@type":"Offer","price":158000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"House-made Mozzarella with Dalat Tomato Caprese","alternateName":["달랏 토마토 카프레제 (수제 모짜렐라)","Salad phô mai Mozzarella nhà làm và cà chua Đà Lạt","自制马苏里拉奶酪配大叻番茄卡普雷塞","自家製モッツァレラとダラットトマトのカプレーゼ"],"offers":{"@type":"Offer","price":105000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Salmon Avocado Tartare with Garden Herbs","alternateName":["연어 아보카도 타르타르 (가든 허브)","Tartare cá hồi và bơ kèm rau thơm","三文鱼牛油果塔塔（配香草）","サーモンアボカドタルタル（ガーデンハーブ添え）"],"offers":{"@type":"Offer","price":159000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Shrimp & Avocado Salad","alternateName":["새우 아보카도 샐러드","Salad tôm và bơ","虾牛油果沙拉","エビアボカドサラダ"],"offers":{"@type":"Offer","price":115000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Kale Salad with House-made Lactic Cheese and Caramelized Nuts","alternateName":["케일 샐러드 (수제 락틱 치즈·카라멜 견과류)","Salad rau cải xoăn với phô mai Lactic nhà làm và các loại hạt ngào đường caramen","羽衣甘蓝沙拉（配自制乳酸奶酪和焦糖坚果）","ケールサラダ（自家製ラクティックチーズとキャラメルナッツ）"],"offers":{"@type":"Offer","price":105000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Green Salad with House-made Dressing — Whey Milk or Honey Mustard (Large)","alternateName":["그린 샐러드 (유청 우유 드레싱) (大)","Salad rau xanh với xốt nhà làm — Xốt sữa whey hoặc mù tạt mật ong (Lớn)","青菜沙拉（自制酱汁：乳清牛奶或蜂蜜芥末）（大）","グリーンサラダ（自家製ドレッシング：ホエイミルクまたはハニーマスタード）（大）"],"offers":{"@type":"Offer","price":85000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Green Salad with House-made Dressing — Whey Milk or Honey Mustard (Small)","alternateName":["그린 샐러드 (유청 우유 드레싱) (小)","Salad rau xanh với xốt nhà làm — Xốt sữa whey hoặc mù tạt mật ong (Nhỏ)","青菜沙拉（自制酱汁：乳清牛奶或蜂蜜芥末）（小）","グリーンサラダ（自家製ドレッシング：ホエイミルクまたはハニーマスタード）（小）"],"offers":{"@type":"Offer","price":54000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Green Salad with House-made Dressing — Basil & Garlic (Large)","alternateName":["그린 샐러드 (바질·마늘 드레싱) (大)","Salad rau xanh với xốt nhà làm — Xốt quế tây và tỏi (Lớn)","青菜沙拉（自制酱汁：罗勒大蒜）（大）","グリーンサラダ（自家製ドレッシング：バジル＆ガーリック）（大）"],"offers":{"@type":"Offer","price":95000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Green Salad with House-made Dressing — Basil & Garlic (Small)","alternateName":["그린 샐러드 (바질·마늘 드레싱) (小)","Salad rau xanh với xốt nhà làm — Xốt quế tây và tỏi (Nhỏ)","青菜沙拉（自制酱汁：罗勒大蒜）（小）","グリーンサラダ（自家製ドレッシング：バジル＆ガーリック）（小）"],"offers":{"@type":"Offer","price":60000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Burrata with Organic Rocket & Tomato Salad","alternateName":["부라타 루콜라 토마토 샐러드","Salad phô mai Burrata kèm lá rocket hữu cơ và cà chua","布拉塔奶酪有机芝麻菜番茄沙拉","ブッラータと有機ルッコラ＆トマトのサラダ"],"offers":{"@type":"Offer","price":185000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Burrata with Organic Rocket & Tomato Salad — Vegan (Without Burrata Cheese)","alternateName":["부라타 루콜라 토마토 샐러드 (비건, 부라타 제외)","Salad phô mai Burrata kèm lá rocket hữu cơ và cà chua — Thuần chay (Không phô mai Burrata)","布拉塔奶酪有机芝麻菜番茄沙拉（素食，不含布拉塔奶酪）","ブッラータと有機ルッコラ＆トマトのサラダ（ヴィーガン、ブッラータなし）"],"offers":{"@type":"Offer","price":81000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Appetizers & Soups","hasMenuItem":[{"@type":"MenuItem","name":"Mango Parma Ham Wrap with Passion Fruit Sauce","alternateName":["망고 파마햄 랩 (패션프루트 소스)","Thịt nguội cuộn xoài kèm xốt chanh dây","芒果帕尔马火腿卷（配百香果酱）","マンゴーパルマハムラップ（パッションフルーツソース）"],"offers":{"@type":"Offer","price":144000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Additional Piece — Mango Parma Ham Wrap","alternateName":["망고 파마햄 랩 추가 (1조각)","Thêm 1 miếng thịt nguội cuộn xoài","芒果帕尔马火腿卷加一份（一片）","マンゴーパルマハムラップ追加（1切れ）"],"offers":{"@type":"Offer","price":36000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Parma Ham Wrap with Organic Rocket & Ricotta Cheese (per piece, min. 2 pieces)","alternateName":["파마햄 랩 (1조각, 최소 2조각 주문)","Thịt nguội cuộn lá Rocket và phô mai Ricotta (mỗi miếng, tối thiểu 2 miếng)","帕尔马火腿卷（配有机芝麻菜和乳清干酪）（每片，至少点2片）","パルマハムラップ（有機ルッコラ＆リコッタチーズ）（1切れ、2切れから注文）"],"offers":{"@type":"Offer","price":44000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Baked Mashed Potato and House-made Raclette Cheese","alternateName":["구운 으깬 감자 (수제 라클렛 치즈)","Khoai tây nghiền bỏ lò kèm phô mai Raclette nhà làm","烤土豆泥（配自制拉克雷特奶酪）","ベイクドマッシュポテト（自家製ラクレットチーズ）"],"offers":{"@type":"Offer","price":72000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Cold Cuts and Cheese Platter (Large)","alternateName":["콜드컷·치즈 플래터 (大)","Set thịt nguội và phô mai (Lớn)","冷切肉拼盘配奶酪（大）","コールドカット＆チーズプラッター（大）"],"offers":{"@type":"Offer","price":334000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Cold Cuts and Cheese Platter (Small)","alternateName":["콜드컷·치즈 플래터 (小)","Set thịt nguội và phô mai (Nhỏ)","冷切肉拼盘配奶酪（小）","コールドカット＆チーズプラッター（小）"],"offers":{"@type":"Offer","price":172000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Clam Chowder","alternateName":["클램 차우더","Súp nghêu hầm","蛤蜊浓汤","クラムチャウダー"],"offers":{"@type":"Offer","price":82000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Italian Meatball Tomato Soup with Mascarpone Cheese","alternateName":["이탈리안 미트볼 토마토 수프 (마스카르포네 치즈)","Súp cà chua thịt viên Ý với phô mai Mascarpone","意大利肉丸番茄汤（配马斯卡彭奶酪）","イタリアンミートボールトマトスープ（マスカルポーネチーズ）"],"offers":{"@type":"Offer","price":82000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Creamy Mushroom Soup","alternateName":["크림 버섯 수프","Súp kem nấm","奶油蘑菇汤","クリームマッシュルームスープ"],"offers":{"@type":"Offer","price":82000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Organic Butternut Pumpkin and Ho Tay Jasmine Milk Tea Potage","alternateName":["유기농 버터넛 호박 포타주 (호떠이 재스민 밀크티)","Súp bí hạt đậu hữu cơ và trà hoa nhài Hồ Tây","有机冬南瓜西湖茉莉奶茶浓汤","有機バターナッツパンプキンとホータイジャスミンミルクティーのポタージュ"],"offers":{"@type":"Offer","price":81000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Crispy Fried Chicken with Oriental Spice and House-made Jalapeño Sauce (per piece, min. 2 pieces)","alternateName":["크리스피 프라이드 치킨 (동양 향신료·수제 할라피뇨 소스, 1조각, 최소 2조각 주문)","Gà rán gia vị phương Đông với xốt ớt Jalapeño nhà làm (mỗi miếng, tối thiểu 2 miếng)","脆炸鸡（东方香料配自制墨西哥辣椒酱）（每块，至少点2块）","クリスピーフライドチキン（オリエンタルスパイス＆自家製ハラペーニョソース）（1個、2個から注文）"],"offers":{"@type":"Offer","price":49000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mozzarella Salmon Sushi","alternateName":["모짜렐라 연어 스시","Sushi cá hồi và phô mai Mozzarella","马苏里拉三文鱼寿司","モッツァレラサーモン寿司"],"offers":{"@type":"Offer","price":92000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Additional Piece — Mozzarella Salmon Sushi","alternateName":["모짜렐라 연어 스시 추가 (1조각)","Thêm 1 miếng Sushi cá hồi và phô mai Mozzarella","马苏里拉三文鱼寿司加一份（一件）","モッツァレラサーモン寿司追加（1貫）"],"offers":{"@type":"Offer","price":23000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Squid with Mango Salsa, Guacamole and Herb Mayonnaise Sauce","alternateName":["구운 오징어 (망고 살사·과카몰리·허브 마요네즈 소스)","Mực nướng với salsa xoài, xốt trái bơ và mayonnaise thảo mộc","烤鱿鱼（配芒果萨尔萨、牛油果酱和香草蛋黄酱）","グリルイカ（マンゴーサルサ・ワカモレ・ハーブマヨネーズソース）"],"offers":{"@type":"Offer","price":164000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Camembert with Truffle-flavored Mascarpone (per piece, min. 2 pieces)","alternateName":["카망베르 (트러플 마스카르포네, 1조각, 최소 2조각 주문)","Phô mai Camembert kẹp Mascarpone dầu nấm Truffle (mỗi miếng, tối thiểu 2 miếng)","卡芒贝尔奶酪（配松露马斯卡彭奶酪）（每片，至少点2片）","カマンベール（トリュフ風味マスカルポーネ）（1切れ、2切れから注文）"],"offers":{"@type":"Offer","price":47000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Oven Baked German Potato — With Raclette Cheese","alternateName":["오븐에 구운 독일 감자 (라클렛 치즈 포함)","Khoai tây Đức bỏ lò — Với phô mai Raclette","烤德国土豆（配拉克雷特奶酪）","オーブン焼きドイツポテト（ラクレットチーズ入り）"],"offers":{"@type":"Offer","price":123000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Oven Baked German Potato — Without Raclette Cheese","alternateName":["오븐에 구운 독일 감자 (라클렛 치즈 제외)","Khoai tây Đức bỏ lò — Không phô mai Raclette","烤德国土豆（不含拉克雷特奶酪）","オーブン焼きドイツポテト（ラクレットチーズなし）"],"offers":{"@type":"Offer","price":72000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"4P's Cheese Fondue","alternateName":["4P's 치즈 퐁듀","Phô mai Fondue của 4P's","4P's奶酪火锅","4P'sチーズフォンデュ"],"offers":{"@type":"Offer","price":128000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Creamy Seafood Croquettes with Tomato Sauce","alternateName":["크림 해산물 크로켓 (토마토 소스)","Bánh Croquette với hương vị từ biển và xốt cà chua","奶油海鲜炸丸子（配番茄酱）","クリーミーシーフードコロッケ（トマトソース）"],"offers":{"@type":"Offer","price":168000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fried Calamari & Red Onion Agrodolce","alternateName":["오징어 튀김 (붉은 양파 아그로돌체 소스)","Mực chiên xù kèm xốt hành tây Agrodolce","炸鱿鱼圈（配红洋葱酸甜酱）","フライドカラマリ＆レッドオニオンアグロドルチェ"],"offers":{"@type":"Offer","price":148000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Burrata & Cheese","hasMenuItem":[{"@type":"MenuItem","name":"Burrata with Mixed Tropical Fruits — Soy-glazed Tomatoes (Large)","alternateName":["부라타 트로피컬 프룻 (간장 토마토) (大)","Phô mai Burrata với trái cây nhiệt đới — Cà chua xốt tương (Lớn)","布拉塔奶酪配什锦热带水果（酱油番茄）（大）","ブッラータとミックストロピカルフルーツ（醤油トマト）（大）"],"offers":{"@type":"Offer","price":219000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Burrata with Mixed Tropical Fruits — Soy-glazed Tomatoes (Small)","alternateName":["부라타 트로피컬 프룻 (간장 토마토) (小)","Phô mai Burrata với trái cây nhiệt đới — Cà chua xốt tương (Nhỏ)","布拉塔奶酪配什锦热带水果（酱油番茄）（小）","ブッラータとミックストロピカルフルーツ（醤油トマト）（小）"],"offers":{"@type":"Offer","price":119000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Burrata with Mixed Tropical Fruits — Parma Ham (Large)","alternateName":["부라타 트로피컬 프룻 (파마햄) (大)","Phô mai Burrata với trái cây nhiệt đới — Thịt nguội Parma (Lớn)","布拉塔奶酪配什锦热带水果（帕尔马火腿）（大）","ブッラータとミックストロピカルフルーツ（パルマハム）（大）"],"offers":{"@type":"Offer","price":238000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Burrata with Mixed Tropical Fruits — Parma Ham (Small)","alternateName":["부라타 트로피컬 프룻 (파마햄) (小)","Phô mai Burrata với trái cây nhiệt đới — Thịt nguội Parma (Nhỏ)","布拉塔奶酪配什锦热带水果（帕尔马火腿）（小）","ブッラータとミックストロピカルフルーツ（パルマハム）（小）"],"offers":{"@type":"Offer","price":129000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Assorted Cheese Platter (Small, for 2-3 people)","alternateName":["모듬 치즈 플래터 (小, 2~3인)","Set các loại phô mai (Nhỏ, cho 2-3 người)","什锦奶酪拼盘（小，2-3人份）","アソートチーズプラッター（小、2〜3人前）"],"offers":{"@type":"Offer","price":109000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Assorted Cheese Platter (Large, for 4-6 people)","alternateName":["모듬 치즈 플래터 (大, 4~6인)","Set các loại phô mai (Lớn, cho 4-6 người)","什锦奶酪拼盘（大，4-6人份）","アソートチーズプラッター（大、4〜6人前）"],"offers":{"@type":"Offer","price":198000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Pizza","hasMenuItem":[{"@type":"MenuItem","name":"Burrata Salad Pizza","alternateName":["부라타 샐러드 피자","Pizza phô mai Burrata Salad","布拉塔沙拉披萨","ブッラータサラダピザ"],"offers":{"@type":"Offer","price":238000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Burrata Salad Pizza — Half with Big Burrata (150g)","alternateName":["부라타 샐러드 피자 하프 (큰 부라타 150g)","Nửa bánh Pizza phô mai Burrata Salad với Burrata lớn (150g)","布拉塔沙拉披萨半份（大布拉塔150克）","ブッラータサラダピザ ハーフ（大きなブッラータ150g）"],"offers":{"@type":"Offer","price":165000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Burrata Salad Pizza — Half with Small Burrata (75g)","alternateName":["부라타 샐러드 피자 하프 (작은 부라타 75g)","Nửa bánh Pizza phô mai Burrata Salad với Burrata nhỏ (75g)","布拉塔沙拉披萨半份（小布拉塔75克）","ブッラータサラダピザ ハーフ（小さなブッラータ75g）"],"offers":{"@type":"Offer","price":124000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Margherita","alternateName":["마르게리타","Pizza Margherita","玛格丽特披萨","マルゲリータ"],"offers":{"@type":"Offer","price":160000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"House-made Cheese Pizza — 3 Cheese","alternateName":["수제 치즈 피자 (3치즈)","Pizza phô mai nhà làm — 3 loại phô mai (Mozzarella, Grana Padano, Camembert)","自制奶酪披萨（3种奶酪）","自家製チーズピザ（3チーズ）"],"offers":{"@type":"Offer","price":198000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"House-made Cheese Pizza — 4 Cheese","alternateName":["수제 치즈 피자 (4치즈)","Pizza phô mai nhà làm — 4 loại phô mai (Mozzarella, Grana Padano, Camembert, Blue Cheese)","自制奶酪披萨（4种奶酪）","自家製チーズピザ（4チーズ）"],"offers":{"@type":"Offer","price":248000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"House-made Cheese Pizza — 5 Cheese","alternateName":["수제 치즈 피자 (5치즈)","Pizza phô mai nhà làm — 5 loại phô mai (Mozzarella, Grana Padano, Camembert, Blue Cheese, Raclette)","自制奶酪披萨（5种奶酪）","自家製チーズピザ（5チーズ）"],"offers":{"@type":"Offer","price":298000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Burrata Parma Ham","alternateName":["부라타 파마햄 피자","Phô mai Burrata thịt nguội","布拉塔帕尔马火腿披萨","ブッラータパルマハムピザ"],"offers":{"@type":"Offer","price":298000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Burrata Parma Ham — Half with Big Burrata (150g)","alternateName":["부라타 파마햄 피자 하프 (큰 부라타 150g)","Nửa bánh phô mai Burrata thịt nguội với Burrata lớn (150g)","布拉塔帕尔马火腿披萨半份（大布拉塔150克）","ブッラータパルマハムピザ ハーフ（大きなブッラータ150g）"],"offers":{"@type":"Offer","price":207000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Burrata Parma Ham — Half with Small Burrata (75g)","alternateName":["부라타 파마햄 피자 하프 (작은 부라타 75g)","Nửa bánh phô mai Burrata thịt nguội với Burrata nhỏ (75g)","布拉塔帕尔马火腿披萨半份（小布拉塔75克）","ブッラータパルマハムピザ ハーフ（小さなブッラータ75g）"],"offers":{"@type":"Offer","price":155000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Parma Ham Margherita","alternateName":["파마햄 마르게리타 (추가 파마햄)","Margherita thêm thịt nguội Parma","帕尔马火腿玛格丽特披萨（加量火腿）","パルマハムマルゲリータ（ハム増量）"],"offers":{"@type":"Offer","price":331000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Milano Salami & Chorizo Margherita","alternateName":["밀라노 살라미·초리조 마르게리타","Margherita với xúc xích Ý Milano và xúc xích cay Chorizo","米兰萨拉米辣香肠玛格丽特披萨","ミラノサラミ＆チョリソーマルゲリータ"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Burrata Parma Ham Margherita","alternateName":["부라타 파마햄 마르게리타","Phô mai Burrata Margherita thịt nguội","布拉塔帕尔马火腿玛格丽特披萨","ブッラータパルマハムマルゲリータ"],"offers":{"@type":"Offer","price":398000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Burrata Parma Ham Margherita — Half with Big Burrata (150g)","alternateName":["부라타 파마햄 마르게리타 하프 (큰 부라타 150g)","Nửa bánh phô mai Burrata Margherita thịt nguội với Burrata lớn (150g)","布拉塔帕尔马火腿玛格丽特披萨半份（大布拉塔150克）","ブッラータパルマハムマルゲリータ ハーフ（大きなブッラータ150g）"],"offers":{"@type":"Offer","price":259000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Burrata Parma Ham Margherita — Half with Small Burrata (75g)","alternateName":["부라타 파마햄 마르게리타 하프 (작은 부라타 75g)","Nửa bánh phô mai Burrata Margherita thịt nguội với Burrata nhỏ (75g)","布拉塔帕尔马火腿玛格丽特披萨半份（小布拉塔75克）","ブッラータパルマハムマルゲリータ ハーフ（小さなブッラータ75g）"],"offers":{"@type":"Offer","price":207000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Hawaii-style Pizza with Meatball (Dine-in Only)","alternateName":["하와이안 미트볼 피자 (매장 식사만)","Pizza kiểu Hawaii thịt viên (Chỉ dùng tại quán)","夏威夷肉丸披萨（仅堂食）","ハワイアンミートボールピザ（店内のみ）"],"offers":{"@type":"Offer","price":258000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sweet Miso Gratin Pizza with Japanese Scallops","alternateName":["달콤 미소 그라탱 피자 (일본 가리비)","Pizza sò điệp Gratin xốt Miso ngọt","甜味噌扇贝焗烤披萨（日本扇贝）","甘味噌グラタンピザ（日本産ホタテ）"],"offers":{"@type":"Offer","price":420000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Spicy Garlic Shrimp Pizza","alternateName":["매운 마늘 새우 피자","Tôm xốt tỏi cay","辣蒜蓉虾披萨","スパイシーガーリックシュリンプピザ"],"offers":{"@type":"Offer","price":254000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Spicy Beef Kebab Pizza","alternateName":["매운 소고기 케밥 피자","Thịt bò cay kiểu Kebab","辣牛肉烤肉披萨","スパイシービーフケバブピザ"],"offers":{"@type":"Offer","price":294000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Camembert and Ham Mushroom Sauce Pizza","alternateName":["카망베르·햄 버섯 소스 피자","Phô mai Camembert và xốt nấm thịt nguội","卡芒贝尔火腿蘑菇酱披萨","カマンベール＆ハムマッシュルームソースピザ"],"offers":{"@type":"Offer","price":208000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Salmon Miso Cream Pizza","alternateName":["연어 미소 크림 피자","Cá hồi xốt kem Miso","三文鱼味噌奶油披萨","サーモン味噌クリームピザ"],"offers":{"@type":"Offer","price":278000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Tandoori Chicken Curry Pizza","alternateName":["탄두리 치킨 커리 피자","Cà ri gà kiểu Tandoori","坦杜里鸡肉咖喱披萨","タンドリーチキンカレーピザ"],"offers":{"@type":"Offer","price":218000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Soy Garlic Beef Pizza","alternateName":["간장 마늘 소고기 피자","Pizza bò xốt tương tỏi","酱油蒜香牛肉披萨","醤油ガーリックビーフピザ"],"offers":{"@type":"Offer","price":298000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Salmon Sashimi with Onion Ricotta Cheese Sauce Pizza","alternateName":["연어 사시미 피자 (양파 리코타 치즈 소스)","Sashimi cá hồi kèm phô mai Ricotta và xốt hành","三文鱼刺身披萨（配洋葱乳清干酪酱）","サーモン刺身ピザ（オニオンリコッタチーズソース）"],"offers":{"@type":"Offer","price":298000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Shrimp Mayonnaise Pizza","alternateName":["새우 마요네즈 피자","Tôm và xốt mayonnaise","虾仁蛋黄酱披萨","エビマヨネーズピザ"],"offers":{"@type":"Offer","price":274000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Teriyaki Chicken Pizza","alternateName":["데리야키 치킨 피자","Gà xốt Teriyaki","照烧鸡肉披萨","テリヤキチキンピザ"],"offers":{"@type":"Offer","price":248000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Seafood Spicy Tomato Sauce with Smoked Cheese Pizza","alternateName":["해산물 매운 토마토 소스 피자 (스모크 치즈)","Hải sản xốt cà chua cay với phô mai hun khói","海鲜辣番茄酱披萨（配烟熏奶酪）","シーフードスパイシートマトソースピザ（スモークチーズ）"],"offers":{"@type":"Offer","price":288000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Thai Tom Yum Pizza with Seafood & House-made Mozzarella","alternateName":["타이 똠얌 해산물 피자 (수제 모짜렐라)","Pizza Tom Yum Thái hải sản với phô mai Mozzarella nhà làm","泰式冬阴功海鲜披萨（配自制马苏里拉奶酪）","タイトムヤムシーフードピザ（自家製モッツァレラ）"],"offers":{"@type":"Offer","price":328000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pizza Bo Kho","alternateName":["피자 보 코","Pizza Bò Kho","越南炖牛肉披萨","ピザ・ボー・コー"],"offers":{"@type":"Offer","price":248000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Eggplant Margherita","alternateName":["가지 마르게리타","Margherita cà tím nướng","茄子玛格丽特披萨","ナスマルゲリータ"],"offers":{"@type":"Offer","price":198000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"4 Mushroom Pizza","alternateName":["4가지 버섯 피자","Pizza 4 loại nấm","四种蘑菇披萨","4種きのこピザ"],"offers":{"@type":"Offer","price":198000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Kale with House-made Lemon Ricotta with Olive and Caper Sauce Pizza","alternateName":["케일 피자 (수제 레몬 리코타·올리브·케이퍼 소스)","Rau cải xoăn kèm phô mai Ricotta chanh nhà làm với xốt ô liu và nụ bạch hoa","羽衣甘蓝披萨（配自制柠檬乳清干酪、橄榄和酸豆酱）","ケールピザ（自家製レモンリコッタ・オリーブ＆ケッパーソース）"],"offers":{"@type":"Offer","price":188000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Zucchini Basil with House-made Lactic Cheese Pizza","alternateName":["주키니 바질 피자 (수제 락틱 치즈)","Pizza bí ngòi quế tây với phô mai Lactic nhà làm","西葫芦罗勒披萨（配自制乳酸奶酪）","ズッキーニバジルピザ（自家製ラクティックチーズ）"],"offers":{"@type":"Offer","price":178000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Pasta & Main Dishes","hasMenuItem":[{"@type":"MenuItem","name":"Octopus Ragù Spaghetti (Spice Level Adjustable)","alternateName":["문어 라구 스파게티 (매운맛 조절 가능)","Mì Ý xốt Ragù bạch tuộc (có thể chọn độ cay)","章鱼肉酱意大利面（辣度可调）","タコラグースパゲッティ（辛さ調整可）"],"offers":{"@type":"Offer","price":198000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beef Hanging Tender Confit and Fried Potato with 3 kinds of Dip (180g)","alternateName":["소고기 행잉 텐더 (180g, 구운 감자·딥 3종)","Thịt bò Hanging Tender với khoai tây chiên và 3 loại xốt (180g)","牛横膈膜肉（180克，配炸土豆和3种蘸酱）","牛横隔膜肉のコンフィとフライドポテト（3種のディップ付き、180g）"],"offers":{"@type":"Offer","price":398000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bolognese Spaghetti with House-made Smoked Cheese","alternateName":["볼로네제 스파게티 (수제 스모크 치즈)","Mì Ý bò bằm và phô mai hun khói nhà làm","肉酱意大利面（配自制烟熏奶酪）","ボロネーゼスパゲッティ（自家製スモークチーズ）"],"offers":{"@type":"Offer","price":168000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Shrimp, Mushroom & Asparagus House-made Fettuccine","alternateName":["새우·버섯·아스파라거스 페투치네 (수제)","Mì Fettuccine nhà làm kèm xốt kem tôm, nấm và măng tây","虾仁蘑菇芦笋手工宽面","エビ・マッシュルーム＆アスパラガスの自家製フェットチーネ"],"offers":{"@type":"Offer","price":198000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Cage-free Egg Creamy Carbonara","alternateName":["크림 카르보나라 (방목 달걀)","Mì Ý Carbonara xốt kem (trứng gà thả vườn)","奶油卡邦尼意面（放养鸡蛋）","クリーミーカルボナーラ（平飼い卵）"],"offers":{"@type":"Offer","price":155000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Clam & Basil Sauce Spaghetti","alternateName":["조개·바질 소스 스파게티","Mì Ý nghêu và xốt quế tây","蛤蜊罗勒酱意大利面","アサリ＆バジルソーススパゲッティ"],"offers":{"@type":"Offer","price":165000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Tomato Spaghetti with House-made Mascarpone Cheese","alternateName":["토마토 스파게티 (수제 마스카르포네 치즈)","Mì Ý xốt cà chua với phô mai Mascarpone nhà làm","番茄意大利面（配自制马斯卡彭奶酪）","トマトスパゲッティ（自家製マスカルポーネチーズ）"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bolognese Spaghetti with House-made Smoked Burrata","alternateName":["볼로네제 스파게티 (수제 스모크 부라타)","Mì Ý bò bằm với phô mai Burrata hun khói nhà làm","肉酱意大利面（配自制烟熏布拉塔奶酪）","ボロネーゼスパゲッティ（自家製スモークブッラータ）"],"offers":{"@type":"Offer","price":210000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Salmon Cream House-made Fettuccine","alternateName":["연어 크림 페투치네 (수제)","Mì Fettuccine nhà làm kèm xốt kem cá hồi","三文鱼奶油手工宽面","サーモンクリーム自家製フェットチーネ"],"offers":{"@type":"Offer","price":194000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pork Cutlet alla Bolognese (Dine-in Only)","alternateName":["포크 커틀릿 볼로네제 (매장 식사만)","Heo cốt lết giòn kiểu Bolognese (Chỉ dùng tại quán)","博洛尼亚式炸猪排（仅堂食）","ポークカツレツアッラボロネーゼ（店内のみ）"],"offers":{"@type":"Offer","price":368000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Tender Beef Tongue Stew with Mashed Potato","alternateName":["부드러운 소 혀 스튜 (으깬 감자)","Lưỡi bò hầm kèm khoai tây nghiền","嫩炖牛舌（配土豆泥）","やわらか牛タンのシチュー（マッシュポテト添え）"],"offers":{"@type":"Offer","price":288000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Squid Ink Risotto with Semi Dried Tomato and House-made Aioli Sauce","alternateName":["오징어 먹물 리조또 (반건조 토마토·수제 아이올리 소스)","Cơm Ý Risotto mực với cà chua sấy khô và xốt Aioli nhà làm","墨鱼汁烩饭（配半干番茄和自制蒜泥蛋黄酱）","イカ墨リゾット（セミドライトマト＆自家製アイオリソース）"],"offers":{"@type":"Offer","price":165000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Kataifi Shrimp Risotto","alternateName":["카타이피 새우 리조또","Cơm Ý Risotto tôm bọc sợi Kataifi","卡塔菲虾烩饭","カタイフィシュリンプリゾット"],"offers":{"@type":"Offer","price":198000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Baked Lasagna with House-made Mozzarella","alternateName":["구운 라자냐 (수제 모짜렐라)","Mì Lasagna đút lò kèm phô mai Mozzarella nhà làm","烤千层面（配自制马苏里拉奶酪）","ベイクドラザニア（自家製モッツァレラ）"],"offers":{"@type":"Offer","price":178000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Truffle Burrata Pie with Parma Ham (20 mins)","alternateName":["트러플 부라타 파이 (파마햄, 조리 20분)","Bánh Burrata nấm Truffle với thịt nguội (20 phút)","松露布拉塔派（帕尔马火腿，需20分钟）","トリュフブッラータパイ（パルマハム、調理20分）"],"offers":{"@type":"Offer","price":198000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Desserts","hasMenuItem":[{"@type":"MenuItem","name":"Double Layer Cheesecake","alternateName":["더블 레이어 치즈케이크","Bánh phô mai hai lớp","双层芝士蛋糕","ダブルレイヤーチーズケーキ"],"offers":{"@type":"Offer","price":75000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Creamy Pudding","alternateName":["크림 푸딩","Bánh Pudding kem","奶油布丁","クリーミープリン"],"offers":{"@type":"Offer","price":59000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"House-made Frozen Yogurt","alternateName":["수제 프로즌 요거트","Sữa chua đông lạnh nhà làm","自制冻酸奶","自家製フローズンヨーグルト"],"offers":{"@type":"Offer","price":55000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"House-made Ricotta Ice-cake with Passion Fruit","alternateName":["수제 리코타 아이스케이크 (패션프루트)","Kem Ricotta nhà làm với chanh dây tươi","自制乳清干酪冰糕（配百香果）","自家製リコッタアイスケーキ（パッションフルーツ）"],"offers":{"@type":"Offer","price":58000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"4 Cheese Dessert Plate","alternateName":["4치즈 디저트 플레이트","Tráng miệng 4 loại phô mai (Mousse Mascarpone, kem Mascarpone, kem phô mai xanh, Mozzarella đông lạnh)","四种奶酪甜点拼盘","4チーズデザートプレート"],"offers":{"@type":"Offer","price":110000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"House-made Greek Yogurt Panna Cotta with Tropical Fruit Sauce","alternateName":["수제 그릭 요거트 판나코타 (트로피컬 프룻 소스)","Kem Panna cotta sữa chua Hy Lạp nhà làm kèm xốt trái cây nhiệt đới","自制希腊酸奶意式奶冻（配热带水果酱）","自家製ギリシャヨーグルトパンナコッタ（トロピカルフルーツソース）"],"offers":{"@type":"Offer","price":98000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Original Dressings","hasMenuItem":[{"@type":"MenuItem","name":"Honey Mustard Dressing","alternateName":["허니 머스타드 드레싱","Xốt mật ong dịu nhẹ có mù tạt kích vị","蜂蜜芥末酱汁","ハニーマスタードドレッシング"],"offers":{"@type":"Offer","price":29000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Whey Milk Dressing","alternateName":["유청 우유 드레싱","Xốt kem sữa whey và hành tây","乳清牛奶酱汁","ホエイミルクドレッシング"],"offers":{"@type":"Offer","price":29000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Lemon Dressing","alternateName":["레몬 드레싱","Xốt chanh có vị chua tươi mới","柠檬酱汁","レモンドレッシング"],"offers":{"@type":"Offer","price":29000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fennel Dressing","alternateName":["펜넬 드레싱","Xốt ngọt thoảng hương hạt thì là","茴香酱汁","フェンネルドレッシング"],"offers":{"@type":"Offer","price":29000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Balsamic Dressing","alternateName":["발사믹 드레싱","Xốt giấm balsamic béo ngậy và dịu nhẹ","黑醋酱汁","バルサミコドレッシング"],"offers":{"@type":"Offer","price":29000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"French Dressing","alternateName":["프렌치 드레싱","Xốt hành tây và giấm với vị ngọt dịu nhẹ","法式酱汁","フレンチドレッシング"],"offers":{"@type":"Offer","price":29000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Basil & Garlic Dressing","alternateName":["바질·마늘 드레싱","Xốt quế tây và tỏi","罗勒大蒜酱汁","バジル＆ガーリックドレッシング"],"offers":{"@type":"Offer","price":29000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Japanese Dressing","alternateName":["재패니즈 드레싱","Xốt tương đậu nành và cá cơm kiểu Nhật","日式酱汁","ジャパニーズドレッシング"],"offers":{"@type":"Offer","price":29000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Wine & Drinks","hasMenuItem":[{"@type":"MenuItem","name":"Sangria (Glass)","alternateName":["상그리아 (글라스)","Sangria (Ly)","桑格利亚汽酒（杯）","サングリア（グラス）"],"offers":{"@type":"Offer","price":99000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sangria (Carafe)","alternateName":["상그리아 (카라페)","Sangria (Bình Carafe)","桑格利亚汽酒（壶）","サングリア（カラフェ）"],"offers":{"@type":"Offer","price":229000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Woolshed Chardonnay (Glass, Australia)","alternateName":["울쉐드 샤도네이 (글라스, 호주)","Rượu vang trắng Woolshed Chardonnay (Ly, Úc)","伍尔谢德霞多丽白葡萄酒（杯，澳大利亚）","ウルシェッドシャルドネ（グラス、オーストラリア）"],"offers":{"@type":"Offer","price":99000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Woolshed Chardonnay (Carafe, Australia)","alternateName":["울쉐드 샤도네이 (카라페, 호주)","Rượu vang trắng Woolshed Chardonnay (Bình Carafe, Úc)","伍尔谢德霞多丽白葡萄酒（壶，澳大利亚）","ウルシェッドシャルドネ（カラフェ、オーストラリア）"],"offers":{"@type":"Offer","price":270000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Chapel Chenin Blanc (Glass, South Africa)","alternateName":["채플 슈냉 블랑 (글라스, 남아프리카)","Rượu vang trắng Chapel Chenin Blanc (Ly, Nam Phi)","查佩尔白诗南白葡萄酒（杯，南非）","チャペルシュナンブラン（グラス、南アフリカ）"],"offers":{"@type":"Offer","price":118000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Chapel Chenin Blanc (Carafe, South Africa)","alternateName":["채플 슈냉 블랑 (카라페, 남아프리카)","Rượu vang trắng Chapel Chenin Blanc (Bình Carafe, Nam Phi)","查佩尔白诗南白葡萄酒（壶，南非）","チャペルシュナンブラン（カラフェ、南アフリカ）"],"offers":{"@type":"Offer","price":320000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Woolshed Merlot (Glass, Australia)","alternateName":["울쉐드 메를로 (글라스, 호주)","Rượu vang đỏ Woolshed Merlot (Ly, Úc)","伍尔谢德梅洛红葡萄酒（杯，澳大利亚）","ウルシェッドメルロー（グラス、オーストラリア）"],"offers":{"@type":"Offer","price":99000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Woolshed Merlot (Carafe, Australia)","alternateName":["울쉐드 메를로 (카라페, 호주)","Rượu vang đỏ Woolshed Merlot (Bình Carafe, Úc)","伍尔谢德梅洛红葡萄酒（壶，澳大利亚）","ウルシェッドメルロー（カラフェ、オーストラリア）"],"offers":{"@type":"Offer","price":270000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Chapel Cabernet, Merlot (Glass, South Africa)","alternateName":["채플 카베르네·메를로 (글라스, 남아프리카)","Rượu vang đỏ Chapel Cabernet, Merlot (Ly, Nam Phi)","查佩尔赤霞珠梅洛红葡萄酒（杯，南非）","チャペルカベルネ・メルロー（グラス、南アフリカ）"],"offers":{"@type":"Offer","price":118000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Chapel Cabernet, Merlot (Carafe, South Africa)","alternateName":["채플 카베르네·메를로 (카라페, 남아프리카)","Rượu vang đỏ Chapel Cabernet, Merlot (Bình Carafe, Nam Phi)","查佩尔赤霞珠梅洛红葡萄酒（壶，南非）","チャペルカベルネ・メルロー（カラフェ、南アフリカ）"],"offers":{"@type":"Offer","price":320000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bodegas Castano Rose (Glass, Spain)","alternateName":["보데가스 카스타뇨 로제 (글라스, 스페인)","Rượu vang hồng Bodegas Castano Rose (Ly, Tây Ban Nha)","博德加斯卡斯塔尼奥桃红葡萄酒（杯，西班牙）","ボデガスカスターニョロゼ（グラス、スペイン）"],"offers":{"@type":"Offer","price":130000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bodegas Castano Rose (Carafe, Spain)","alternateName":["보데가스 카스타뇨 로제 (카라페, 스페인)","Rượu vang hồng Bodegas Castano Rose (Bình Carafe, Tây Ban Nha)","博德加斯卡斯塔尼奥桃红葡萄酒（壶，西班牙）","ボデガスカスターニョロゼ（カラフェ、スペイン）"],"offers":{"@type":"Offer","price":360000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Robertson Brut (Glass, South Africa)","alternateName":["로버트슨 브뤼 (글라스, 남아프리카)","Rượu vang sủi bọt Robertson Brut (Ly, Nam Phi)","罗伯逊起泡葡萄酒（杯，南非）","ロバートソンブリュット（グラス、南アフリカ）"],"offers":{"@type":"Offer","price":140000,"priceCurrency":"VND"}}]}]}}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+    <div class="wrap">
+    <div class="langs" id="langs"></div>
+    <img class="logo sign" src="img/sign.jpg" alt="">
+    <h1>Pizza <span>4P's</span> Au Co</h1>
+    <p class="en">Pizza 4P's Au Co</p>
+    <p class="tagline" id="tagline"></p>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<nav><div class="wrap" id="nav"></div></nav>
+
+<main class="wrap" id="menu"></main>
+
+<footer>
+  <div class="wrap">
+    <p class="quote" id="quote"></p>
+    <div class="pills">
+      <button class="pill" id="wifi" type="button" hidden>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></i>
+        <div><small id="wifiLabel"></small><strong id="wifiText"></strong></div>
+        <em id="wifiCopy"></em>
+      </button>
+      <div class="pill" id="hours" hidden>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></i>
+        <div><small id="hoursLabel"></small><strong id="hoursText"></strong></div>
+      </div>
+      <a class="pill" id="call">
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></i>
+        <div><small id="callLabel"></small><strong id="callText"></strong></div>
+      </a>
+      <a class="pill" id="map" target="_blank" rel="noopener">
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i>
+        <div><small id="mapLabel"></small><strong id="mapText"></strong></div>
+      </a>
+    </div>
+    <p class="vnd" id="foot"></p>
+  </div>
+</footer>
+
+<div class="zoom" id="zoom"><figure><img id="zoomImg" alt=""><figcaption id="zoomCap"></figcaption></figure></div>
+<div class="toast" id="toast"></div>
+
+<script src="menu.js"></script>
+<!-- override:start (tools/analytics.mjs 가 만듦, 직접 고치지 말 것) -->
+<script src="https://qrmenuasia.com/api/override?shop=pizza4psauco"></script>
+<!-- override:end -->
+<script>
+  const LANGS = [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["vi", "Tiếng Việt"]];
+  const UI = {
+    ko: { title: "메뉴", tagline: "화덕에서 구운 수제 피자와 신선한 부라타 치즈", chips: ["수제 치즈 피자", "부라타 샐러드"],
+      must: "Must Try", best: "BEST", special: "스페셜", spicy: "🌶 매콤", tip: "TIP", market: "시가",
+      quote: "좋은 사람들과 함께하는 맛있는 한 끼,<br>행복한 순간이 되셨으면 진심으로 좋겠습니다.<small>– 하노이 서호(Tây Hồ)에 있는 Pizza 4P's Au Co 메뉴판입니다. 피자·파스타·부라타·와인을 한국어로 편하게 고르세요. –</small>",
+      copy: "복사", copied: "비밀번호를 복사했어요", hours: "영업시간", call: "전화 · 예약 · 배달", map: "주소 · 지도", vnd: "가격 단위: 베트남 동(VND) · 메뉴·가격은 구글 지도에 올린 메뉴판 기준이며 바뀔 수 있어요" },
+    en: { title: "Menu", tagline: "Wood-fired pizza and fresh burrata", chips: ["Handmade cheese pizza", "Burrata salads"],
+      must: "Must Try", best: "BEST", special: "Special", spicy: "🌶 Spicy", tip: "TIP", market: "Market price",
+      quote: "We sincerely hope your meal with good company<br>becomes a happy moment.<small>– Menu of Pizza 4P's Au Co in Tay Ho, Hanoi. Browse pizza, pasta, burrata and wine in English. –</small>",
+      copy: "Copy", copied: "Password copied", hours: "Opening hours", call: "Call · Reservations · Delivery", map: "Address · Map", vnd: "Prices in Vietnamese đồng (VND) · Menu and prices are based on the menu posted on Google Maps and may change" },
+    zh: { title: "菜单", tagline: "柴火烤披萨与新鲜布拉塔奶酪", chips: ["手工奶酪披萨", "布拉塔沙拉"],
+      must: "必吃", best: "人气", special: "特色", spicy: "🌶 辣", tip: "小贴士", market: "时价",
+      quote: "与好友共享美味的一餐，<br>衷心希望成为您幸福的时刻。<small>– 河内西湖区 Pizza 4P's Au Co 的菜单。可用中文轻松点选披萨、意面、布拉塔和葡萄酒。 –</small>",
+      copy: "复制", copied: "密码已复制", hours: "营业时间", call: "电话 · 预订 · 外送", map: "地址 · 地图", vnd: "价格单位：越南盾（VND）· 菜单和价格以谷歌地图上发布的菜单为准，可能会有变动" },
+    ja: { title: "メニュー", tagline: "薪窯焼きピザと新鮮なブラッタチーズ", chips: ["手作りチーズピザ", "ブラッタサラダ"],
+      must: "Must Try", best: "BEST", special: "スペシャル", spicy: "🌶 辛口", tip: "TIP", market: "時価",
+      quote: "大切な人と囲む美味しいひととき、<br>幸せな時間になりますように。<small>– ハノイ・タイホー区の Pizza 4P's Au Co のメニューです。ピザ・パスタ・ブラッタ・ワインを日本語で選べます。 –</small>",
+      copy: "コピー", copied: "パスワードをコピーしました", hours: "営業時間", call: "電話・ご予約・デリバリー", map: "住所・地図", vnd: "価格はベトナムドン（VND）です・メニューと価格はGoogleマップに掲載されたメニュー表に基づいており、変更される場合があります" },
+    vi: { title: "Thực đơn", tagline: "Pizza nướng củi và phô mai burrata tươi", chips: ["Pizza phô mai thủ công", "Salad burrata"],
+      must: "Must Try", best: "BEST", special: "Đặc biệt", spicy: "🌶 Cay", tip: "TIP", market: "Liên hệ",
+      quote: "Chúc quý khách có một bữa ăn ngon miệng.<small>– Thực đơn Pizza 4P's Au Co tại Tây Hồ, Hà Nội. Chọn pizza, mì Ý, burrata và rượu vang bằng tiếng Việt. –</small>",
+      copy: "Sao chép", copied: "Đã sao chép mật khẩu", hours: "Giờ mở cửa", call: "Gọi điện · Đặt bàn · Giao hàng", map: "Địa chỉ · Bản đồ", vnd: "Giá tính bằng VND · Thực đơn và giá theo menu đăng trên Google Maps, có thể thay đổi" },
+  };
+  const SUPPORTED = LANGS.map(([c]) => c);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const storage = (fn) => { try { return fn(localStorage); } catch { return null; } };
+  let observer;
+
+  // 우선순위: ?lang= → 손님이 직접 고른 언어 → 휴대폰 언어 → 영어
+  function detectLang() {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (SUPPORTED.includes(q)) return q;
+    const saved = storage((s) => s.getItem("menu-lang"));
+    if (SUPPORTED.includes(saved)) return saved;
+    for (const l of navigator.languages || [navigator.language]) {
+      const code = (l || "").toLowerCase().split("-")[0];
+      if (SUPPORTED.includes(code)) return code;
+    }
+    return "en";
+  }
+
+  const fmt = (n) => n.toLocaleString("en-US");
+
+  function priceHtml(it, t) {
+    if (it.sizes) return `<div class="sizes">${it.sizes.map(([s, p]) => `<span><i>${s}</i>${fmt(p)}<small>₫</small></span>`).join("")}</div>`;
+    return "";
+  }
+
+  function render(lang) {
+    const t = UI[lang], R = window.RESTAURANT;
+    // 아랫줄: 한국어 화면 → 베트남어(직원용), 그 외 → 한국어
+    const second = lang === "ko" ? "vi" : "ko";
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+    document.title = `${R.brand.ko} ${R.brand.en} · ${t.title}`;
+
+    $("langs").innerHTML = LANGS.map(([c, label]) => `<button type="button" data-lang="${c}" aria-pressed="${c === lang}">${label}</button>`).join("");
+    $("tagline").textContent = t.tagline;
+    $("chips").innerHTML = t.chips.map((c) => `<span>${esc(c)}</span>`).join("");
+    $("nav").innerHTML = MENU.map((cat) => `<a href="#${cat.id}">${esc(cat.name[lang])}</a>`).join("");
+
+    $("menu").innerHTML = MENU.map((cat) => `
+      <section id="${cat.id}">
+        <div class="head"><h2>${esc(cat.name[lang])}${lang !== "vi" ? `<small>${esc(cat.name.vi)}</small>` : `<small>${esc(cat.name.ko)}</small>`}</h2></div>
+        ${cat.note ? `<p class="note">${esc(cat.note[lang])}</p>` : ""}
+        <ul>${cat.items.map((it) => {
+          const tags = [it.tag ? `<span class="${it.tag}">${esc(t[it.tag])}</span>` : "", it.spicy ? `<span class="hot">${esc(t.spicy)}</span>` : ""].join("");
+          const single = it.sizes ? "" : `<span class="leader"></span><span class="price">${it.price == null ? esc(t.market) : `${fmt(it.price)}<small>₫</small>`}</span>`;
+          return `
+          <li>
+            ${it.photo ? `<button class="thumb" type="button" data-photo="${it.photo}" data-cap="${esc(it.name[lang])}"><img src="${it.photo}" alt="${esc(it.name[lang])}" loading="lazy"></button>` : ""}
+            <div class="info">
+              ${tags.trim() ? `<div class="tags">${tags}</div>` : ""}
+              <div class="row"><b>${esc(it.name[lang])}</b>${it.unit ? `<span class="unit">${esc(it.unit)}</span>` : ""}${single}</div>
+              ${priceHtml(it, t)}
+              ${it.desc ? `<div class="desc">${esc(it.desc[lang])}</div>` : ""}
+              <div class="sub ${second === "vi" ? "it" : ""}">${esc(it.name[second])}</div>
+            </div>
+          </li>`; }).join("")}
+        </ul>
+        ${cat.tip ? `<p class="tip"><b>${esc(t.tip)}</b>${esc(cat.tip[lang])}</p>` : ""}
+      </section>`).join("");
+
+    $("quote").innerHTML = t.quote;
+    if (R.wifi) {
+      $("wifi").hidden = false;
+      $("wifiLabel").textContent = `Wi-Fi · ${R.wifi.ssid}`;
+      $("wifiText").textContent = R.wifi.password;
+      $("wifiCopy").textContent = t.copy;
+    }
+    if (R.hours) {
+      $("hours").hidden = false;
+      $("hoursLabel").textContent = t.hours;
+      $("hoursText").textContent = typeof R.hours === "string" ? R.hours : R.hours[lang];
+    }
+    $("callLabel").textContent = t.call;
+    $("callText").textContent = R.phone;
+    $("call").href = "tel:" + R.phone.replace(/[^\d+]/g, "");
+    $("mapLabel").textContent = t.map;
+    $("mapText").textContent = R.address;
+    $("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(R.brand.en + " " + R.address);
+    $("foot").textContent = t.vnd;
+    observeSections();
+  }
+
+  let lang = detectLang();
+  render(lang);
+
+  $("langs").addEventListener("click", (e) => {
+    const c = e.target.closest("button")?.dataset.lang;
+    if (!c || c === lang) return;
+    lang = c;
+    storage((s) => s.setItem("menu-lang", c));
+    render(lang);
+  });
+
+  $("menu").addEventListener("click", (e) => {
+    const b = e.target.closest(".thumb");
+    if (!b) return;
+    $("zoomImg").src = b.dataset.photo;
+    $("zoomCap").textContent = b.dataset.cap;
+    $("zoom").classList.add("show");
+  });
+  $("zoom").addEventListener("click", () => $("zoom").classList.remove("show"));
+
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => el.classList.remove("show"), 1600);
+  }
+  $("wifi").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(RESTAURANT.wifi.password); toast(UI[lang].copied); }
+    catch { toast(RESTAURANT.wifi.password); }
+  });
+
+  // 스크롤 위치에 맞춰 상단 카테고리 강조
+  function observeSections() {
+    observer?.disconnect();
+    observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        document.querySelectorAll("nav a").forEach((a) => {
+          const on = a.getAttribute("href") === "#" + e.target.id;
+          a.classList.toggle("active", on);
+          if (on) a.parentElement.scrollTo({ left: a.offsetLeft - a.parentElement.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth" });
+        });
+      }
+    }, { rootMargin: "-70px 0px -70% 0px" });
+    document.querySelectorAll("main section").forEach((s) => observer.observe(s));
+  }
+</script>
+<script src="dasan.js"></script>
+<script src="stores-link.js"></script>
+<script src="lang-menu.js"></script>
+<script src="qr-home.js"></script>
+<!-- analytics:start (tools/analytics.mjs 가 만듦, 직접 고치지 말 것) -->
+<script>(function(){var q=new URLSearchParams(location.search),ig=0;try{var s=localStorage;if(q.has('notrack'))s.setItem('qm_ignore','1');if(q.has('track'))s.removeItem('qm_ignore');ig=s.getItem('qm_ignore')}catch(e){}if(ig)return;try{navigator.sendBeacon('https://qrmenuasia.com/api/hit',JSON.stringify({h:location.hostname,p:location.pathname,l:document.documentElement.lang,s:q.get('utm_source')||'',r:document.referrer,w:screen.width}))}catch(e){}})()</script>
+<!-- analytics:end -->
+</body>
+</html>

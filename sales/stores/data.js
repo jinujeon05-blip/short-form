@@ -1152,6 +1152,12 @@ window.STORES = [
     type: { ko: "한식 고깃집", vi: "Nhà hàng thịt nướng Hàn Quốc", en: "Korean BBQ restaurant", zh: "韩式烤肉店", ja: "韓国焼肉店" },
     keywords: "미딩초심 Chosim 하노이 한식 고기집 한우 이베리코 Korean BBQ Hanoi Từ Liêm"
   },
+  { id: "pizza4psauco", name: "Pizza 4P's Au Co Pizza 4P's Au Co", sub: "Pizza 4P's Tây Hồ", url: "https://pizza4psauco.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["western"], tags: ["photos"],
+    address: "1A Đ. Âu Cơ, Tây Hồ, Hà Nội 11207 베트남", map: "https://www.google.com/maps/place/Pizza+4P's+Au+Co/@21.0614747,105.8233701,16z/data=!4m6!3m5!1s0x3135ab0036e1aee9:0x5d5a7ff0e3cb436!8m2!3d21.0592393!4d105.8338589!16s%2Fg%2F11v_27g8bn?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "피자·이탈리안", vi: "Pizza & món Ý", en: "Pizza & Italian", zh: "披萨·意大利餐", ja: "ピザ・イタリアン" },
+    keywords: "Pizza 4Ps Au Co, 피자 4피스, 하노이 피자, 부라타, Hanoi pizza, Tay Ho"
+  },
 ];
 window.SI = {
   ko: {

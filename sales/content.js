@@ -315,6 +315,8 @@ window.DEMOS = [
     name: "예원 Yewon Chinese Restaurant", type: { ko: "한국식 중화요리 전문점", vi: "Nhà hàng món Hoa kiểu Hàn", en: "Korean-Chinese restaurant", zh: "韩式中餐厅", ja: "韓国式中華料理店" } },
   { id: "chosim", hidden: true, url: "https://chosim.qrmenuasia.com", shot: "img/demo-chosim.jpg", qr: "img/qr-chosim.svg",
     name: "미딩초심 Chosim Korean BBQ", type: { ko: "한식 고깃집", vi: "Nhà hàng thịt nướng Hàn Quốc", en: "Korean BBQ restaurant", zh: "韩式烤肉店", ja: "韓国焼肉店" } },
+  { id: "pizza4psauco", hidden: true, url: "https://pizza4psauco.qrmenuasia.com", shot: "img/demo-pizza4psauco.jpg", qr: "img/qr-pizza4psauco.svg",
+    name: "Pizza 4P's Au Co Pizza 4P's Au Co", type: { ko: "피자·이탈리안", vi: "Pizza & món Ý", en: "Pizza & Italian", zh: "披萨·意大利餐", ja: "ピザ・イタリアン" } },
 ];
 
 window.T = {

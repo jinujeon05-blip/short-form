@@ -1,0 +1,198 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs pizza4psauco --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "Pizza 4P's Au Co",
+    "en": "Pizza 4P's Au Co"
+  },
+  "phone": "02836220500",
+  "address": "1A Đ. Âu Cơ, Tây Hồ, Hà Nội 11207 베트남",
+  "hours": "11:00 – 23:00",
+  "source": "가게 찾기용 (Pizza 4P's Au Co, Hà Nội 11207 베트남)",
+  "cats": [
+    [
+      "salads",
+      "Salads",
+      null,
+      "샐러드"
+    ],
+    [
+      "appetizers-and-soups",
+      "Appetizers & Soups",
+      null,
+      "전채·수프"
+    ],
+    [
+      "burrata-and-cheese",
+      "Burrata & Cheese",
+      null,
+      "부라타·치즈"
+    ],
+    [
+      "pizza",
+      "Pizza",
+      null,
+      "피자"
+    ],
+    [
+      "pasta-and-main",
+      "Pasta & Main Dishes",
+      null,
+      "파스타·메인"
+    ],
+    [
+      "desserts",
+      "Desserts",
+      null,
+      "디저트"
+    ],
+    [
+      "original-dressings",
+      "Original Dressings",
+      null,
+      "오리지널 드레싱"
+    ],
+    [
+      "wine-and-drinks",
+      "Wine & Drinks",
+      null,
+      "와인·주류"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "크림 카르보나라 (방목 달걀)": {
+      "vi": "Mì Ý Carbonara xốt kem (trứng gà thả vườn)"
+    },
+    "간장 마늘 소고기 피자": {
+      "vi": "Pizza bò xốt tương tỏi"
+    },
+    "주키니 바질 피자 (수제 락틱 치즈)": {
+      "vi": "Pizza bí ngòi quế tây với phô mai Lactic nhà làm"
+    },
+    "파마햄 마르게리타 (추가 파마햄)": {
+      "vi": "Margherita thêm thịt nguội Parma"
+    },
+    "문어 라구 스파게티 (매운맛 조절 가능)": {
+      "en": "Octopus Ragù Spaghetti (Spice Level Adjustable)",
+      "zh": "章鱼肉酱意大利面（辣度可调）",
+      "ja": "タコラグースパゲッティ（辛さ調整可）",
+      "vi": "Mì Ý xốt Ragù bạch tuộc (có thể chọn độ cay)"
+    },
+    "달콤 미소 그라탱 피자 (일본 가리비)": {
+      "en": "Sweet Miso Gratin Pizza with Japanese Scallops",
+      "vi": "Pizza sò điệp Gratin xốt Miso ngọt"
+    },
+    "파마햄 랩 (1조각, 최소 2조각 주문)": {
+      "en": "Parma Ham Wrap with Organic Rocket & Ricotta Cheese (per piece, min. 2 pieces)",
+      "zh": "帕尔马火腿卷（配有机芝麻菜和乳清干酪）（每片，至少点2片）",
+      "ja": "パルマハムラップ（有機ルッコラ＆リコッタチーズ）（1切れ、2切れから注文）",
+      "vi": "Thịt nguội cuộn lá Rocket và phô mai Ricotta (mỗi miếng, tối thiểu 2 miếng)"
+    },
+    "카망베르 (트러플 마스카르포네, 1조각, 최소 2조각 주문)": {
+      "en": "Camembert with Truffle-flavored Mascarpone (per piece, min. 2 pieces)",
+      "zh": "卡芒贝尔奶酪（配松露马斯卡彭奶酪）（每片，至少点2片）",
+      "ja": "カマンベール（トリュフ風味マスカルポーネ）（1切れ、2切れから注文）",
+      "vi": "Phô mai Camembert kẹp Mascarpone dầu nấm Truffle (mỗi miếng, tối thiểu 2 miếng)"
+    },
+    "크리스피 프라이드 치킨 (동양 향신료·수제 할라피뇨 소스, 1조각, 최소 2조각 주문)": {
+      "en": "Crispy Fried Chicken with Oriental Spice and House-made Jalapeño Sauce (per piece, min. 2 pieces)",
+      "zh": "脆炸鸡（东方香料配自制墨西哥辣椒酱）（每块，至少点2块）",
+      "ja": "クリスピーフライドチキン（オリエンタルスパイス＆自家製ハラペーニョソース）（1個、2個から注文）",
+      "vi": "Gà rán gia vị phương Đông với xốt ớt Jalapeño nhà làm (mỗi miếng, tối thiểu 2 miếng)"
+    },
+    "케일 샐러드 (수제 락틱 치즈·카라멜 견과류)": {
+      "vi": "Salad rau cải xoăn với phô mai Lactic nhà làm và các loại hạt ngào đường caramen"
+    },
+    "그린 샐러드 (유청 우유·허니 머스타드 드레싱) (大)": {
+      "ko": "그린 샐러드 (유청 우유 드레싱) (大)"
+    },
+    "그린 샐러드 (유청 우유·허니 머스타드 드레싱) (小)": {
+      "ko": "그린 샐러드 (유청 우유 드레싱) (小)"
+    },
+    "웨이 밀크 드레싱": {
+      "ko": "유청 우유 드레싱"
+    }
+  },
+  "skip": [
+    "니이다 혼케 내추럴 사케 (후쿠시마, 일본)"
+  ],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "부라타 샐러드 피자": "dish1",
+    "부라타 파마햄 피자": "dish2",
+    "부라타 트로피컬 프룻 (간장 토마토) (大)": "dish3",
+    "문어 라구 스파게티 (매운맛 조절 가능)": "dish4",
+    "부라타 루콜라 토마토 샐러드": "dish5"
+  },
+  "page": {
+    "ko": {
+      "tagline": "화덕에서 구운 수제 피자와 신선한 부라타 치즈",
+      "chips": [
+        "수제 치즈 피자",
+        "부라타 샐러드"
+      ],
+      "team": "하노이 서호(Tây Hồ)에 있는 Pizza 4P's Au Co 메뉴판입니다. 피자·파스타·부라타·와인을 한국어로 편하게 고르세요."
+    },
+    "en": {
+      "tagline": "Wood-fired pizza and fresh burrata",
+      "chips": [
+        "Handmade cheese pizza",
+        "Burrata salads"
+      ],
+      "team": "Menu of Pizza 4P's Au Co in Tay Ho, Hanoi. Browse pizza, pasta, burrata and wine in English."
+    },
+    "zh": {
+      "tagline": "柴火烤披萨与新鲜布拉塔奶酪",
+      "chips": [
+        "手工奶酪披萨",
+        "布拉塔沙拉"
+      ],
+      "team": "河内西湖区 Pizza 4P's Au Co 的菜单。可用中文轻松点选披萨、意面、布拉塔和葡萄酒。"
+    },
+    "ja": {
+      "tagline": "薪窯焼きピザと新鮮なブラッタチーズ",
+      "chips": [
+        "手作りチーズピザ",
+        "ブラッタサラダ"
+      ],
+      "team": "ハノイ・タイホー区の Pizza 4P's Au Co のメニューです。ピザ・パスタ・ブラッタ・ワインを日本語で選べます。"
+    },
+    "vi": {
+      "tagline": "Pizza nướng củi và phô mai burrata tươi",
+      "chips": [
+        "Pizza phô mai thủ công",
+        "Salad burrata"
+      ],
+      "team": "Thực đơn Pizza 4P's Au Co tại Tây Hồ, Hà Nội. Chọn pizza, mì Ý, burrata và rượu vang bằng tiếng Việt.",
+      "desc": "Thực đơn Pizza 4P's Au Co (Tây Hồ, Hà Nội): pizza, mì Ý, burrata, salad, tráng miệng và rượu vang."
+    }
+  },
+  "register": {
+    "sub": "Pizza 4P's Tây Hồ",
+    "region": "hanoi",
+    "cats": [
+      "western"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "피자·이탈리안",
+      "en": "Pizza & Italian",
+      "zh": "披萨·意大利餐",
+      "ja": "ピザ・イタリアン",
+      "vi": "Pizza & món Ý"
+    },
+    "keywords": "Pizza 4Ps Au Co, 피자 4피스, 하노이 피자, 부라타, Hanoi pizza, Tay Ho",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Italian",
+      "Pizza"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/Pizza+4P's+Au+Co/@21.0614747,105.8233701,16z/data=!4m6!3m5!1s0x3135ab0036e1aee9:0x5d5a7ff0e3cb436!8m2!3d21.0592393!4d105.8338589!16s%2Fg%2F11v_27g8bn?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}
