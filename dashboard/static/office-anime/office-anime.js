@@ -3136,11 +3136,13 @@
         const dist = Math.hypot(dx, dy);
         let effSpeed = n.speed * ((briefingActive && n.id === 'sua') ? 1.75 : (n.pathSpeedMult || 1.0));
         if (n.id === 'yuri' && !briefingActive && npcs.captain) {
+          // 유리 걸음(2026-12-01 캡틴 요청): 평소엔 보통 걸음. 캡틴이 지금 이 순간 빠른 걸음으로 가는 중일 때만 따라 빠르게 걷고,
+          // 캡틴이 멈추거나 보통 걸음으로 바뀌면(길 도중에 서도) 바로 보통 걸음으로 돌아온다. (예전엔 출발할 때 정한 빠른 속도를 도착까지 유지했음)
           const cap = npcs.captain;
-          const capDist = Math.hypot(n.x - cap.x, n.y - cap.y);
-          if ((cap.pathSpeedMult || 1.0) > 1.1 || (cap.mode === 'walk' && !cap.path.length && capDist > 6)) { // 평소엔 보통 걸음, 캡틴이 빠르게 갈 때만 따라 빠르게(2026-12-01)
-            effSpeed = Math.max(effSpeed, cap.speed * (cap.pathSpeedMult || 1.0) * 1.04);
-          }
+          const capFast = cap.mode === 'walk' && cap.path.length > 0 && (cap.pathSpeedMult || 1.0) > 1.1;
+          effSpeed = capFast
+            ? Math.max(n.speed * (n.pathSpeedMult || 1.0), cap.speed * cap.pathSpeedMult * 1.04)
+            : n.speed;
         }
         const step = effSpeed * dt;
         if (dist <= step + 0.2) {
@@ -3282,11 +3284,16 @@
         // ② 오른쪽 위 3분할 대형 관제 전광판: 좌측(200곳 라이브 영상) · 중앙(실시간 방문 그래프·인기가게) · 우측(실시간 클로드·지표 인포그래픽)
         {
           // 3점 아핀 변환 헬퍼: (0,0)→TL, (lw,0)→TR, (0,lh)→BL 로 100% 원근 일치!
-          const drawAff = (tl, tr, bl, lw, lh, fn) => {
+          const drawAff = (tl, tr, bl, lw, lh, fn, bot) => {
             const x0 = (tl[0] / 100) * W, y0 = (tl[1] / 100) * H;
             const x1 = (tr[0] / 100) * W, y1 = (tr[1] / 100) * H;
             const x2 = (bl[0] / 100) * W, y2 = (bl[1] / 100) * H;
             ctx.save();
+            // bot=[왼쪽 아래 y%, 오른쪽 아래 y%]: 그림 속 모니터 아래 하늘색 테두리까지 덮는 실제 아래 선(원근이라 윗선과 기울기가 다름)
+            if (bot) {
+              ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+              ctx.lineTo(x1, (bot[1] / 100) * H); ctx.lineTo(x0, (bot[0] / 100) * H); ctx.closePath(); ctx.clip();
+            }
             ctx.transform((x1 - x0) / lw, (y1 - y0) / lw, (x2 - x0) / lh, (y2 - y0) / lh, x0, y0);
             ctx.beginPath(); ctx.rect(0, 0, lw, lh); ctx.clip();
             fn(lw, lh);
@@ -3325,7 +3332,7 @@
           const vD30 = Number(latestVisits?.d30 ?? 0);
           const vMob = Number(latestVisits?.mobilePct ?? 60);
           const vFor = Number(latestVisits?.foreignPct ?? 14);
-          drawAff([-30.75, 21.08], [-19.65, 22.86], [-30.75, 36.15], 300, 220, (pw, ph) => {
+          drawAff([-30.75, 21.08], [-19.65, 22.86], [-30.75, 36.84], 300, 220, (pw, ph) => {
             const bg = ctx.createLinearGradient(0, 0, 0, ph);
             bg.addColorStop(0, '#071b45'); bg.addColorStop(1, '#092459');
             ctx.fillStyle = bg; ctx.fillRect(0, 0, pw, ph);
@@ -3384,10 +3391,10 @@
               ctx.fillStyle = '#bae6fd'; ctx.textAlign = 'right';
               ctx.fillText(`${sh.val}명`, pw - 10, ry);
             });
-          });
+          }, [36.15, 38.62]);
 
           // [우측 패널] 실제 클로드 5h/주간 잔여량 도넛 + 핵심 지표 4막대 인포그래픽!
-          drawAff([-19.50, 22.88], [-12.30, 24.04], [-19.50, 38.45], 200, 220, (pw, ph) => {
+          drawAff([-19.50, 22.88], [-12.30, 24.04], [-19.50, 39.04], 200, 220, (pw, ph) => {
             const bg = ctx.createLinearGradient(0, 0, 0, ph);
             bg.addColorStop(0, '#071b45'); bg.addColorStop(1, '#092459');
             ctx.fillStyle = bg; ctx.fillRect(0, 0, pw, ph);
@@ -3432,7 +3439,7 @@
               ctx.fillStyle = '#94a3b8'; ctx.font = '700 9px "Malgun Gothic", sans-serif';
               ctx.fillText(b.lbl, bx + 13, by + 11);
             });
-          });
+          }, [38.6, 40.2]);
         }
         // ③ 관제판 앞 3개 미니 조작 콘솔: 태블릿 화면 네 모서리에 맞춰(3점 아핀) 화면 전체를 덮음 (2026-12-01 캡틴 요청 '작아서 비어 보임' 고침)
         {
