@@ -3113,7 +3113,7 @@
       // 보고 중(2026-11-24 캡틴 요청)엔 전체 보기 대신 캡틴 단상 앞(직원 줄 y=29.8·비서실장 단상 포함)을 2.4배로 비춤
       if (camEl) {
         const targetZ = briefingActive ? 2.4 : (camMode === 'follow' ? 1.85 : 1.0);
-        const targetFx = briefingActive ? 50 : (camMode === 'overview' ? (cap.x >= 100 ? 150 : cap.x < 0 ? -50 : 50) : cap.x);
+        const targetFx = briefingActive ? 50 : (camMode === 'overview' ? (westWatchActive ? -50 : cap.x >= 100 ? 150 : cap.x < 0 ? -50 : 50) : cap.x);
         const targetFy = briefingActive ? 21 : Math.max(10, Math.min(90, cap.y - 2));
         const k = Math.min(1, dt * 6.5);
         cam.z += (targetZ - cam.z) * k;
@@ -6081,6 +6081,84 @@
     }
     scheduleIdleLife();
 
+    // ---------------------------------------------------------------- 서관 큰 화면 관람 (2026-12-01 캡틴 요청)
+    // 유리를 뺀 전 직원이 서관으로 와서 '베트남 영업 지도'(5명)와 '실시간 관제판'(5명) 앞에 서서 한동안 올려다보다가 자리로 돌아간다.
+    // 자동으로 돈다(첫 번은 열린 지 약 35초 뒤, 그다음은 4~7분마다). 일하는 중·대화창 연 직원은 빠진다. 보고·회의가 시작되면 멈춘다.
+    let westWatchActive = false;
+    let westWatchRun = 0;
+    const WW_MAP_SPOTS   = [[-80, 43.5], [-74, 43.5], [-68, 43.5], [-62, 43.5], [-56, 43.5], [-52, 34.0]]; // 지도 작전 테이블 앞 줄
+    const WW_BOARD_SPOTS = [[-38, 51.5], [-32, 51.5], [-26, 51.5], [-20, 51.5], [-14, 51.5], [-8, 56.0]];  // 관제판 콘솔 앞 줄
+    const WW_LINES = {
+      map:   ['👀 베트남 지도에 가게가 정말 많아졌네요', '🗺️ 하노이·호치민 쪽이 제일 빽빽해요', '✨ 이 선이 한국과 이어진 길이죠?', '📍 새 가게 핀이 또 늘었어요'],
+      board: ['📊 오늘 방문자 숫자 올라가는 것 좀 봐요', '📈 인기 가게 순위가 또 바뀌었네요', '👀 클로드 사용량도 한눈에 보이네요', '✅ 208곳이 한 화면에 다 있어요'],
+    };
+    function startWestWatch() {
+      if (westWatchActive || briefingActive || confMeetingActive || document.hidden || !modalBack.hidden) return false;
+      if (performance.now() < briefingEndingUntil) return false;
+      const ids = Object.keys(CHARS).filter(id => id !== 'captain' && id !== 'yuri' && !CHARS[id].guest && isFree(id));
+      if (ids.length < 6) return false; // 일하는 사람이 많으면 이번엔 건너뜀
+      for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+      const si = ids.indexOf('sua');
+      if (si > 0) { ids.splice(si, 1); ids.unshift('sua'); } // 수아는 서관 사람이라 지도 쪽 첫 자리
+      const run = ++westWatchRun;
+      westWatchActive = true;
+      const pending = new Set(ids);
+      const alive = () => run === westWatchRun && westWatchActive && !briefingActive;
+      const finish = id => { pending.delete(id); if (!pending.size && run === westWatchRun) westWatchActive = false; };
+      setTimeout(() => { if (run === westWatchRun) westWatchActive = false; }, 120000); // 혹시 막혀도 2분 뒤엔 풀림
+      log('🗺️ 직원들이 서관 큰 화면(영업 지도·관제판)을 보러 모입니다.');
+      let mi = 0, bi = 0;
+      ids.forEach((id, k) => {
+        const kind = (k % 2 === 0) ? 'map' : 'board';
+        const spot = kind === 'map' ? WW_MAP_SPOTS[mi++ % WW_MAP_SPOTS.length] : WW_BOARD_SPOTS[bi++ % WW_BOARD_SPOTS.length];
+        const lines = WW_LINES[kind];
+        const goHome = () => {
+          if (!alive()) { finish(id); return; }
+          const n = npcs[id];
+          if (activeTalkNpc && activeTalkNpc.id === id) { setTimeout(goHome, 2500); return; } // 캡틴과 대화 중이면 끝나길 기다림
+          n.bubble = '👌 구경 끝! 자리로 돌아갈게요'; n.bubbleType = 'ok';
+          setTimeout(() => {
+            if (!alive()) { finish(id); return; }
+            walkNpcSafe(id, CHARS[id].home[0], CHARS[id].home[1], {
+              force: true, speedMult: 1.5, bubble: '↩ 자리로 복귀 중…',
+              onArrive: () => { seatNpc(id); finish(id); },
+            });
+          }, 1400);
+        };
+        const onSpot = () => {
+          const n = npcs[id];
+          if (!alive() || Math.hypot(n.x - spot[0], n.y - spot[1]) > 9) { finish(id); return; } // 길을 못 찾았으면 그 자리에서 끝
+          n.mode = 'stand'; n.dir = 'back'; n.bubble = ''; n.emote = null; n.emoteLoop = false;
+          const lookMs = 10000 + Math.random() * 5000; // 도착 후 10~15초 쳐다봄
+          const say = (ms, text) => setTimeout(() => {
+            if (!alive() || n.mode !== 'stand') return;
+            n.bubble = text; n.bubbleType = '';
+            setTimeout(() => { if (n.bubble === text) n.bubble = ''; }, 3200);
+          }, ms);
+          say(1200 + Math.random() * 1500, lines[Math.floor(Math.random() * lines.length)]);
+          if (Math.random() < 0.5) say(6500 + Math.random() * 1500, lines[Math.floor(Math.random() * lines.length)]);
+          setTimeout(goHome, lookMs);
+        };
+        setTimeout(() => {
+          if (!alive() || !isFree(id)) { finish(id); return; }
+          const ok = walkNpcSafe(id, spot[0], spot[1], {
+            speedMult: 1.6,
+            bubble: kind === 'map' ? '🗺️ 서관 영업 지도 보러 가요' : '📊 서관 관제판 보러 가요',
+            onArrive: onSpot,
+          });
+          if (!ok) finish(id);
+        }, k * 450 + Math.random() * 600); // 한꺼번에 일어나지 않게 조금씩 시차
+      });
+      return true;
+    }
+    (function scheduleWestWatch(first) {
+      setTimeout(() => {
+        const ok = startWestWatch();
+        scheduleWestWatch(false);
+        if (!ok) return;
+      }, first ? 35000 : (240000 + Math.floor(Math.random() * 180000)));
+    })(true);
+
     // ---------------------------------------------------------------- 수아(뮤즈AI) 신관 전용 순환 대기 루프:
     // 제자리 서서 스트레칭 ↔ 정면·창가 옆 소파 오래 앉아 대기 ↔ 수시로 스낵바·냉장고 음료!
     let suaStepIdx = 0;
@@ -6270,7 +6348,7 @@
       }
     }, 300);
     // 시험용(주소 끝에 ?oadebug=1 일 때만): 겹침 점검 도구가 캐릭터 위치를 읽음
-    if (/[?&]oadebug=1/.test(location.search)) window.__oaDebug = { npcs, CAP_SPOTS, goCaptainSpot, walkNpcSafe, settledPos, tooClose, findNearbyCapActions: () => findNearbyCapActions() };
+    if (/[?&]oadebug=1/.test(location.search)) window.__oaDebug = { npcs, startWestWatch, CAP_SPOTS, goCaptainSpot, walkNpcSafe, settledPos, tooClose, findNearbyCapActions: () => findNearbyCapActions() };
 
     const YURI_GYM_BENCH = {
       id: 'gym_bench', pose: 'sofa_front', x: 137.2, y: 69.2, headTopY: 56.4, clipY: 100.0, h: 166, facing: 'front', stand: [137.2, 72.8]
