@@ -161,6 +161,7 @@ name() {
     yewon) echo "예원" ;;
     chosim) echo "미딩초심" ;;
     pizza4psauco) echo "Pizza 4P's Au Co" ;;
+    olivenbasil) echo "Olive & Basil Pizza" ;;
     *) echo "$1" ;;
   esac
 }

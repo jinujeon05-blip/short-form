@@ -1,0 +1,144 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs olivenbasil --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "Olive & Basil Pizza",
+    "en": "Olive & Basil Pizza"
+  },
+  "phone": "0329 296 566",
+  "address": "23 ngách 2 Ngõ 612 - Lạc Long Quân, Tây Hồ, Hà Nội 100000 베트남",
+  "hours": "11:00 – 14:00",
+  "source": "가게 찾기용 (Olive & Basil Pizza, Hà Nội 100000 베트남)",
+  "cats": [
+    [
+      "salads",
+      "Salads",
+      null,
+      "샐러드"
+    ],
+    [
+      "pizza",
+      "Pizza",
+      null,
+      "피자"
+    ],
+    [
+      "pasta",
+      "Pasta",
+      null,
+      "파스타"
+    ],
+    [
+      "drinks",
+      "Drinks",
+      null,
+      "음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "크림 버섯 스파게티 (베이컨)": {
+      "en": "Creamy Mushroom Spaghetti with Bacon",
+      "ja": "ベーコン入りマッシュルームクリームスパゲッティ",
+      "vi": "Mì Ý Sốt Kem Nấm Thịt Xông Khói"
+    },
+    "비프 라구 피자": {
+      "en": "Beef Ragu Pizza"
+    },
+    "비프 라구 스파게티": {
+      "en": "Beef Ragu Spaghetti"
+    },
+    "다이어트 콜라": {
+      "vi": "Coca-Cola Không Đường",
+      "ja": "ダイエットコーラ"
+    },
+    "크래프트 칵테일": {
+      "zh": "特调鸡尾酒"
+    }
+  },
+  "skip": [
+    "마르게리타 피자",
+    "디아볼라 피자",
+    "버섯·트러플 피자 (펑기·타르투포)",
+    "프로슈토 루콜라·스트라차텔라 피자",
+    "새우·베이비 브로콜리 피자",
+    "콰트로 포르마지 피자 (4치즈)",
+    "카프리치오사 피자",
+    "살시차·시금치 피자",
+    "진저 에일"
+  ],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "비프 라구 스파게티": "dish5"
+  },
+  "page": {
+    "ko": {
+      "tagline": "화덕 피자와 파스타, 서호 골목의 이탈리안",
+      "chips": [
+        "화덕 피자",
+        "수제 파스타"
+      ],
+      "team": "올리브앤바질 피자 팀이 정성껏 구운 피자와 파스타를 준비합니다."
+    },
+    "en": {
+      "tagline": "Wood-fired pizza and pasta in a Tay Ho alley",
+      "chips": [
+        "Wood-fired pizza",
+        "Fresh pasta"
+      ],
+      "team": "The Olive & Basil Pizza team prepares freshly made pizza and pasta."
+    },
+    "zh": {
+      "tagline": "西湖小巷里的柴火披萨和意面",
+      "chips": [
+        "柴火披萨",
+        "手工意面"
+      ],
+      "team": "Olive & Basil Pizza 团队用心准备披萨和意面。"
+    },
+    "ja": {
+      "tagline": "西湖の路地裏、薪窯ピザとパスタ",
+      "chips": [
+        "薪窯ピザ",
+        "手作りパスタ"
+      ],
+      "team": "Olive & Basil Pizza のチームが心を込めてピザとパスタをご用意します。"
+    },
+    "vi": {
+      "tagline": "Pizza và mì Ý trong ngõ nhỏ Tây Hồ",
+      "chips": [
+        "Pizza nướng lò củi",
+        "Mì Ý tươi"
+      ],
+      "team": "Đội ngũ Olive & Basil Pizza chuẩn bị pizza và mì Ý tươi ngon.",
+      "desc": "Olive & Basil Pizza ở Tây Hồ, Hà Nội: pizza, mì Ý và salad. Xem thực đơn 5 ngôn ngữ."
+    }
+  },
+  "register": {
+    "sub": "서호 이탈리안 · 피자·파스타",
+    "region": "hanoi",
+    "cats": [
+      "western"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "이탈리안 피자·파스타",
+      "en": "Italian pizza & pasta",
+      "zh": "意大利披萨·意面",
+      "ja": "イタリアン ピザ・パスタ",
+      "vi": "Pizza & mì Ý"
+    },
+    "keywords": "Olive & Basil Pizza, 올리브앤바질, 하노이 피자, 서호 피자, 하노이 이탈리안, Tay Ho pizza",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Italian",
+      "Pizza"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/Olive+%26+Basil+Pizza/@21.0761286,105.8122898,17z/data=!4m6!3m5!1s0x3135ab0446c82233:0x47582db9c0f742aa!8m2!3d21.0761236!4d105.8148647!16s%2Fg%2F11z298pz01?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

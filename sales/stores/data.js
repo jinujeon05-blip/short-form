@@ -1158,6 +1158,12 @@ window.STORES = [
     type: { ko: "피자·이탈리안", vi: "Pizza & món Ý", en: "Pizza & Italian", zh: "披萨·意大利餐", ja: "ピザ・イタリアン" },
     keywords: "Pizza 4Ps Au Co, 피자 4피스, 하노이 피자, 부라타, Hanoi pizza, Tay Ho"
   },
+  { id: "olivenbasil", name: "Olive & Basil Pizza Olive & Basil Pizza", sub: "서호 이탈리안 · 피자·파스타", url: "https://olivenbasil.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["western"], tags: ["photos"],
+    address: "23 ngách 2 Ngõ 612 - Lạc Long Quân, Tây Hồ, Hà Nội 100000 베트남", map: "https://www.google.com/maps/place/Olive+%26+Basil+Pizza/@21.0761286,105.8122898,17z/data=!4m6!3m5!1s0x3135ab0446c82233:0x47582db9c0f742aa!8m2!3d21.0761236!4d105.8148647!16s%2Fg%2F11z298pz01?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "이탈리안 피자·파스타", vi: "Pizza & mì Ý", en: "Italian pizza & pasta", zh: "意大利披萨·意面", ja: "イタリアン ピザ・パスタ" },
+    keywords: "Olive & Basil Pizza, 올리브앤바질, 하노이 피자, 서호 피자, 하노이 이탈리안, Tay Ho pizza"
+  },
 ];
 window.SI = {
   ko: {

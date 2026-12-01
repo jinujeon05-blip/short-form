@@ -317,6 +317,8 @@ window.DEMOS = [
     name: "미딩초심 Chosim Korean BBQ", type: { ko: "한식 고깃집", vi: "Nhà hàng thịt nướng Hàn Quốc", en: "Korean BBQ restaurant", zh: "韩式烤肉店", ja: "韓国焼肉店" } },
   { id: "pizza4psauco", hidden: true, url: "https://pizza4psauco.qrmenuasia.com", shot: "img/demo-pizza4psauco.jpg", qr: "img/qr-pizza4psauco.svg",
     name: "Pizza 4P's Au Co Pizza 4P's Au Co", type: { ko: "피자·이탈리안", vi: "Pizza & món Ý", en: "Pizza & Italian", zh: "披萨·意大利餐", ja: "ピザ・イタリアン" } },
+  { id: "olivenbasil", hidden: true, url: "https://olivenbasil.qrmenuasia.com", shot: "img/demo-olivenbasil.jpg", qr: "img/qr-olivenbasil.svg",
+    name: "Olive & Basil Pizza Olive & Basil Pizza", type: { ko: "이탈리안 피자·파스타", vi: "Pizza & mì Ý", en: "Italian pizza & pasta", zh: "意大利披萨·意面", ja: "イタリアン ピザ・パスタ" } },
 ];
 
 window.T = {
