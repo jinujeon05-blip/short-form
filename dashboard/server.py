@@ -874,6 +874,33 @@ MUSE_RULE = ("\n- 수아 초안 모드(가게 찾기용): 아래 순서만 한�
              "⑤ designer(스타일만) → reviewer(번역·표준·화면만, 가격 대조는 다시 시키지 않음). 지적은 설정의 fix(이름 바꾸기도 fix 의 ko)·add(빠진 메뉴)에 넣고 --apply 를 다시 돌린다. designer 는 캡처 확인 1회, designer·reviewer 에게는 '고칠 곳만 짧게 돌려 달라'고 시키고, 비서실장은 index.html·menu.js·캡처를 다시 열어 보지 않는다(muse-build 출력의 check-shop 결과로 충분). "
              "도구 오류면 멈춘다: muse-build·muse-to-menu·muse-inspect·muse-photo·check-shop 등 tools/ 의 도구가 오류를 내거나 초안을 처리하지 못하면(새 분류·모르는 칸 등) 도구 소스를 열거나 고치지 않는다. 설정 fix·add 로 1번만 피해 보고, 안 되면 그 자리에서 멈추고 커밋하지 않은 채 맨 끝 줄을 '결재: 도구 오류 — <도구 이름> <오류 한 줄>, 도구를 따로 고친 뒤 이 가게 다시 실행'으로 쓴다(2026-12-01 서울솥뚜껑 도구 고치기 88만 토큰 건). menu.js 와 index.html 문구를 직접 고치지 않는다(다시 돌리면 사라진다). 메뉴판 읽기(agy 메뉴 검사관·menu-reader)는 하지 않는다. 수아 초안의 PHOTO_MAP·메뉴 수·'가격 다른 건수'는 믿지 않는다. "
              "정식(계약) 가게면 muse-build 대신 docs/muse-pipeline.md 3장 순서로 한다. 보고에 '수아 초안 사용'과 lint 오류·경고 수를 한 줄로 쓴다.")
+# 수아 초안 모드는 CLAUDE.md 를 읽지 않는다(2026-12-01 캡틴 가-1, 미딩초심 293만 건 — 왕복마다 CLAUDE.md·기획서·스킬 목록
+# 약 1.5만 토큰을 다시 읽었다). 그래서 이 실행에 꼭 필요한 CLAUDE.md 규칙만 아래 MUSE_BASE 로 옮겼다.
+# CLAUDE.md 2장 금지선·0원·배포준비 줄 규칙이 바뀌면 여기도 같이 고친다. ORDER_RULES 는 수아 모드에서 쓰지 않는다.
+MUSE_BASE = """이 지시는 캡틴(사용자)이 대시보드 'Jinwoo 에이전트'에서 보낸 수아 초안(가게 찾기용) 지시다. 이 실행은 CLAUDE.md 를 읽지 않는다 — 필요한 규칙은 아래와 '수아 초안 모드' 줄에 다 있다.
+- 너는 '비서실장'(지휘)이다. 캡틴에게 되물을 수 없다. 결정이 필요하면 거기서 멈추고 끝 보고에 번호 보기 2~3개(추천 표시)를 쓴다. 캡틴이 결재함에서 답하면 이 대화가 이어진다.
+- 절대 금지(결재를 받아도 안 함): 배포·git push·main 머지, 도메인·Vercel 결제·요금제 변경, 비밀번호 입력·대리 로그인. 외부 발송·삭제도 하지 않는다. 추가 비용 0원 — 돈이 드는 도구는 쓰지 않는다. 사장님 개인 연락처는 다루지 않는다. 비밀값(환경변수)은 출력하지 않는다.
+- 사용량 한도 경고가 뜨면 바로 멈추고 어디까지 했는지 보고한다. 실패는 2번까지만 다시 해 보고, 그래도 안 되면 원인·남은 일·추천을 한 줄로 쓴다.
+- 확인하지 않은 것을 '됐다'고 쓰지 않는다. 실행·캡처로 본 것만 완료, 나머지는 '미확인'.
+- 화면은 가마솥 구조 그대로 두고 색·장식·문구·메뉴 데이터만 가게에 맞춘다(꾸미기는 designer, 비서실장은 직접 안 꾸밈). 가마솥 모양(왼쪽 띠·물결 무늬 등)은 따르지 않는다. 표준에 없는 요소(맨 아래 사진·별도 문구 상자·캡틴이 정하지 않은 문장)는 넣지 않는다. 글꼴은 하나. 요리 사진은 640×480(4:3) 꽉 차게, 흰 여백 없이. AI 가 만든 음식 사진은 쓰지 않는다.
+- 내 가게 폴더와 등록 도구가 바꾼 파일만 커밋한다. 다른 가게·공통 파일(restaurants/_shared, sales/stores/index.html)은 고치지 않는다. 커밋 직전 `node tools/check-shop.mjs <가게id>`를 다시 돌리고, `git diff --ignore-cr-at-eol --stat`에 내 가게 밖 변경이 있으면 `git restore -- <그 파일들>`로 되돌린다. 커밋만 하고 push 하지 않는다.
+- 드라이브 사진은 동기화 폴더 G:\\내 드라이브\\QR메뉴판 에서 읽는다(외부 연결 커넥터는 없다).
+- 토큰은 왕복 횟수에서 나온다(왕복마다 대화 전체를 다시 읽음): 서로 기다릴 필요 없는 명령·담당 호출은 한 메시지에 같이 보내고, 긴 출력은 `| tail`·`| cut -c1-200`으로 줄인다. 담당을 기다릴 때 ls·sleep·상태 확인을 하지 않는다(끝나면 알림이 온다). 백그라운드 실행은 쓰지 않는다.
+- 말은 전부 한국어로 쉽게 쓴다(캡틴이 '팀 대화'에서 실시간으로 읽음). 담당에게 맡기기 전에 '누구에게 무엇을 왜' 한 줄을 먼저 말한다. 담당은 이 대화를 모르니 가게id·파일 경로·원하는 결과를 구체적으로 적고, 지시문 끝에 '중간 말과 보고는 한국어로'를 붙인다.
+- 마지막 보고: 결론부터 3줄(쉬운 말). 끝에 '담당별 사용' 표(담당 | 한 일)와 이미지 직접 본 횟수, '캡처: <가게id>-ko.png' 줄을 붙인다. 토큰 숫자는 쓰지 않는다(대시보드가 실측 표를 붙인다).
+- 맨 끝 줄(굵은 글씨 없이 글자 그대로): 점검을 통과하고 커밋까지 끝나 배포만 남았으면 정확히 '배포준비: <가게id>'. 캡틴이 정할 것이 있으면 '결재: <무엇을 정할지 한 줄>'. 둘 다 아니면 쓰지 않는다."""
+
+
+def muse_settings():
+    """수아 모드에서 CLAUDE.md(와 그 안의 @docs/team-plan.md)를 빼는 설정 파일. 담당 정의(.claude/agents)는 그대로 쓴다."""
+    p = HERE / "out" / "muse-settings.json"
+    root = ROOT.as_posix()
+    data = {"claudeMdExcludes": [f"{root}/CLAUDE.md", f"{root}/**/CLAUDE.md"]}
+    p.parent.mkdir(exist_ok=True)
+    p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    return p
+
+
 ORDER_ALLOW = ["Read", "Edit", "Write", "Glob", "Grep", "Agent", "TodoWrite",
                "Bash(node:*)", "Bash(python:*)", "Bash(python3:*)", "Bash(sh tools/*)", "Bash(bash _shared/*)",
                "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git show:*)", "Bash(git add:*)", "Bash(git commit:*)", "Bash(git restore:*)",
@@ -1283,10 +1310,16 @@ def run_order(o, prompt):
     exe = claude_exe()
     # 비서실장은 sonnet 으로 고정(2026-11-10 캡틴 지시): 11-09 저녁부터 기본 모델이 opus 로 바뀌어 가게 한 곳이 440~640만 토큰이 됐다.
     # 담당은 각자 정의(.claude/agents)의 모델을 그대로 쓴다(정식 가게 마지막 검토의 opus 포함).
+    # 수아 초안 지시는 결재함에서 이어 해도(프롬프트에 '수아 초안'이 없어도) 같은 방식으로 돈다.
+    muse = bool(o.get("muse")) or "수아 초안" in prompt
+    o["muse"] = muse
+    rules = (MUSE_BASE + MUSE_RULE) if muse else (ORDER_RULES + (ARGON_RULE if o.get("argon") else ""))
     args = [exe, "-p", "--model", ORDER_MODEL, "--output-format", "stream-json", "--verbose", "--permission-mode", "auto",
-            "--strict-mcp-config", "--append-system-prompt", ORDER_RULES + (ARGON_RULE if o.get("argon") else "") + (MUSE_RULE if "수아 초안" in prompt else ""),
+            "--strict-mcp-config", "--append-system-prompt", rules,
             "--add-dir", r"G:\내 드라이브\QR메뉴판",
             "--allowedTools", *ORDER_ALLOW, "--disallowedTools", *ORDER_DENY]
+    if muse:  # CLAUDE.md·기획서·스킬 목록을 안 읽는다(2026-12-01 가-1)
+        args += ["--settings", str(muse_settings()), "--disable-slash-commands"]
     if o.get("sessionId"):
         args += ["--resume", o["sessionId"]]
     env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", *SECRET_ENV)}  # 비밀값은 AI에게 안 넘김
