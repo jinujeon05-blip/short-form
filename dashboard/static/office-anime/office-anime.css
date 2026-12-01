@@ -63,6 +63,15 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 .oa-sk.sk-baek .oa-ico { width: clamp(16px, 1.9cqw, 22px); height: clamp(16px, 1.9cqw, 22px); color: #bae6fd; }
 .oa-sk.sk-combo3 { width: clamp(40px, 4.7cqw, 52px); height: clamp(40px, 4.7cqw, 52px); right: clamp(5px, 0.6cqw, 7px); bottom: clamp(196px, 23.4cqw, 262px); background: radial-gradient(circle at 32% 22%, #facc15, #a855f7 52%, #3b0764 100%); border: 2.5px solid #fef08a; color: #fef9c3; box-shadow: 0 0 0 2px rgba(59,7,100,0.85), 0 0 18px rgba(168,85,247,0.78), 0 5px 14px rgba(0,0,0,0.6), inset 0 2px 5px rgba(255,255,255,0.45); }
 .oa-sk.sk-combo3 .oa-ico { width: clamp(16px, 1.9cqw, 22px); height: clamp(16px, 1.9cqw, 22px); color: #fef08a; }
+/* 2026-12-01 캡틴 요청: 빠져 있던 커피(2)·자리 복귀(E) 추가 + 스킬 묶음 접기 칩 */
+.oa-sk.sk-cafe, .oa-sk.sk-sit { width: clamp(35px, 4.15cqw, 46px); height: clamp(35px, 4.15cqw, 46px); }
+.oa-sk.sk-cafe { right: clamp(152px, 18.2cqw, 206px); bottom: clamp(6px, 0.8cqw, 10px); background: radial-gradient(circle at 32% 22%, rgba(180,83,9,0.92), rgba(120,53,15,0.96) 68%, rgba(41,20,4,0.99)); border-color: #fbbf24; color: #fffbeb; box-shadow: 0 4px 12px rgba(0,0,0,0.55), 0 0 10px rgba(245,158,11,0.4), inset 0 2px 4px rgba(255,255,255,0.3); }
+.oa-sk.sk-sit  { right: clamp(139px, 16.6cqw, 189px); bottom: clamp(62px, 7.4cqw, 84px); background: radial-gradient(circle at 32% 22%, rgba(20,184,166,0.9), rgba(15,118,110,0.95) 68%, rgba(4,47,46,0.98)); border-color: #5eead4; color: #f0fdfa; box-shadow: 0 4px 12px rgba(0,0,0,0.55), 0 0 10px rgba(20,184,166,0.4), inset 0 2px 4px rgba(255,255,255,0.3); }
+.oa-sk-fold { position: absolute; pointer-events: auto; touch-action: manipulation; right: clamp(5px, 0.6cqw, 7px); bottom: calc(clamp(196px, 23.4cqw, 262px) + clamp(40px, 4.7cqw, 52px) + 6px); height: 22px; padding: 0 9px; border-radius: 99px; border: 1.5px solid rgba(250,204,21,0.6); background: rgba(15,23,42,0.88); color: #fef08a; font: 800 10.5px/1 "Malgun Gothic", sans-serif; cursor: pointer; backdrop-filter: blur(6px); box-shadow: 0 3px 8px rgba(0,0,0,0.55); white-space: nowrap; }
+.oa-sk-fold:hover { border-color: #fde047; filter: brightness(1.15); }
+.oa-skills.folded::before { display: none; }
+.oa-skills.folded > .oa-sk:not([data-brief-stop]) { display: none !important; }
+.oa-skills.folded > .oa-sk-fold { bottom: 0; right: 0; height: 26px; padding: 0 12px; font-size: 11px; }
 /* RPG 상단 좌측 레벨·퀘스트 HUD (컴팩트) */
 .oa-rpg-hud { position: absolute; left: 8px; top: 8px; z-index: 16; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .oa-rpg-pill { display: inline-flex; align-items: center; gap: 4px; background: rgba(15,23,42,0.82); border: 1px solid rgba(250,204,21,0.45); color: #f8fafc; border-radius: 99px; padding: 2px 7px; font: 800 clamp(8px, 0.85cqw, 10px)/1.2 "Malgun Gothic", sans-serif; backdrop-filter: blur(4px); box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
@@ -365,6 +374,7 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 .oa-stage:not(.oa-menu-open) .oa-ctrl-hint,
 .oa-stage:not(.oa-menu-open):not(.oa-briefing) .oa-skills { display: none !important; }
 .oa-stage.oa-briefing:not(.oa-menu-open) .oa-skills > :not([data-brief-stop]) { display: none !important; }
+.oa-stage.oa-briefing .oa-skills.folded > [data-brief-stop] { right: 0; bottom: 30px; }
 
 /* ===== 상태창 NPC 대화(2026-11-27) — 짧게 말하고 대답은 고르기 ===== */
 .oa-full [hidden] { display: none !important; }
@@ -408,6 +418,9 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
   .oa-sk.sk-dance  { right: 58px;  bottom: 102px; width: 36px; height: 36px; }
   .oa-sk.sk-greet  { right: 104px; bottom: 102px; width: 36px; height: 36px; }
   .oa-sk.sk-cof    { right: 7px;   bottom: 154px; width: 36px; height: 36px; }
+  .oa-sk.sk-cafe   { right: 58px;  bottom: 154px; width: 36px; height: 36px; }
+  .oa-sk.sk-sit    { right: 104px; bottom: 154px; width: 36px; height: 36px; }
+  .oa-sk-fold      { right: 8px;   bottom: 198px; }
   /* 메뉴가 열려 스킬 휠이 보일 때 직원 얼굴 줄 끝이 백두산 밑에 깔리지 않게(얼굴 줄은 옆으로 밀어 봄) */
   .oa-stage.oa-menu-open .oa-dock { max-width: min(60%, calc(114% - 330px)); }
 }

@@ -360,7 +360,7 @@
             <button type="button" class="oa-snd-btn" data-bgm-btn title="사무실 BGM 켜기/끄기">🎵 BGM</button>
           </div>
           <div class="oa-dock" data-dock-bar aria-label="직원 빠른 호출">${dockHtml}</div>
-          <div class="oa-ctrl-hint">🎮 WASD·방향키 이동 · 바닥 클릭 · 1 인사 · 3 발차기 · 4 주먹 · 7 화랑 · 8 백두산 · 9 필살(연속 30단)</div>
+          <div class="oa-ctrl-hint">🎮 WASD·방향키 이동 · 바닥 클릭 · 1 인사 · 2 커피 · E 자리 복귀 · 3 발차기 · 4 주먹 · 7 화랑 · 8 백두산 · 9 필살(연속 30단)</div>
           <div class="oa-skills" aria-label="액션 스킬창">
             <button type="button" class="oa-sk sk-cof" data-brief-cof title="운영 감찰관 커피 서빙">
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg></i>
@@ -404,6 +404,17 @@
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6a2 2 0 0 1 4 0v3"/><path d="M11 9V4a2 2 0 0 1 4 0v5"/><path d="M15 9V6a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7h-1a7 7 0 0 1-6.5-4.4L3.2 13a2 2 0 0 1 3.4-2.1L7 11.5"/></svg></i>
               <span>인사</span>
             </button>
+            <button type="button" class="oa-sk sk-cafe" data-cap-coffee title="캡틴 커피 마시기(2)">
+              <em class="oa-key">2</em>
+              <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8Z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M4 21h14"/></svg></i>
+              <span>커피</span>
+            </button>
+            <button type="button" class="oa-sk sk-sit" data-cap-sit title="캡틴 자리로 돌아가 앉기(E)">
+              <em class="oa-key">E</em>
+              <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v9h10"/><path d="M7 12v9M17 12v9M5 12h14"/></svg></i>
+              <span>복귀</span>
+            </button>
+            <button type="button" class="oa-sk-fold" data-sk-fold aria-expanded="true" title="이 버튼들만 접기/펼치기">▾ 접기</button>
             <button type="button" class="oa-sk sk-main start" data-brief-start title="전 직원 단상 앞 보고">
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></i>
               <span>보고해</span>
@@ -5456,6 +5467,17 @@
       });
     });
     root.querySelector('[data-cap-sit]')?.addEventListener('click', sitCaptainBack);
+    // 스킬 버튼 묶음만 따로 접었다 폈다(2026-12-01 캡틴 요청): 접으면 '▸ 스킬' 칩 하나만 남음. 키 1·2·3·4·7·8·9·E는 접어도 그대로 동작. 선택은 이 기기에 기억.
+    const skillsEl = root.querySelector('.oa-skills');
+    const skFoldBtn = root.querySelector('[data-sk-fold]');
+    const setSkFold = (fold, save = true) => {
+      skillsEl.classList.toggle('folded', fold);
+      skFoldBtn.textContent = fold ? '▸ 스킬' : '▾ 접기';
+      skFoldBtn.setAttribute('aria-expanded', String(!fold));
+      if (save) lsSet('oa_sk_fold', fold ? '1' : '0');
+    };
+    skFoldBtn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); SFX.tap(); setSkFold(!skillsEl.classList.contains('folded')); });
+    setSkFold(lsGet('oa_sk_fold') === '1', false);
     briefCofBtn.addEventListener('click', serveCoffee);
     briefStartBtn.addEventListener('click', startBriefing);
     briefStopBtn.addEventListener('click', endBriefing);
