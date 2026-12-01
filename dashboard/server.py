@@ -907,7 +907,7 @@ ORDER_ALLOW = ["Read", "Edit", "Write", "Glob", "Grep", "Agent", "TodoWrite",
                "Bash(ls:*)", "Bash(cp:*)", "Bash(mkdir:*)", "Bash(cat:*)", "Bash(head:*)", "Bash(grep:*)", "Bash(find:*)", "Bash(wc:*)",
                "Bash(ffmpeg:*)", "Bash(magick:*)", "Bash(agy:*)", "Bash(codex exec:*)", "Bash(codex.cmd exec:*)", f"Bash({CODEX_POSIX} exec:*)", "Bash(cd:*)", "Bash(rm sales/img/qr-*.json)", "Bash(rm -f sales/img/qr-*.json)"]
 # sleep 금지(2026-11-29): 담당을 기다리며 sleep·확인을 되풀이하면 그때마다 대화 전체를 다시 읽는다. 담당이 끝나면 알림이 온다.
-ORDER_DENY = ["Bash(sleep:*)", "Bash(git push:*)","Bash(git merge:*)", "Bash(git reset:*)", "Bash(git checkout:*)", "Bash(git switch:*)",
+ORDER_DENY = ["Bash(sleep:*)", "Bash(git commit --no-verify:*)", "Bash(git commit -n:*)","Bash(git push:*)","Bash(git merge:*)", "Bash(git reset:*)", "Bash(git checkout:*)", "Bash(git switch:*)",
               "Bash(git rebase:*)", "Bash(git clean:*)", "Bash(rm -rf:*)", "Bash(rm -r:*)", "Bash(git branch -D:*)", "Bash(curl:*)", "Bash(npx vercel:*)", "Bash(vercel:*)",
               "WebFetch", "WebSearch"]
 
@@ -1302,12 +1302,8 @@ def done_report(result, report="", last=""):
             or str(last or "").strip())
 
 
-def run_order(o, prompt):
-    try:
-        cached("hr", 120, build_hr)  # 비서실장이 읽을 out/hr.json 을 새로 만든다
-    except Exception:
-        pass
-    exe = claude_exe()
+def order_args(o, prompt, exe):
+    """지시 실행 명령(claude -p). dashboard/selftest.py 가 커밋 직전에 이 함수를 시험한다(2026-12-01 가-1)."""
     # 비서실장은 sonnet 으로 고정(2026-11-10 캡틴 지시): 11-09 저녁부터 기본 모델이 opus 로 바뀌어 가게 한 곳이 440~640만 토큰이 됐다.
     # 담당은 각자 정의(.claude/agents)의 모델을 그대로 쓴다(정식 가게 마지막 검토의 opus 포함).
     # 수아 초안 지시는 결재함에서 이어 해도(프롬프트에 '수아 초안'이 없어도) 같은 방식으로 돈다.
@@ -1322,6 +1318,16 @@ def run_order(o, prompt):
         args += ["--settings", str(muse_settings()), "--disable-slash-commands"]
     if o.get("sessionId"):
         args += ["--resume", o["sessionId"]]
+    return args
+
+
+def run_order(o, prompt):
+    try:
+        cached("hr", 120, build_hr)  # 비서실장이 읽을 out/hr.json 을 새로 만든다
+    except Exception:
+        pass
+    exe = claude_exe()
+    args = order_args(o, prompt, exe)
     env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", *SECRET_ENV)}  # 비밀값은 AI에게 안 넘김
     # 코덱스(npm 설치)·안티그래비티 폴더를 PATH 앞에 붙인다: 창 없는 실행의 셸에서 'codex: command not found'가 났다(2026-10-29)
     extra = [str(Path(os.environ.get("APPDATA", "")) / "npm"), str(Path(os.environ.get("LOCALAPPDATA", "")) / "agy" / "bin")]

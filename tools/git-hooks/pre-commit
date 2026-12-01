@@ -1,0 +1,11 @@
+#!/bin/sh
+# 커밋 직전 검사(2026-12-01 캡틴 가-1). .git/hooks/pre-commit 이 이 파일을 부른다(설치: sh tools/git-hooks/install.sh).
+# dashboard/*.py 나 CLAUDE.md(대시보드가 5장 담당 표를 읽음)를 커밋할 때만 대시보드 자기 점검을 돌리고, 실패하면 커밋을 막는다.
+if git diff --cached --name-only | grep -qE '^(dashboard/[^/]+\.py|CLAUDE\.md)$'; then
+  echo "대시보드 자기 점검 중(약 20초)…"
+  PYTHONIOENCODING=utf-8 python dashboard/selftest.py || {
+    echo "커밋 막힘: 대시보드 자기 점검 실패 — 위 '실패' 줄을 고치고 다시 커밋하세요(--no-verify 로 건너뛰지 않는다)."
+    exit 1
+  }
+fi
+exit 0
