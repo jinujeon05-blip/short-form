@@ -4086,7 +4086,7 @@
       staffing:   { bgVideo: 'status/staffing-full.mp4?v=2' },
       translator: { bgVideo: 'status/translator-full.mp4?v=2' },
       auditor:    { bgVideo: 'status/auditor-full.mp4?v=2' },
-      sua:        { bgVideo: 'status/sua-full.mp4?v=2' },
+      sua:        { bgVideo: 'status/sua-full.mp4?v=3' },
       yuri:       { bgVideo: 'status/yuri-full.mp4?v=1' },
       // 운영 감찰관: 배경이 들어 있는 16:9 영상(전체 배경 영상)
       inspector:  { bgVideo: 'status/inspector-full.mp4?v=2' },
