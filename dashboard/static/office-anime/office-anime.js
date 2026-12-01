@@ -1488,6 +1488,21 @@
     const capNearEl = hud.querySelector('[data-cap-near]');
     let nearActions = [];
     let nearSig = '';
+    // 근처 선택창(F 상자)은 이제 자동으로 안 뜸(2026-12-01 캡틴 요청: 캐릭터를 가려서). 캡틴을 누르거나, 가까이 있는 그 장소를 누르면 뜬다.
+    // 캡틴을 계속 누르면 선택창 → 캡틴 메뉴(인사·칭찬…) → 닫힘 순서로 돈다. 걷기 시작하거나 다른 곳을 누르면 닫힘.
+    let nearOpen = false;
+    function onCaptainTap() {
+      if (nearOpen) { nearOpen = false; setCapRing(true); return; }
+      if (!capRingOpen && findNearbyCapActions().length) { nearOpen = true; SFX.tap(); return; }
+      setCapRing(!capRingOpen);
+    }
+    // 장소(디스플레이·의자·샌드백)를 눌렀을 때 캡틴이 이미 그 앞이면 바로 실행하지 않고 선택창을 띄움. 띄웠으면 true
+    function openNearFor(match) {
+      const list = findNearbyCapActions();
+      if (!list.some(a => match(a.id))) return false;
+      nearOpen = true; SFX.tap();
+      return true;
+    }
     const NEAR_ASK = {
       conf_mid:        '대회의실 의자에 앉기',
       vip_sofa:        'VIP 소파에 앉기',
@@ -1541,6 +1556,7 @@
       const fn = item.run;
       nearActions = [];
       nearSig = '';
+      nearOpen = false;
       if (capNearEl) capNearEl.hidden = true;
       fn();
     }
@@ -1845,7 +1861,7 @@
     }
     tagEls.captain?.addEventListener('click', e => {
       e.stopPropagation();
-      setCapRing(!capRingOpen);
+      onCaptainTap();
     });
     updateRpgHud();
 
@@ -3038,7 +3054,7 @@
         if (!e.repeat) playCaptainAction('combo3'); // 신형 필살 10단 콤보(연속 30단 연계)
       } else if (k === 'f' && nearActions.length) {
         e.preventDefault();
-        runNearAction(0);
+        if (nearOpen) runNearAction(0); else { nearOpen = true; SFX.tap(); } // 처음 F = 선택창 열기, 한 번 더 = 첫 번째 실행
       }
     });
     window.addEventListener('keyup', e => {
@@ -4072,7 +4088,9 @@
         }
         if (capNearEl) {
           const list = findNearbyCapActions();
-          if (list.length) {
+          nearActions = list; // 선택창이 닫혀 있어도 F 키는 이 목록을 씀
+          if (cap.mode === 'walk' || !list.length) nearOpen = false;
+          if (nearOpen && list.length) {
             const sig = list.map(a => a.id).join('|');
             if (sig !== nearSig) {
               nearSig = sig;
@@ -4080,14 +4098,12 @@
                 `<button type="button" class="oa-near-btn${i === 0 ? ' main' : ''}" data-near-i="${i}">${i === 0 ? '<span class="oa-near-k">F</span>' : '<span class="oa-near-dot"></span>'}<span class="oa-near-t">${a.label}</span></button>`
               ).join('');
             }
-            nearActions = list;
             capNearEl.hidden = false;
             const flipLeft = (cap.x > 180) || (cap.x > 82 && cap.x < 100);
             capNearEl.classList.toggle('flip-l', flipLeft);
             capNearEl.style.left = `${cap.x + (flipLeft ? -2.8 : 2.8)}%`;
             capNearEl.style.top  = `${Math.max(8.0, cap.y - 10.5)}%`;
           } else {
-            nearActions = [];
             nearSig = '';
             capNearEl.hidden = true;
           }
@@ -5101,9 +5117,11 @@
       }
       if (!hit) {
         touchCaptainInput();
+        nearOpen = false;
         if (capRingOpen) setCapRing(false);
         // 🥊 신관 복싱 짐 샌드백을 직접 클릭하면 앞으로 걸어가서 바로 주먹/발차기 타격!
         if (Math.hypot(px - BAG.cx, py - 64.5) < 6.8) {
+          if (openNearFor(id => id.startsWith('bag_'))) return;
           const cap = npcs.captain;
           const standX = (cap.x <= BAG.cx) ? 112.2 : 122.8;
           const standY = 76.0;
@@ -5124,6 +5142,7 @@
         if (px < 0) {
           const hitWd = WEST_DISPLAYS.find(wd => px >= wd.box[0] && px <= wd.box[2] && py >= wd.box[1] && py <= wd.box[3]);
           if (hitWd) {
+            if (openNearFor(id => id === hitWd.id)) return;
             SFX.tap();
             clickRing = { x: px, y: py, born: performance.now() };
             spawnBurst(px, py, hitWd.label, 0);
@@ -5134,6 +5153,7 @@
         // 🛋️ 신관 회의실 의자 · VIP 소파 · 휴게실 소파 · 스낵바/냉장고 직접 클릭 시 바로 이동해 착석·음료 마시기!
         const hitSpot = CAP_SPOTS.find(sp => sp.box && px >= sp.box[0] && px <= sp.box[2] && py >= sp.box[1] && py <= sp.box[3]);
         if (hitSpot) {
+          if (openNearFor(id => id === hitSpot.id)) return;
           SFX.walkClick();
           clickRing = { x: hitSpot.stand[0], y: hitSpot.stand[1], born: performance.now() };
           spawnBurst(hitSpot.stand[0], hitSpot.stand[1], `${hitSpot.name} 선택`, 0);
@@ -5149,9 +5169,10 @@
         return;
       }
       if (hit === 'captain') {
-        setCapRing(!capRingOpen);
+        onCaptainTap();
         return;
       }
+      nearOpen = false;
       if (capRingOpen) setCapRing(false);
       openTalkModal(hit);
     });
