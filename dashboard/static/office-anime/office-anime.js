@@ -244,10 +244,17 @@
         imgs.walk[id].stretch = [];
         for (let i = 1; i <= 24; i++) qLow(imgs.walk[id].stretch, i - 1, `/static/office-anime/assets/walk/sua-stretch-${i}.webp?v=sua1`);
       }
-      // 유리 수행비서 대기 24프레임 + 복싱짐 거울 앞 운동 벤치 착석 4컷
+      // 캡틴 서서 대기 모션 24프레임 (손목시계 확인·소매/넥타이 정돈)
+      if (id === 'captain') {
+        imgs.walk[id].idle2 = [];
+        for (let i = 1; i <= 24; i++) qHigh(imgs.walk[id].idle2, i - 1, `/static/office-anime/assets/walk/captain-idle2-${i}.webp?v=idle2`);
+      }
+      // 유리 수행비서 대기 24프레임 x2(기존 + 스마트폰/머리 넘기기 신규) + 복싱짐 거울 앞 운동 벤치 착석 4컷
       if (id === 'yuri') {
         imgs.walk[id].wait = [];
         for (let i = 1; i <= 24; i++) qLow(imgs.walk[id].wait, i - 1, `/static/office-anime/assets/walk/yuri-wait-${i}.webp?v=yuri1`);
+        imgs.walk[id].wait2 = [];
+        for (let i = 1; i <= 24; i++) qHigh(imgs.walk[id].wait2, i - 1, `/static/office-anime/assets/walk/yuri-wait2-${i}.webp?v=yuri_w2`);
         imgs.walk[id].bench = [];
         for (let i = 1; i <= 4; i++) qLow(imgs.walk[id].bench, i - 1, `/static/office-anime/assets/walk/yuri-bench-${i}.webp?v=yuri2`);
       }
@@ -2193,11 +2200,18 @@
       }
 
       const suaIdleStretch = (n.id === 'sua' && !cfg.seat && n.mode === 'idle' && !n.customSeat && !walking && !emoting && wset.stretch?.length === 24 && (t % 12.5) < 5.2);
-      const yuriIdleWait = (n.id === 'yuri' && !briefingActive && (n.mode === 'idle' || n.mode === 'stand') && !n.customSeat && !walking && !emoting && wset.wait?.length === 24 && (t % 11.0) < 5.6);
+      const capIdle2 = (n.id === 'captain' && !briefingActive && n.mode === 'stand' && !n.customSeat && !walking && !emoting && !kicking && wset.idle2?.length === 24 && (t % 14.0) < 7.2);
+      const yuriCycle = Math.floor(t / 12.0) % 2;
+      const yuriPhase = t % 12.0;
+      const yuriIdleKey = (n.id === 'yuri' && !briefingActive && (n.mode === 'idle' || n.mode === 'stand') && !n.customSeat && !walking && !emoting && yuriPhase < 6.4)
+        ? ((yuriCycle === 1 && wset.wait2?.length === 24) ? 'wait2' : (wset.wait?.length === 24 ? 'wait' : (wset.wait2?.length === 24 ? 'wait2' : null)))
+        : null;
       if (suaIdleStretch) {
         fIdx = Math.min(23, Math.floor((t % 12.5) * (24 / 5.2)));
-      } else if (yuriIdleWait) {
-        fIdx = Math.min(23, Math.floor((t % 11.0) * (24 / 5.6)));
+      } else if (capIdle2) {
+        fIdx = Math.min(23, Math.floor((t % 14.0) * (24 / 7.2)));
+      } else if (yuriIdleKey) {
+        fIdx = Math.min(23, Math.floor(yuriPhase * (24 / 6.4)));
       }
 
       let dirKey = 'front', flipX = false;
@@ -2206,7 +2220,8 @@
         flipX = (n.dir === 'west' || n.dir === 'sw' || n.dir === 'nw');
       } else if (emoting) { dirKey = n.emote; flipX = (n.dir === 'west' && !(n.id === 'yuri' && n.emote === 'bow')); }
       else if (suaIdleStretch) { dirKey = 'stretch'; }
-      else if (yuriIdleWait) { dirKey = 'wait'; }
+      else if (capIdle2) { dirKey = 'idle2'; }
+      else if (yuriIdleKey) { dirKey = yuriIdleKey; }
       else if (walking && n.walkOverride && wset[n.walkOverride]?.length) {
         dirKey = n.walkOverride;
         flipX = (n.dir === 'west' || n.dir === 'sw' || n.dir === 'nw');
