@@ -323,6 +323,8 @@ window.DEMOS = [
     name: "Maii Bistro Maii Bistro", type: { ko: "베트남 비스트로", vi: "Bistro Việt", en: "Vietnamese bistro", zh: "越南小酒馆", ja: "ベトナムビストロ" } },
   { id: "chopstayho", hidden: true, url: "https://chopstayho.qrmenuasia.com", shot: "img/demo-chopstayho.jpg", qr: "img/qr-chopstayho.svg",
     name: "찹스 서호점 Chops Tay Ho", type: { ko: "버거·브런치", vi: "Burger & Brunch", en: "Burgers & Brunch", zh: "汉堡·早午餐", ja: "バーガー・ブランチ" } },
+  { id: "daepaelang", hidden: true, url: "https://daepaelang.qrmenuasia.com", shot: "img/demo-daepaelang.jpg", qr: "img/qr-daepaelang.svg",
+    name: "대패랑 Dae Pae Lang", type: { ko: "한식 · 대패삼겹살", vi: "Nhà hàng Hàn Quốc · Ba chỉ nướng", en: "Korean BBQ · Pork Belly", zh: "韩式烤肉 · 五花肉", ja: "韓国焼肉 · サムギョプサル" } },
 ];
 
 window.T = {

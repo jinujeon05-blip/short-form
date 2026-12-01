@@ -1176,6 +1176,12 @@ window.STORES = [
     type: { ko: "버거·브런치", vi: "Burger & Brunch", en: "Burgers & Brunch", zh: "汉堡·早午餐", ja: "バーガー・ブランチ" },
     keywords: "찹스 서호점, Chops Tay Ho, 하노이 버거, 서호 브런치, burger Tay Ho"
   },
+  { id: "daepaelang", name: "대패랑 Dae Pae Lang", sub: "Mỹ Đình · 한식 대패삼겹살", url: "https://daepaelang.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bbq","korean"], tags: ["photos"],
+    address: "CT6 Mỹ Đình Sông Đà, Số 109 TT3, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/Dae+Pae+Lang+%EB%8C%80%ED%8C%A8%EB%9E%91+;Nh%C3%A0+H%C3%A0ng+H%C3%A0n+Qu%E1%BB%91c/@21.0160048,105.776569,21z/data=!4m6!3m5!1s0x3135aca0672f722d:0x5627dc0bbd86dbe0!8m2!3d21.0159918!4d105.7764326!16s%2Fg%2F11c3tkkc57?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식 · 대패삼겹살", vi: "Nhà hàng Hàn Quốc · Ba chỉ nướng", en: "Korean BBQ · Pork Belly", zh: "韩式烤肉 · 五花肉", ja: "韓国焼肉 · サムギョプサル" },
+    keywords: "대패랑, Dae Pae Lang, 대패삼겹살, 미딩 한식, Mỹ Đình, Hà Nội, Korean BBQ, nhà hàng Hàn Quốc"
+  },
 ];
 window.SI = {
   ko: {

@@ -1,0 +1,172 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs daepaelang --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "대패랑",
+    "en": "Dae Pae Lang"
+  },
+  "phone": "0936 026 233",
+  "address": "CT6 Mỹ Đình Sông Đà, Số 109 TT3, Từ Liêm, Hà Nội",
+  "hours": "11:00 – 22:00",
+  "source": "가게 찾기용 (Dae Pae Lang 대패랑 ;Nhà Hàng Hàn Quốc, Hà Nội)",
+  "cats": [
+    [
+      "pork",
+      "Pork",
+      null,
+      "돼지고기류"
+    ],
+    [
+      "beef",
+      "Beef",
+      null,
+      "소고기류"
+    ],
+    [
+      "anju-bar-food",
+      "Anju (Bar Food)",
+      null,
+      "안주류"
+    ],
+    [
+      "meals",
+      "Meals",
+      null,
+      "식사류"
+    ],
+    [
+      "add-ons",
+      "Add-ons",
+      null,
+      "추가메뉴"
+    ],
+    [
+      "drinks",
+      "Drinks",
+      null,
+      "음료류"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "묵주전": {
+      "ko": "부추전"
+    },
+    "홍초": {
+      "vi": "Nước giấm quả lựu"
+    },
+    "두부김치": {
+      "vi": "Đậu phụ kimchi"
+    },
+    "봉평 막국수(물)": {
+      "zh": "蓬坪荞麦冷面（汤）",
+      "ja": "ボンピョン冷麺（汁あり）"
+    },
+    "봉평 막국수(비빔)": {
+      "zh": "蓬坪荞麦冷面（拌）",
+      "ja": "ボンピョン冷麺（ビビム）"
+    },
+    "복분자": {
+      "ja": "ポクプンジャ"
+    },
+    "보드카": {
+      "vi": "Vodka"
+    },
+    "들깨 수제비": {
+      "vi": "Canh bột mì vừng tía"
+    },
+    "대패삼겹살(1인분)": {
+      "vi": "Thịt ba chỉ thái lát mỏng (1 phần)"
+    },
+    "볶음밥(1인분)": {
+      "vi": "Cơm rang (1 phần)"
+    },
+    "차돌박이": {
+      "en": "Beef Brisket (Thinly Sliced)",
+      "vi": "Thịt ức bò Mỹ thái mỏng",
+      "zh": "牛胸腹肉"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "대패삼겹살(1인분)": "dish1",
+    "김치전": "dish2",
+    "계란말이": "dish3",
+    "봉평 막국수(비빔)": "dish4",
+    "차돌박이": "dish5",
+    "생삼겹살": "dish6",
+    "대패 고추장": "dish7"
+  },
+  "page": {
+    "ko": {
+      "tagline": "얇게 썬 대패삼겹살과 한식 한 상",
+      "chips": [
+        "대패삼겹살",
+        "한식 식사류"
+      ],
+      "team": "대패랑 직원 일동"
+    },
+    "en": {
+      "tagline": "Thin-sliced Korean pork belly and a full Korean meal",
+      "chips": [
+        "Daepae pork belly",
+        "Korean meals"
+      ],
+      "team": "The Dae Pae Lang team"
+    },
+    "zh": {
+      "tagline": "薄切五花肉与韩式家常美味",
+      "chips": [
+        "薄切五花肉",
+        "韩式套餐"
+      ],
+      "team": "Dae Pae Lang 全体员工"
+    },
+    "ja": {
+      "tagline": "薄切りサムギョプサルと韓国料理",
+      "chips": [
+        "薄切りサムギョプサル",
+        "韓国料理の食事"
+      ],
+      "team": "テペラン スタッフ一同"
+    },
+    "vi": {
+      "tagline": "Ba chỉ nướng thái mỏng và bữa ăn Hàn Quốc",
+      "chips": [
+        "Ba chỉ thái mỏng",
+        "Món ăn Hàn Quốc"
+      ],
+      "team": "Đội ngũ Dae Pae Lang",
+      "desc": "Nhà hàng Hàn Quốc Dae Pae Lang tại Mỹ Đình, Hà Nội: ba chỉ nướng thái mỏng, thịt bò, món nhậu và các món ăn Hàn Quốc."
+    }
+  },
+  "register": {
+    "sub": "Mỹ Đình · 한식 대패삼겹살",
+    "region": "hanoi",
+    "cats": [
+      "bbq",
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식 · 대패삼겹살",
+      "en": "Korean BBQ · Pork Belly",
+      "zh": "韩式烤肉 · 五花肉",
+      "ja": "韓国焼肉 · サムギョプサル",
+      "vi": "Nhà hàng Hàn Quốc · Ba chỉ nướng"
+    },
+    "keywords": "대패랑, Dae Pae Lang, 대패삼겹살, 미딩 한식, Mỹ Đình, Hà Nội, Korean BBQ, nhà hàng Hàn Quốc",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/logo.png",
+    "map": "https://www.google.com/maps/place/Dae+Pae+Lang+%EB%8C%80%ED%8C%A8%EB%9E%91+;Nh%C3%A0+H%C3%A0ng+H%C3%A0n+Qu%E1%BB%91c/@21.0160048,105.776569,21z/data=!4m6!3m5!1s0x3135aca0672f722d:0x5627dc0bbd86dbe0!8m2!3d21.0159918!4d105.7764326!16s%2Fg%2F11c3tkkc57?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

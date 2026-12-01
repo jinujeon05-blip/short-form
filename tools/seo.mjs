@@ -219,6 +219,7 @@ const SHOPS = {
   olivenbasil: { type: 'Restaurant', cuisine: ['Italian', 'Pizza'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   maiibistro: { type: 'Restaurant', cuisine: ['Korean', 'Vietnamese'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   chopstayho: { type: 'Restaurant', cuisine: ['American', 'Burgers'], country: 'VN', currency: 'VND', og: 'img/logo.png' },
+  daepaelang: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/logo.png' },
 };
 
 const today = new Date().toISOString().slice(0, 10);
