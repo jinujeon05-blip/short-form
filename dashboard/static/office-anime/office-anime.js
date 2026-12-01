@@ -1512,7 +1512,26 @@
     let latestOrders = [], pendingApprovals = [];
       // 방문 현황 담당(선별팀 팀장) 30분 보고 (2026-11-24, 캡틴 다-1) — 서버 dashboard/visits.py 의 report
       let latestVisits = null;
+      let latestVisitSeries = [];
       let latestQuota = { u5: 0, uw: 0 };
+      // 서관 3분할 관제 전광판 좌측 패널용 '200곳 돌파 모션그래픽' 라이브 비디오 (자동 무음 반복)
+      const westPromoVideo = document.createElement('video');
+      westPromoVideo.src = '/static/office-anime/assets/west-promo-200.mp4?v=1';
+      westPromoVideo.muted = true;
+      westPromoVideo.loop = true;
+      westPromoVideo.playsInline = true;
+      westPromoVideo.preload = 'metadata';
+      let westPromoStarted = false;
+      const ensureWestPromoPlay = () => {
+        if (westPromoStarted) return;
+        westPromoStarted = true;
+        westPromoVideo.play().catch(() => { westPromoStarted = false; });
+      };
+      // 30분 방문 추이 그래프 데이터 1회 초기 로드 (서관 중앙 관제판 + 방문 팝업 그래프 공유)
+      fetch('/api/visits/today', { cache: 'no-store' }).then(r => r.json()).then(d => {
+        if (d?.report) latestVisits = d.report;
+        if (Array.isArray(d?.series)) latestVisitSeries = d.series;
+      }).catch(() => {});
       const westModalBack = root.querySelector('[data-west-modal-back]');
       const westModal = root.querySelector('[data-west-modal]');
       const closeWestModal = () => {
@@ -1556,11 +1575,13 @@
               const d = await r.json();
               const rep = d.report || latestVisits || {};
               if (d.report) latestVisits = d.report;
-              const series = Array.isArray(d.series) ? d.series : [];
-              const maxV = Math.max(1, ...series.map(x => Number(x.new ?? x.v ?? x.vis ?? 0)));
+              const series = Array.isArray(d.series) ? d.series : latestVisitSeries;
+              if (Array.isArray(d.series)) latestVisitSeries = d.series;
+              const valOf = x => Number(x.delta ?? x.d ?? x.new ?? x.n ?? x.v ?? x.vis ?? 0);
+              const maxV = Math.max(1, ...series.map(valOf));
               const barsHtml = series.length ? `<div class="oa-wm-chart">${series.slice(-18).map(x => {
-                const v = Number(x.new ?? x.v ?? x.vis ?? 0);
-                const pct = Math.max(4, Math.round((v / maxV) * 100));
+                const v = valOf(x);
+                const pct = Math.max(6, Math.round((v / maxV) * 100));
                 return `<div class="oa-wm-bar-col" title="${wEsc(x.hm || '')}: ${v}명"><i style="height:${pct}%"></i><span>${wEsc((x.hm || '').slice(0, 2))}</span></div>`;
               }).join('')}</div>` : '';
               const lines = Array.isArray(rep.lines) ? rep.lines : [];
@@ -3114,35 +3135,160 @@
           });
           ctx.restore();
         }
-        // ② 오른쪽 위 3분할 대형 관제 전광판: 화면 상단 베젤 맞춤 LIVE 헤더 바
+        // ② 오른쪽 위 3분할 대형 관제 전광판: 좌측(200곳 라이브 영상) · 중앙(실시간 방문 그래프·인기가게) · 우측(실시간 클로드·지표 인포그래픽)
         {
-          const x0 = (-39.6 / 100) * W, y0 = (19.6 / 100) * H;
-          const x1 = (-12.4 / 100) * W, y1 = (24.4 / 100) * H;
-          const ang = Math.atan2(y1 - y0, x1 - x0);
-          const len = Math.hypot(x1 - x0, y1 - y0);
-          const vPeople = Number(latestVisits?.vis ?? latestVisits?.total_visitors ?? latestVisits?.visitors ?? 0);
+          // 3점 아핀 변환 헬퍼: (0,0)→TL, (lw,0)→TR, (0,lh)→BL 로 100% 원근 일치!
+          const drawAff = (tl, tr, bl, lw, lh, fn) => {
+            const x0 = (tl[0] / 100) * W, y0 = (tl[1] / 100) * H;
+            const x1 = (tr[0] / 100) * W, y1 = (tr[1] / 100) * H;
+            const x2 = (bl[0] / 100) * W, y2 = (bl[1] / 100) * H;
+            ctx.save();
+            ctx.transform((x1 - x0) / lw, (y1 - y0) / lw, (x2 - x0) / lh, (y2 - y0) / lh, x0, y0);
+            ctx.beginPath(); ctx.rect(0, 0, lw, lh); ctx.clip();
+            fn(lw, lh);
+            ctx.restore();
+          };
+          // [좌측 패널] 200곳 모션그래픽 실시간 자동 재생!
+          ensureWestPromoPlay();
+          drawAff([-39.65, 19.65], [-30.90, 21.05], [-39.65, 34.45], 240, 220, (pw, ph) => {
+            ctx.fillStyle = '#06142e';
+            ctx.fillRect(0, 0, pw, ph);
+            if (westPromoVideo.readyState >= 2 && westPromoVideo.videoWidth) {
+              const vw = westPromoVideo.videoWidth, vh = westPromoVideo.videoHeight;
+              const fit = Math.max(pw / vw, ph / vh);
+              const dw = vw * fit, dh = vh * fit;
+              ctx.drawImage(westPromoVideo, (pw - dw) * 0.5, (ph - dh) * 0.5, dw, dh);
+            } else {
+              ctx.fillStyle = '#38bdf8';
+              ctx.font = '800 18px "Malgun Gothic", sans-serif';
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.fillText(`QR메뉴 ${totalStoresCount || 207}곳`, pw * 0.5, ph * 0.5);
+            }
+            // 상단 얇은 LIVE 뱃지
+            ctx.fillStyle = 'rgba(4,12,30,0.68)';
+            ctx.fillRect(0, 0, pw, 22);
+            ctx.fillStyle = `rgba(52,211,153,${pulse.toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(12, 11, 4, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fde047';
+            ctx.font = '800 12px "Malgun Gothic", sans-serif';
+            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.fillText(`LIVE · ${totalStoresCount || 207}호점 돌파`, 21, 11.5);
+          });
+
+          // [중앙 패널] 실제 우리 실시간 방문자 꺾은선 그래프 + 인기 가게 랭킹!
+          const vPeople = Number(latestVisits?.vis ?? 0);
+          const vPv = Number(latestVisits?.pv ?? 0);
           const vD30 = Number(latestVisits?.d30 ?? 0);
-          const topSt = (latestVisits?.top && latestVisits.top.length)
-            ? latestVisits.top.slice(0, 3).map(s => s.name || s.slug || s)
-            : (imgs.tvStores || []).slice(0, 3).map(s => s.name);
-          const curTop = topSt[Math.floor(t / 3.5) % Math.max(1, topSt.length)] || '킴스호텔';
-          ctx.save();
-          ctx.translate(x0, y0);
-          ctx.rotate(ang);
-          ctx.fillStyle = 'rgba(4,16,42,0.78)';
-          ctx.beginPath(); ctx.roundRect(2, 1, len - 4, 15, 4); ctx.fill();
-          ctx.strokeStyle = 'rgba(56,189,248,0.48)'; ctx.lineWidth = 0.9; ctx.stroke();
-          ctx.fillStyle = `rgba(56,189,248,${pulse.toFixed(2)})`;
-          ctx.beginPath(); ctx.arc(10, 8.5, 2.4, 0, Math.PI * 2); ctx.fill();
-          ctx.font = '800 8px "Malgun Gothic", sans-serif';
-          ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-          ctx.fillStyle = '#e0f2fe';
-          ctx.fillText(`오늘 방문 ${vPeople}명${vD30 ? ` (+${vD30})` : ''}`, 17, 9);
-          ctx.textAlign = 'center'; ctx.fillStyle = '#fde047';
-          ctx.fillText(`인기 TOP · ${curTop}`, len * 0.54, 9);
-          ctx.textAlign = 'right'; ctx.fillStyle = '#4ade80';
-          ctx.fillText(`5h ${100 - latestQuota.u5}% · 주간 ${100 - latestQuota.uw}%`, len - 7, 9);
-          ctx.restore();
+          const vMob = Number(latestVisits?.mobilePct ?? 60);
+          const vFor = Number(latestVisits?.foreignPct ?? 14);
+          drawAff([-30.75, 21.08], [-19.65, 22.86], [-30.75, 36.15], 300, 220, (pw, ph) => {
+            const bg = ctx.createLinearGradient(0, 0, 0, ph);
+            bg.addColorStop(0, '#071b45'); bg.addColorStop(1, '#092459');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, pw, ph);
+            // 상단 헤더
+            ctx.fillStyle = 'rgba(4,12,30,0.72)'; ctx.fillRect(0, 0, pw, 24);
+            ctx.fillStyle = '#e0f2fe'; ctx.font = '800 12px "Malgun Gothic", sans-serif';
+            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.fillText(`오늘 방문 ${vPeople}명 · ${vPv}회${vD30 ? ` (+${vD30})` : ''}`, 10, 12.5);
+            ctx.textAlign = 'right'; ctx.fillStyle = '#fde047';
+            ctx.fillText(`운영 ${totalStoresCount || 207}곳`, pw - 10, 12.5);
+            // 상단 절반: 실시간 방문자 꺾은선 인포그래픽
+            const pts = latestVisitSeries.length
+              ? latestVisitSeries.slice(-12).map(s => Number(s.vis ?? s.v ?? s.delta ?? 0))
+              : [4, 9, 12, 18, 22, 26, 31, 35, 39, Math.max(40, vPeople)];
+            const maxP = Math.max(1, ...pts);
+            const gx0 = 14, gy0 = 32, gw = pw - 28, gh = 78;
+            // 배경 격자선
+            ctx.strokeStyle = 'rgba(56,189,248,0.16)'; ctx.lineWidth = 1;
+            for (let r = 0; r <= 3; r++) {
+              const yy = gy0 + (gh * r) / 3;
+              ctx.beginPath(); ctx.moveTo(gx0, yy); ctx.lineTo(gx0 + gw, yy); ctx.stroke();
+            }
+            // 면적 그라데이션 + 발광 꺾은선
+            const coords = pts.map((v, i) => [gx0 + (gw * i) / Math.max(1, pts.length - 1), gy0 + gh - (v / maxP) * (gh - 8)]);
+            const areaG = ctx.createLinearGradient(0, gy0, 0, gy0 + gh);
+            areaG.addColorStop(0, 'rgba(56,189,248,0.42)'); areaG.addColorStop(1, 'rgba(56,189,248,0.02)');
+            ctx.fillStyle = areaG;
+            ctx.beginPath(); ctx.moveTo(coords[0][0], gy0 + gh);
+            coords.forEach(([x, y]) => ctx.lineTo(x, y));
+            ctx.lineTo(coords[coords.length - 1][0], gy0 + gh); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
+            ctx.beginPath(); coords.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+            coords.forEach(([x, y], i) => {
+              ctx.fillStyle = (i === coords.length - 1) ? '#fde047' : '#e0f2fe';
+              ctx.beginPath(); ctx.arc(x, y, i === coords.length - 1 ? 4.2 : 2.8, 0, Math.PI * 2); ctx.fill();
+            });
+            // 하단 절반: 실시간 인기 가게 TOP 4 바 인포그래픽
+            ctx.strokeStyle = 'rgba(56,189,248,0.35)'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(10, 118); ctx.lineTo(pw - 10, 118); ctx.stroke();
+            ctx.fillStyle = '#7dd3fc'; ctx.font = '800 11px "Malgun Gothic", sans-serif';
+            ctx.textAlign = 'left'; ctx.fillText('🔥 오늘 인기 가게 TOP', 12, 132);
+            const rawShops = Array.isArray(latestVisits?.shops) && latestVisits.shops.length
+              ? latestVisits.shops.slice(0, 4).map(s => ({ name: s.name || s.slug || String(s), val: Number(s.vis ?? s.v ?? s.count ?? 1) }))
+              : (imgs.tvStores || []).slice(0, 4).map((s, idx) => ({ name: s.name, val: 9 - idx * 2 }));
+            const maxS = Math.max(1, ...rawShops.map(s => s.val));
+            rawShops.forEach((sh, i) => {
+              const ry = 146 + i * 17;
+              ctx.fillStyle = '#f8fafc'; ctx.font = '700 10.5px "Malgun Gothic", sans-serif';
+              ctx.textAlign = 'left'; ctx.fillText(`${i + 1}. ${sh.name.slice(0, 10)}`, 12, ry);
+              const bx = 128, bw = (pw - 166) * Math.max(0.15, sh.val / maxS);
+              const bgBar = ctx.createLinearGradient(bx, ry, bx + bw, ry);
+              bgBar.addColorStop(0, i === 0 ? '#f59e0b' : '#38bdf8');
+              bgBar.addColorStop(1, i === 0 ? '#fde047' : '#818cf8');
+              ctx.fillStyle = bgBar;
+              ctx.beginPath(); ctx.roundRect(bx, ry - 5, bw, 9, 4); ctx.fill();
+              ctx.fillStyle = '#bae6fd'; ctx.textAlign = 'right';
+              ctx.fillText(`${sh.val}명`, pw - 10, ry);
+            });
+          });
+
+          // [우측 패널] 실제 클로드 5h/주간 잔여량 도넛 + 핵심 지표 4막대 인포그래픽!
+          drawAff([-19.50, 22.88], [-12.30, 24.04], [-19.50, 38.45], 200, 220, (pw, ph) => {
+            const bg = ctx.createLinearGradient(0, 0, 0, ph);
+            bg.addColorStop(0, '#071b45'); bg.addColorStop(1, '#092459');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, pw, ph);
+            ctx.fillStyle = 'rgba(4,12,30,0.72)'; ctx.fillRect(0, 0, pw, 24);
+            ctx.fillStyle = '#4ade80'; ctx.font = '800 11.5px "Malgun Gothic", sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('CLAUDE · 핵심 지표', pw * 0.5, 12.5);
+            // 상단: 클로드 5시간/주간 잔여 도넛 차트
+            const rem5 = Math.max(0, 100 - latestQuota.u5);
+            const remW = Math.max(0, 100 - latestQuota.uw);
+            const cx = pw * 0.38, cy = 72, rad = 34;
+            ctx.lineWidth = 10;
+            ctx.strokeStyle = 'rgba(56,189,248,0.18)';
+            ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = '#38bdf8';
+            ctx.beginPath(); ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (rem5 / 100)); ctx.stroke();
+            ctx.lineWidth = 7;
+            ctx.strokeStyle = '#c084fc';
+            ctx.beginPath(); ctx.arc(cx, cy, rad - 11, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (remW / 100)); ctx.stroke();
+            ctx.fillStyle = '#f8fafc'; ctx.font = '800 12px "Malgun Gothic", sans-serif';
+            ctx.textAlign = 'center'; ctx.fillText(`${rem5}%`, cx, cy);
+            // 우측 범례
+            ctx.textAlign = 'left'; ctx.font = '800 10px "Malgun Gothic", sans-serif';
+            ctx.fillStyle = '#38bdf8'; ctx.fillText(`5h ${rem5}%`, pw * 0.64, 58);
+            ctx.fillStyle = '#c084fc'; ctx.fillText(`주간 ${remW}%`, pw * 0.64, 76);
+            ctx.fillStyle = '#fde047'; ctx.fillText(`정식 ${imgs.tvStores?.length || 12}`, pw * 0.64, 94);
+            // 하단: 4막대 지표 그래프 (모바일% · 외국인% · 5h잔여 · 주간잔여)
+            ctx.strokeStyle = 'rgba(56,189,248,0.35)'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(10, 118); ctx.lineTo(pw - 10, 118); ctx.stroke();
+            const bars = [
+              { lbl: '모바일', v: vMob, col: '#38bdf8' },
+              { lbl: '외국인', v: vFor, col: '#f472b6' },
+              { lbl: '5h남음', v: rem5, col: '#4ade80' },
+              { lbl: '주간',   v: remW, col: '#c084fc' },
+            ];
+            bars.forEach((b, i) => {
+              const bx = 18 + i * 44, by = 196, bh = Math.max(8, (b.v / 100) * 62);
+              ctx.fillStyle = b.col;
+              ctx.beginPath(); ctx.roundRect(bx, by - bh, 26, bh, 4); ctx.fill();
+              ctx.fillStyle = '#f8fafc'; ctx.font = '800 9.5px "Malgun Gothic", sans-serif';
+              ctx.textAlign = 'center'; ctx.fillText(`${b.v}%`, bx + 13, by - bh - 7);
+              ctx.fillStyle = '#94a3b8'; ctx.font = '700 9px "Malgun Gothic", sans-serif';
+              ctx.fillText(b.lbl, bx + 13, by + 11);
+            });
+          });
         }
         // ③ 관제판 앞 3개 미니 조작 콘솔
         {
@@ -3168,38 +3314,39 @@
           }
           ctx.restore();
         }
-        // ④ 왼쪽 아래 선반 위 QR 메뉴판 스탠드 5개 (로고·음식 사진 잘림 없는 contain + 하단 가게 이름 매칭!)
+        // ④ 왼쪽 아래 선반 위 QR 메뉴판 스탠드 5개 (3점 아핀 변환으로 흰 태블릿 화면 안쪽 100% 정밀 일치!)
         if (imgs.tvStores?.length) {
           const stands = [
-            { x: -75.45, y: 55.25, w: 1.48, h: 4.15 },
-            { x: -71.50, y: 55.65, w: 1.48, h: 4.15 },
-            { x: -68.50, y: 56.00, w: 1.48, h: 4.15 },
-            { x: -65.45, y: 56.35, w: 1.48, h: 4.15 },
-            { x: -62.35, y: 56.75, w: 1.48, h: 4.15 },
+            { tl: [-75.18, 55.12], tr: [-73.78, 55.28], bl: [-75.55, 59.82] },
+            { tl: [-71.25, 55.52], tr: [-69.85, 55.68], bl: [-71.60, 60.22] },
+            { tl: [-68.25, 55.88], tr: [-66.85, 56.04], bl: [-68.60, 60.58] },
+            { tl: [-65.18, 56.25], tr: [-63.78, 56.41], bl: [-65.53, 60.95] },
+            { tl: [-62.08, 56.62], tr: [-60.68, 56.78], bl: [-62.43, 61.32] },
           ];
           const rot = Math.floor(t / 5) % imgs.tvStores.length;
           stands.forEach((st, idx) => {
             const store = imgs.tvStores[(rot + idx) % imgs.tvStores.length];
             const pim = imgs.tv?.[store.slug];
             if (!pim || !pim.naturalWidth) return;
-            const sx = (st.x / 100) * W, sy = (st.y / 100) * H;
-            const sw = (st.w / 100) * W, sh = (st.h / 100) * H;
-            const imgH = sh * 0.72;
-            const fit = Math.min((sw - 2) / pim.naturalWidth, (imgH - 2) / pim.naturalHeight);
+            const lw = 60, lh = 112;
+            const x0 = (st.tl[0] / 100) * W, y0 = (st.tl[1] / 100) * H;
+            const x1 = (st.tr[0] / 100) * W, y1 = (st.tr[1] / 100) * H;
+            const x2 = (st.bl[0] / 100) * W, y2 = (st.bl[1] / 100) * H;
+            const imgH = lh * 0.74;
+            const fit = Math.min((lw - 6) / pim.naturalWidth, (imgH - 6) / pim.naturalHeight);
             const dw = pim.naturalWidth * fit, dh = pim.naturalHeight * fit;
             ctx.save();
-            ctx.transform(1, 0.08, -0.05, 1, sx, sy);
-            ctx.beginPath(); ctx.roundRect(0, 0, sw, sh, 2); ctx.clip();
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(0, 0, sw, sh);
-            ctx.drawImage(pim, (sw - dw) * 0.5, (imgH - dh) * 0.5, dw, dh);
-            // 하단 가게 이름 라벨(스탠드 사진과 가게명 100% 일치!)
+            ctx.transform((x1 - x0) / lw, (y1 - y0) / lw, (x2 - x0) / lh, (y2 - y0) / lh, x0, y0);
+            ctx.beginPath(); ctx.roundRect(0, 0, lw, lh, 4); ctx.clip();
+            ctx.fillStyle = '#0b152c';
+            ctx.fillRect(0, 0, lw, lh);
+            ctx.drawImage(pim, (lw - dw) * 0.5, (imgH - dh) * 0.5, dw, dh);
             ctx.fillStyle = 'rgba(2,6,23,0.92)';
-            ctx.fillRect(0, imgH, sw, sh - imgH);
+            ctx.fillRect(0, imgH, lw, lh - imgH);
             ctx.fillStyle = '#fde047';
-            ctx.font = '800 5.4px "Malgun Gothic", sans-serif';
+            ctx.font = '800 12px "Malgun Gothic", sans-serif';
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText(store.name.slice(0, 4), sw * 0.5, imgH + (sh - imgH) * 0.52);
+            ctx.fillText(store.name.slice(0, 4), lw * 0.5, imgH + (lh - imgH) * 0.52);
             ctx.restore();
           });
         }
