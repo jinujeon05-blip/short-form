@@ -113,6 +113,15 @@ if (!APPLY) {
     topNote = `, 그림을 재서 ${topKind === 'logo' ? '로고' : '간판'}(값 ${v}) — 틀리면 캡틴 답대로 --top=logo|sign`;
   }
   const topFile = topKind === 'logo' ? 'img/logo.png' : 'img/sign.jpg';
+  // 이미 있는 폴더가 다른 방식(예: 수아 로고인데 간판 방식)이고 아직 커밋 전이면 → 지우지 않고 .scratch 로 옮겨 두고 새로 만든다
+  // (2026-12-01 찹스 서호점: 간판 방식으로 만든 뒤 로고로 바꿀 길이 없어 결재가 되풀이됨). 커밋된 폴더(이미 배포된 가게)는 건드리지 않고 멈춘다.
+  if (TOP && fs.existsSync(SHOP) && !fs.readFileSync(`${SHOP}/index.html`, 'utf8').includes(`src="${topFile}"`)) {
+    const tracked = run('git', ['ls-files', SHOP])[1].trim();
+    if (tracked) die(`수아 맨 위 그림은 ${topKind === 'logo' ? '로고' : '간판'}인데 커밋된 ${SHOP} 맨 위가 ${topFile} 가 아님 — 배포된 가게일 수 있어 건드리지 않는다. 캡틴에게 묻는다`);
+    const bak = `${WORK}/old-shop-${Date.now()}`;
+    fs.renameSync(SHOP, bak);
+    out.push(`■ 옛 가게 폴더(커밋 전, 맨 위 방식이 다름) → ${bak} 로 옮김(지우지 않음)`);
+  }
   if (!fs.existsSync(SHOP)) {
     [c, o] = run('node', ['tools/new-shop.mjs', ID, 'listing', topKind]);
     if (c) die('가게 폴더 만들기 실패: ' + short(o, 3));
@@ -169,6 +178,10 @@ if (!APPLY) {
   } else out.push(`■ 설정: ${CFG} 이미 있음(덮어쓰지 않음)`);
 
   const cfg = readJSON(CFG);
+  // 설정이 먼저 있었으면 링크 미리보기 사진(og)이 옛 맨 위 파일일 수 있다 → 맞춘다
+  if (TOP && /^img\/(logo\.png|sign\.jpg)$/.test(cfg.register?.og || '') && cfg.register.og !== topFile) {
+    cfg.register.og = topFile; writeJSON(CFG, cfg); out.push(`■ 설정 og → ${topFile}(수아 맨 위 그림)`);
+  }
   out.push(`■ 수집기 정보: ${info.name || '-'} · ${cfg.phone || '전화 없음'} · ${cfg.address || '주소 없음'} · ${cfg.hours || '시간 없음'}`);
   out.push('■ 분류(id | 한국어 | 영어 | 메뉴 수): ' + cfg.cats.map((x, i) => `${x[0]}|${x[3]}|${x[1]}|${(D.MENU[i] || { items: [] }).items.length}`).join(' · '));
   if (cfg.skip.length) out.push('■ 가격이 숫자가 아니라 뺄 메뉴(skip): ' + cfg.skip.join(', '));

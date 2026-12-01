@@ -860,7 +860,7 @@ ORDER_RULES = """이 지시는 사용자(캡틴)가 대시보드 'Jinwoo 에이�
 - 인력 현황(인력공급·선별) 질문은 dashboard/out/hr.json(대시보드 /api/hr 요약, 숫자만)을 읽어 보고한다. 인력 앱(jinwoo-hr)·Supabase에 직접 접속하거나 그 데이터를 고치지 않는다. 파일이 없으면 '인력 앱 연결 필요'라고 쓴다.
 - 말하는 방식(2026-11-01): 캡틴이 대시보드 '팀 대화'에서 비서실장·담당이 주고받는 말을 실시간으로 읽는다. 도구 사이에 하는 말, 담당에게 주는 지시, 담당 보고는 모두 한국어로 쉽게 쓴다. 담당에게 맡기기 전에 '누구에게 무엇을 왜' 한 줄을 먼저 말한다. 담당 지시문 끝에는 '중간 말과 보고는 한국어로', agy 지시문에는 '답은 한국어로'를 붙인다.
 - 회의(2026-11-01 캡틴 결정 '나-2', 필요할 때만): 담당끼리 의견이 다르거나(감사관 지적 ↔ designer 의도, 메뉴 검사관 표 ↔ 운영 감찰관 대조가 다름, 사진이 어느 메뉴인지 애매 등) 비서실장 혼자 정하기 어려울 때만 연다. 관련 담당에게 Agent 설명(description)을 '회의: <주제>'로 시작해 의견을 3줄 이내로 받고, 한쪽 의견을 다른 쪽에 보여 주고 한 번만 답을 받은 뒤 비서실장이 정한다. 회의는 지시 하나에 2번까지. 문제가 없으면 회의하지 않는다(사용량 아끼기). 회의를 했으면 보고에 '회의: <주제> → <결론>' 한 줄.
-- 마지막 답: 결론부터 3줄(쉬운 말). 이 대화에서 이어 할 결정이 있을 때만 맨 끝 줄을 '결재: <무엇을 확정할지 한 줄>'로 쓴다. 결재할 것이 없으면 결재 줄을 쓰지 않는다."""
+- 마지막 답: 결론부터 3줄(쉬운 말). 이 대화에서 이어 할 결정이 있을 때만 맨 끝 줄을 '결재: <무엇을 확정할지 한 줄>'로 쓴다. 결재할 것이 없으면 결재 줄을 쓰지 않는다. 캡틴이 [확정]을 누르면 추천 보기로 진행한 것이다 — 같은 질문을 다시 결재로 올리지 않는다(2026-12-01 결재 되풀이 건)."""
 ORDER_RULES = ORDER_RULES.replace("CODEX_PATH", CODEX_POSIX)
 # 지시창 [Argon 사용] 체크(2026-11-03 '가-1'): 이 지시의 메뉴판 읽기를 가게 종류와 상관없이 Argon으로
 ARGON_RULE = "\n- Argon 사용: 캡틴이 이 지시에 [Argon 사용]을 체크했다. 가게 종류와 상관없이 메뉴판 읽기는 `--model gemini-4-argon-medium`으로 한다(실패 시 위 순서대로 넘김). 보고의 담당별 사용 표에 'Argon'을 쓴다."
@@ -890,7 +890,7 @@ MUSE_BASE = """이 지시는 캡틴(사용자)이 대시보드 'Jinwoo 에이전
 - 토큰은 왕복 횟수에서 나온다(왕복마다 대화 전체를 다시 읽음): 서로 기다릴 필요 없는 명령·담당 호출은 한 메시지에 같이 보내고, 긴 출력은 `| tail`·`| cut -c1-200`으로 줄인다. 담당을 기다릴 때 ls·sleep·상태 확인을 하지 않는다(끝나면 알림이 온다). 백그라운드 실행은 쓰지 않는다.
 - 말은 전부 한국어로 쉽게 쓴다(캡틴이 '팀 대화'에서 실시간으로 읽음). 담당에게 맡기기 전에 '누구에게 무엇을 왜' 한 줄을 먼저 말한다. 담당은 이 대화를 모르니 가게id·파일 경로·원하는 결과를 구체적으로 적고, 지시문 끝에 '중간 말과 보고는 한국어로'를 붙인다.
 - 마지막 보고: 결론부터 3줄(쉬운 말). 끝에 '담당별 사용' 표(담당 | 한 일)와 이미지 직접 본 횟수, '캡처: <가게id>-ko.png' 줄을 붙인다. 토큰 숫자는 쓰지 않는다(대시보드가 실측 표를 붙인다).
-- 맨 끝 줄(굵은 글씨 없이 글자 그대로): 점검을 통과하고 커밋까지 끝나 배포만 남았으면 정확히 '배포준비: <가게id>'. 캡틴이 정할 것이 있으면 '결재: <무엇을 정할지 한 줄>'. 둘 다 아니면 쓰지 않는다."""
+- 맨 끝 줄(굵은 글씨 없이 글자 그대로): 점검을 통과하고 커밋까지 끝나 배포만 남았으면 정확히 '배포준비: <가게id>'. 캡틴이 정할 것이 있으면 '결재: <무엇을 정할지 한 줄>'. 둘 다 아니면 쓰지 않는다. 캡틴이 [확정]을 누르면 추천 보기로 진행한 것이다 — 같은 질문을 다시 결재로 올리지 않는다(2026-12-01 결재 되풀이 건)."""
 
 
 def muse_settings():
@@ -1579,7 +1579,9 @@ def reply_order(oid, text, approve, when=None):
         elif not o.get("sessionId"):
             return None, "이어 갈 대화가 없어요. 새 지시로 보내 주세요."
         elif approve:
-            text = f"확정했어({o.get('approval') or '보고한 내용'}). 다음 단계 진행해." + (f" {text}" if text else "")
+            # [확정] = 추천 보기로 진행(2026-12-01 캡틴: 번호를 묻는 결재에 [확정]만 누르면 '번호가 없다'며 같은 질문이 되풀이됐다)
+            text = (f"확정했어({o.get('approval') or '보고한 내용'}). 보기가 있으면 추천 보기(없으면 1번)로 정하고 다음 단계 진행해. "
+                    "같은 질문을 다시 결재로 올리지 마. 진행할 수 없으면 결재 줄 없이 못 한 이유만 한 줄로 끝내.") + (f" 덧붙임: {text}" if text else "")
         elif not text:
             return None, "답(또는 고칠 점)을 적어 주세요"
         if when:
@@ -1594,6 +1596,22 @@ def reply_order(oid, text, approve, when=None):
     if not when:
         threading.Thread(target=run_order, args=(o, text), daemon=True).start()
     return o, None
+
+
+def close_order(oid):
+    """결재를 AI 실행 없이 닫는다(토큰 0). 개선 의견처럼 '일'이 아닌 결재, 이미 끝난 질문을 끄는 데 쓴다(2026-12-01 캡틴)."""
+    with ORDER_LOCK:
+        o = ORDERS.get(oid)
+        if not o:
+            return "없는 지시"
+        if o["status"] in ("running", "stopping", "scheduled"):
+            return "아직 실행 중이거나 예약된 지시예요"
+        if not o.get("approval"):
+            return "닫을 결재가 없어요"
+        o.update(approval=None, decision="closed")
+        o.setdefault("turns", []).append({"by": "system", "at": time.time(), "text": "캡틴이 결재를 닫았어요(AI는 실행하지 않음)."})
+        save_order(o)
+    return None
 
 
 def seen_order(oid):
@@ -2429,6 +2447,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.json({**visits.today(), "fresh": bool(row)})
         if path == "/api/deploy":
             err = start_deploy(str(body.get("id", "")))
+            return self.json({"error": err} if err else {"ok": True}, 400 if err else 200)
+        if path == "/api/order/close":
+            err = close_order(str(body.get("id", "")))
             return self.json({"error": err} if err else {"ok": True}, 400 if err else 200)
         if path == "/api/order/seen":
             err = seen_order(str(body.get("id", "")))

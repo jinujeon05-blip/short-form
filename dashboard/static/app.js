@@ -423,10 +423,10 @@ function renderOrderPanel(oid) {
       <button class="btn ghost" id="order-stop">멈추기</button>` : `
       <div class="reply"><h5>${o.approval ? '결재' : '이어서 시키기'}</h5>
       ${o.approval ? `<p><b>결재할 것:</b> ${esc(o.approval)}</p>` : ''}
-      <textarea id="reply-text" placeholder="${o.approval ? '고칠 점이 있으면 적고 [수정 요청], 없으면 [확정]' : '답(예: 가-1) 또는 다음에 시킬 일'}"></textarea>
+      <textarea id="reply-text" placeholder="${o.approval ? '고칠 점·고른 번호를 적고 [수정 요청] · 추천대로면 [확정] · 할 일이 아니면 [닫기]' : '답(예: 가-1) 또는 다음에 시킬 일'}"></textarea>
       ${whenHtml('reply')}
       <div class="act">${o.approval ? '<button class="btn approve" id="order-approve">확정</button>' : ''}
-        <button class="btn ${o.approval ? 'ghost' : ''}" id="order-reply">${o.approval ? '수정 요청' : '보내기'}</button></div>
+        <button class="btn ${o.approval ? 'ghost' : ''}" id="order-reply">${o.approval ? '수정 요청' : '보내기'}</button>${o.approval ? '<button class="btn ghost" id="order-close" title="AI를 다시 돌리지 않고 결재만 끕니다">닫기</button>' : ''}</div>
       <p class="send-err" id="reply-err" role="alert"></p>
       <p class="muted">같은 대화를 이어서 실행합니다. 배포는 아래 [배포 확정] 버튼으로만 합니다.</p></div>`}`;
   if (dep) $('#panel-body').insertAdjacentHTML('beforeend', dep);
@@ -507,6 +507,14 @@ async function sendOrder() {
   toast(r.reply ? '결재 답으로 보냈습니다. 같은 대화로 이어서 실행해요.' : w.when ? '예약했습니다. 그때 비서실장이 시작해요.' : '지시를 보냈습니다. 비서실장이 실행을 시작해요.');
   $('#order-when').value = ''; $('#order-argon').checked = false; whenHint('order');
   S.talkSel = r.id; $('#talk-pick').dataset.key = '';
+  await loadOrders();
+}
+// 결재 닫기: AI 실행 없이 결재 표시만 끔(토큰 0, 2026-12-01 캡틴 — '중단해'를 적어도 다시 돌아 결재가 되풀이되던 건)
+async function closeOrder() {
+  const id = S.open.slice(6);
+  const r = await post('/api/order/close', { id }).catch(() => ({ error: '대시보드 서버에 닿지 않았어요(검은 창이 꺼졌는지 확인)' }));
+  if (r.error) return sendErr('reply', r.error);
+  toast('결재를 닫았습니다(AI는 실행하지 않음).');
   await loadOrders();
 }
 async function replyOrder(approve) {
@@ -591,7 +599,7 @@ function toHumanChat(t) {
   }
 
   // 비서실장·직원 중간 혼잣말/진행 말(say)
-  if (/기획서 읽음|절차 문서를 읽/.test(s)) return { short: '네 캡틴! 새 가게 작업 바로 시작할게요 😊', hasMore: true };
+  if (/기획서 읽음|절차 문서를 읽/.test(s)) return { short: '네 캡틴! 바로 시작할게요 😊', hasMore: true }; // 모든 지시에 나와서 '새 가게'는 뺌(2026-12-01 개선 의견 지시에도 '새 가게 작업'이라 나온 건)
   if (/Sheet 이미지를|모음을 보고|모음 이미지/.test(s)) return { short: '먼저 사진들 쭉 훑어보고 어떤 게 메뉴판인지 고르고 있어요!', hasMore: true };
   if (/가장 또렷한|안티그래비티\(/.test(s)) return { short: '제일 잘 보이는 메뉴판 사진 골라서 메뉴 검사관님께 맡길게요.', hasMore: true };
   if (/직접 대조|직접 확인/.test(s)) return { short: '가격이 조금 다른 부분이 있어서 제가 사진 한 번 더 확인해 볼게요!', hasMore: true };
@@ -1176,6 +1184,7 @@ document.addEventListener('click', async e => {
   }
   if (e.target.id === 'order-send') return sendOrder();
   if (e.target.id === 'order-approve') return replyOrder(true);
+  if (e.target.id === 'order-close') return closeOrder();
   if (e.target.id === 'order-reply') return replyOrder(false);
   if (e.target.id === 'deploy-go') {
     if (!confirm('정말 배포할까요? 손님이 보는 사이트가 바뀝니다.')) return;
