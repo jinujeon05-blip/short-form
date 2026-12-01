@@ -2,6 +2,7 @@
 
 > 새 세션이 **수아(뮤즈 AI)와 처음부터 협업**해 가게를 만들 때 읽는다. 규칙은 `CLAUDE.md`가 우선, 수아에게 준 규칙 요약은 `docs/muse-rules.md`.
 > 이 문서는 목향 한 곳을 끝까지(제작→검수→등록→배포) 해 본 결과다. **사실로 확인한 것과 미확인을 나눠 적었다.**
+> 2026-12-01 협업 개선(수아 대표 사진 그대로·가격 `?` → 가격 문의) 정리와 결과: `docs/muse-collab-1201.md`.
 
 ## 1. 수아가 누구고 어디 있나 (확인한 것)
 - 뮤즈 = `https://muse.ai/` 채팅 화면의 AI 비서 '수아'. 캡틴이 **앱 안 브라우저 창**(`mcp__Claude_Browser__*`)에 로그인해 열어 둔다. 탭 이름 "Chat — 수아". (Chrome 확장은 이날 연결이 안 됐다.)
@@ -52,7 +53,7 @@
 > 서울곱창 때 비서실장이 44번 움직였고 그중 약 20번이 손일(수아 데이터 들여다보기 4번, index.html 문구 19곳 손으로 바꾸기·다른 가게 파일 열기, 등록 견본 찾기, 담당 기다리며 sleep·확인)이었다. 움직일 때마다 대화 전체를 다시 읽으니 **토큰 = 움직인 횟수 × 대화 길이**. 손일을 `tools/muse-build.mjs`로 옮겼다.
 1. 캡틴 허락 후 `docs/muse-prompt.md` 지시문을 수아에게 보낸다 → 수아가 드라이브 `QR메뉴판/<가게>/<가게>_메뉴판.html` 저장. 대시보드 수아 탭 [초안 처리]가 뽑기·점검(토큰 0)까지 하고 지시문을 만든다.
 2. `node tools/muse-build.mjs <가게id> "<드라이브 폴더>" ["<수아 html>"]` — 사진 준비(prep)·데이터 뽑기·가게 폴더(new-shop listing sign)·초안 점검(--raw)·설정 초안 `tools/muse-config/<가게id>.json`을 한 번에. 수집기 전화·주소·영업시간·지도·지역, 분류 id, 가격 없는 메뉴(skip)는 자동으로 채우고 나머지는 `"TODO"`로 둔다. 출력은 30줄 안쪽(분류·skip·채울 칸).
-- **수아 대표 사진·가격 문의(2026-12-01 캡틴 가-1·나-1, Olive & Basil 127만 건)**: 수아 HTML 의 `GALLERY`(캡틴이 고른 대표 사진)를 muse-extract 가 풀고 muse-build 1단계가 `photos.py gallery` 로 640×480 `img/dishN` 에 넣어 메뉴에 연결한다 — 4장 이상이면 finder 는 간판만, 모자라면 `pick --add`. 수아 가격 `?`·가격 문의·시가는 빼지 않고 `price: null`(설정 `priceLabel`: ask=가격 문의 / market=시가, muse-build 가 index.html 의 market 문구를 바꿈). 그때는 피자 8개가 자동 skip 돼 메뉴 9개·사진 1장만 남았고, 다시 넣으려다 muse-to-menu 가 죽어 64만 토큰을 더 썼다.
+- **수아 대표 사진·가격 문의(2026-12-01 캡틴 가-1·나-1, Olive & Basil 127만 건)**: 수아 HTML 의 `GALLERY`(캡틴이 고른 대표 사진)를 muse-extract 가 풀고 muse-build 1단계가 `photos.py gallery` 로 640×480 `img/dishN` 에 넣어 메뉴에 연결한다 — 4장 이상이면 finder 는 간판만, 모자라면 `pick --add`. 수아 가격 `?`·가격 문의·시가는 빼지 않고 `price: null`(설정 `priceLabel`: ask=가격 문의 / market=시가, muse-build 가 index.html 의 market 문구를 바꿈). 그때는 피자 8개가 자동 skip 돼 메뉴 9개·사진 1장만 남았고, 다시 넣으려다 muse-to-menu 가 죽어 막힌 재시도 2턴에 약 43만 토큰을 더 썼다(꾸미기·검토 포함 이후 64만).
 3. 한 메시지에서 finder(사진 4~6장·간판 → `img/`)와 운영 감찰관(agy 안 Claude Sonnet, `.scratch/<가게id>/menus` 5장 이하씩, 무료)을 같이 맡긴다.
 4. 설정 파일의 TODO를 **한 번에** 채운다: `brand.en`, `page.<언어>.tagline·chips·team`(+`page.vi.desc`), `register`(sub·cats·type·keywords·cuisine), `photo`(메뉴 한국어 이름 → img 파일 이름). 감찰관이 찾은 것: 이름·번역 바꾸기는 `fix`(ko 도 바꿀 수 있음), 빠진 메뉴는 `add: {<분류 id>: [{price, name:{5개 언어}}]}`.
 5. `node tools/muse-build.mjs <가게id> --apply` — TODO 가 남았거나 photo 사진이 없으면 멈춘다. 변환(muse-to-menu)·점검(muse-lint)·index.html 문구(제목·설명·h1·영문·소개·칩·인사말 5개 언어)·등록 정보(.scratch/<가게id>/register.json → register-shop)·소개서 QR(없을 때만)·check-shop. 몇 번을 다시 돌려도 같은 결과.
