@@ -1606,10 +1606,13 @@ def close_order(oid):
             return "없는 지시"
         if o["status"] in ("running", "stopping", "scheduled"):
             return "아직 실행 중이거나 예약된 지시예요"
-        if not o.get("approval"):
+        wait_dep = bool(o.get("deploy")) and o.get("deployState") not in ("done", "running")
+        if not o.get("approval") and not wait_dep:
             return "닫을 결재가 없어요"
         o.update(approval=None, decision="closed")
-        o.setdefault("turns", []).append({"by": "system", "at": time.time(), "text": "캡틴이 결재를 닫았어요(AI는 실행하지 않음)."})
+        if wait_dep:  # 배포 대기도 배포 없이 닫는다(가게 이름은 deployClosed 에 남김)
+            o.update(deployClosed=o.get("deploy"), deploy=[], deployState=None)
+        o.setdefault("turns", []).append({"by": "system", "at": time.time(), "text": "캡틴이 결재를 닫았어요(AI 실행·배포 없음)."})
         save_order(o)
     return None
 

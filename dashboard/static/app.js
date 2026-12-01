@@ -426,7 +426,7 @@ function renderOrderPanel(oid) {
       <textarea id="reply-text" placeholder="${o.approval ? '고칠 점·고른 번호를 적고 [수정 요청] · 추천대로면 [확정] · 할 일이 아니면 [닫기]' : '답(예: 가-1) 또는 다음에 시킬 일'}"></textarea>
       ${whenHtml('reply')}
       <div class="act">${o.approval ? '<button class="btn approve" id="order-approve">확정</button>' : ''}
-        <button class="btn ${o.approval ? 'ghost' : ''}" id="order-reply">${o.approval ? '수정 요청' : '보내기'}</button>${o.approval ? '<button class="btn ghost" id="order-close" title="AI를 다시 돌리지 않고 결재만 끕니다">닫기</button>' : ''}</div>
+        <button class="btn ${o.approval ? 'ghost' : ''}" id="order-reply">${o.approval ? '수정 요청' : '보내기'}</button>${o.approval || (o.deploy?.length && o.deployState !== 'done') ? '<button class="btn ghost" id="order-close" title="AI 실행·배포 없이 결재만 끕니다">닫기</button>' : ''}</div>
       <p class="send-err" id="reply-err" role="alert"></p>
       <p class="muted">같은 대화를 이어서 실행합니다. 배포는 아래 [배포 확정] 버튼으로만 합니다.</p></div>`}`;
   if (dep) $('#panel-body').insertAdjacentHTML('beforeend', dep);
@@ -514,7 +514,7 @@ async function closeOrder() {
   const id = S.open.slice(6);
   const r = await post('/api/order/close', { id }).catch(() => ({ error: '대시보드 서버에 닿지 않았어요(검은 창이 꺼졌는지 확인)' }));
   if (r.error) return sendErr('reply', r.error);
-  toast('결재를 닫았습니다(AI는 실행하지 않음).');
+  toast('결재를 닫았습니다(AI 실행·배포 없음).');
   await loadOrders();
 }
 async function replyOrder(approve) {
