@@ -103,7 +103,10 @@
   "notes": {},
   "fix": {},
   "skip": [
-    "된장찌개"
+    "된장찌개",
+    "초심돼지갈비찜",
+    "타이거소주",
+    "돼지 석쇠 두루치기"
   ],
   "sizePairs": [],
   "setDesc": null,
@@ -181,5 +184,19 @@
     "map": "https://www.google.com/maps/place/%EB%AF%B8%EB%94%A9%EC%B4%88%EC%8B%AC+%2F+Chosim+Restaurant+%2F+Nh%C3%A0+h%C3%A0ng+Chosim/@21.0158375,105.7762624,20z/data=!4m6!3m5!1s0x3134552aa18253e9:0x9e1805d74b5e5bf7!8m2!3d21.0159021!4d105.7763226!16s%2Fg%2F11h04bs95c?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
     "listing": true,
     "storesRow": ""
+  },
+  "add": {
+    "side-dishes": [
+      {
+        "price": 250000,
+        "name": {
+          "ko": "돼지 석쇠 두루치기",
+          "en": "Charbroiled Marinated Pork",
+          "zh": "铁网烤腌猪肉",
+          "ja": "豚の網焼き炒め",
+          "vi": "Thịt lợn ướp nướng vỉ"
+        }
+      }
+    ]
   }
 }
