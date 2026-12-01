@@ -1515,9 +1515,17 @@
       let latestQuota = { u5: 0, uw: 0 };
       const westModalBack = root.querySelector('[data-west-modal-back]');
       const westModal = root.querySelector('[data-west-modal]');
-      const closeWestModal = () => { if (westModalBack) westModalBack.hidden = true; };
+      const closeWestModal = () => {
+        if (!westModalBack || westModalBack.hidden) return;
+        if (modalHist) {
+          modalHist = false;
+          modalHistBack = true;
+          try { history.back(); } catch { modalHistBack = false; }
+        }
+        SFX.close();
+        westModalBack.hidden = true;
+      };
       westModalBack?.addEventListener('click', e => { if (e.target === westModalBack) closeWestModal(); });
-      window.addEventListener('keydown', e => { if (e.key === 'Escape' && westModalBack && !westModalBack.hidden) closeWestModal(); });
       const wEsc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       async function openWestModal(kind) {
         if (kind === 'west_craft') { openTalkModal('sua'); return; }
@@ -1532,6 +1540,7 @@
         };
         const [title, sub] = TITLES[kind] || ['🏢 서관 관제실', '실시간 업무 현황'];
         westModalBack.hidden = false;
+        pushModalHist();
         westModal.innerHTML = `
           <div class="oa-wm-head">
             <div><b>${title}</b><small>${sub}</small></div>
@@ -4064,12 +4073,13 @@
     window.addEventListener('popstate', () => {
       if (modalHistBack) {
         modalHistBack = false;
-        if (modalHistWant) { modalHistWant = false; if (!modalBack.hidden) pushModalHist(); }
+        if (modalHistWant) { modalHistWant = false; if (!modalBack.hidden || (westModalBack && !westModalBack.hidden)) pushModalHist(); }
         return;
       }
       if (modalHist && !(history.state && history.state.oaModal)) {
         modalHist = false;
         if (!modalBack.hidden) closeTalkModal(false);
+        if (westModalBack && !westModalBack.hidden) closeWestModal();
       }
     });
 
@@ -4878,6 +4888,7 @@
     window.addEventListener('keydown', e => {
       if (e.key !== 'Escape' || e.repeat) return;
       // Esc 한 번 = 열린 창 닫기, 창이 없을 때 한 번 더 = 전체화면 닫기
+      if (westModalBack && !westModalBack.hidden) { e.preventDefault(); closeWestModal(); return; }
       if (!modalBack.hidden) { e.preventDefault(); closeTalkModal(false); return; }
       if (document.querySelector('#panel[aria-hidden="false"]')) return; // 대시보드 옆 창은 app.js가 닫음
       if (document.fullscreenElement || fakeFs) { e.preventDefault(); exitFullscreen(false); }
