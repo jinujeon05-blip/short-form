@@ -114,8 +114,13 @@ if (!APPLY) {
       ids.add(id);
       return [id, cat.en, null, cat.ko];
     });
-    // 가격이 숫자로 시작하지 않는 메뉴('무료'·'서비스'·'시가' 등)는 skip 에 미리 넣는다 — 시가로 둘 메뉴는 AI 가 빼면 된다
-    const skip = D.MENU.flatMap((cat) => cat.items.filter((it) => !/^\s*[\d,]+/.test(String(it.price))).map((it) => it.ko));
+    // 가격이 '?'·'가격 문의'·'시가' 면 빼지 않고 price: null('가격 문의' 표시)로 넣는다(2026-12-01 캡틴 나-1, Olive & Basil 피자 8개를 빼서 생긴 건).
+    // 그 밖에 숫자가 아닌 것('무료'·'서비스' 등)만 skip 에 미리 넣는다.
+    const NULLP = /^\s*(\?+|-+|—|가격\s*문의|문의|시가|market\s*price|ask( for price)?|liên hệ.*)?\s*$/i;
+    const all = D.MENU.flatMap((cat) => cat.items).filter((it) => !/^\s*[\d,]+/.test(String(it.price ?? '')));
+    const skip = all.filter((it) => !NULLP.test(String(it.price ?? ''))).map((it) => it.ko);
+    const nNull = all.length - skip.length;
+    const isMarket = all.some((it) => /시가|market/i.test(String(it.price)));
     const addr = fmtAddr(info.address);
     const page = Object.fromEntries(L.map((l) => [l, { tagline: TODO, chips: [TODO, TODO], team: TODO }]));
     page.vi.desc = TODO; // 검색 설명용 한 줄(베트남어, 예: Nhà hàng thịt nướng Hàn Quốc)
@@ -124,6 +129,7 @@ if (!APPLY) {
       brand: { ko: folder, en: [folder, info.name].find(latin) || TODO }, phone: fmtPhone(info.phone), address: addr, hours: fmtHours(info.hours),
       source: `가게 찾기용 (${info.name || folder}${addr ? ', ' + addr.split(',').pop().trim() : ''})`,
       cats, notes: {}, fix: {}, skip, sizePairs: [], setDesc: null, photo: {},
+      ...(nNull ? { priceLabel: isMarket ? 'market' : 'ask' } : {}), // price: null 메뉴의 화면 문구: ask=가격 문의, market=시가
       page,
       register: {
         sub: TODO, region: regionOf(addr), cats: [TODO], tags: ['photos'],
@@ -138,7 +144,17 @@ if (!APPLY) {
   const cfg = readJSON(CFG);
   out.push(`■ 수집기 정보: ${info.name || '-'} · ${cfg.phone || '전화 없음'} · ${cfg.address || '주소 없음'} · ${cfg.hours || '시간 없음'}`);
   out.push('■ 분류(id | 한국어 | 영어 | 메뉴 수): ' + cfg.cats.map((x, i) => `${x[0]}|${x[3]}|${x[1]}|${(D.MENU[i] || { items: [] }).items.length}`).join(' · '));
-  if (cfg.skip.length) out.push('■ 가격 없어 뺄 메뉴(skip, 시가로 둘 것은 skip 에서 지움): ' + cfg.skip.join(', '));
+  if (cfg.skip.length) out.push('■ 가격이 숫자가 아니라 뺄 메뉴(skip): ' + cfg.skip.join(', '));
+  { const nulls = D.MENU.flatMap((c) => c.items).filter((it) => !/^\s*[\d,]+/.test(String(it.price ?? '')) && !cfg.skip.includes(it.ko));
+    if (nulls.length) out.push(`■ 가격 없음 → price: null, 화면 '${cfg.priceLabel === 'market' ? '시가' : '가격 문의'}'(설정 priceLabel ask|market, 빼지 않음): ` + nulls.map((it) => it.ko).join(', ')); }
+  // 수아 대표 사진(GALLERY)은 캡틴이 고른 것 — 그대로 요리 사진으로(2026-12-01 캡틴 가-1). finder 는 간판만(4장 미만이면 --add 로 더).
+  let nGal = 0;
+  if ((D.GALLERY || []).length) {
+    [c, o] = run('python', ['tools/photos.py', 'gallery', ID]);
+    if (c) die('수아 대표 사진 넣기 실패: ' + short(o, 4));
+    nGal = Object.keys(readJSON(CFG).photo || {}).length;
+    out.push('■ 수아 대표 사진: ' + short(o, 8).split('\n').filter((l) => !/^요리:/.test(l)).join(' / '));
+  }
   out.push(`■ 사진: 모음 이미지 ${WORK}/sheet.jpg · 원본 ${WORK}/src · 감찰관용 줄인 메뉴판 ${WORK}/menus · 가격 대조용 메뉴판 ${msheet || '모음 실패'} ${WORK}/menusheets`);
   out.push('■ 채울 칸(TODO): ' + todos(cfg).join(', '));
   // 운영 감찰관(agy, 무료)을 뒤에서 바로 켠다 — 표 만들기·담당 맡기기를 비서실장이 하지 않게(2026-11-29 소담 건)
@@ -148,7 +164,12 @@ if (!APPLY) {
     out.push(`■ 운영 감찰관(agy 가격 대조): 뒤에서 시작함 → 결과는 node tools/muse-inspect.mjs ${ID} --wait (담당 맡길 필요 없음)`);
   } else out.push('■ 운영 감찰관: 이미 끝남 → node tools/muse-inspect.mjs ' + ID + ' --wait');
   out.push('■ 칸 형식: page.<언어> = {tagline:"한 줄", chips:["칩1","칩2"], team:"팀 소개"} · register.cats = 가게 종류 키(메뉴 분류 id 아님, 이 중에서: ' + storeCats().join(' ') + ') · register.type.<언어> = "한식당" 같은 종류 · fix = {"메뉴 한국어 이름": {"en":"..",...}} · add = {"분류id":[{price, name:{ko,en,zh,ja,vi}}]} · photo 는 직접 쓰지 말고 photos.py pick 으로');
-  out.push(`다음: finder 하나만 맡긴다(모음 이미지 ${WORK}/sheet.jpg 한 장만 보고 요리 4~6장·간판 번호를 골라 python tools/photos.py pick ${ID} "번호=메뉴 한국어 이름" ... "번호=sign" 한 줄 — 자르기·저장·연결까지 됨, 메뉴 이름 목록은 python tools/photos.py pick ${ID}). 사진 파일은 비서실장이 다시 열어 보지 않는다. 그동안 감찰관은 알아서 돈다 → 설정 TODO 를 한 번에 채우고 --apply`);
+  const finderJob = nGal >= 4
+    ? `간판 번호만 골라 python tools/photos.py pick ${ID} "번호=sign" 한 줄(요리 사진은 수아 대표 사진 ${nGal}장을 이미 넣었으니 고르지 않음)`
+    : nGal
+      ? `요리 ${4 - nGal}~${6 - nGal}장·간판 번호를 골라 python tools/photos.py pick ${ID} --add "번호=메뉴 한국어 이름" ... "번호=sign" 한 줄(수아 대표 사진 ${nGal}장은 그대로 두고 뒤에 붙음 — --add 꼭 붙임)`
+      : `요리 4~6장·간판 번호를 골라 python tools/photos.py pick ${ID} "번호=메뉴 한국어 이름" ... "번호=sign" 한 줄`;
+  out.push(`다음: finder 하나만 맡긴다(모음 이미지 ${WORK}/sheet.jpg 한 장만 보고 ${finderJob} — 자르기·저장·연결까지 됨, 메뉴 이름 목록은 python tools/photos.py pick ${ID}). 사진 파일은 비서실장이 다시 열어 보지 않는다. 그동안 감찰관은 알아서 돈다 → 설정 TODO 를 한 번에 채우고 --apply`);
   console.log(out.join('\n'));
   process.exit(0);
 }
@@ -174,6 +195,8 @@ let h = fs.readFileSync(`${SHOP}/index.html`, 'utf8');
 const nl = h.includes('\r\n') ? '\r\n' : '\n';
 h = h.replace(/\r\n/g, '\n');
 const js = (s) => JSON.stringify(s);
+const ASK = { ko: '가격 문의', en: 'Ask for price', zh: '请询价', ja: '要問合せ', vi: 'Liên hệ' };
+if (cfg.priceLabel && !['ask', 'market'].includes(cfg.priceLabel)) die(`priceLabel 은 ask 또는 market: ${cfg.priceLabel}`);
 const sub1 = (re, to, what, soft) => { if (!re.test(h)) { if (soft) { out.push(`■ 주의: index.html 에서 ${what} 자리를 못 찾아 건너뜀(디자이너가 바꾼 모양 — 손으로 확인)`); return; } die(`index.html 에서 ${what} 자리를 못 찾음`); } h = h.replace(re, to); };
 sub1(/<title>[^<]*<\/title>/, `<title>${B.ko} ${B.en} 메뉴</title>`, '<title>');
 sub1(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${B.ko} ${B.en} · ${P.vi.desc} — ${cfg.address}">`, 'description');
@@ -187,6 +210,11 @@ for (const l of L) {
   let part = h.slice(a, b);
   part = part.replace(/tagline: "[^"]*", chips: \[[^\]]*\]/, `tagline: ${js(P[l].tagline)}, chips: ${js(P[l].chips).replace(/","/g, '", "')}`)
              .replace(/<small>[^<]*<\/small>/, `<small>– ${P[l].team} –</small>`);
+  // price: null 메뉴 문구(2026-12-01 캡틴 나-1): ask = 가격 문의(수아 PRICE_INQUIRY 와 같은 뜻, 폰 폭에 맞게 짧게), market = 표준 그대로 시가
+  if (cfg.priceLabel === 'ask') {
+    if (!/market: "[^"]*"/.test(part)) die(`index.html ${l} 묶음에 market 문구 자리가 없음`);
+    part = part.replace(/market: "[^"]*"/, `market: ${js(ASK[l])}`);
+  }
   h = h.slice(0, a) + part + h.slice(b);
 }
 fs.writeFileSync(`${SHOP}/index.html`, h.replace(/\n/g, nl));

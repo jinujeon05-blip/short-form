@@ -9,6 +9,8 @@
         → 가게 정보(이름·주소·전화·영업시간·지도·메모)와 사진별 정보(가게 계정이 올린 것·최신 순서), 같은 가게가 이미 있는지, agy 명령 묶음을 보여 준다
   python tools/photos.py menusheet <가게id> [4]  — 메뉴판 사진을 4장씩 1장으로(.scratch/<가게id>/menusheets, 가격 대조 담당용, 2026-12-01)
   python tools/photos.py pick <가게id> [번호=메뉴 이름 ... 번호=sign] — sheet.jpg 번호로 640×480 자르기·저장·설정 연결 한 번에(finder, 2026-12-01)
+        --add 를 붙이면 있는 요리 사진(수아 대표 사진)을 지우지 않고 뒤에 붙인다. 간판(=sign)만 고르면 요리 사진은 그대로.
+  python tools/photos.py gallery <가게id> — 수아 HTML 의 대표 사진(GALLERY)을 그대로 요리 사진으로(muse-build 1단계가 부름, 2026-12-01 캡틴 가-1)
 
 안티그래비티(agy)는 사진이 크거나 한 번에 많으면 실패한다(2026-10-29 토정삼계탕: 10장 → 400 오류, 큰 사진 → 스스로 명령을 돌리려다 거절).
 그래서 줄인 사진을 한 번에 5장 이하로 넘긴다.
@@ -166,7 +168,9 @@ def pick(shop, pairs):
       python tools/photos.py pick <가게id> 14=부라타 샐러드 피자 19=부라타 파마햄 피자 3=sign
     번호는 sheet.jpg 의 번호(파일 이름 food_14 도 됨). =sign 은 간판(img/sign.jpg). 요리는 dish1, dish2 ... 순서로
     640×480 가운데 자르기 → 끝에 muse-photo.mjs 로 설정 photo 칸 연결(메뉴 이름이 틀리면 거기서 멈춘다)."""
-    import json, subprocess
+    import json
+    add = "--add" in pairs
+    pairs = [a for a in pairs if a != "--add"]
     work = ROOT / ".scratch" / shop
     items = photos(work / "src")
     if not items:
@@ -202,14 +206,26 @@ def pick(shop, pairs):
         plan.append((p, name))
     if bad:  # 파일을 하나도 쓰기 전에 멈춘다
         sys.exit("멈춤:\n" + "\n".join(bad))
-    for old in img.glob("dish*.jpg"):
-        old.unlink()
-    cfgf = ROOT / "tools" / "muse-config" / f"{shop}.json"
-    if cfgf.exists():  # 예전 연결을 비우고 새로 연결한다(지운 dish 를 가리키지 않게)
-        cfg = json.loads(cfgf.read_text(encoding="utf-8"))
-        cfg["photo"] = {}
-        cfgf.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    links, n = [], 0
+    save(shop, plan, add)
+
+
+def save(shop, plan, add=False):
+    """plan = [(사진 경로, 메뉴 한국어 이름 | 'sign')] → 640×480 자르기·저장·muse-photo 연결.
+    요리가 하나라도 있고 add 가 아니면 예전 dish*.jpg·photo 연결을 지우고 dish1 부터 새로 쓴다.
+    add(=pick --add) 이거나 간판만 고를 때는 있는 요리 사진(수아 대표 사진)을 그대로 두고 뒤 번호로 붙인다."""
+    import json, subprocess
+    img = ROOT / "restaurants" / shop / "img"
+    dishes = [x for x in plan if x[1].lower() != "sign"]
+    if dishes and not add:
+        for old in img.glob("dish*.jpg"):
+            old.unlink()
+        cfgf = ROOT / "tools" / "muse-config" / f"{shop}.json"
+        if cfgf.exists():  # 예전 연결을 비우고 새로 연결한다(지운 dish 를 가리키지 않게)
+            cfg = json.loads(cfgf.read_text(encoding="utf-8"))
+            cfg["photo"] = {}
+            cfgf.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    links = []
+    n = max([int(p.stem[4:]) for p in img.glob("dish*.jpg") if p.stem[4:].isdigit()] or [0])
     for p, name in plan:
         im = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
         out = ImageOps.fit(im, (640, 480), method=Image.LANCZOS, centering=(0.5, 0.5))
@@ -228,11 +244,39 @@ def pick(shop, pairs):
             sys.exit(1)
 
 
+def gallery(shop):
+    """수아 대표 사진(muse-extract 가 푼 .scratch/<가게>/gallery/)을 그대로 요리 사진으로 쓴다(2026-12-01 캡틴 가-1, Olive & Basil 건).
+    캡틴이 수아에게 고른 사진이라 finder 가 다시 고르지 않는다. 메뉴 이름이 수아 MENU 에 없는 사진은 건너뛰고 알린다.
+    최대 6장. 4장 미만이면 finder 가 photos.py pick <가게> --add 로 채운다."""
+    import json
+    work = ROOT / ".scratch" / shop
+    data = json.loads((work / "muse_data.json").read_text(encoding="utf-8"))
+    names = {i["ko"] for c in data["MENU"] for i in c["items"]}
+    plan, seen = [], set()
+    for g in data.get("GALLERY") or []:
+        p = work / "gallery" / g["file"]
+        if g["ko"] not in names:
+            print(f"건너뜀: 수아 대표 사진 '{g['ko']}' — 메뉴 이름에 없음")
+        elif g["ko"] in seen or not p.exists():
+            continue
+        else:
+            seen.add(g["ko"])
+            plan.append((p, g["ko"]))
+    plan = plan[:6]
+    if not plan:
+        print("수아 대표 사진 0장 — finder 가 sheet.jpg 에서 고른다")
+        return
+    save(shop, plan)
+    print(f"수아 대표 사진 {len(plan)}장 사용" + ("" if len(plan) >= 4 else f" — 4장 미만: finder 가 pick {shop} --add 로 {4 - len(plan)}장 이상 더"))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # 창 없는 실행(cp949)에서 한글 출력으로 죽던 것(2026-10-29 구미관)
     a = sys.argv[1:]
     if a[:1] == ["pick"] and len(a) >= 2:
         pick(a[1], a[2:])
+    elif a[:1] == ["gallery"] and len(a) == 2:
+        gallery(a[1])
     elif a[:1] == ["menusheet"] and len(a) in (2, 3):
         menusheet(*a[1:])
     elif len(a) == 3 and a[0] in ("sheet", "shrink", "prep"):

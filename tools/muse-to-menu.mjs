@@ -32,7 +32,16 @@ const { cats = [], notes = {}, fix = {}, skip = [], sizePairs = [], setDesc = nu
 // menu.js 를 직접 고치면 다시 돌릴 때 사라진다(2026-11-29 서울곱창 오드레기 건) → 이름 바꾸기는 fix(ko 도 바꿀 수 있음), 추가는 add.
 const q = (s) => JSON.stringify(s);
 const T = (o) => '{ ' + L.map((l) => `${l}: ${q(o[l] ?? '')}`).join(', ') + ' }';
-const num = (p) => Number(String(p).match(/^[\d,]+/)[0].replace(/,/g, ''));
+// 수아 가격이 '?'·'가격 문의'·'시가' 등이면 price: null(화면은 index.html 의 market 문구 — muse-build 가 설정 priceLabel 로 '가격 문의'/'시가'를 넣음).
+// 숫자도 아니고 이것도 아니면('무료' 등) 죽지 않고 설정 오류로 멈춘다(2026-12-01 캡틴 나-1, Olive & Basil 피자 8개 건).
+const NULLP = /^\s*(\?+|-+|—|가격\s*문의|문의|시가|market\s*price|ask( for price)?|liên hệ.*)?\s*$/i;
+const num = (p, who) => {
+  const m = String(p ?? '').match(/^\s*([\d,]+)/);
+  if (m) return Number(m[1].replace(/,/g, ''));
+  if (NULLP.test(String(p ?? ''))) return null;
+  errs.push(`"${who}" 가격을 읽을 수 없음: ${p} — 빼려면 skip, 고치려면 fix.price`);
+  return 0;
+};
 
 let out = `// ${C.brand.ko} ${C.brand.en} 메뉴 데이터 — ${C.source || '가게 찾기용'}
 // 원본: 뮤즈(수아) 메뉴판 HTML 의 MENU 를 가마솥 표준 형식으로 변환(tools/muse-to-menu.mjs, 설정 tools/muse-config/${ID}.json)
@@ -80,8 +89,10 @@ D.MENU.forEach((c, i) => {
     if (pair) {
       const big = c.items.find((x) => x.ko.startsWith(pair.big));
       name2 = pair.name;
-      extra = `sizes: [["S", ${num(it.price)}], ["L", ${num(big.price)}]]`;
-    } else extra = `price: ${fixPrice != null ? Number(fixPrice) : num(it.price)}`;
+      const s = num(it.price, it.ko), l = num(big.price, big.ko);
+      if (s == null || l == null) errs.push(`sizePairs "${it.ko}" 에 가격 없는 쪽이 있음 — sizePairs 에서 빼기`);
+      extra = `sizes: [["S", ${s}], ["L", ${l}]]`;
+    } else extra = `price: ${fixPrice != null ? Number(fixPrice) : num(it.price, it.ko)}`;
     if (setDesc && name2.vi && name2.vi.length > 90) { name2 = { ...name2, vi: setDesc.viShort || name2.vi.slice(0, 40) }; extra += `, desc: ${T(setDesc)}`; }
     const unit = /\/1인/.test(it.price) ? ', unit: "/1P"' : '';
     const b = (D.BADGES || {})[it.ko];
