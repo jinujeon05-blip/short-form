@@ -3434,29 +3434,37 @@
             });
           });
         }
-        // ③ 관제판 앞 3개 미니 조작 콘솔
+        // ③ 관제판 앞 3개 미니 조작 콘솔: 태블릿 화면 네 모서리에 맞춰(3점 아핀) 화면 전체를 덮음 (2026-12-01 캡틴 요청 '작아서 비어 보임' 고침)
         {
           const cons = [
-            { x: -33.2, y: 38.4, txt: `결재 ${pendingApprovals.length}`, col: pendingApprovals.length ? '#f97316' : '#38bdf8' },
-            { x: -29.0, y: 39.2, txt: '할 일', col: '#a855f7' },
-            { x: -24.8, y: 40.1, txt: '영업자료', col: '#10b981' },
+            { tl: [-34.06, 36.93], tr: [-31.34, 37.35], bl: [-34.84, 38.31], txt: `결재 ${pendingApprovals.length}`, col: pendingApprovals.length ? '#f97316' : '#38bdf8' },
+            { tl: [-30.14, 37.62], tr: [-27.15, 38.30], bl: [-30.92, 39.21], txt: '할 일', col: '#a855f7' },
+            { tl: [-26.08, 38.64], tr: [-23.03, 39.36], bl: [-26.82, 40.21], txt: '영업자료', col: '#10b981' },
           ];
-          ctx.save();
-          ctx.font = '800 7px "Malgun Gothic", sans-serif';
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          const lw = 220, lh = 70;
           for (const c of cons) {
-            const x = (c.x / 100) * W, y = (c.y / 100) * H;
+            const x0 = (c.tl[0] / 100) * W, y0 = (c.tl[1] / 100) * H;
+            const x1 = (c.tr[0] / 100) * W, y1 = (c.tr[1] / 100) * H;
+            const x2 = (c.bl[0] / 100) * W, y2 = (c.bl[1] / 100) * H;
             ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(0.11);
-            ctx.fillStyle = 'rgba(7,15,35,0.84)';
-            ctx.beginPath(); ctx.roundRect(-17, -6, 34, 12, 3); ctx.fill();
-            ctx.strokeStyle = c.col; ctx.lineWidth = 0.95; ctx.stroke();
+            ctx.transform((x1 - x0) / lw, (y1 - y0) / lw, (x2 - x0) / lh, (y2 - y0) / lh, x0, y0);
+            ctx.beginPath(); ctx.roundRect(0, 0, lw, lh, 8); ctx.clip();
+            const cg = ctx.createLinearGradient(0, 0, 0, lh);
+            cg.addColorStop(0, '#0d1c3a'); cg.addColorStop(1, '#07122a');
+            ctx.fillStyle = cg; ctx.fillRect(0, 0, lw, lh);
+            ctx.globalAlpha = 0.55 + 0.25 * pulse;
+            ctx.fillStyle = c.col; ctx.fillRect(0, 0, 8, lh);
+            ctx.globalAlpha = 1;
+            ctx.strokeStyle = c.col; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.roundRect(2, 2, lw - 4, lh - 4, 7); ctx.stroke();
+            let fs = 34;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.font = `800 ${fs}px "Malgun Gothic", sans-serif`;
+            while (fs > 18 && ctx.measureText(c.txt).width > lw - 40) { fs -= 2; ctx.font = `800 ${fs}px "Malgun Gothic", sans-serif`; }
             ctx.fillStyle = '#f8fafc';
-            ctx.fillText(c.txt, 0, 0.4);
+            ctx.fillText(c.txt, lw / 2 + 4, lh / 2 + 2);
             ctx.restore();
           }
-          ctx.restore();
         }
         // ④ 왼쪽 아래 선반 위 QR 메뉴판 스탠드 5개 (3점 아핀 변환으로 흰 태블릿 화면 안쪽 100% 정밀 일치!)
         if (imgs.tvStores?.length) {
