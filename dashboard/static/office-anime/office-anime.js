@@ -158,6 +158,7 @@
     ];
     const bgHigh = [
       () => load(imgs, 'bgLeft',  '/static/office-anime/assets/bg-office-left.webp?v=west3').then(() => toBitmap('bgLeft')),
+      () => load(imgs, 'westMap', '/static/office-anime/assets/west-map-vn-kr.webp?v=1'),
       () => load(imgs, 'bgRight', '/static/office-anime/assets/bg-office-right.webp?v=wing6').then(() => toBitmap('bgRight')),
       () => load(imgs, 'punchBag', '/static/office-anime/assets/masks/punching-bag.webp?v=wing2'),
     ];
@@ -3130,59 +3131,61 @@
         ctx.drawImage(imgs.bgLeft, -W, 0, W, H);
         // 🗺️ 왼쪽 서관 5대 실시간 디스플레이 (0도 직각 수평 정밀 정렬!)
         const pulse = 0.55 + 0.45 * Math.sin(t * 4.2);
-        // ① 왼쪽 위 대형 베트남 영업 지도: 상단 베젤 안쪽 LIVE 배지 + 주요 도시 황금 핀
+        // ① 왼쪽 위 대형 베트남 영업 지도: 실제 베트남·한국 전술 지도 이미지 + 6개 거점 레이더 깜빡임!
         {
-          const mx = (-82.6 / 100) * W, my = (6.8 / 100) * H;
-          const mw = (18.4 / 100) * W;
+          const sx = (-83.15 / 100) * W, sy = (6.30 / 100) * H;
+          const sw = (19.35 / 100) * W, sh = (15.15 / 100) * H;
           ctx.save();
-          ctx.fillStyle = 'rgba(4,18,44,0.76)';
-          ctx.beginPath(); ctx.roundRect(mx, my, mw, 14, 4); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 2); ctx.clip();
+          if (imgs.westMap && imgs.westMap.naturalWidth) {
+            ctx.drawImage(imgs.westMap, sx, sy, sw, sh);
+          }
+          // 상단 슬림 LIVE 배지
+          ctx.fillStyle = 'rgba(4,16,38,0.72)';
+          ctx.beginPath(); ctx.roundRect(sx + 5, sy + 4, sw - 10, 14, 3.5); ctx.fill();
           ctx.fillStyle = `rgba(52,211,153,${pulse.toFixed(2)})`;
-          ctx.beginPath(); ctx.arc(mx + 8, my + 7, 2.3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(sx + 13, sy + 11, 2.3, 0, Math.PI * 2); ctx.fill();
           ctx.font = '800 8px "Malgun Gothic", sans-serif';
           ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
           ctx.fillStyle = '#fde047';
-          ctx.fillText(`LIVE · 베트남 ${totalStoresCount || 206}곳`, mx + 14, my + 7.5);
+          ctx.fillText(`LIVE · 베트남 ${totalStoresCount || 207}곳`, sx + 19, sy + 11.4);
           ctx.textAlign = 'right'; ctx.fillStyle = '#7dd3fc';
-          ctx.fillText(`정식 ${imgs.tvStores?.length || 12}`, mx + mw - 5, my + 7.5);
-          // 하노이·박닌·다낭·꽝응아이·호찌민·한국(경산) 실시간 레이더 깜빡임 핀 + 도시 라벨!
+          ctx.fillText(`정식 ${imgs.tvStores?.length || 12}`, sx + sw - 10, sy + 11.4);
+          // 실제 지형 기준 하노이·박닌·다낭·꽝응아이·호찌민·한국(경산) 레이더 깜빡임 핀 + 도시 라벨!
           const cities = [
-            { x: -76.5, y:  9.3, name: '하노이',  col: '#38bdf8', lx: -24, ly: -5 },
-            { x: -74.9, y:  9.9, name: '박닌',    col: '#facc15', lx:  18, ly: -6 },
-            { x: -74.5, y: 13.7, name: '다낭',    col: '#34d399', lx:  18, ly:  0 },
-            { x: -74.0, y: 15.6, name: '꽝응아이', col: '#fb923c', lx:  24, ly:  2 },
-            { x: -75.4, y: 18.8, name: '호찌민',  col: '#38bdf8', lx: -24, ly:  4 },
-            { x: -69.5, y: 11.4, name: '한국',    col: '#f472b6', lx:  18, ly: -4 },
+            { u: 0.378, v: 0.432, name: '하노이',  col: '#38bdf8', lx: -22, ly: -5 },
+            { u: 0.396, v: 0.425, name: '박닌',    col: '#facc15', lx:  19, ly:  6 },
+            { u: 0.406, v: 0.558, name: '다낭',    col: '#34d399', lx:  19, ly: -1 },
+            { u: 0.422, v: 0.608, name: '꽝응아이', col: '#fb923c', lx:  25, ly:  5 },
+            { u: 0.386, v: 0.706, name: '호찌민',  col: '#38bdf8', lx: -22, ly:  4 },
+            { u: 0.678, v: 0.245, name: '한국',    col: '#f472b6', lx:  19, ly:  0 },
           ];
           cities.forEach((ct, idx) => {
-            const ppx = (ct.x / 100) * W, ppy = (ct.y / 100) * H;
+            const ppx = sx + sw * ct.u, ppy = sy + sh * ct.v;
             const ph = (t * 1.45 + idx * 0.42) % 1;
-            const r1 = 2.5 + ph * 10.5;
+            const r1 = 2.2 + ph * 9.5;
             const a1 = Math.max(0, 1 - ph);
-            // 바깥으로 퍼지는 네온 레이더 파동
             ctx.strokeStyle = ct.col;
-            ctx.globalAlpha = a1 * 0.9;
-            ctx.lineWidth = 1.8;
+            ctx.globalAlpha = a1 * 0.92;
+            ctx.lineWidth = 1.6;
             ctx.beginPath(); ctx.arc(ppx, ppy, r1, 0, Math.PI * 2); ctx.stroke();
             ctx.globalAlpha = 1;
-            // 중심 깜빡임 코어 (어두운 테두리 + 밝은 발광 점)
             const blink = 0.55 + 0.45 * Math.sin(t * 5.2 + idx * 1.3);
             ctx.fillStyle = '#020617';
-            ctx.beginPath(); ctx.arc(ppx, ppy, 3.6, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(ppx, ppy, 3.2, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = ct.col;
             ctx.globalAlpha = blink;
-            ctx.beginPath(); ctx.arc(ppx, ppy, 2.7, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(ppx, ppy, 2.3, 0, Math.PI * 2); ctx.fill();
             ctx.globalAlpha = 1;
-            // 도시 이름 미니 라벨
             const tx = ppx + ct.lx, ty = ppy + ct.ly;
-            ctx.font = '800 7px "Malgun Gothic", sans-serif';
+            ctx.font = '800 6.8px "Malgun Gothic", sans-serif';
             const tw = ctx.measureText(ct.name).width + 6;
-            ctx.fillStyle = 'rgba(2, 6, 23, 0.82)';
-            ctx.beginPath(); ctx.roundRect(tx - tw / 2, ty - 5, tw, 10, 3); ctx.fill();
+            ctx.fillStyle = 'rgba(2, 6, 23, 0.84)';
+            ctx.beginPath(); ctx.roundRect(tx - tw / 2, ty - 4.8, tw, 9.6, 3); ctx.fill();
             ctx.strokeStyle = ct.col; ctx.lineWidth = 0.7; ctx.stroke();
             ctx.fillStyle = '#f8fafc';
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText(ct.name, tx, ty + 0.4);
+            ctx.fillText(ct.name, tx, ty + 0.3);
           });
           ctx.restore();
         }
