@@ -198,7 +198,11 @@ def pending_folders():
                 if (
                     any(len(nf) >= 2 and (nf in bn or (len(bn) >= 2 and bn in nf)) for bn in names)
                     or (len(ftok_set) >= 2 and ftok_set.issubset(toks))
-                    or any(len(t) >= 3 and (t in built_ids or t in toks) for t in sig_toks[:2])
+                    # 단어 하나가 가게id 와 같으면 만든 가게(oshima). 'pizza' 같은 흔한 단어 하나만 겹치면 안 된다 —
+                    # 앞 두 핵심 단어가 모두 그 가게 이름 단어에 들어 있어야 만든 가게(2026-12-01 Pizza 4P's ↔ 피자앤펍 PIZZA & PUB 건,
+                    # 드라이브 204폴더로 바꾸기 전후 비교: Pizza 4P's 하나만 새로 뜨고 빠지는 가게 0)
+                    or any(len(t) >= 3 and t in built_ids for t in sig_toks[:2])
+                    or (sig_toks[:2] and all(len(t) >= 2 and any(t == x or (len(t) >= 3 and t in x) for x in toks) for t in sig_toks[:2]))
                     or (fcity and scity and sig_toks and set(sig_toks) <= toks)  # 같은 도시 + 핵심 단어 같음(삼원 박닌점)
                 ):
                     is_built = True
