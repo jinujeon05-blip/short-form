@@ -567,6 +567,18 @@
       relaxIdx++;
       goCaptainSpot(sp);
     });
+    const escortYuriTo = (tx, ty, speedMult = 2.0) => {
+      const y = npcs.yuri;
+      if (!y || briefingActive || (activeTalkNpc && activeTalkNpc.id === 'yuri')) return;
+      if (y.customSeat) {
+        const st = y.customSeat.stand;
+        y.customSeat = null; y.mode = 'stand';
+        if (st) { y.x = st[0]; y.y = st[1]; }
+      }
+      y.emote = null; y.emoteLoop = false;
+      const ox = canWalk(tx + 5.5, ty) ? tx + 5.5 : (canWalk(tx - 5.5, ty) ? tx - 5.5 : tx);
+      walkNpcSafe('yuri', ox, ty, { force: true, speedMult, onArrive: () => { if (y.mode === 'walk') { y.mode = 'stand'; y.dir = 'front'; } } });
+    };
     westBtn?.addEventListener('click', () => {
       SFX.tap();
       touchCaptainInput();
@@ -578,14 +590,16 @@
           bubble: '🗺️ 서관 관제실·공방으로 이동!',
           onArrive: () => { cap.mode = 'stand'; cap.dir = 'back'; }
         });
-        if (!ok) { cap.bubble = '🚫 이동 경로를 찾지 못했습니다'; }
+        if (ok) escortYuriTo(-44.0, 62.0, 3.3);
+        else { cap.bubble = '🚫 이동 경로를 찾지 못했습니다'; }
       } else {
         const ok = walkCaptainSafe(50.0, 29.8, {
           speedMult: 2.1,
           bubble: '🏢 본관으로 복귀!',
           onArrive: () => { cap.mode = 'stand'; cap.dir = 'front'; }
         });
-        if (!ok) { cap.bubble = '🚫 이동 경로를 찾지 못했습니다'; }
+        if (ok) escortYuriTo(50.0, 29.8, 3.3);
+        else { cap.bubble = '🚫 이동 경로를 찾지 못했습니다'; }
       }
     });
     wingBtn?.addEventListener('click', () => {
@@ -600,7 +614,8 @@
           bubble: '🥊 신관 복싱짐으로 이동!',
           onArrive: () => { cap.mode = 'stand'; cap.dir = 'west'; cap.bubble = '🥊 샌드백 쳐볼까! (3 발차기 · 4 주먹)'; setTimeout(() => { if (cap.bubble.includes('샌드백')) cap.bubble = ''; }, 3000); }
         });
-        if (!ok) { cap.bubble = '🚫 이동 경로를 찾지 못했습니다'; }
+        if (ok) escortYuriTo(122.5, 76.0, 3.0);
+        else { cap.bubble = '🚫 이동 경로를 찾지 못했습니다'; }
       } else {
         // 본관 중앙으로 걸어서 복귀!
         const ok = walkCaptainSafe(50.0, 29.8, {
@@ -608,7 +623,8 @@
           bubble: '🏢 본관으로 복귀!',
           onArrive: () => { cap.mode = 'stand'; cap.dir = 'front'; }
         });
-        if (!ok) { cap.bubble = '🚫 이동 경로를 찾지 못했습니다'; }
+        if (ok) escortYuriTo(50.0, 29.8, 3.0);
+        else { cap.bubble = '🚫 이동 경로를 찾지 못했습니다'; }
       }
     });
     const modalBack = root.querySelector('.oa-modal-back');
@@ -3027,8 +3043,15 @@
         const [tx, ty] = n.path[0];
         const dx = tx - n.x, dy = ty - n.y;
         const dist = Math.hypot(dx, dy);
-        const spdMult = (briefingActive && n.id === 'sua') ? 1.75 : (n.pathSpeedMult || 1.0);
-        const step = n.speed * spdMult * dt;
+        let effSpeed = n.speed * ((briefingActive && n.id === 'sua') ? 1.75 : (n.pathSpeedMult || 1.0));
+        if (n.id === 'yuri' && !briefingActive && npcs.captain) {
+          const cap = npcs.captain;
+          const capDist = Math.hypot(n.x - cap.x, n.y - cap.y);
+          if ((cap.pathSpeedMult || 1.0) > 1.1 || capDist > 14) {
+            effSpeed = Math.max(effSpeed, cap.speed * (cap.pathSpeedMult || 1.0) * 1.04);
+          }
+        }
+        const step = effSpeed * dt;
         if (dist <= step + 0.2) {
           n.walkDist += dist;
           n.x = tx; n.y = ty; n.path.shift();
