@@ -3122,16 +3122,44 @@
           ctx.fillText(`LIVE · 베트남 ${totalStoresCount || 206}곳`, mx + 14, my + 7.5);
           ctx.textAlign = 'right'; ctx.fillStyle = '#7dd3fc';
           ctx.fillText(`정식 ${imgs.tvStores?.length || 12}`, mx + mw - 5, my + 7.5);
-          // 하노이·박닌·다낭·꽝응아이·호찌민 5개 반짝임 핀
-          const pins = [[-75.8, 9.5], [-75.1, 10.2], [-74.3, 13.7], [-73.9, 15.5], [-75.0, 18.6]];
-          pins.forEach(([pxp, pyp], idx) => {
-            const ppx = (pxp / 100) * W, ppy = (pyp / 100) * H;
-            const r = 2.6 + 2.0 * Math.abs(Math.sin(t * 3.1 + idx * 1.1));
-            ctx.strokeStyle = `rgba(250,204,21,${(0.85 - r * 0.1).toFixed(2)})`;
-            ctx.lineWidth = 1.3;
-            ctx.beginPath(); ctx.arc(ppx, ppy, r, 0, Math.PI * 2); ctx.stroke();
-            ctx.fillStyle = '#fef08a';
-            ctx.beginPath(); ctx.arc(ppx, ppy, 1.9, 0, Math.PI * 2); ctx.fill();
+          // 하노이·박닌·다낭·꽝응아이·호찌민·한국(경산) 실시간 레이더 깜빡임 핀 + 도시 라벨!
+          const cities = [
+            { x: -76.5, y:  9.3, name: '하노이',  col: '#38bdf8', lx: -24, ly: -5 },
+            { x: -74.9, y:  9.9, name: '박닌',    col: '#facc15', lx:  18, ly: -6 },
+            { x: -74.5, y: 13.7, name: '다낭',    col: '#34d399', lx:  18, ly:  0 },
+            { x: -74.0, y: 15.6, name: '꽝응아이', col: '#fb923c', lx:  24, ly:  2 },
+            { x: -75.4, y: 18.8, name: '호찌민',  col: '#38bdf8', lx: -24, ly:  4 },
+            { x: -69.5, y: 11.4, name: '한국',    col: '#f472b6', lx:  18, ly: -4 },
+          ];
+          cities.forEach((ct, idx) => {
+            const ppx = (ct.x / 100) * W, ppy = (ct.y / 100) * H;
+            const ph = (t * 1.45 + idx * 0.42) % 1;
+            const r1 = 2.5 + ph * 10.5;
+            const a1 = Math.max(0, 1 - ph);
+            // 바깥으로 퍼지는 네온 레이더 파동
+            ctx.strokeStyle = ct.col;
+            ctx.globalAlpha = a1 * 0.9;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.arc(ppx, ppy, r1, 0, Math.PI * 2); ctx.stroke();
+            ctx.globalAlpha = 1;
+            // 중심 깜빡임 코어 (어두운 테두리 + 밝은 발광 점)
+            const blink = 0.55 + 0.45 * Math.sin(t * 5.2 + idx * 1.3);
+            ctx.fillStyle = '#020617';
+            ctx.beginPath(); ctx.arc(ppx, ppy, 3.6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = ct.col;
+            ctx.globalAlpha = blink;
+            ctx.beginPath(); ctx.arc(ppx, ppy, 2.7, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = 1;
+            // 도시 이름 미니 라벨
+            const tx = ppx + ct.lx, ty = ppy + ct.ly;
+            ctx.font = '800 7px "Malgun Gothic", sans-serif';
+            const tw = ctx.measureText(ct.name).width + 6;
+            ctx.fillStyle = 'rgba(2, 6, 23, 0.82)';
+            ctx.beginPath(); ctx.roundRect(tx - tw / 2, ty - 5, tw, 10, 3); ctx.fill();
+            ctx.strokeStyle = ct.col; ctx.lineWidth = 0.7; ctx.stroke();
+            ctx.fillStyle = '#f8fafc';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(ct.name, tx, ty + 0.4);
           });
           ctx.restore();
         }
@@ -3317,11 +3345,11 @@
         // ④ 왼쪽 아래 선반 위 QR 메뉴판 스탠드 5개 (3점 아핀 변환으로 흰 태블릿 화면 안쪽 100% 정밀 일치!)
         if (imgs.tvStores?.length) {
           const stands = [
-            { tl: [-75.18, 55.12], tr: [-73.78, 55.28], bl: [-75.55, 59.82] },
-            { tl: [-71.25, 55.52], tr: [-69.85, 55.68], bl: [-71.60, 60.22] },
-            { tl: [-68.25, 55.88], tr: [-66.85, 56.04], bl: [-68.60, 60.58] },
-            { tl: [-65.18, 56.25], tr: [-63.78, 56.41], bl: [-65.53, 60.95] },
-            { tl: [-62.08, 56.62], tr: [-60.68, 56.78], bl: [-62.43, 61.32] },
+            { tl: [-75.28, 55.12], tr: [-73.88, 55.28], bl: [-75.65, 59.82] },
+            { tl: [-71.48, 55.52], tr: [-70.08, 55.68], bl: [-71.83, 60.22] },
+            { tl: [-68.55, 55.88], tr: [-67.15, 56.04], bl: [-68.90, 60.58] },
+            { tl: [-65.54, 56.25], tr: [-64.14, 56.41], bl: [-65.89, 60.95] },
+            { tl: [-62.50, 56.62], tr: [-61.10, 56.78], bl: [-62.85, 61.32] },
           ];
           const rot = Math.floor(t / 5) % imgs.tvStores.length;
           stands.forEach((st, idx) => {
