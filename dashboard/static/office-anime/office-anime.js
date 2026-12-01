@@ -360,7 +360,7 @@
             <button type="button" class="oa-snd-btn" data-bgm-btn title="사무실 BGM 켜기/끄기">🎵 BGM</button>
           </div>
           <div class="oa-dock" data-dock-bar aria-label="직원 빠른 호출">${dockHtml}</div>
-          <div class="oa-ctrl-hint">🎮 WASD·방향키 이동 · 바닥 클릭 · 1 인사 · 2 커피 · E 자리 복귀 · 3 발차기 · 4 주먹 · 7 화랑 · 8 백두산 · 9 필살(연속 30단)</div>
+          <div class="oa-ctrl-hint">🎮 WASD·방향키 이동 · 바닥 클릭 · 1 인사 · 2 커피 · E 자리 복귀 · 3 발차기 · 4 주먹 · 5 칭찬 · 6 도장 · 7 화랑 · 8 백두산 · 9 필살(연속 30단)</div>
           <div class="oa-skills" aria-label="액션 스킬창">
             <button type="button" class="oa-sk sk-cof" data-brief-cof title="운영 감찰관 커피 서빙">
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg></i>
@@ -403,6 +403,16 @@
               <em class="oa-key">1</em>
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6a2 2 0 0 1 4 0v3"/><path d="M11 9V4a2 2 0 0 1 4 0v5"/><path d="M15 9V6a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7h-1a7 7 0 0 1-6.5-4.4L3.2 13a2 2 0 0 1 3.4-2.1L7 11.5"/></svg></i>
               <span>인사</span>
+            </button>
+            <button type="button" class="oa-sk sk-praise" data-cap-praise title="캡틴 칭찬하기(5)">
+              <em class="oa-key">5</em>
+              <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H3V10h4Z"/><path d="M7 10l4-8a2.5 2.5 0 0 1 2.5 3L13 9h6a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 17.6 20H7"/></svg></i>
+              <span>칭찬</span>
+            </button>
+            <button type="button" class="oa-sk sk-stamp" data-cap-stamp title="캡틴 결재 도장 찍기(6)">
+              <em class="oa-key">6</em>
+              <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v6l2 4H6l2-4V3Z"/><path d="M5 17h14v4H5z"/></svg></i>
+              <span>도장</span>
             </button>
             <button type="button" class="oa-sk sk-cafe" data-cap-coffee title="캡틴 커피 마시기(2)">
               <em class="oa-key">2</em>
@@ -2458,6 +2468,32 @@
     });
     joyEl.addEventListener('pointerup', e => { if (joyPtr === e.pointerId) resetJoy(); });
     joyEl.addEventListener('pointercancel', resetJoy);
+
+    // 조이스틱을 누른 채 다른 손가락으로 버튼을 눌러도 먹히게(2026-12-01 캡틴 요청):
+    // 폰 브라우저는 두 번째 손가락 터치엔 click을 만들어 주지 않는다(pointerdown·up만 옴). 그래서 두 번째 이후 터치가
+    // 같은 버튼 위에서 눌렸다 떼어지면 우리가 직접 click()을 보낸다. 혹시 브라우저가 진짜 click도 보내면 0.6초 안의 것은 버린다.
+    const extraDown = new Map();
+    let lastSynthClick = { btn: null, t: 0 };
+    root.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch' || e.isPrimary || !e.target.closest) return;
+      const b = e.target.closest('button');
+      if (b && !b.disabled && !b.hidden && !b.closest('[data-joy]')) extraDown.set(e.pointerId, b);
+    }, true);
+    root.addEventListener('pointerup', e => {
+      const b = extraDown.get(e.pointerId);
+      if (!b) return;
+      extraDown.delete(e.pointerId);
+      const upBtn = e.target.closest ? e.target.closest('button') : null;
+      if (upBtn !== b || b.disabled) return;
+      lastSynthClick = { btn: b, t: performance.now() };
+      b.click();
+    }, true);
+    root.addEventListener('pointercancel', e => { extraDown.delete(e.pointerId); }, true);
+    root.addEventListener('click', e => {
+      if (!e.isTrusted || !e.target.closest) return;
+      const b = e.target.closest('button');
+      if (b && b === lastSynthClick.btn && performance.now() - lastSynthClick.t < 600) { e.stopImmediatePropagation(); e.preventDefault(); }
+    }, true);
 
     // 사무실 전체 벽·책상·화분·가구 실측 충돌 박스 (2026-11-24 새 배경 실측. 열린 문 아래·위 틈·계단·복도·맨 아래 나무 바닥만 통과)
     // 주의: A* 격자가 1.5% 간격이라 벽 상자는 폭 1.5% 이상으로 둔다(얇으면 격자가 건너뜀).
@@ -5449,6 +5485,8 @@
     root.querySelector('[data-inspector-dance]')?.addEventListener('click', () => inspectorSoloDance());
     root.querySelector('[data-cap-greet]')?.addEventListener('click', () => playCaptainAction('greet'));
     root.querySelector('[data-cap-coffee]')?.addEventListener('click', () => playCaptainAction('coffee'));
+    root.querySelector('[data-cap-praise]')?.addEventListener('click', () => playCaptainAction('praise'));
+    root.querySelector('[data-cap-stamp]')?.addEventListener('click', () => playCaptainAction('stamp'));
     // 모바일 멀티터치(왼손 조이스틱 드래그 + 오른손 발차기 탭)에서 즉시 발동하도록 pointerdown 사용!
     [['[data-cap-kick]', 'kick'], ['[data-cap-punch]', 'punch'], ['[data-cap-combo]', 'combo'], ['[data-cap-baek]', 'baek'], ['[data-cap-combo3]', 'combo3']].forEach(([sel, act]) => {
       const btn = root.querySelector(sel);

@@ -487,3 +487,39 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 .oa-hit.lv3 b { color: #fef08a; }
 .oa-hit.pop { animation: oaHitPop 0.22s cubic-bezier(.2,1.6,.4,1); }
 @keyframes oaHitPop { 0% { transform: translate(-50%, -100%) scale(1.55); } 100% { transform: translate(-50%, -100%) scale(1); } }
+
+/* ===== 스킬 버튼 부채꼴(2026-12-01 캡틴 요청 '90도 피자조각 원형으로 이쁘게'): 보고해를 오른쪽 아래 꼭짓점에 두고 3겹 호에 13개를 각도로 배치.
+   안쪽 호 = 서빙·인사1·커피2 / 가운데 호 = 발차기3·주먹4·칭찬5·도장6·복귀E / 바깥 호 = 댄스·솔로·화랑7·백두산8·필살9.
+   --s = 버튼 크기, --m = 보고해 크기, --r = 호 반지름(버튼 크기 배), --a = 각도(0°=왼쪽 바닥 방향, 90°=오른쪽 벽 위쪽). 위 옛 개별 위치 규칙은 아래가 덮어씀 ===== */
+.oa-skills { --s: clamp(36px, 4.3cqw, 48px); --m: clamp(50px, 6cqw, 66px); width: calc(var(--m) / 2 + var(--s) * 5.5); height: calc(var(--m) / 2 + var(--s) * 5.5); }
+.oa-skills::before { right: 0; bottom: 0; width: 100%; height: 100%; border-radius: 0; border: 0; --cx: calc(100% - var(--m) / 2);
+  background:
+    radial-gradient(circle at var(--cx) var(--cx), transparent calc(var(--s) * 2.1 - 1px), rgba(250,204,21,0.26) calc(var(--s) * 2.1), transparent calc(var(--s) * 2.1 + 1px)),
+    radial-gradient(circle at var(--cx) var(--cx), transparent calc(var(--s) * 3.5 - 1px), rgba(250,204,21,0.22) calc(var(--s) * 3.5), transparent calc(var(--s) * 3.5 + 1px)),
+    radial-gradient(circle at var(--cx) var(--cx), transparent calc(var(--s) * 4.9 - 1px), rgba(250,204,21,0.18) calc(var(--s) * 4.9), transparent calc(var(--s) * 4.9 + 1px)),
+    radial-gradient(circle at var(--cx) var(--cx), rgba(15,23,42,0.5) 0, rgba(15,23,42,0.4) calc(var(--s) * 5.45), rgba(15,23,42,0.5) calc(var(--s) * 5.5), transparent calc(var(--s) * 5.5 + 1px)); }
+.oa-skills .oa-sk:not(.sk-main) { --w: var(--s); width: var(--w); height: var(--w);
+  right: calc(var(--m) / 2 + var(--s) * var(--r) * cos(var(--a)) - var(--w) / 2);
+  bottom: calc(var(--m) / 2 + var(--s) * var(--r) * sin(var(--a)) - var(--w) / 2); }
+.oa-skills .oa-sk.sk-main { right: 0; bottom: 0; width: var(--m); height: var(--m); }
+.oa-skills .sk-combo, .oa-skills .sk-baek, .oa-skills .sk-combo3 { --w: calc(var(--s) * 1.12); }
+.oa-skills .sk-cof    { --r: 2.1; --a: 10deg; }
+.oa-skills .sk-greet  { --r: 2.1; --a: 45deg; }
+.oa-skills .sk-cafe   { --r: 2.1; --a: 80deg; }
+.oa-skills .sk-kick   { --r: 3.5; --a: 5deg; }
+.oa-skills .sk-punch  { --r: 3.5; --a: 25deg; }
+.oa-skills .sk-praise { --r: 3.5; --a: 45deg; }
+.oa-skills .sk-stamp  { --r: 3.5; --a: 65deg; }
+.oa-skills .sk-sit    { --r: 3.5; --a: 85deg; }
+.oa-skills .sk-dance  { --r: 4.9; --a: 5deg; }
+.oa-skills .sk-solo   { --r: 4.9; --a: 25deg; }
+.oa-skills .sk-combo  { --r: 4.9; --a: 45deg; }
+.oa-skills .sk-baek   { --r: 4.9; --a: 65deg; }
+.oa-skills .sk-combo3 { --r: 4.9; --a: 85deg; }
+.oa-sk.sk-praise { background: radial-gradient(circle at 32% 22%, rgba(250,204,21,0.95), rgba(217,119,6,0.95) 68%, rgba(120,53,15,0.98)); border-color: #fde68a; color: #fffbeb; box-shadow: 0 4px 12px rgba(0,0,0,0.55), 0 0 10px rgba(250,204,21,0.45), inset 0 2px 4px rgba(255,255,255,0.3); }
+.oa-sk.sk-stamp  { background: radial-gradient(circle at 32% 22%, rgba(129,140,248,0.95), rgba(79,70,229,0.95) 68%, rgba(30,27,75,0.98)); border-color: #c7d2fe; color: #eef2ff; box-shadow: 0 4px 12px rgba(0,0,0,0.55), 0 0 10px rgba(99,102,241,0.45), inset 0 2px 4px rgba(255,255,255,0.3); }
+.oa-skills .oa-sk-fold { right: calc(var(--m) / 2 - 8px); bottom: calc(var(--m) / 2 + var(--s) * 5.5 + 4px); }
+.oa-skills.folded > .oa-sk-fold { right: 0; bottom: 0; }
+@media (pointer: coarse), (max-width: 720px), (max-height: 540px) {
+  .oa-skills { --s: 33px; --m: 48px; }
+}
