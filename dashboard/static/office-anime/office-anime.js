@@ -22,7 +22,7 @@
     staffing:   { name: '인력 공급팀',   role: '인력·일정 관리', home: [64.5, 71.6], standPos: [58.2, 71.4], facing: 'front', scale: 0.95, seat: { x: 64.5, headTopY: 62.6, clipY: 69.4, h: 230 } },
     reader:     { name: '자료 해석 비서', role: '메뉴판 해석',  asset: 'auditor', home: [92.5, 46.5], standPos: [89.4, 48.0], facing: 'back',  scale: 0.96, seat: { x: 92.5, headTopY: 33.5, clipY: 43.9, h: 220 } },
     auditor:    { name: '데이터 감사관', role: '마지막 점검',  asset: 'reader',  home: [17.2, 80.4], standPos: [20.0, 82.6], facing: 'back',  scale: 0.95, seat: { x: 17.2, headTopY: 66.3, clipY: 77.1, h: 220 } },
-    sua:        { name: '수아',          role: '뮤즈 AI · 메뉴 초안', home: [-79.5, 84.5], standPos: [-54.0, 76.0], facing: 'back', scale: 0.95, seat: { x: -79.5, headTopY: 67.2, clipY: 79.8, h: 228 } },
+    sua:        { name: '수아',          role: '뮤즈 AI · 메뉴 초안', home: [-80.05, 84.5], standPos: [-54.0, 76.0], facing: 'back', scale: 0.95, seat: { x: -80.05, headTopY: 66.5, clipY: 79.4, h: 226, tiltDeg: 4.5 } },
     yuri:       { name: '유리',          role: '수행비서 · 홍보', home: [60.4, 18.6], standPos: null, facing: 'front', scale: 0.95, seat: null },
     vip_jung:   { name: '정은수 대표님', role: 'NANA VINA · VIP', guest: true, home: [50.0, 96.5], standPos: [50.0, 96.5], facing: 'back', scale: 1.0, seat: null },
   };
@@ -65,6 +65,8 @@
     { key: 'conf-chair-1',       x0: 140.90, y0: 23.20, x1: 145.40, y1: 31.80, sortY: 31.60 },
     { key: 'conf-chair-2',       x0: 148.20, y0: 23.40, x1: 152.80, y1: 31.80, sortY: 31.60 },
     { key: 'conf-chair-3',       x0: 155.70, y0: 23.40, x1: 160.30, y1: 31.80, sortY: 31.60 },
+    // 서관 AI 메뉴판 제작 공방 수아 의자 등받이 전경 마스크 (반투명 메쉬 등받이 안쪽에 자연스럽게 착석!)
+    { key: 'sua-chair',          x0: -82.50, y0: 71.60, x1: -76.40, y1: 80.60, sortY: 84.80 },
   ];
 
   // 신관 대회의실 벽 앞 세로 디스플레이 2대(2026-11-30 캡틴 요청): 정식 가게 음식 사진이 세로 화면에서 돌아감
@@ -2273,7 +2275,15 @@
           ctx.rect(-W, 0, W * 3, maxClip);
           ctx.clip();
         }
-        ctx.drawImage(im, sx - targetW / 2 + (seatPose ? sway * 0.35 : sway), topY + (seatPose ? bob * 0.45 : bob), targetW, targetH);
+        const drawX = sx - targetW / 2 + (seatPose ? sway * 0.35 : sway);
+        const drawY = topY + (seatPose ? bob * 0.45 : bob);
+        if (s.tiltDeg) {
+          ctx.translate(drawX + targetW / 2, drawY + targetH / 2);
+          ctx.rotate(s.tiltDeg * Math.PI / 180);
+          ctx.drawImage(im, -targetW / 2, -targetH / 2, targetW, targetH);
+        } else {
+          ctx.drawImage(im, drawX, drawY, targetW, targetH);
+        }
         ctx.restore();
         if (working) {
           // 모니터 불빛(얼굴·책상 쪽이 은은하게 깜빡임)
