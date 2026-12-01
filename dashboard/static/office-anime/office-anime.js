@@ -22,7 +22,7 @@
     staffing:   { name: '인력 공급팀',   role: '인력·일정 관리', home: [64.5, 71.6], standPos: [58.2, 71.4], facing: 'front', scale: 0.95, seat: { x: 64.5, headTopY: 62.6, clipY: 69.4, h: 230 } },
     reader:     { name: '자료 해석 비서', role: '메뉴판 해석',  asset: 'auditor', home: [92.5, 46.5], standPos: [89.4, 48.0], facing: 'back',  scale: 0.96, seat: { x: 92.5, headTopY: 33.5, clipY: 43.9, h: 220 } },
     auditor:    { name: '데이터 감사관', role: '마지막 점검',  asset: 'reader',  home: [17.2, 80.4], standPos: [20.0, 82.6], facing: 'back',  scale: 0.95, seat: { x: 17.2, headTopY: 66.3, clipY: 77.1, h: 220 } },
-    sua:        { name: '수아',          role: '뮤즈 AI · 메뉴 초안', home: [173.5, 69.5], standPos: [173.5, 69.5], facing: 'front', scale: 0.95, seat: null },
+    sua:        { name: '수아',          role: '뮤즈 AI · 메뉴 초안', home: [-79.2, 82.0], standPos: [-67.5, 81.5], facing: 'back', scale: 0.95, seat: null },
     yuri:       { name: '유리',          role: '수행비서 · 홍보', home: [60.4, 18.6], standPos: null, facing: 'front', scale: 0.95, seat: null },
     vip_jung:   { name: '정은수 대표님', role: 'NANA VINA · VIP', guest: true, home: [50.0, 96.5], standPos: [50.0, 96.5], facing: 'back', scale: 1.0, seat: null },
   };
@@ -83,6 +83,10 @@
     { text: '통번역 통제실',     x: 36.8, y: 49.4, bg: '#2563eb' },
     { text: '인력 공급팀',       x: 63.6, y: 49.4, bg: '#0284c7' },
     { text: '선별팀',           x: 88.5, y: 49.4, bg: '#ea580c' },
+    // 왼쪽 서관(x -100~0): 베트남 영업 작전실, 실시간 관제실, AI 메뉴판 제작 공방
+    { text: '베트남 영업 작전실',    x: -74.0, y: 20.6, bg: '#0369a1' },
+    { text: '실시간 방문·성과 관제실', x: -26.0, y: 15.6, bg: '#1d4ed8' },
+    { text: 'AI 메뉴판 제작 공방',    x: -73.0, y: 47.2, bg: '#7c3aed' },
     // 오른쪽 4K 신관(x 100~200): 대회의실·VIP 접견실, 복싱 짐, 직원 휴게실
     { text: '대회의실 · VIP 접견실', x: 155.5, y: 10.6, bg: '#0f766e' }, // 2026-11-30 158.0→155.5(홀로그램 디스플레이 안 가리게)
     { text: '트레이닝 · 복싱 짐',    x: 124.0, y: 49.4, bg: '#b91c1c' },
@@ -153,6 +157,7 @@
       load(imgs, 'bg', '/static/office-anime/assets/bg-office.webp?v=hq4k9'),
     ];
     const bgHigh = [
+      () => load(imgs, 'bgLeft',  '/static/office-anime/assets/bg-office-left.webp?v=west1').then(() => toBitmap('bgLeft')),
       () => load(imgs, 'bgRight', '/static/office-anime/assets/bg-office-right.webp?v=wing6').then(() => toBitmap('bgRight')),
       () => load(imgs, 'punchBag', '/static/office-anime/assets/masks/punching-bag.webp?v=wing2'),
     ];
@@ -335,6 +340,7 @@
             <button type="button" class="oa-cam-btn oa-menu-btn" data-menu-btn title="메뉴 펼치기/접기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button>
             <span class="oa-rpg-pill" data-rpg-stat>👑 <b>Lv.1</b> 캡틴 · 퀘스트 <span class="oa-rpg-qcnt zero" data-qcnt>0</span></span>
             <button type="button" class="oa-cam-btn on" data-cam-btn title="게임 카메라(캡틴 확대 추적) / 전체 보기 전환">🗺 전체 보기</button>
+            <button type="button" class="oa-cam-btn" data-west-btn title="왼쪽 서관(베트남 영업 작전실·제작 공방·관제실) ↔ 본관 이동">🗺️ 서관·관제실</button>
             <button type="button" class="oa-cam-btn" data-wing-btn title="오른쪽 신관(복싱짐·회의실·휴게실) ↔ 본관 이동">🥊 신관·복싱짐</button>
             <button type="button" class="oa-cam-btn" data-relax-btn title="신관 회의실 의자 · VIP 소파 · 휴게실 소파 · 냉장고 음료 순회 체험">🛋️ 휴식·음료</button>
             <button type="button" class="oa-cam-btn" data-cache-btn title="폰에 저장된 사무실 그림만 비우고 새로 받기(새 그림을 추가했을 때)">그림 새로 받기</button>
@@ -466,6 +472,7 @@
     const camEl = root.querySelector('[data-cam]');
     const camBtn = root.querySelector('[data-cam-btn]');
     const wingBtn = root.querySelector('[data-wing-btn]');
+    const westBtn = root.querySelector('[data-west-btn]');
     const relaxBtn = root.querySelector('[data-relax-btn]');
     const canvas = root.querySelector('.oa-canvas');
     const hud = root.querySelector('.oa-hud');
@@ -474,13 +481,8 @@
     root.querySelectorAll('[data-dock]').forEach(btn => {
       dockBtns[btn.dataset.dock] = btn;
       btn.addEventListener('click', () => {
-        // 비서실장 배지 바로가기(2026-11-30 캡틴 요청): 파랑 '배' → 배포 확인 창, 주황 '!' → 추가 확인·답변 창
-        const dq = activeQuests[btn.dataset.dock];
-        if (dq && dq.kind === 'detail' && dq.orderId && opts.onOpenOrder && (dq.type === 'deploy' || dq.type === 'exc')) {
-          SFX.tap();
-          opts.onOpenOrder(dq.orderId, dq.type === 'deploy' ? 'deploy' : 'reply');
-          return;
-        }
+        // 2026-12-01 캡틴 지시: 애니 사무실 안에서는 배지·캐릭을 누르면 항상 캐릭 프로필(대화창)이 뜬다.
+        // 배포 확정·결재는 그 프로필 안 버튼으로 한다(대시보드로 나가지 않음). 11-30 '배지 바로가기'는 이 때문에 없앴다.
         openTalkModal(btn.dataset.dock);
       });
     });
@@ -563,6 +565,26 @@
       const sp = CAP_SPOTS[relaxIdx % CAP_SPOTS.length];
       relaxIdx++;
       goCaptainSpot(sp);
+    });
+    westBtn?.addEventListener('click', () => {
+      SFX.tap();
+      touchCaptainInput();
+      const cap = npcs.captain;
+      if (cap.x >= 0) {
+        const ok = walkCaptainSafe(-48.0, 60.0, {
+          speed: 22,
+          bubble: '🗺️ 서관 관제실·공방으로 이동!',
+          onArrive: () => { cap.mode = 'stand'; cap.dir = 'back'; }
+        });
+        if (!ok) { cap.x = -48.0; cap.y = 60.0; cap.mode = 'stand'; cap.dir = 'back'; }
+      } else {
+        const ok = walkCaptainSafe(50.0, 29.8, {
+          speed: 22,
+          bubble: '🏢 본관으로 복귀!',
+          onArrive: () => { cap.mode = 'stand'; cap.dir = 'front'; }
+        });
+        if (!ok) { cap.x = 50.0; cap.y = 29.8; cap.mode = 'stand'; }
+      }
     });
     wingBtn?.addEventListener('click', () => {
       SFX.tap();
@@ -794,7 +816,7 @@
             const n = npcs[id];
             if (!n || !sv || CHARS[id]?.guest) continue;
             const x = Number(sv.x), y = Number(sv.y);
-            if (!Number.isFinite(x) || !Number.isFinite(y) || x < 2 || x > 198 || y < 14 || y > 98) continue;
+            if (!Number.isFinite(x) || !Number.isFinite(y) || x < -98 || x > 198 || y < 14 || y > 98) continue;
             if (sv.mode === 'conf' && CONF_SEATS[id]) {
               n.x = CONF_SEATS[id].x; n.y = CONF_SEATS[id].y;
               n.mode = 'conf'; n.dir = CONF_SEATS[id].facing;
@@ -1443,6 +1465,13 @@
         cands.push({ id: 'bag_combo3', d: dBag + 0.015, label: '샌드백 필살 10콤보',  run: () => playCaptainAction('combo3') });
         cands.push({ id: 'bag_punch', d: dBag + 0.02, label: '샌드백 주먹 연타',     run: () => playCaptainAction('punch') });
       }
+      // 왼쪽 서관 5대 디스플레이 근접 시 F 바로가기 제공!
+      if (cap.x < 0) {
+        for (const wd of WEST_DISPLAYS) {
+          const d = Math.hypot(cap.x - wd.stand[0], cap.y - wd.stand[1]);
+          if (d <= 14.5) cands.push({ id: wd.id, d, label: wd.label, run: wd.run });
+        }
+      }
       // 본관 캡틴 대표석 근접 시 (서 있을 때만)
       if (cap.mode !== 'idle') {
         const dDesk = Math.hypot(cap.x - CHARS.captain.home[0], cap.y - CHARS.captain.home[1]);
@@ -1476,8 +1505,24 @@
     const capHpWk = hud.querySelector('[data-hp-wk]');
     const capRingEl = hud.querySelector('[data-cap-ring]');
     let latestOrders = [], pendingApprovals = [];
-    // 방문 현황 담당(선별팀 팀장) 30분 보고 (2026-11-24, 캡틴 다-1) — 서버 dashboard/visits.py 의 report
-    let latestVisits = null;
+      // 방문 현황 담당(선별팀 팀장) 30분 보고 (2026-11-24, 캡틴 다-1) — 서버 dashboard/visits.py 의 report
+      let latestVisits = null;
+      let latestQuota = { u5: 0, uw: 0 };
+      const openDashPage = (pageId, fallbackUrl = '/') => {
+        const nav = document.querySelector(`[data-page="${pageId}"]`);
+        if (nav) { nav.click(); return true; }
+        window.open(fallbackUrl, '_blank', 'noopener');
+        return false;
+      };
+      const WEST_DISPLAYS = [
+        { id: 'west_map',   x: -74.0, y: 20.0, stand: [-74.0, 40.5], box: [-85.0,  1.5, -62.5, 20.5], label: '베트남 영업 지도 · 가게 현황 열기', run: () => openDashPage('tab:stores', '/#stores') },
+        { id: 'west_ctrl',  x: -26.0, y: 38.0, stand: [-26.0, 56.5], box: [-42.2, 17.0,  -9.8, 45.0], label: '실시간 방문·성과 관제판 열기',   run: () => openDashPage('tab:visits', '/#visits') },
+        { id: 'west_con1',  x: -36.5, y: 42.5, stand: [-36.5, 56.0], box: [-39.5, 39.0, -33.5, 45.0], label: '결재함 바로 열기',               run: () => openDashPage('inbox', '/#inbox') },
+        { id: 'west_con2',  x: -31.5, y: 43.2, stand: [-31.5, 56.0], box: [-33.4, 39.8, -28.2, 45.5], label: '할 일 바로 열기',                run: () => openDashPage('tab:todo', '/#todo') },
+        { id: 'west_con3',  x: -26.0, y: 44.0, stand: [-26.0, 56.0], box: [-28.1, 40.8, -22.2, 46.5], label: '영업 자료 바로 열기',            run: () => openDashPage('tab:sales', '/#sales') },
+        { id: 'west_qr',    x: -66.0, y: 54.5, stand: [-60.0, 81.5], box: [-76.5, 49.0, -56.0, 59.5], label: '정식 QR 메뉴판 모음(가게 찾기)', run: () => window.open('https://stores.qrmenuasia.com', '_blank', 'noopener') },
+        { id: 'west_craft', x: -76.5, y: 63.0, stand: [-76.5, 82.0], box: [-86.0, 56.5, -66.5, 70.0], label: '수아 초안 · 메뉴판 공방 열기',   run: () => openDashPage('tab:muse', '/#muse') },
+      ];
     const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
     const lsSet = (k, v) => { try { localStorage.setItem(k, String(v)); } catch {} };
     capStatusEl?.addEventListener('click', e => {
@@ -2151,8 +2196,8 @@
     // 문짝: 2026-11-24 캡틴 요청으로 모든 방의 문짝 그림·막힘을 지움 — 벽이 끊긴 입구로 드나듦.
     const BLOCKERS = [
       // 상단 창가·커피바·테라스 난간·화분·단상
-      { x0:  0.0, y0:  0.0, x1:  8.0, y1: 22.2 }, // 좌측 상단 화분(화분 바닥 21.5까지)
-      { x0:  7.8, y0:  0.0, x1: 23.8, y1: 21.2 }, // 커피바 + 정수기(장 바닥선 20.6까지 — 위에 올라선 것처럼 안 보이게)
+      { x0:  0.0, y0:  0.0, x1:  8.0, y1: 20.4 }, // 좌측 상단 화분(아래 서관 연결 통로 y 20.5~23.8 개방!)
+      { x0:  7.8, y0:  0.0, x1: 23.8, y1: 20.4 }, // 커피바 + 정수기(아래 서관 연결 통로 개방!)
       { x0: 23.5, y0:  0.0, x1: 36.5, y1: 19.2 }, // 좌측 상단 통유리 창가(정수기~단상 계단 사이 — 창틀 위로 못 올라가게!)
       { x0: 63.5, y0:  0.0, x1: 72.0, y1: 19.2 }, // 우측 상단 통유리 창가(단상 계단~테라스 난간 사이 — 창틀 위로 못 올라가게!)
       { x0: 71.5, y0:  0.0, x1: 100., y1: 19.0 }, // 우측 테라스 난간·신관 연결 통유리 창가(기둥 바닥 18.2까지 — 화분 제거로 신관 복도 완전 개방!)
@@ -2162,9 +2207,9 @@
       { x0: 42.2, y0: 38.0, x1: 58.0, y1: 42.6 }, // 비서실장 책상
       { x0: 28.3, y0: 30.0, x1: 32.2, y1: 41.0 }, // 복도 좌측 화분(잎~화분 바닥 40.4)
       { x0: 68.0, y0: 30.0, x1: 72.2, y1: 41.0 }, // 복도 우측 화분(잎~화분 바닥 40.4)
-      // 미디어 관제실(초록): 문짝 아래 틈(y 46~47.4)으로 드나듦
-      { x0:  0.0, y0: 22.8, x1: 28.8, y1: 39.6 }, // 윗벽 + 크로마키 뒷벽
-      { x0:  0.0, y0: 22.8, x1:  8.6, y1: 49.0 }, // 좌벽 + 카메라 삼각대
+      // 미디어 관제실(초록): 문짝 아래 틈(y 46~47.4)으로 드나듦 (위쪽 서관 통로 y 20.5~23.8 확보!)
+      { x0:  0.0, y0: 24.0, x1: 28.8, y1: 39.6 }, // 윗벽 + 크로마키 뒷벽
+      { x0:  0.0, y0: 24.0, x1:  8.6, y1: 49.0 }, // 좌벽 + 카메라 삼각대
       { x0: 27.4, y0: 22.8, x1: 28.8, y1: 46.0 }, // 우측 벽(문짝은 11-24 삭제)
       { x0: 20.8, y0: 36.0, x1: 26.5, y1: 41.8 }, // 우측 조명·휴지통
       { x0:  9.0, y0: 41.0, x1: 19.6, y1: 44.8 }, // 시각 정보 비서 책상
@@ -2239,23 +2284,30 @@
       { x0: 152.2, y0: 48.5, x1: 154.8, y1: 74.5 }, // 왼쪽 윗벽 (아래쪽 넓은 출입구 개방!)
       { x0: 159.5, y0: 67.0, x1: 171.0, y1: 79.8 }, // 좌측 원형 카페 테이블 (위쪽 소파 y1=67.5와 빈틈없이 밀착 — 테이블·화분 위 보행 원천 차단!)
       { x0: 178.5, y0: 69.8, x1: 188.0, y1: 79.8 }, // 우측 원형 카페 테이블 (상판·화분 차단 + 오른쪽 소파·냉장고 통로 확보)
+      // 왼쪽 서관 (x -100~0: 베트남 영업 작전실 · 실시간 관제실 · AI 메뉴판 제작 공방)
+      { x0: -100.0, y0:  0.0, x1:  -6.0, y1: 20.2 }, // 상단 창가·지도 벽면 (오른쪽 끝 x -6~0 본관 커피바 통로 연결!)
+      { x0: -100.0, y0:  0.0, x1: -92.5, y1: 100.0 }, // 좌측 책장·벽면
+      { x0:  -89.5, y0: 23.0, x1: -62.5, y1: 38.0 }, // 베트남 영업 작전 테이블
+      { x0:  -43.5, y0: 24.5, x1:  -8.5, y1: 53.5 }, // 실시간 관제 전광판·3개 조작 콘솔 (위쪽 y 20.5~24.4 + 오른쪽 x -8.5~0 통로 개방!)
+      { x0:  -92.5, y0: 47.0, x1: -53.5, y1: 79.5 }, // AI 메뉴판 제작 공방 파티션·QR 선반·수아 책상
     ];
     function canWalk(x, y) {
-      if (x < 2.0 || x > 198.0 || y < 15.6 || y > 97.5) return false;
+      if (x < -98.0 || x > 198.0 || y < 15.6 || y > 97.5) return false;
       for (const b of BLOCKERS) {
         if (x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1) return false;
       }
       return true;
     }
 
-    // A* 격자 길찾기 (1.5% 간격, 본관+신관 200×100 전체!): 벽·책상·단상 턱·화분을 절대 통과하지 않고 열린 문·계단·복도로만 우회 이동!
+    // A* 격자 길찾기 (1.5% 간격, 서관+본관+신관 300×100 전체!): 벽·책상·단상 턱·화분을 절대 통과하지 않고 열린 문·계단·복도로만 우회 이동!
     function findPath(sx, sy, tx, ty) {
       const STEP = 1.5;
-      const cols = Math.floor(200 / STEP);
+      const MIN_X = -100;
+      const cols = Math.floor(300 / STEP);
       const rows = Math.floor(100 / STEP);
-      const toC = v => Math.max(0, Math.min(cols - 1, Math.round(v / STEP)));
+      const toC = v => Math.max(0, Math.min(cols - 1, Math.round((v - MIN_X) / STEP)));
       const toR = v => Math.max(0, Math.min(rows - 1, Math.round(v / STEP)));
-      const toX = c => c * STEP;
+      const toX = c => MIN_X + c * STEP;
       const toY = r => r * STEP;
 
       let sc = toC(sx), sr = toR(sy);
@@ -2797,18 +2849,23 @@
         const lbl = inRight ? '🏢 본관 복귀' : '🥊 신관·복싱짐';
         if (wingBtn.textContent !== lbl) wingBtn.textContent = lbl;
       }
+      if (westBtn) {
+        const inLeft = cap.x < 0;
+        const lbl = inLeft ? '🏢 본관 복귀' : '🗺️ 서관·관제실';
+        if (westBtn.textContent !== lbl) westBtn.textContent = lbl;
+      }
 
-      // 캡틴 중심 부드러운 게임 카메라 추적 (본관 0~100 + 신관 100~200 확장 월드!)
+      // 캡틴 중심 부드러운 게임 카메라 추적 (서관 -100~0 + 본관 0~100 + 신관 100~200 확장 월드!)
       // 보고 중(2026-11-24 캡틴 요청)엔 전체 보기 대신 캡틴 단상 앞(직원 줄 y=29.8·비서실장 단상 포함)을 2.4배로 비춤
       if (camEl) {
         const targetZ = briefingActive ? 2.4 : (camMode === 'follow' ? 1.85 : 1.0);
-        const targetFx = briefingActive ? 50 : (camMode === 'overview' ? (cap.x >= 100 ? 150 : 50) : cap.x);
+        const targetFx = briefingActive ? 50 : (camMode === 'overview' ? (cap.x >= 100 ? 150 : cap.x < 0 ? -50 : 50) : cap.x);
         const targetFy = briefingActive ? 21 : Math.max(10, Math.min(90, cap.y - 2));
         const k = Math.min(1, dt * 6.5);
         cam.z += (targetZ - cam.z) * k;
         cam.fx += (targetFx - cam.fx) * k;
         cam.fy += (targetFy - cam.fy) * k;
-        const tx = Math.max(100 - 200 * cam.z, Math.min(0, 50 - cam.fx * cam.z));
+        const tx = Math.max(100 - 200 * cam.z, Math.min(100 * cam.z, 50 - cam.fx * cam.z));
         const ty = Math.max(100 - 100 * cam.z, Math.min(0, 50 - cam.fy * cam.z));
         cam.tx = tx; cam.ty = ty;
         // 2026-11-29 캡틴: 전체 보기(보고 중 아님)일 땐 그림을 위에 붙여 캡틴 자리(상단)가 보이게 (v2.css .oa-cam-top)
@@ -2825,9 +2882,125 @@
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.setTransform(s * z, 0, 0, s * z, (cam.tx || 0) / 100 * W * s + shX, (cam.ty || 0) / 100 * H * s + shY);
       }
-      // 화면에 보이는 세로 띠(월드 x)만 계산 → 안 보이는 본관/신관 배경은 그리지 않음(폰 메모리·속도)
+      // 화면에 보이는 세로 띠(월드 x)만 계산 → 안 보이는 서관/본관/신관 배경은 그리지 않음(폰 메모리·속도)
       const viewX0 = -((cam.tx || 0) / 100) * W / (cam.z || 1) - 40;
       const viewX1 = viewX0 + W / (cam.z || 1) + 80;
+      if (imgs.bgLeft && viewX0 < 0) {
+        ctx.drawImage(imgs.bgLeft, -W, 0, W, H);
+        // 🗺️ 왼쪽 서관 5대 실시간 디스플레이 오버레이 (베트남 지도·3분할 관제판·3개 퀵 콘솔·QR 스탠드 5개·수아 듀얼 모니터)
+        const pulse = 0.55 + 0.45 * Math.sin(t * 4.2);
+        // ① 왼쪽 위 대형 베트남 영업 지도: LIVE 배지 + 주요 도시 황금 핀 반짝임
+        {
+          const mx = (-84.2 / 100) * W, my = (2.6 / 100) * H;
+          const mw = (21.2 / 100) * W;
+          ctx.save();
+          ctx.fillStyle = 'rgba(4,16,38,0.78)';
+          ctx.beginPath(); ctx.roundRect(mx + 6, my + 5, mw - 12, 18, 5); ctx.fill();
+          ctx.fillStyle = `rgba(52,211,153,${pulse.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(mx + 15, my + 14, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '800 9px "Malgun Gothic", sans-serif';
+          ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+          ctx.fillStyle = '#fde047';
+          ctx.fillText(`LIVE · 베트남 운영 ${totalStoresCount || 204}곳`, mx + 22, my + 14.5);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#7dd3fc';
+          ctx.fillText(`정식 ${imgs.tvStores?.length || 12}`, mx + mw - 11, my + 14.5);
+          // 하노이·박닌·다낭·꽝응아이·호찌민 5개 반짝임 핀
+          const pins = [[-77.2, 6.2], [-76.0, 6.6], [-74.3, 10.7], [-73.7, 12.2], [-74.8, 15.8]];
+          pins.forEach(([pxp, pyp], idx) => {
+            const ppx = (pxp / 100) * W, ppy = (pyp / 100) * H;
+            const r = 3.2 + 2.4 * Math.abs(Math.sin(t * 3.1 + idx * 1.1));
+            ctx.strokeStyle = `rgba(250,204,21,${(0.85 - r * 0.1).toFixed(2)})`;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.arc(ppx, ppy, r, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath(); ctx.arc(ppx, ppy, 2.2, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.restore();
+        }
+        // ② 오른쪽 위 3분할 대형 관제 전광판: 오늘 방문자 · 인기 가게 TOP3 · 클로드 잔여량
+        {
+          const cx0 = (-41.5 / 100) * W, cy0 = (18.2 / 100) * H;
+          const cw = (31.0 / 100) * W;
+          const vPeople = Number(latestVisits?.vis ?? latestVisits?.total_visitors ?? latestVisits?.visitors ?? 0);
+          const vD30 = Number(latestVisits?.d30 ?? 0);
+          const topSt = (latestVisits?.top && latestVisits.top.length)
+            ? latestVisits.top.slice(0, 3).map(s => s.name || s.slug || s)
+            : (imgs.tvStores || []).slice(0, 3).map(s => s.name);
+          const curTop = topSt[Math.floor(t / 3.5) % Math.max(1, topSt.length)] || '킴스호텔';
+          ctx.save();
+          // 상단 LIVE 관제 헤더 바
+          ctx.fillStyle = 'rgba(4,12,30,0.86)';
+          ctx.beginPath(); ctx.roundRect(cx0 + 5, cy0 + 4, cw - 10, 22, 5); ctx.fill();
+          ctx.strokeStyle = 'rgba(56,189,248,0.5)'; ctx.lineWidth = 1; ctx.stroke();
+          ctx.fillStyle = `rgba(56,189,248,${pulse.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(cx0 + 16, cy0 + 15, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '800 10.5px "Malgun Gothic", sans-serif';
+          ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+          ctx.fillStyle = '#e0f2fe';
+          ctx.fillText(`오늘 방문 ${vPeople}명${vD30 ? ` (+${vD30})` : ''}`, cx0 + 24, cy0 + 15.5);
+          ctx.textAlign = 'center'; ctx.fillStyle = '#fde047';
+          ctx.fillText(`인기 TOP · ${curTop}`, cx0 + cw * 0.56, cy0 + 15.5);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#4ade80';
+          ctx.fillText(`5h ${100 - latestQuota.u5}% · 주간 ${100 - latestQuota.uw}%`, cx0 + cw - 11, cy0 + 15.5);
+          ctx.restore();
+        }
+        // ③ 관제판 앞 3개 미니 조작 콘솔 라벨 (결재함 · 할 일 · 영업 자료)
+        {
+          const cons = [
+            { x: -35.8, y: 44.6, txt: `결재 ${pendingApprovals.length}`, col: pendingApprovals.length ? '#f97316' : '#38bdf8' },
+            { x: -30.9, y: 45.6, txt: '할 일', col: '#a855f7' },
+            { x: -25.6, y: 46.7, txt: '영업자료', col: '#10b981' },
+          ];
+          ctx.save();
+          ctx.font = '800 8.5px "Malgun Gothic", sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          for (const c of cons) {
+            const x = (c.x / 100) * W, y = (c.y / 100) * H;
+            ctx.fillStyle = 'rgba(7,15,35,0.86)';
+            ctx.beginPath(); ctx.roundRect(x - 21, y - 8, 42, 16, 4); ctx.fill();
+            ctx.strokeStyle = c.col; ctx.lineWidth = 1.2; ctx.stroke();
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillText(c.txt, x, y + 0.5);
+          }
+          ctx.restore();
+        }
+        // ④ 왼쪽 아래 선반 위 QR 메뉴판 스탠드 5개 (정식 가게 실제 음식 썸네일 순환!)
+        if (imgs.tvStores?.length) {
+          const stands = [
+            { x: -74.55, y: 50.65, w: 1.75, h: 4.9 },
+            { x: -69.95, y: 51.15, w: 1.85, h: 5.1 },
+            { x: -66.15, y: 51.65, w: 1.90, h: 5.2 },
+            { x: -62.45, y: 52.15, w: 1.95, h: 5.3 },
+            { x: -58.85, y: 52.65, w: 2.00, h: 5.4 },
+          ];
+          const rot = Math.floor(t / 5) % imgs.tvStores.length;
+          stands.forEach((st, idx) => {
+            const store = imgs.tvStores[(rot + idx) % imgs.tvStores.length];
+            const pim = imgs.tv?.[store.slug];
+            if (!pim) return;
+            const sx = (st.x / 100) * W, sy = (st.y / 100) * H;
+            const sw = (st.w / 100) * W, sh = (st.h / 100) * H;
+            ctx.save();
+            ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 2); ctx.clip();
+            ctx.drawImage(pim, sx, sy, sw, sh);
+            ctx.restore();
+          });
+        }
+        // ⑤ 왼쪽 아래 책상 위 듀얼 모니터 (수아 AI 메뉴판 제작 공방 상태 배지)
+        {
+          const dx = (-76.2 / 100) * W, dy = (59.2 / 100) * H;
+          ctx.save();
+          ctx.fillStyle = 'rgba(15,23,42,0.82)';
+          ctx.beginPath(); ctx.roundRect(dx - 44, dy - 8, 88, 16, 4); ctx.fill();
+          ctx.fillStyle = `rgba(74,222,128,${pulse.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(dx - 36, dy, 2.6, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '800 8.5px "Malgun Gothic", sans-serif';
+          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#e0f2fe';
+          ctx.fillText('수아 · 메뉴 공방', dx - 30, dy + 0.5);
+          ctx.restore();
+        }
+      }
       if (imgs.bg && viewX0 < W) {
         ctx.drawImage(imgs.bg, 0, 0, W, H);
         // 🖥️ 본관 4대 PC 모니터(디지털 메뉴 통제실 2대 + 감사실 2대) 실시간 작업 화면 연출!
@@ -4452,6 +4625,17 @@
           }
           return;
         }
+        // 🗺️ 왼쪽 서관 5대 디스플레이 직접 클릭 시 해당 대시보드 화면 즉시 열기!
+        if (px < 0) {
+          const hitWd = WEST_DISPLAYS.find(wd => px >= wd.box[0] && px <= wd.box[2] && py >= wd.box[1] && py <= wd.box[3]);
+          if (hitWd) {
+            SFX.tap();
+            clickRing = { x: px, y: py, born: performance.now() };
+            spawnBurst(px, py, hitWd.label, 0);
+            hitWd.run();
+            return;
+          }
+        }
         // 🛋️ 신관 회의실 의자 · VIP 소파 · 휴게실 소파 · 스낵바/냉장고 직접 클릭 시 바로 이동해 착석·음료 마시기!
         const hitSpot = CAP_SPOTS.find(sp => sp.box && px >= sp.box[0] && px <= sp.box[2] && py >= sp.box[1] && py <= sp.box[3]);
         if (hitSpot) {
@@ -4845,6 +5029,7 @@
         const bw = cq.bars.find(b => /주간|week/i.test(b.label || '')) || cq.bars[1];
         const u5 = Math.max(0, Math.min(100, Number(b5?.used ?? 0)));
         const uw = Math.max(0, Math.min(100, Number(bw?.used ?? 0)));
+        latestQuota = { u5, uw };
         const rem5 = Math.max(2, 100 - u5);
         const remW = Math.max(2, 100 - uw);
         capHp5h.style.width = `${rem5}%`;
