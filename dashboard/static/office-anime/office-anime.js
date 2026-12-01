@@ -1542,10 +1542,8 @@
         westModalBack.hidden = false;
         pushModalHist();
         westModal.innerHTML = `
-          <div class="oa-wm-head">
-            <div><b>${title}</b><small>${sub}</small></div>
-            <button type="button" class="oa-wm-x" data-wm-close aria-label="닫기">×</button>
-          </div>
+          <div class="oa-wm-head"><b>${title}</b></div>
+          <button type="button" class="oa-wm-x" data-wm-close aria-label="닫기" title="닫기 (ESC)">×</button>
           <div class="oa-wm-body" data-wm-body><div class="oa-wm-loading">데이터 불러오는 중…</div></div>`;
         westModal.querySelector('[data-wm-close]')?.addEventListener('click', closeWestModal);
         const body = westModal.querySelector('[data-wm-body]');
