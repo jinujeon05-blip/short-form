@@ -321,6 +321,8 @@ window.DEMOS = [
     name: "Olive & Basil Pizza Olive & Basil Pizza", type: { ko: "이탈리안 피자·파스타", vi: "Pizza & mì Ý", en: "Italian pizza & pasta", zh: "意大利披萨·意面", ja: "イタリアン ピザ・パスタ" } },
   { id: "maiibistro", hidden: true, url: "https://maiibistro.qrmenuasia.com", shot: "img/demo-maiibistro.jpg", qr: "img/qr-maiibistro.svg",
     name: "Maii Bistro Maii Bistro", type: { ko: "베트남 비스트로", vi: "Bistro Việt", en: "Vietnamese bistro", zh: "越南小酒馆", ja: "ベトナムビストロ" } },
+  { id: "chopstayho", hidden: true, url: "https://chopstayho.qrmenuasia.com", shot: "img/demo-chopstayho.jpg", qr: "img/qr-chopstayho.svg",
+    name: "찹스 서호점 Chops Tay Ho", type: { ko: "버거·브런치", vi: "Burger & Brunch", en: "Burgers & Brunch", zh: "汉堡·早午餐", ja: "バーガー・ブランチ" } },
 ];
 
 window.T = {

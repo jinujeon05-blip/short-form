@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chopstayho.qrmenuasia.com/sitemap.xml

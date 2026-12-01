@@ -1170,6 +1170,12 @@ window.STORES = [
     type: { ko: "베트남 비스트로", vi: "Bistro Việt", en: "Vietnamese bistro", zh: "越南小酒馆", ja: "ベトナムビストロ" },
     keywords: "Maii Bistro, 마이 비스트로, 하노이 서호 맛집, 베트남 음식, 크래프트 맥주, 칵테일, Tay Ho, Hanoi, Vietnamese bistro"
   },
+  { id: "chopstayho", name: "찹스 서호점 Chops Tay Ho", sub: "Burger & Brunch · Tây Hồ", url: "https://chopstayho.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["western"], tags: ["photos"],
+    address: "Chops, 4 P. Quảng An, Tây Hồ, Hà Nội", map: "https://www.google.com/maps/place/%EC%B0%B9%EC%8A%A4+%EB%96%A0%EC%9D%B4%ED%98%B8(%EC%B0%B9%EC%8A%A4+%EC%84%9C%ED%98%B8%EC%A0%90)/@21.0626683,105.826608,17z/data=!4m6!3m5!1s0x3135aa5602879005:0xcc5543f1f9a06fa0!8m2!3d21.0626683!4d105.8291829!16s%2Fg%2F11b6ctmql0?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "버거·브런치", vi: "Burger & Brunch", en: "Burgers & Brunch", zh: "汉堡·早午餐", ja: "バーガー・ブランチ" },
+    keywords: "찹스 서호점, Chops Tay Ho, 하노이 버거, 서호 브런치, burger Tay Ho"
+  },
 ];
 window.SI = {
   ko: {

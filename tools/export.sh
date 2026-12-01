@@ -163,6 +163,7 @@ name() {
     pizza4psauco) echo "Pizza 4P's Au Co" ;;
     olivenbasil) echo "Olive & Basil Pizza" ;;
     maiibistro) echo "Maii Bistro" ;;
+    chopstayho) echo "찹스 서호점" ;;
     *) echo "$1" ;;
   esac
 }

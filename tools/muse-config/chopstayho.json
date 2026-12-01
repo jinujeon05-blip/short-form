@@ -1,0 +1,275 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs chopstayho --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "찹스 서호점",
+    "en": "Chops Tay Ho"
+  },
+  "phone": "02462921044",
+  "address": "Chops, 4 P. Quảng An, Tây Hồ, Hà Nội",
+  "hours": "08:00 – 23:00",
+  "source": "가게 찾기용 (찹스 떠이호(찹스 서호점), Hà Nội)",
+  "cats": [
+    [
+      "burgers",
+      "BURGERS",
+      null,
+      "버거"
+    ],
+    [
+      "vegetarian-burgers",
+      "VEGETARIAN BURGERS",
+      null,
+      "채식 버거"
+    ],
+    [
+      "burger-add-ons",
+      "BURGER ADD-ONS",
+      null,
+      "버거 추가"
+    ],
+    [
+      "brunch",
+      "BRUNCH",
+      null,
+      "브런치"
+    ],
+    [
+      "brunch-add-ons",
+      "BRUNCH ADD-ONS",
+      null,
+      "브런치 추가"
+    ],
+    [
+      "combos",
+      "COMBOS",
+      null,
+      "콤보"
+    ],
+    [
+      "combo-upgrades",
+      "COMBO UPGRADES",
+      null,
+      "콤보 업그레이드"
+    ],
+    [
+      "starters",
+      "STARTERS",
+      null,
+      "스타터"
+    ],
+    [
+      "sides",
+      "SIDES",
+      null,
+      "사이드"
+    ],
+    [
+      "fries",
+      "FRIES",
+      null,
+      "감자튀김"
+    ],
+    [
+      "salads",
+      "SALADS",
+      null,
+      "샐러드"
+    ],
+    [
+      "snacks-and-platters",
+      "SNACKS & PLATTERS",
+      null,
+      "스낵 & 플래터"
+    ],
+    [
+      "desserts",
+      "DESSERTS",
+      null,
+      "디저트"
+    ],
+    [
+      "milkshakes",
+      "MILKSHAKES",
+      null,
+      "밀크셰이크"
+    ],
+    [
+      "cold-pressed-juice",
+      "COLD PRESSED JUICE",
+      null,
+      "콜드 프레스 주스"
+    ],
+    [
+      "wines",
+      "WINES",
+      null,
+      "와인"
+    ],
+    [
+      "spirits",
+      "SPIRITS",
+      null,
+      "스피릿"
+    ],
+    [
+      "shots",
+      "SHOTS",
+      null,
+      "샷"
+    ],
+    [
+      "cocktails",
+      "COCKTAILS",
+      null,
+      "칵테일"
+    ],
+    [
+      "beers",
+      "BEERS",
+      null,
+      "맥주"
+    ],
+    [
+      "tea-and-coffee",
+      "TEA & COFFEE",
+      null,
+      "차·커피"
+    ],
+    [
+      "smoothies-and-juices",
+      "SMOOTHIES & JUICES",
+      null,
+      "스무디·주스"
+    ],
+    [
+      "soft-drinks",
+      "SOFT DRINKS",
+      null,
+      "소프트드링크"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "수제 소스 추가": {
+      "price": 10000
+    },
+    "두부 스크램블": {
+      "zh": "豆腐炒蛋",
+      "vi": "Đậu Hũ Xào Kiểu Scramble"
+    },
+    "피클 추가": {
+      "zh": "加酸黄瓜"
+    },
+    "어니언링": {
+      "en": "ONION RINGS"
+    },
+    "사워도우 토스트 추가": {
+      "zh": "加酸种面包吐司",
+      "vi": "Thêm Bánh Mì Sourdough"
+    },
+    "이스트 웨스트 - 파 이스트 IPA": {
+      "zh": "East West 远东IPA",
+      "vi": "Bia East West Far East IPA"
+    },
+    "이스트 웨스트 - 페일 에일": {
+      "zh": "East West 淡色艾尔",
+      "vi": "Bia East West Pale Ale"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "어니언링": "dish1",
+    "트러플 치즈버거 핫팟": "dish2",
+    "버터밀크 빙고 윙": "dish3",
+    "버번 BBQ 베이컨 버거 (레귤러)": "dish4",
+    "투 브리 오어 낫 투 브리 버거 (레귤러)": "dish5",
+    "더 스매시 버거 (레귤러)": "dish6",
+    "스키니 프라이 (라지)": "dish7"
+  },
+  "page": {
+    "ko": {
+      "tagline": "수제 버거와 브런치, 서호 한 바퀴 뒤에 들르기 좋은 곳",
+      "chips": [
+        "수제 버거",
+        "브런치·칵테일"
+      ],
+      "team": "찹스 서호점 팀"
+    },
+    "en": {
+      "tagline": "Craft burgers and brunch in Tay Ho",
+      "chips": [
+        "Craft burgers",
+        "Brunch & cocktails"
+      ],
+      "team": "The Chops Tay Ho team"
+    },
+    "zh": {
+      "tagline": "西湖区的手工汉堡与早午餐",
+      "chips": [
+        "手工汉堡",
+        "早午餐与鸡尾酒"
+      ],
+      "team": "Chops 西湖店团队"
+    },
+    "ja": {
+      "tagline": "タイホーの手作りバーガーとブランチ",
+      "chips": [
+        "手作りバーガー",
+        "ブランチ・カクテル"
+      ],
+      "team": "Chops タイホー店チーム"
+    },
+    "vi": {
+      "tagline": "Burger thủ công và brunch ở Tây Hồ",
+      "chips": [
+        "Burger thủ công",
+        "Brunch & cocktail"
+      ],
+      "team": "Đội ngũ Chops Tây Hồ",
+      "desc": "Chops Tây Hồ phục vụ burger thủ công, brunch, đồ uống và cocktail tại Tây Hồ, Hà Nội. Xem thực đơn đầy đủ bằng nhiều ngôn ngữ."
+    }
+  },
+  "register": {
+    "sub": "Burger & Brunch · Tây Hồ",
+    "region": "hanoi",
+    "cats": [
+      "western"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "버거·브런치",
+      "en": "Burgers & Brunch",
+      "zh": "汉堡·早午餐",
+      "ja": "バーガー・ブランチ",
+      "vi": "Burger & Brunch"
+    },
+    "keywords": "찹스 서호점, Chops Tay Ho, 하노이 버거, 서호 브런치, burger Tay Ho",
+    "schema": "Restaurant",
+    "cuisine": [
+      "American",
+      "Burgers"
+    ],
+    "og": "img/logo.png",
+    "map": "https://www.google.com/maps/place/%EC%B0%B9%EC%8A%A4+%EB%96%A0%EC%9D%B4%ED%98%B8(%EC%B0%B9%EC%8A%A4+%EC%84%9C%ED%98%B8%EC%A0%90)/@21.0626683,105.826608,17z/data=!4m6!3m5!1s0x3135aa5602879005:0xcc5543f1f9a06fa0!8m2!3d21.0626683!4d105.8291829!16s%2Fg%2F11b6ctmql0?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  },
+  "add": {
+    "brunch-add-ons": [
+      {
+        "price": 40000,
+        "name": {
+          "ko": "브런치 콤보 (브런치 메뉴 음료 추가)",
+          "en": "Brunch Combo (add any brunch drink)",
+          "zh": "早午餐套餐(加任意早午餐饮品)",
+          "ja": "ブランチコンボ(ブランチドリンク追加)",
+          "vi": "Combo Brunch (thêm đồ uống brunch bất kỳ)"
+        }
+      }
+    ]
+  }
+}
