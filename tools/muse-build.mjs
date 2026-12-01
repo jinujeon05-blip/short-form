@@ -60,6 +60,14 @@ function regionOf(addr) {
   const R = sb.window.REGIONS || {};
   return Object.keys(R).find((k) => R[k].vi && String(addr).includes(R[k].vi)) || TODO;
 }
+// 로마자(영어·베트남어) 이름이면 brand.en 에 그대로 쓴다(피자 4P's 때 비서실장이 손으로 채움)
+const latin = (s) => !!s && /^[\x20-\x7EÀ-ɏḀ-ỿ’]+$/.test(String(s).trim());
+// 등록(register-shop)이 받는 가게 종류 키 — 메뉴 분류 id 와 다르다(피자 4P's 때 분류 id 를 넣어 다시 고침)
+function storeCats() {
+  const sb = { window: {} };
+  vm.runInNewContext(fs.readFileSync('sales/stores/data.js', 'utf8'), sb);
+  return Object.keys(sb.window.CATS || {});
+}
 // 설정 안에 남은 TODO 위치 목록
 function todos(o, at = '') {
   if (o === TODO) return [at];
@@ -82,6 +90,9 @@ if (!APPLY) {
   out.push('■ 사진 준비: ' + (o.match(/사진 \d+장[^\n]*/) || ['?'])[0]);
   const dup = o.split('\n').filter((l) => /이미 있|같은 가게|겹치/.test(l)).slice(0, 3);
   if (dup.length) out.push('  ※ ' + dup.join('\n  ※ '));
+  // 가격 대조 담당용 메뉴판 모음(4장씩 1장) — 감찰관 한도 때 reviewer 가 42장을 한 장씩 열던 것(피자 4P's 63만) 줄이기
+  [c, o] = run('python', ['tools/photos.py', 'menusheet', ID]);
+  const msheet = c ? '' : (o.match(/모음 \d+장/) || [''])[0];
   [c, o] = run('node', ['tools/muse-extract.mjs', ID, html]);
   if (c) die('수아 데이터 뽑기 실패: ' + short(o, 3));
   out.push('■ 수아 데이터: ' + short(o, 1));
@@ -110,7 +121,7 @@ if (!APPLY) {
     page.vi.desc = TODO; // 검색 설명용 한 줄(베트남어, 예: Nhà hàng thịt nướng Hàn Quốc)
     writeJSON(CFG, {
       _안내: 'muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs ' + ID + ' --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).',
-      brand: { ko: folder, en: TODO }, phone: fmtPhone(info.phone), address: addr, hours: fmtHours(info.hours),
+      brand: { ko: folder, en: [folder, info.name].find(latin) || TODO }, phone: fmtPhone(info.phone), address: addr, hours: fmtHours(info.hours),
       source: `가게 찾기용 (${info.name || folder}${addr ? ', ' + addr.split(',').pop().trim() : ''})`,
       cats, notes: {}, fix: {}, skip, sizePairs: [], setDesc: null, photo: {},
       page,
@@ -128,7 +139,7 @@ if (!APPLY) {
   out.push(`■ 수집기 정보: ${info.name || '-'} · ${cfg.phone || '전화 없음'} · ${cfg.address || '주소 없음'} · ${cfg.hours || '시간 없음'}`);
   out.push('■ 분류(id | 한국어 | 영어 | 메뉴 수): ' + cfg.cats.map((x, i) => `${x[0]}|${x[3]}|${x[1]}|${(D.MENU[i] || { items: [] }).items.length}`).join(' · '));
   if (cfg.skip.length) out.push('■ 가격 없어 뺄 메뉴(skip, 시가로 둘 것은 skip 에서 지움): ' + cfg.skip.join(', '));
-  out.push(`■ 사진: 모음 이미지 ${WORK}/sheet.jpg · 원본 ${WORK}/src · 감찰관용 줄인 메뉴판 ${WORK}/menus`);
+  out.push(`■ 사진: 모음 이미지 ${WORK}/sheet.jpg · 원본 ${WORK}/src · 감찰관용 줄인 메뉴판 ${WORK}/menus · 가격 대조용 메뉴판 ${msheet || '모음 실패'} ${WORK}/menusheets`);
   out.push('■ 채울 칸(TODO): ' + todos(cfg).join(', '));
   // 운영 감찰관(agy, 무료)을 뒤에서 바로 켠다 — 표 만들기·담당 맡기기를 비서실장이 하지 않게(2026-11-29 소담 건)
   const insp = `${WORK}/inspect.txt`;
@@ -136,8 +147,8 @@ if (!APPLY) {
     spawn('node', ['tools/muse-inspect.mjs', ID, '--run'], { cwd: ROOT, detached: true, stdio: 'ignore', windowsHide: true }).unref();
     out.push(`■ 운영 감찰관(agy 가격 대조): 뒤에서 시작함 → 결과는 node tools/muse-inspect.mjs ${ID} --wait (담당 맡길 필요 없음)`);
   } else out.push('■ 운영 감찰관: 이미 끝남 → node tools/muse-inspect.mjs ' + ID + ' --wait');
-  out.push('■ 칸 형식: page.<언어> = {tagline:"한 줄", chips:["칩1","칩2"], team:"팀 소개"} · register.cats = ["분류id"] · register.type.<언어> = "한식당" 같은 종류 · fix = {"메뉴 한국어 이름": {"en":"..",...}} · add = {"분류id":[{price, name:{ko,en,zh,ja,vi}}]} · photo 는 직접 쓰지 말고 muse-photo.mjs 로');
-  out.push(`다음: finder 하나만 맡긴다(사진 4~6장·간판 → ${SHOP}/img, 끝에 node tools/muse-photo.mjs ${ID} "메뉴 한국어 이름=dish1" ... 로 연결). 사진 파일은 비서실장이 다시 열어 보지 않는다. 그동안 감찰관은 알아서 돈다 → 설정 TODO 를 한 번에 채우고 --apply`);
+  out.push('■ 칸 형식: page.<언어> = {tagline:"한 줄", chips:["칩1","칩2"], team:"팀 소개"} · register.cats = 가게 종류 키(메뉴 분류 id 아님, 이 중에서: ' + storeCats().join(' ') + ') · register.type.<언어> = "한식당" 같은 종류 · fix = {"메뉴 한국어 이름": {"en":"..",...}} · add = {"분류id":[{price, name:{ko,en,zh,ja,vi}}]} · photo 는 직접 쓰지 말고 photos.py pick 으로');
+  out.push(`다음: finder 하나만 맡긴다(모음 이미지 ${WORK}/sheet.jpg 한 장만 보고 요리 4~6장·간판 번호를 골라 python tools/photos.py pick ${ID} "번호=메뉴 한국어 이름" ... "번호=sign" 한 줄 — 자르기·저장·연결까지 됨, 메뉴 이름 목록은 python tools/photos.py pick ${ID}). 사진 파일은 비서실장이 다시 열어 보지 않는다. 그동안 감찰관은 알아서 돈다 → 설정 TODO 를 한 번에 채우고 --apply`);
   console.log(out.join('\n'));
   process.exit(0);
 }
@@ -147,6 +158,8 @@ if (!fs.existsSync(CFG)) die(`${CFG} 없음. 먼저 node tools/muse-build.mjs ${
 const cfg = readJSON(CFG);
 const left = todos(cfg);
 if (left.length) die('설정에 아직 TODO 가 있음: ' + left.join(', '));
+{ const ok = storeCats(), bad = (cfg.register.cats || []).filter((x) => !ok.includes(x));
+  if (bad.length || !(cfg.register.cats || []).length) die(`register.cats 가 가게 종류 키가 아님: ${JSON.stringify(cfg.register.cats)} — 이 중에서 고른다: ${ok.join(' ')}`); }
 for (const p of Object.values(cfg.photo || {})) if (!fs.existsSync(`${SHOP}/img/${p}.jpg`)) die(`photo 의 사진이 없음: ${SHOP}/img/${p}.jpg`);
 const out = [];
 let [c, o] = run('node', ['tools/muse-to-menu.mjs', ID]);

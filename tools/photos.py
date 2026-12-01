@@ -7,6 +7,8 @@
   python tools/photos.py prep   <가게id> <드라이브 폴더 이름>  — 새 가게 준비를 한 번에(2026-11-11, 토큰 줄이기):
         드라이브 G:/내 드라이브/QR메뉴판/<폴더> 사진을 .scratch/<가게id>/src 로 복사 → 모음 이미지 sheet.jpg → 메뉴판 줄이기 menus/
         → 가게 정보(이름·주소·전화·영업시간·지도·메모)와 사진별 정보(가게 계정이 올린 것·최신 순서), 같은 가게가 이미 있는지, agy 명령 묶음을 보여 준다
+  python tools/photos.py menusheet <가게id> [4]  — 메뉴판 사진을 4장씩 1장으로(.scratch/<가게id>/menusheets, 가격 대조 담당용, 2026-12-01)
+  python tools/photos.py pick <가게id> [번호=메뉴 이름 ... 번호=sign] — sheet.jpg 번호로 640×480 자르기·저장·설정 연결 한 번에(finder, 2026-12-01)
 
 안티그래비티(agy)는 사진이 크거나 한 번에 많으면 실패한다(2026-10-29 토정삼계탕: 10장 → 400 오류, 큰 사진 → 스스로 명령을 돌리려다 거절).
 그래서 줄인 사진을 한 번에 5장 이하로 넘긴다.
@@ -120,8 +122,120 @@ def prep(shop, folder):
         print("  메뉴판 사진(menu_*)이 없음 — 모음 이미지에서 메뉴판을 찾아 본다")
 
 
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def menusheet(shop, per="4"):
+    """메뉴판 사진(.scratch/<가게>/menus)을 per 장씩 1장으로 모은다 → .scratch/<가게>/menusheets/ms01.jpg ...
+    왜(2026-12-01 캡틴 가-2, 피자 4P's 213만 건): 감찰관 한도 때 reviewer 가 메뉴판 42장을 한 장씩 12번에 나눠 열어
+    왕복마다 앞 사진을 다 다시 읽었다(63만). 모음 사진을 한 메시지에서 전부 열면 2~3번 왕복으로 끝난다."""
+    per = int(per)
+    src = ROOT / ".scratch" / shop / "menus"
+    if not src.is_dir():
+        sys.exit(f"메뉴판 폴더가 없음: {src} (먼저 photos.py prep)")
+    items = photos(src)
+    out = ROOT / ".scratch" / shop / "menusheets"
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("ms*.jpg"):
+        old.unlink()
+    cols = 2 if per >= 2 else 1
+    rows = (per + cols - 1) // cols
+    W = 1568  # 사진 읽기 쪽이 긴 변 약 1568px 로 줄이므로 그 크기에 맞춘다
+    cw, ch = W // cols, W // rows if rows > 1 else W
+    names = []
+    for s in range(0, len(items), per):
+        group = items[s:s + per]
+        canvas = Image.new("RGB", (cols * cw, rows * ch), "white")
+        draw = ImageDraw.Draw(canvas)
+        for j, p in enumerate(group):
+            im = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
+            im.thumbnail((cw - 4, ch - 26))
+            x, y = (j % cols) * cw, (j // cols) * ch
+            canvas.paste(im, (x + (cw - im.width) // 2, y + 24))
+            draw.rectangle([x, y, x + cw - 1, y + 22], fill="black")
+            draw.text((x + 6, y + 5), p.name, fill="yellow")
+        name = f"ms{s // per + 1:02d}.jpg"
+        canvas.save(out / name, quality=88)
+        names.append(name)
+    print(f"메뉴판 {len(items)}장 → 모음 {len(names)}장: .scratch/{shop}/menusheets/ ({' '.join(names)}) — 한 메시지에서 전부 같이 연다")
+
+
+def pick(shop, pairs):
+    """finder 가 모음 이미지(sheet.jpg) 번호만 정하면 자르기·저장·설정 연결을 한 번에 한다(2026-12-01 캡틴 가-2).
+      python tools/photos.py pick <가게id>                      — 메뉴 한국어 이름 목록만 보여 줌
+      python tools/photos.py pick <가게id> 14=부라타 샐러드 피자 19=부라타 파마햄 피자 3=sign
+    번호는 sheet.jpg 의 번호(파일 이름 food_14 도 됨). =sign 은 간판(img/sign.jpg). 요리는 dish1, dish2 ... 순서로
+    640×480 가운데 자르기 → 끝에 muse-photo.mjs 로 설정 photo 칸 연결(메뉴 이름이 틀리면 거기서 멈춘다)."""
+    import json, subprocess
+    work = ROOT / ".scratch" / shop
+    items = photos(work / "src")
+    if not items:
+        sys.exit(f"사진이 없음: {work / 'src'} (먼저 photos.py prep)")
+    if not pairs:
+        data = json.loads((work / "muse_data.json").read_text(encoding="utf-8"))
+        for c in data["MENU"]:
+            print(f"## {c.get('ko')}: " + " · ".join(i["ko"] for i in c["items"]))
+        return
+    img = ROOT / "restaurants" / shop / "img"
+    if not img.is_dir():
+        sys.exit(f"가게 사진 폴더가 없음: {img}")
+    menu_names = {i["ko"] for c in json.loads((work / "muse_data.json").read_text(encoding="utf-8"))["MENU"] for i in c["items"]}
+    plan, bad = [], []
+    for a in pairs:
+        if "=" not in a:
+            bad.append(f"'번호=메뉴 이름' 모양이 아님: {a}")
+            continue
+        k, name = a.split("=", 1)
+        k, name = k.strip(), name.strip()
+        if k.isdigit():
+            n = int(k)
+            p = items[n - 1] if 1 <= n <= len(items) else None
+        else:
+            p = next((x for x in items if x.stem == k or x.name == k), None)
+        if p is None:
+            bad.append(f"사진 없음: {k} (sheet.jpg 는 1~{len(items)}번)")
+            continue
+        if name.lower() != "sign" and name not in menu_names:
+            near = [m for m in menu_names if name[:2] in m][:4]
+            bad.append(f"메뉴 이름 없음: \"{name}\" (비슷한 것: {', '.join(near) or '없음'} · 전체 목록은 photos.py pick {shop})")
+            continue
+        plan.append((p, name))
+    if bad:  # 파일을 하나도 쓰기 전에 멈춘다
+        sys.exit("멈춤:\n" + "\n".join(bad))
+    for old in img.glob("dish*.jpg"):
+        old.unlink()
+    cfgf = ROOT / "tools" / "muse-config" / f"{shop}.json"
+    if cfgf.exists():  # 예전 연결을 비우고 새로 연결한다(지운 dish 를 가리키지 않게)
+        cfg = json.loads(cfgf.read_text(encoding="utf-8"))
+        cfg["photo"] = {}
+        cfgf.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    links, n = [], 0
+    for p, name in plan:
+        im = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
+        out = ImageOps.fit(im, (640, 480), method=Image.LANCZOS, centering=(0.5, 0.5))
+        if name.lower() == "sign":
+            out.save(img / "sign.jpg", quality=92)
+            print(f"간판: {p.name} → img/sign.jpg")
+            continue
+        n += 1
+        out.save(img / f"dish{n}.jpg", quality=92)
+        links.append(f"{name}=dish{n}")
+        print(f"요리: {p.name} → img/dish{n}.jpg ({name})")
+    if links:
+        r = subprocess.run(["node", "tools/muse-photo.mjs", shop, *links], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        print((r.stdout + r.stderr).strip())
+        if r.returncode:
+            sys.exit(1)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # 창 없는 실행(cp949)에서 한글 출력으로 죽던 것(2026-10-29 구미관)
-    if len(sys.argv) != 4 or sys.argv[1] not in ("sheet", "shrink", "prep"):
+    a = sys.argv[1:]
+    if a[:1] == ["pick"] and len(a) >= 2:
+        pick(a[1], a[2:])
+    elif a[:1] == ["menusheet"] and len(a) in (2, 3):
+        menusheet(*a[1:])
+    elif len(a) == 3 and a[0] in ("sheet", "shrink", "prep"):
+        {"sheet": sheet, "shrink": shrink, "prep": prep}[a[0]](a[1], a[2])
+    else:
         sys.exit(__doc__)
-    {"sheet": sheet, "shrink": shrink, "prep": prep}[sys.argv[1]](sys.argv[2], sys.argv[3])
