@@ -22,7 +22,7 @@
     staffing:   { name: '인력 공급팀',   role: '인력·일정 관리', home: [64.5, 71.6], standPos: [58.2, 71.4], facing: 'front', scale: 0.95, seat: { x: 64.5, headTopY: 62.6, clipY: 69.4, h: 230 } },
     reader:     { name: '자료 해석 비서', role: '메뉴판 해석',  asset: 'auditor', home: [92.5, 46.5], standPos: [89.4, 48.0], facing: 'back',  scale: 0.96, seat: { x: 92.5, headTopY: 33.5, clipY: 43.9, h: 220 } },
     auditor:    { name: '데이터 감사관', role: '마지막 점검',  asset: 'reader',  home: [17.2, 80.4], standPos: [20.0, 82.6], facing: 'back',  scale: 0.95, seat: { x: 17.2, headTopY: 66.3, clipY: 77.1, h: 220 } },
-    sua:        { name: '수아',          role: '뮤즈 AI · 메뉴 초안', home: [-79.5, 86.5], standPos: [-48.0, 76.0], facing: 'back', scale: 0.95, seat: null },
+    sua:        { name: '수아',          role: '뮤즈 AI · 메뉴 초안', home: [-78.8, 86.0], standPos: [-46.0, 74.0], facing: 'back', scale: 0.95, seat: null },
     yuri:       { name: '유리',          role: '수행비서 · 홍보', home: [60.4, 18.6], standPos: null, facing: 'front', scale: 0.95, seat: null },
     vip_jung:   { name: '정은수 대표님', role: 'NANA VINA · VIP', guest: true, home: [50.0, 96.5], standPos: [50.0, 96.5], facing: 'back', scale: 1.0, seat: null },
   };
@@ -84,9 +84,9 @@
     { text: '인력 공급팀',       x: 63.6, y: 49.4, bg: '#0284c7' },
     { text: '선별팀',           x: 88.5, y: 49.4, bg: '#ea580c' },
     // 왼쪽 서관(x -100~0): 베트남 영업 작전실, 실시간 관제실, AI 메뉴판 제작 공방
-    { text: '베트남 영업 작전실',    x: -74.0, y: 20.6, bg: '#0369a1' },
-    { text: '실시간 방문·성과 관제실', x: -26.0, y: 15.6, bg: '#1d4ed8' },
-    { text: 'AI 메뉴판 제작 공방',    x: -73.0, y: 47.2, bg: '#7c3aed' },
+    { text: '베트남 영업 작전실',    x: -72.0, y: 6.4,  bg: '#0369a1' },
+    { text: '실시간 방문·성과 관제실', x: -23.5, y: 11.4, bg: '#1d4ed8' },
+    { text: 'AI 메뉴판 제작 공방',    x: -67.5, y: 46.8, bg: '#7c3aed' },
     // 오른쪽 4K 신관(x 100~200): 대회의실·VIP 접견실, 복싱 짐, 직원 휴게실
     { text: '대회의실 · VIP 접견실', x: 155.5, y: 10.6, bg: '#0f766e' }, // 2026-11-30 158.0→155.5(홀로그램 디스플레이 안 가리게)
     { text: '트레이닝 · 복싱 짐',    x: 124.0, y: 49.4, bg: '#b91c1c' },
@@ -157,7 +157,7 @@
       load(imgs, 'bg', '/static/office-anime/assets/bg-office.webp?v=hq4k9'),
     ];
     const bgHigh = [
-      () => load(imgs, 'bgLeft',  '/static/office-anime/assets/bg-office-left.webp?v=west1').then(() => toBitmap('bgLeft')),
+      () => load(imgs, 'bgLeft',  '/static/office-anime/assets/bg-office-left.webp?v=west2').then(() => toBitmap('bgLeft')),
       () => load(imgs, 'bgRight', '/static/office-anime/assets/bg-office-right.webp?v=wing6').then(() => toBitmap('bgRight')),
       () => load(imgs, 'punchBag', '/static/office-anime/assets/masks/punching-bag.webp?v=wing2'),
     ];
@@ -1517,13 +1517,13 @@
         return false;
       };
       const WEST_DISPLAYS = [
-        { id: 'west_map',   x: -74.0, y: 20.0, stand: [-74.0, 41.5], box: [-85.0,  1.5, -62.5, 20.5], label: '베트남 영업 지도 · 가게 현황 열기', run: () => openDashPage('tab:stores', '/#stores') },
-        { id: 'west_ctrl',  x: -26.0, y: 38.0, stand: [-30.0, 60.5], box: [-42.2, 17.0,  -9.8, 45.0], label: '실시간 방문·성과 관제판 열기',   run: () => openDashPage('tab:visits', '/#visits') },
-        { id: 'west_con1',  x: -34.8, y: 40.6, stand: [-35.5, 60.5], box: [-38.5, 38.0, -32.2, 44.5], label: '결재함 바로 열기',               run: () => openDashPage('inbox', '/#inbox') },
-        { id: 'west_con2',  x: -30.0, y: 41.9, stand: [-30.0, 60.5], box: [-32.1, 39.2, -27.2, 45.5], label: '할 일 바로 열기',                run: () => openDashPage('tab:todo', '/#todo') },
-        { id: 'west_con3',  x: -25.1, y: 43.3, stand: [-25.0, 60.5], box: [-27.1, 40.5, -21.8, 46.8], label: '영업 자료 바로 열기',            run: () => openDashPage('tab:sales', '/#sales') },
-        { id: 'west_qr',    x: -66.0, y: 54.5, stand: [-48.0, 74.0], box: [-76.0, 49.0, -56.5, 59.5], label: '정식 QR 메뉴판 모음(가게 찾기)', run: () => window.open('https://stores.qrmenuasia.com', '_blank', 'noopener') },
-        { id: 'west_craft', x: -76.5, y: 63.0, stand: [-76.5, 92.0], box: [-86.0, 56.5, -66.5, 70.0], label: '수아 초안 · 메뉴판 공방 열기',   run: () => openDashPage('tab:muse', '/#muse') },
+        { id: 'west_map',   x: -72.0, y: 16.0, stand: [-72.0, 43.0], box: [-83.0,  7.5, -61.0, 24.5], label: '베트남 영업 지도 · 가게 현황 열기', run: () => openDashPage('tab:stores', '/#stores') },
+        { id: 'west_ctrl',  x: -23.5, y: 22.5, stand: [-24.5, 46.5], box: [-38.5, 13.5,  -8.5, 31.0], label: '실시간 방문·성과 관제판 열기',   run: () => openDashPage('tab:visits', '/#visits') },
+        { id: 'west_con1',  x: -29.3, y: 31.8, stand: [-29.3, 46.5], box: [-32.0, 29.5, -26.8, 34.5], label: '결재함 바로 열기',               run: () => openDashPage('inbox', '/#inbox') },
+        { id: 'west_con2',  x: -24.4, y: 31.8, stand: [-24.4, 46.5], box: [-26.7, 29.5, -21.9, 34.5], label: '할 일 바로 열기',                run: () => openDashPage('tab:todo', '/#todo') },
+        { id: 'west_con3',  x: -19.5, y: 31.8, stand: [-19.5, 46.5], box: [-21.8, 29.5, -16.8, 34.5], label: '영업 자료 바로 열기',            run: () => openDashPage('tab:sales', '/#sales') },
+        { id: 'west_qr',    x: -64.0, y: 52.5, stand: [-45.0, 72.0], box: [-74.5, 49.0, -52.0, 56.5], label: '정식 QR 메뉴판 모음(가게 찾기)', run: () => window.open('https://stores.qrmenuasia.com', '_blank', 'noopener') },
+        { id: 'west_craft', x: -75.0, y: 62.0, stand: [-75.0, 91.5], box: [-85.0, 56.5, -65.0, 68.5], label: '수아 초안 · 메뉴판 공방 열기',   run: () => openDashPage('tab:muse', '/#muse') },
       ];
     const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
     const lsSet = (k, v) => { try { localStorage.setItem(k, String(v)); } catch {} };
@@ -2078,8 +2078,7 @@
 
       const cx = (n.x / 100) * W;
       const cy = (n.y / 100) * H;
-      const westScale = (n.x < 0) ? (1.16 + Math.max(0, Math.min(1, (n.y - 22) / 72)) * 0.44) : 1.0;
-      const targetH = standPx(n.id) * westScale * ((kicking && (fightKey === 'combo' || fightKey === 'baek' || fightKey === 'combo3')) ? 1.28 : (n.id === 'sua' && dirKey === 'stretch') ? 1.126 : 1.0);
+      const targetH = standPx(n.id) * ((kicking && (fightKey === 'combo' || fightKey === 'baek' || fightKey === 'combo3')) ? 1.28 : (n.id === 'sua' && dirKey === 'stretch') ? 1.126 : 1.0);
       const sizeK = targetH / 164; // 그림자 크기도 키에 맞춤
       const targetW = targetH * (im.naturalWidth / im.naturalHeight);
       const bob = walking ? Math.sin(n.walkDist * 1.1) * 1.8 : 0;
@@ -2287,16 +2286,15 @@
       { x0: 152.2, y0: 48.5, x1: 154.8, y1: 74.5 }, // 왼쪽 윗벽 (아래쪽 넓은 출입구 개방!)
       { x0: 159.5, y0: 67.0, x1: 171.0, y1: 79.8 }, // 좌측 원형 카페 테이블 (위쪽 소파 y1=67.5와 빈틈없이 밀착 — 테이블·화분 위 보행 원천 차단!)
       { x0: 178.5, y0: 69.8, x1: 188.0, y1: 79.8 }, // 우측 원형 카페 테이블 (상판·화분 차단 + 오른쪽 소파·냉장고 통로 확보)
-      // 왼쪽 서관 (x -100~0: 하단 넓은 나무 바닥 통로 y 89.5~97.5로 본관과 자연스럽게 연결!)
-      { x0: -100.0, y0:  0.0, x1:   0.0, y1: 23.0 }, // 상단 창가·지도 벽면 전체
-      { x0: -100.0, y0:  0.0, x1: -92.0, y1: 100.0 }, // 좌측 책장·벽면
-      { x0:  -89.5, y0: 22.0, x1: -62.5, y1: 39.5 }, // 베트남 영업 작전 테이블·의자
-      { x0:  -48.5, y0: 18.0, x1: -41.5, y1: 45.0 }, // 관제판 왼쪽 대형 화분
-      { x0:  -43.0, y0: 12.0, x1:  -8.5, y1: 56.5 }, // 실시간 관제 전광판·3개 조작 콘솔 전체 (위쪽 올라감 원천 차단!)
-      { x0:  -11.5, y0: 25.0, x1:  -0.5, y1: 58.0 }, // 관제판 오른쪽 화분·우측 난간 벽
-      { x0:  -92.0, y0: 44.0, x1: -53.5, y1: 89.5 }, // AI 메뉴판 제작 공방 파티션·QR 선반·수아 책상·의자
-      { x0:  -57.5, y0: 59.5, x1: -51.0, y1: 73.5 }, // 공방 우측 모서리 화분
-      { x0:   -8.5, y0: 76.0, x1:  -0.5, y1: 89.0 }, // 서관 우하단 화분 (아래 y 89.5~97.5 통로 완전 개방!)
+      // 왼쪽 서관 (x -100~0: 0도 정면 수평 배경, 오른쪽 넓은 나무 바닥·하단 통로로 본관과 자연스럽게 연결!)
+      { x0: -100.0, y0:  0.0, x1:   0.0, y1: 28.5 }, // 상단 창가·지도 벽면 전체
+      { x0: -100.0, y0:  0.0, x1: -90.5, y1: 100.0 }, // 좌측 책장·벽면
+      { x0:  -87.5, y0: 25.0, x1: -61.5, y1: 41.5 }, // 베트남 영업 작전 테이블·의자
+      { x0:  -44.0, y0: 24.0, x1: -38.5, y1: 37.5 }, // 관제판 왼쪽 화분
+      { x0:  -40.0, y0: 10.0, x1:  -7.5, y1: 43.0 }, // 실시간 관제 전광판·3개 조작 콘솔 전체
+      { x0:   -8.5, y0: 24.0, x1:  -3.0, y1: 38.5 }, // 관제판 오른쪽 화분
+      { x0:  -91.0, y0: 47.0, x1: -50.5, y1: 89.0 }, // AI 메뉴판 제작 공방 파티션·QR 선반·수아 책상·의자
+      { x0:  -52.5, y0: 57.0, x1: -47.0, y1: 70.0 }, // 공방 우측 모서리 화분
     ];
     function canWalk(x, y) {
       if (x < -98.0 || x > 198.0 || y < 15.6 || y > 97.5) return false;
@@ -2894,32 +2892,28 @@
       const viewX1 = viewX0 + W / (cam.z || 1) + 80;
       if (imgs.bgLeft && viewX0 < 0) {
         ctx.drawImage(imgs.bgLeft, -W, 0, W, H);
-        // 🗺️ 왼쪽 서관 5대 실시간 디스플레이 (원근 기울기·베젤 맞춤 정밀 정렬!)
+        // 🗺️ 왼쪽 서관 5대 실시간 디스플레이 (0도 직각 수평 정밀 정렬!)
         const pulse = 0.55 + 0.45 * Math.sin(t * 4.2);
         // ① 왼쪽 위 대형 베트남 영업 지도: 상단 베젤 안쪽 LIVE 배지 + 주요 도시 황금 핀
         {
-          const mx = (-83.8 / 100) * W, my = (3.1 / 100) * H;
-          const mw = (20.2 / 100) * W;
+          const mx = (-82.2 / 100) * W, my = (8.8 / 100) * H;
+          const mw = (20.0 / 100) * W;
           ctx.save();
-          ctx.translate(mx, my);
-          ctx.rotate(0.014);
-          ctx.fillStyle = 'rgba(4,18,44,0.72)';
-          ctx.beginPath(); ctx.roundRect(0, 0, mw, 16, 4); ctx.fill();
+          ctx.fillStyle = 'rgba(4,18,44,0.76)';
+          ctx.beginPath(); ctx.roundRect(mx, my, mw, 15, 4); ctx.fill();
           ctx.fillStyle = `rgba(52,211,153,${pulse.toFixed(2)})`;
-          ctx.beginPath(); ctx.arc(9, 8, 2.6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(mx + 9, my + 7.5, 2.5, 0, Math.PI * 2); ctx.fill();
           ctx.font = '800 8.5px "Malgun Gothic", sans-serif';
           ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
           ctx.fillStyle = '#fde047';
-          ctx.fillText(`LIVE · 베트남 ${totalStoresCount || 205}곳`, 16, 8.5);
+          ctx.fillText(`LIVE · 베트남 ${totalStoresCount || 205}곳`, mx + 16, my + 8);
           ctx.textAlign = 'right'; ctx.fillStyle = '#7dd3fc';
-          ctx.fillText(`정식 ${imgs.tvStores?.length || 12}`, mw - 6, 8.5);
-          ctx.restore();
+          ctx.fillText(`정식 ${imgs.tvStores?.length || 12}`, mx + mw - 6, my + 8);
           // 하노이·박닌·다낭·꽝응아이·호찌민 5개 반짝임 핀
-          const pins = [[-76.2, 6.2], [-75.5, 6.8], [-74.7, 10.6], [-74.2, 12.6], [-75.3, 15.8]];
-          ctx.save();
+          const pins = [[-74.6, 11.4], [-74.1, 12.1], [-73.1, 15.8], [-72.8, 17.6], [-74.2, 20.6]];
           pins.forEach(([pxp, pyp], idx) => {
             const ppx = (pxp / 100) * W, ppy = (pyp / 100) * H;
-            const r = 3.0 + 2.2 * Math.abs(Math.sin(t * 3.1 + idx * 1.1));
+            const r = 2.8 + 2.2 * Math.abs(Math.sin(t * 3.1 + idx * 1.1));
             ctx.strokeStyle = `rgba(250,204,21,${(0.85 - r * 0.1).toFixed(2)})`;
             ctx.lineWidth = 1.4;
             ctx.beginPath(); ctx.arc(ppx, ppy, r, 0, Math.PI * 2); ctx.stroke();
@@ -2928,12 +2922,10 @@
           });
           ctx.restore();
         }
-        // ② 오른쪽 위 3분할 대형 관제 전광판: 화면 기울기(+6.7°) 완벽 일치 LIVE 바
+        // ② 오른쪽 위 3분할 대형 관제 전광판: 0도 직각 LIVE 헤더 바
         {
-          const x0 = (-41.4 / 100) * W, y0 = (18.4 / 100) * H;
-          const x1 = (-10.8 / 100) * W, y1 = (24.8 / 100) * H;
-          const ang = Math.atan2(y1 - y0, x1 - x0);
-          const len = Math.hypot(x1 - x0, y1 - y0);
+          const cx0 = (-37.7 / 100) * W, cy0 = (14.4 / 100) * H;
+          const cw = (28.5 / 100) * W;
           const vPeople = Number(latestVisits?.vis ?? latestVisits?.total_visitors ?? latestVisits?.visitors ?? 0);
           const vD30 = Number(latestVisits?.d30 ?? 0);
           const topSt = (latestVisits?.top && latestVisits.top.length)
@@ -2941,55 +2933,49 @@
             : (imgs.tvStores || []).slice(0, 3).map(s => s.name);
           const curTop = topSt[Math.floor(t / 3.5) % Math.max(1, topSt.length)] || '킴스호텔';
           ctx.save();
-          ctx.translate(x0, y0);
-          ctx.rotate(ang);
-          ctx.fillStyle = 'rgba(4,16,42,0.74)';
-          ctx.beginPath(); ctx.roundRect(2, 1, len - 4, 17, 4); ctx.fill();
-          ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 0.9; ctx.stroke();
+          ctx.fillStyle = 'rgba(4,16,42,0.78)';
+          ctx.beginPath(); ctx.roundRect(cx0, cy0, cw, 16, 4); ctx.fill();
+          ctx.strokeStyle = 'rgba(56,189,248,0.48)'; ctx.lineWidth = 0.9; ctx.stroke();
           ctx.fillStyle = `rgba(56,189,248,${pulse.toFixed(2)})`;
-          ctx.beginPath(); ctx.arc(11, 9.5, 2.6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(cx0 + 10, cy0 + 8, 2.5, 0, Math.PI * 2); ctx.fill();
           ctx.font = '800 8.5px "Malgun Gothic", sans-serif';
           ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
           ctx.fillStyle = '#e0f2fe';
-          ctx.fillText(`오늘 방문 ${vPeople}명${vD30 ? ` (+${vD30})` : ''}`, 18, 10);
+          ctx.fillText(`오늘 방문 ${vPeople}명${vD30 ? ` (+${vD30})` : ''}`, cx0 + 17, cy0 + 8.5);
           ctx.textAlign = 'center'; ctx.fillStyle = '#fde047';
-          ctx.fillText(`인기 TOP · ${curTop}`, len * 0.54, 10);
+          ctx.fillText(`인기 TOP · ${curTop}`, cx0 + cw * 0.54, cy0 + 8.5);
           ctx.textAlign = 'right'; ctx.fillStyle = '#4ade80';
-          ctx.fillText(`5h ${100 - latestQuota.u5}% · 주간 ${100 - latestQuota.uw}%`, len - 8, 10);
+          ctx.fillText(`5h ${100 - latestQuota.u5}% · 주간 ${100 - latestQuota.uw}%`, cx0 + cw - 7, cy0 + 8.5);
           ctx.restore();
         }
-        // ③ 관제판 앞 3개 미니 조작 콘솔 (기울기 맞춰 각 태블릿 하단에 깔끔 정렬)
+        // ③ 관제판 앞 3개 미니 조작 콘솔 (0도 직각 수평 정렬)
         {
           const cons = [
-            { x: -34.8, y: 40.9, txt: `결재 ${pendingApprovals.length}`, col: pendingApprovals.length ? '#f97316' : '#38bdf8' },
-            { x: -30.0, y: 42.2, txt: '할 일', col: '#a855f7' },
-            { x: -25.1, y: 43.6, txt: '영업자료', col: '#10b981' },
+            { x: -29.3, y: 31.8, txt: `결재 ${pendingApprovals.length}`, col: pendingApprovals.length ? '#f97316' : '#38bdf8' },
+            { x: -24.4, y: 31.8, txt: '할 일', col: '#a855f7' },
+            { x: -19.5, y: 31.8, txt: '영업자료', col: '#10b981' },
           ];
           ctx.save();
           ctx.font = '800 7.5px "Malgun Gothic", sans-serif';
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           for (const c of cons) {
             const x = (c.x / 100) * W, y = (c.y / 100) * H;
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(0.14);
             ctx.fillStyle = 'rgba(7,15,35,0.84)';
-            ctx.beginPath(); ctx.roundRect(-19, -6.5, 38, 13, 3.5); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(x - 19, y - 6.5, 38, 13, 3.5); ctx.fill();
             ctx.strokeStyle = c.col; ctx.lineWidth = 1.0; ctx.stroke();
             ctx.fillStyle = '#f8fafc';
-            ctx.fillText(c.txt, 0, 0.4);
-            ctx.restore();
+            ctx.fillText(c.txt, x, y + 0.4);
           }
           ctx.restore();
         }
-        // ④ 왼쪽 아래 선반 위 QR 메뉴판 스탠드 5개 (흰 태블릿 베젤 안쪽에 원근 기울기·비율 크롭 맞춤!)
+        // ④ 왼쪽 아래 선반 위 QR 메뉴판 스탠드 5개 (0도 직각 베젤 안쪽 비율 크롭!)
         if (imgs.tvStores?.length) {
           const stands = [
-            { x: -74.45, y: 50.65, w: 1.48, h: 4.35 },
-            { x: -69.85, y: 51.25, w: 1.52, h: 4.45 },
-            { x: -66.10, y: 51.75, w: 1.54, h: 4.55 },
-            { x: -62.40, y: 52.35, w: 1.58, h: 4.65 },
-            { x: -58.65, y: 52.95, w: 1.62, h: 4.75 },
+            { x: -73.45, y: 50.35, w: 1.95, h: 4.55 },
+            { x: -68.45, y: 50.35, w: 1.95, h: 4.55 },
+            { x: -63.85, y: 50.35, w: 1.95, h: 4.55 },
+            { x: -59.25, y: 50.35, w: 1.95, h: 4.55 },
+            { x: -54.70, y: 50.35, w: 1.95, h: 4.55 },
           ];
           const rot = Math.floor(t / 5) % imgs.tvStores.length;
           stands.forEach((st, idx) => {
@@ -2998,74 +2984,39 @@
             if (!pim || !pim.naturalWidth) return;
             const sx = (st.x / 100) * W, sy = (st.y / 100) * H;
             const sw = (st.w / 100) * W, sh = (st.h / 100) * H;
-            // 비율 깨짐 없는 cover 크롭 계산
             const srcAsp = pim.naturalWidth / pim.naturalHeight;
             const dstAsp = sw / sh;
             let cx0 = 0, cy0 = 0, cw0 = pim.naturalWidth, ch0 = pim.naturalHeight;
             if (srcAsp > dstAsp) { cw0 = pim.naturalHeight * dstAsp; cx0 = (pim.naturalWidth - cw0) * 0.5; }
             else { ch0 = pim.naturalWidth / dstAsp; cy0 = (pim.naturalHeight - ch0) * 0.5; }
             ctx.save();
-            ctx.transform(1, 0.09, -0.055, 1, sx, sy);
-            ctx.beginPath(); ctx.roundRect(0, 0, sw, sh, 2); ctx.clip();
-            ctx.drawImage(pim, cx0, cy0, cw0, ch0, 0, 0, sw, sh);
-            // 은은한 유리 반사광
-            const sg = ctx.createLinearGradient(0, 0, sw, sh);
-            sg.addColorStop(0, 'rgba(255,255,255,0.22)');
+            ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 2); ctx.clip();
+            ctx.drawImage(pim, cx0, cy0, cw0, ch0, sx, sy, sw, sh);
+            const sg = ctx.createLinearGradient(sx, sy, sx + sw, sy + sh);
+            sg.addColorStop(0, 'rgba(255,255,255,0.2)');
             sg.addColorStop(0.5, 'rgba(255,255,255,0)');
             ctx.fillStyle = sg;
-            ctx.fillRect(0, 0, sw, sh);
+            ctx.fillRect(sx, sy, sw, sh);
             ctx.restore();
           });
         }
-        // ⑤ 왼쪽 아래 우측 모니터 상단 안쪽 '수아 공방' 기울임 상태 배지 (모니터 사이 틈 안 가림!)
+        // ⑤ 왼쪽 아래 우측 모니터 상단 안쪽 '수아 공방' 0도 직각 상태 배지
         {
-          const dx = (-74.8 / 100) * W, dy = (58.3 / 100) * H;
+          const dx = (-74.0 / 100) * W, dy = (58.0 / 100) * H;
           ctx.save();
-          ctx.translate(dx, dy);
-          ctx.rotate(0.14);
           ctx.fillStyle = 'rgba(8,20,48,0.82)';
-          ctx.beginPath(); ctx.roundRect(0, 0, 68, 13, 3); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(dx, dy, 66, 13, 3); ctx.fill();
           ctx.fillStyle = `rgba(74,222,128,${pulse.toFixed(2)})`;
-          ctx.beginPath(); ctx.arc(7, 6.5, 2.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(dx + 7, dy + 6.5, 2.2, 0, Math.PI * 2); ctx.fill();
           ctx.font = '800 7.5px "Malgun Gothic", sans-serif';
           ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
           ctx.fillStyle = '#e0f2fe';
-          ctx.fillText('수아 · 공방', 13, 6.8);
+          ctx.fillText('수아 · 공방', dx + 13, dy + 6.8);
           ctx.restore();
         }
       }
       if (imgs.bg && viewX0 < W) {
         ctx.drawImage(imgs.bg, 0, 0, W, H);
-        // 🏛️ 서관(x<0) ↔ 본관(x>=0) 경계선 자연스러운 건축 기둥 + 하단 열린 나무 통로 블렌딩!
-        if (imgs.bgLeft && viewX0 < 20) {
-          ctx.save();
-          const pW = Math.round(W * 0.015);
-          const doorTop = Math.round(H * 0.875);
-          // 위쪽(0~87.5%): 깔끔한 오크+유리 경계 기둥 + 양쪽 부드러운 그림자
-          const shG = ctx.createLinearGradient(-pW * 2.2, 0, pW * 2.2, 0);
-          shG.addColorStop(0, 'rgba(15,23,42,0)');
-          shG.addColorStop(0.35, 'rgba(15,23,42,0.22)');
-          shG.addColorStop(0.5, 'rgba(15,23,42,0.34)');
-          shG.addColorStop(0.65, 'rgba(15,23,42,0.22)');
-          shG.addColorStop(1, 'rgba(15,23,42,0)');
-          ctx.fillStyle = shG;
-          ctx.fillRect(-pW * 2.2, 0, pW * 4.4, doorTop);
-          const colG = ctx.createLinearGradient(-pW * 0.6, 0, pW * 0.6, 0);
-          colG.addColorStop(0, '#cbd5e1');
-          colG.addColorStop(0.35, '#f8fafc');
-          colG.addColorStop(0.7, '#94a3b8');
-          colG.addColorStop(1, '#475569');
-          ctx.fillStyle = colG;
-          ctx.fillRect(-pW * 0.6, 0, pW * 1.2, doorTop);
-          // 하단 열린 통로(87.5~100%): 양쪽 나무 바닥 자연스러운 문턱 블렌딩
-          const flG = ctx.createLinearGradient(-pW * 1.8, 0, pW * 1.8, 0);
-          flG.addColorStop(0, 'rgba(180,120,60,0)');
-          flG.addColorStop(0.5, 'rgba(180,120,60,0.24)');
-          flG.addColorStop(1, 'rgba(180,120,60,0)');
-          ctx.fillStyle = flG;
-          ctx.fillRect(-pW * 1.8, doorTop, pW * 3.6, H - doorTop);
-          ctx.restore();
-        }
         // 🖥️ 본관 4대 PC 모니터(디지털 메뉴 통제실 2대 + 감사실 2대) 실시간 작업 화면 연출!
         const pcMons = [
           { id: 'agy',       kind: 'menu',  x0: 80.83, y0: 32.65, x1: 84.58, y1: 36.21, acc: '#38bdf8' },
