@@ -22,7 +22,7 @@
     staffing:   { name: '인력 공급팀',   role: '인력·일정 관리', home: [64.5, 71.6], standPos: [58.2, 71.4], facing: 'front', scale: 0.95, seat: { x: 64.5, headTopY: 62.6, clipY: 69.4, h: 230 } },
     reader:     { name: '자료 해석 비서', role: '메뉴판 해석',  asset: 'auditor', home: [92.5, 46.5], standPos: [89.4, 48.0], facing: 'back',  scale: 0.96, seat: { x: 92.5, headTopY: 33.5, clipY: 43.9, h: 220 } },
     auditor:    { name: '데이터 감사관', role: '마지막 점검',  asset: 'reader',  home: [17.2, 80.4], standPos: [20.0, 82.6], facing: 'back',  scale: 0.95, seat: { x: 17.2, headTopY: 66.3, clipY: 77.1, h: 220 } },
-    sua:        { name: '수아',          role: '뮤즈 AI · 메뉴 초안', home: [-79.8, 84.5], standPos: [-54.0, 76.0], facing: 'back', scale: 0.95, seat: null },
+    sua:        { name: '수아',          role: '뮤즈 AI · 메뉴 초안', home: [-79.5, 84.5], standPos: [-54.0, 76.0], facing: 'back', scale: 0.95, seat: { x: -79.5, headTopY: 67.2, clipY: 79.8, h: 228 } },
     yuri:       { name: '유리',          role: '수행비서 · 홍보', home: [60.4, 18.6], standPos: null, facing: 'front', scale: 0.95, seat: null },
     vip_jung:   { name: '정은수 대표님', role: 'NANA VINA · VIP', guest: true, home: [50.0, 96.5], standPos: [50.0, 96.5], facing: 'back', scale: 1.0, seat: null },
   };
@@ -252,7 +252,7 @@
       if (!cfg.guest && cfg.seat) {
         imgs.walk[id].seat = [];
         const seatCnt = (id === 'claude') ? 24 : (id === 'staffing') ? 8 : 4;
-        const seatV = (id === 'claude') ? 'seatvid3ai' : (id === 'inspector' || id === 'reader') ? 'seat3ai' : 'seat2_df3';
+        const seatV = (id === 'claude') ? 'seatvid3ai' : (id === 'sua') ? 'sua1' : (id === 'inspector' || id === 'reader') ? 'seat3ai' : 'seat2_df3';
         for (let i = 1; i <= seatCnt; i++) {
           const url = `/static/office-anime/assets/walk/${id}-seat-${i}.webp?v=${seatV}`;
           if (i === 1) coreJobs.push(load(imgs.walk[id].seat, i - 1, url));
@@ -2223,8 +2223,8 @@
         if (loadedSeats.length) {
           const cnt = loadedSeats.length;
           const stepSec = (cnt >= 12) ? (working ? 0.24 : 0.38) : (working ? 1.45 : (isConfSeat ? 2.2 : 2.85));
-          const phase = (activeSeat.x * 0.37 + activeSeat.headTopY * 0.19);
-          const k = Math.floor((t + phase) / stepSec) % cnt;
+          const phase = Math.abs(activeSeat.x * 0.37) + activeSeat.headTopY * 0.19;
+          const k = ((Math.floor((t + phase) / stepSec) % cnt) + cnt) % cnt;
           im = loadedSeats[k];
           seatPose = true;
         }
@@ -2251,7 +2251,7 @@
         if (!(isCustomSeat && s.clipY >= 99)) {
           ctx.beginPath();
           const maxClip = (seatPose && activeFacing === 'front') ? Math.max(clipY + 14, topY + targetH) : clipY;
-          ctx.rect(0, 0, W * 2, maxClip);
+          ctx.rect(-W, 0, W * 3, maxClip);
           ctx.clip();
         }
         ctx.drawImage(im, sx - targetW / 2 + (seatPose ? sway * 0.35 : sway), topY + (seatPose ? bob * 0.45 : bob), targetW, targetH);
@@ -6161,7 +6161,7 @@
       else if (step === 4) sitOnSofa(Math.random() < 0.78 ? SUA_SOFAS[1] : SUA_SOFAS[3]);
       else doStandStretch();
     }
-    scheduleSuaLounge(9000);
+    scheduleSuaLounge(48000);
 
     // ---------------------------------------------------------------- 유리(수행비서) 캡틴 밀착 수행 + 소파 동반 착석 + 복싱짐 거울 앞 운동 벤치 착석!
     // 🚫 겹침 감시(0.3초마다): 멈춰 있는 두 사람이 겹치면 '늦게 온 쪽·낮은 순위'가 옆 빈 바닥으로 비킴
