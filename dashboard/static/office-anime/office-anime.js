@@ -837,6 +837,8 @@
           for (const [id, sv] of Object.entries(data.npcs)) {
             const n = npcs[id];
             if (!n || !sv || CHARS[id]?.guest) continue;
+            // 수아 서관 공방 책상 배정 1회 이관: 이전 신관 휴게실·배회 저장 위치는 무시하고 자기 책상 착석으로 시작
+            if (id === 'sua' && !data.suaDeskV1) continue;
             const x = Number(sv.x), y = Number(sv.y);
             if (!Number.isFinite(x) || !Number.isFinite(y) || x < -98 || x > 198 || y < 14 || y > 98) continue;
             if (sv.mode === 'conf' && CONF_SEATS[id]) {
@@ -878,7 +880,7 @@
     function saveOfficePositions() {
       try {
         if (briefingActive) return;
-        const out = { npcs: {}, cam: { fx: cam.fx, fy: cam.fy, z: cam.z, mode: camMode } };
+        const out = { suaDeskV1: true, npcs: {}, cam: { fx: cam.fx, fy: cam.fy, z: cam.z, mode: camMode } };
         for (const [id, n] of Object.entries(npcs)) {
           if (CHARS[id]?.guest) continue;
           const m = (n.mode === 'idle' || n.mode === 'conf' || n.mode === 'walk') ? n.mode : 'stand';
@@ -2188,7 +2190,7 @@
         fIdx = Math.floor(n.walkDist * stride) % 12;
       }
 
-      const suaIdleStretch = (n.id === 'sua' && n.mode === 'idle' && !n.customSeat && !walking && !emoting && wset.stretch?.length === 24 && (t % 12.5) < 5.2);
+      const suaIdleStretch = (n.id === 'sua' && !cfg.seat && n.mode === 'idle' && !n.customSeat && !walking && !emoting && wset.stretch?.length === 24 && (t % 12.5) < 5.2);
       const yuriIdleWait = (n.id === 'yuri' && !briefingActive && (n.mode === 'idle' || n.mode === 'stand') && !n.customSeat && !walking && !emoting && wset.wait?.length === 24 && (t % 11.0) < 5.6);
       if (suaIdleStretch) {
         fIdx = Math.min(23, Math.floor((t % 12.5) * (24 / 5.2)));
@@ -5837,9 +5839,9 @@
         '📦 컨베이어 분류 상태 확인 중…', '✅ 포장 라인·분류함 이상 없음!', 2800),
       // 13. 비서실장 + 자료 해석 비서: 분산 무대 합동 아이돌 댄스 타임!
       () => (isFree('inspector') && isFree('reader')) ? danceParty() : false,
-      // 14. 신관 직원 휴게실 소파 휴식 (전 직원 10명 12컷 sofa_front / sofa_left 활용!)
+      // 14. 신관 직원 휴게실 소파 휴식 (본관 직원 9명 12컷 sofa_front / sofa_left 활용! 수아는 서관 공방 책상 고정 근무)
       () => {
-        const pool = ['claude', 'finder', 'agy', 'translator', 'sorter', 'inspector', 'staffing', 'reader', 'auditor', 'sua'].filter(id => isFree(id) && !npcs[id].customSeat);
+        const pool = ['claude', 'finder', 'agy', 'translator', 'sorter', 'inspector', 'staffing', 'reader', 'auditor'].filter(id => isFree(id) && !npcs[id].customSeat);
         if (!pool.length) return false;
         const sofaSpots = [
           { id: 'lounge_top_l',  pose: 'sofa_front', x: 161.2, y: 69.5, headTopY: 58.8, clipY: 69.2, h: 158, facing: 'front', stand: [173.5, 69.5], msg: '🛋️ 휴게실 소파에서 잠깐 쉬고 갈게요~' },
@@ -5872,9 +5874,9 @@
           }
         });
       },
-      // 15. 신관 휴게실 음료 냉장고(drink) & 스낵바 커피·크루아상(snack) 체험!
+      // 15. 신관 휴게실 음료 냉장고(drink) & 스낵바 커피·크루아상(snack) 체험! (수아는 서관 공방 책상 고정 근무)
       () => {
-        const pool = ['claude', 'finder', 'agy', 'translator', 'sorter', 'inspector', 'staffing', 'reader', 'auditor', 'sua'].filter(id => isFree(id) && !npcs[id].customSeat);
+        const pool = ['claude', 'finder', 'agy', 'translator', 'sorter', 'inspector', 'staffing', 'reader', 'auditor'].filter(id => isFree(id) && !npcs[id].customSeat);
         if (!pool.length) return false;
         const pick = pool[Math.floor(Math.random() * pool.length)];
         const isDrink = Math.random() < 0.5;
@@ -5897,24 +5899,6 @@
           isCheer ? '✨ 아하! 딱 맞아떨어졌어요! 👍' : '👓 메뉴랑 가격표 빠짐없이 해석 완료!',
           3600, '', isCheer ? 'cheer' : 'analyze');
       },
-      // 16. 수아(뮤즈AI): 신관 휴게실(음료·스낵·소파)·VIP 접견실·대회의실 순회 활동!
-      () => {
-        const spots = [
-          { x: 176.5, y: 68.4, dir: 'front', emote: 'snack', go: '🥐 신관 스낵바 커피랑 크루아상 챙기러 가요…', msg: '☕ 와~ 라운지 커피랑 크루아상 진짜 맛있네요!' },
-          { x: 186.0, y: 68.4, dir: 'front', emote: 'drink', go: '🥤 신관 냉장고에서 시원한 음료 챙기는 중…', msg: '🥤 시원한 음료 한 잔 마시며 잠깐 충전해요!' },
-          { x: 177.5, y: 34.0, dir: 'front', emote: null,    go: '🛋️ 신관 VIP 접견실 둘러보는 중…', msg: '✨ VIP 접견실 분위기 체크 완료!' },
-          { x: 150.5, y: 35.0, dir: 'back',  emote: null,    go: '📺 신관 대회의실 대형 스크린 확인하러 가요…', msg: '💡 아하! 이 구도로 정리하면 훨씬 예쁘겠어요!' },
-        ];
-        const sp = spots[Math.floor(Math.random() * spots.length)];
-        return doChore('sua', sp.x, sp.y, sp.dir, sp.go, sp.msg, 4600, '↩ 신관 거점으로 복귀해요', sp.emote);
-      },
-      // 17. 수아(뮤즈AI): 신관 → 본관 복도로 이동해 시각 정보 비서와 에셋 협업 후 신관 복귀!
-      () => doPairChat('sua', 'finder', 35.5, 45.5, 41.0, 45.5,
-        '🎨 신관에서 만든 새 에셋 시안 가져왔어요!', '📸 오! 색감이랑 구도가 딱 좋아요, 바로 쓸게요!'),
-      // 18. 수아(뮤즈AI): 신관 → 본관 중앙 복도 순회 업무 후 신관 복귀!
-      () => doChore('sua', 55.0, 45.5, 'front',
-        '📋 본관 업무 확인하러 이동 중…', '📋 본관 진행 현황 체크 완료! 신관으로 돌아갈게요.',
-        3800, '↩ 신관으로 복귀 중…'),
     ];
 
     let lastDanceStage = -1;
@@ -6187,7 +6171,8 @@
       else if (step === 4) sitOnSofa(Math.random() < 0.78 ? SUA_SOFAS[1] : SUA_SOFAS[3]);
       else doStandStretch();
     }
-    scheduleSuaLounge(48000);
+    // 2026-12-01 캡틴 지시: 수아를 서관 AI 공방 책상 착석 시작·기본 근무로 전환하여 옛 신관 휴게실 순환 루프는 중단
+    // scheduleSuaLounge(48000);
 
     // ---------------------------------------------------------------- 유리(수행비서) 캡틴 밀착 수행 + 소파 동반 착석 + 복싱짐 거울 앞 운동 벤치 착석!
     // 🚫 겹침 감시(0.3초마다): 멈춰 있는 두 사람이 겹치면 '늦게 온 쪽·낮은 순위'가 옆 빈 바닥으로 비킴
