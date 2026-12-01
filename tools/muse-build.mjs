@@ -151,8 +151,10 @@ if (!APPLY) {
   let nGal = 0;
   if ((D.GALLERY || []).length) {
     [c, o] = run('python', ['tools/photos.py', 'gallery', ID]);
-    if (c) die('수아 대표 사진 넣기 실패: ' + short(o, 4));
+    if (c) die('수아 대표 사진 넣기 실패: ' + short(o, 8));
     nGal = Object.keys(readJSON(CFG).photo || {}).length;
+    // 수아 사진은 변수 이름과 상관없이 전부(Maii Bistro = PHOTOS 7장), 장수 제한 없음 — 하나라도 못 붙으면 멈춤(2026-12-01 캡틴 가-1)
+    if (nGal < D.GALLERY.length) die(`수아 사진 ${D.GALLERY.length}장 중 ${nGal}장만 메뉴에 붙음 — 빼고 넘어가지 않는다: ` + short(o, 8));
     out.push('■ 수아 대표 사진: ' + short(o, 8).split('\n').filter((l) => !/^요리:/.test(l)).join(' / '));
   }
   out.push(`■ 사진: 모음 이미지 ${WORK}/sheet.jpg · 원본 ${WORK}/src · 감찰관용 줄인 메뉴판 ${WORK}/menus · 가격 대조용 메뉴판 ${msheet || '모음 실패'} ${WORK}/menusheets`);
@@ -185,6 +187,10 @@ for (const p of Object.values(cfg.photo || {})) if (!fs.existsSync(`${SHOP}/img/
 const out = [];
 let [c, o] = run('node', ['tools/muse-to-menu.mjs', ID]);
 if (c) die('menu.js 변환 실패: ' + short(o, 4));
+// 수아 사진이 menu.js 에 전부 들어갔는지 — 빠지면 멈춤(2026-12-01 캡틴 가-1, Maii Bistro 건)
+[c, o] = run('node', ['tools/muse-photo-check.mjs', ID]);
+if (c) die(short(o, 12));
+out.push('■ ' + short(o, 2));
 [c, o] = run('node', ['tools/muse-lint.mjs', ID]);
 out.push('■ menu.js 점검:\n' + short(o, 10).replace(/^/gm, '  '));
 if (c) { console.log(out.join('\n')); die('menu.js 점검 오류 — 설정의 fix·cats 를 고치고 다시 --apply'); }

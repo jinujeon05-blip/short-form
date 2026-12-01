@@ -184,6 +184,9 @@ def pick(shop, pairs):
     if not img.is_dir():
         sys.exit(f"가게 사진 폴더가 없음: {img}")
     menu_names = {i["ko"] for c in json.loads((work / "muse_data.json").read_text(encoding="utf-8"))["MENU"] for i in c["items"]}
+    gal = json.loads((work / "muse_data.json").read_text(encoding="utf-8")).get("GALLERY") or []
+    if gal and not add and any(x.split("=", 1)[-1].strip().lower() != "sign" for x in pairs):
+        sys.exit(f"멈춤: 수아 사진 {len(gal)}장이 이미 요리 사진이다 — 바꾸거나 빼지 않는다(2026-12-01 캡틴 가-1). 더하려면 --add 를 붙인다.")
     plan, bad = [], []
     for a in pairs:
         if "=" not in a:
@@ -244,34 +247,46 @@ def save(shop, plan, add=False):
             sys.exit(1)
 
 
+def _norm(n):
+    import re
+    return re.sub(r"[\s()（）·・,./\-]", "", n).lower()
+
+
 def gallery(shop):
-    """수아 대표 사진(muse-extract 가 푼 .scratch/<가게>/gallery/)을 그대로 요리 사진으로 쓴다(2026-12-01 캡틴 가-1, Olive & Basil 건).
-    캡틴이 수아에게 고른 사진이라 finder 가 다시 고르지 않는다. 메뉴 이름이 수아 MENU 에 없는 사진은 건너뛰고 알린다.
-    최대 6장. 4장 미만이면 finder 가 photos.py pick <가게> --add 로 채운다."""
+    """수아 사진(muse-extract 가 푼 .scratch/<가게>/gallery/)을 그대로 요리 사진으로 쓴다(2026-12-01 캡틴 가-1, Olive & Basil·Maii Bistro 건).
+    캡틴이 수아에게 고른 사진이라 finder 가 다시 고르지 않는다. 장수 제한 없음(전부 씀).
+    메뉴 이름이 수아 MENU 와 글자까지 같지 않으면 띄어쓰기·괄호를 빼고 다시 맞춘다. 그래도 없으면 멈춘다(빼고 넘어가지 않음).
+    4장 미만이면 finder 가 photos.py pick <가게> --add 로 더한다."""
     import json
     work = ROOT / ".scratch" / shop
     data = json.loads((work / "muse_data.json").read_text(encoding="utf-8"))
-    names = {i["ko"] for c in data["MENU"] for i in c["items"]}
-    plan, seen = [], set()
+    names = [i["ko"] for c in data["MENU"] for i in c["items"]]
+    by_norm = {}
+    for n in names:
+        by_norm.setdefault(_norm(n), n)
+    plan, seen, bad = [], set(), []
     for g in data.get("GALLERY") or []:
         p = work / "gallery" / g["file"]
-        if g["ko"] not in names:
-            print(f"건너뜀: 수아 대표 사진 '{g['ko']}' — 메뉴 이름에 없음")
-        elif g["ko"] in seen or not p.exists():
-            continue
-        else:
-            seen.add(g["ko"])
-            plan.append((p, g["ko"]))
-    plan = plan[:6]
+        ko = g["ko"] if g["ko"] in names else by_norm.get(_norm(g["ko"]))
+        if not ko:
+            near = [m for m in names if _norm(g["ko"])[:3] and _norm(g["ko"])[:3] in _norm(m)][:4]
+            bad.append(f"수아 사진 '{g['ko']}' — 메뉴 이름에 없음 (비슷한 것: {', '.join(near) or '없음'})")
+        elif not p.exists():
+            bad.append(f"수아 사진 파일 없음: {p}")
+        elif ko not in seen:
+            seen.add(ko)
+            plan.append((p, ko))
+    if bad:
+        sys.exit("멈춤: 수아 사진을 메뉴에 붙이지 못함 — 빼고 넘어가지 않는다. 설정이 아니라 수아 이름을 MENU 이름에 맞춰 muse_data.json 의 GALLERY ko 를 고친 뒤 다시:\n" + "\n".join(bad))
     if not plan:
-        print("수아 대표 사진 0장 — finder 가 sheet.jpg 에서 고른다")
+        print("수아 사진 0장 — finder 가 sheet.jpg 에서 고른다")
         return
     save(shop, plan)
-    print(f"수아 대표 사진 {len(plan)}장 사용" + ("" if len(plan) >= 4 else f" — 4장 미만: finder 가 pick {shop} --add 로 {4 - len(plan)}장 이상 더"))
+    print(f"수아 사진 {len(plan)}장 사용(전부)" + ("" if len(plan) >= 4 else f" — 4장 미만: finder 가 pick {shop} --add 로 {4 - len(plan)}장 이상 더"))
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # 창 없는 실행(cp949)에서 한글 출력으로 죽던 것(2026-10-29 구미관)
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace"); sys.stderr.reconfigure(encoding="utf-8", errors="replace")  # 창 없는 실행(cp949)에서 한글 출력으로 죽던 것(2026-10-29 구미관)
     a = sys.argv[1:]
     if a[:1] == ["pick"] and len(a) >= 2:
         pick(a[1], a[2:])

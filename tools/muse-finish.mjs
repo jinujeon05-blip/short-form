@@ -2,7 +2,7 @@
 //
 //   node tools/muse-finish.mjs <가게id> ["커밋 메시지 첫 줄"]
 //
-// 1) check-shop <가게id> — 실패면 멈춤
+// 1) muse-photo-check(수아 사진이 menu.js 에 전부 들어갔나) + check-shop <가게id> — 실패면 멈춤
 // 2) 바뀐 파일을 나눈다
 //    - 내 가게: restaurants/<가게id>/ · tools/muse-config/<가게id>.json · sales/img/*-<가게id>.*
 //    - 등록 도구(register-shop·seo·game-data)가 바꾸는 공통 파일(아래 SHARED) — 지운 줄 수만큼 <가게id> 가 든 새 줄이 있어야 한다
@@ -34,7 +34,10 @@ const git = (...a) => {
   catch (e) { die(`git ${a[0]} 실패: ` + String(e.stderr || e.message).trim().split('\n').slice(0, 3).join(' / ')); }
 };
 
-// 1) 점검
+// 1) 점검 — 수아 사진 먼저(빠지면 멈춤, 2026-12-01 캡틴 가-1 Maii Bistro 건)
+{ const ph = spawnSync('node', ['tools/muse-photo-check.mjs', ID], { encoding: 'utf8' });
+  console.log('■ ' + String(ph.stdout + ph.stderr).trim());
+  if (ph.status) die('수아 사진 점검 실패 — 고친 뒤 다시'); }
 const chk = spawnSync('node', ['tools/check-shop.mjs', ID], { encoding: 'utf8', maxBuffer: 64 << 20 });
 const chkLines = String(chk.stdout + chk.stderr).split('\n').filter((l) => /결과|✘|실패|통과/.test(l)).slice(-6);
 console.log('■ check-shop:\n' + chkLines.map((l) => '  ' + l.slice(0, 200)).join('\n'));
