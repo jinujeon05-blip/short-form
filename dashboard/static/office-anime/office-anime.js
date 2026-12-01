@@ -405,6 +405,7 @@
           </div>
           <button type="button" class="oa-fs-btn" title="전체화면 전환">⛶ 전체화면</button>
           <div class="oa-modal-back" hidden><div class="oa-modal"></div></div>
+          <div class="oa-west-back" data-west-modal-back hidden><div class="oa-west-modal" data-west-modal></div></div>
         </div>
       </div>`;
     const stage = root.querySelector('.oa-stage');
@@ -570,42 +571,44 @@
       SFX.tap();
       touchCaptainInput();
       const cap = npcs.captain;
+      cap.customSeat = null;
       if (cap.x >= 0) {
-        cap.customSeat = null;
-        cap.x = -6.0; cap.y = 92.0; cap.mode = 'stand'; cap.dir = 'west';
         const ok = walkCaptainSafe(-44.0, 62.0, {
+          speedMult: 2.1,
           bubble: '🗺️ 서관 관제실·공방으로 이동!',
           onArrive: () => { cap.mode = 'stand'; cap.dir = 'back'; }
         });
-        if (!ok) { cap.x = -44.0; cap.y = 62.0; cap.mode = 'stand'; cap.dir = 'back'; }
+        if (!ok) { cap.bubble = '🚫 이동 경로를 찾지 못했습니다'; }
       } else {
-        cap.customSeat = null;
-        cap.x = 24.0; cap.y = 46.5; cap.mode = 'stand'; cap.dir = 'east';
         const ok = walkCaptainSafe(50.0, 29.8, {
+          speedMult: 2.1,
           bubble: '🏢 본관으로 복귀!',
           onArrive: () => { cap.mode = 'stand'; cap.dir = 'front'; }
         });
-        if (!ok) { cap.x = 50.0; cap.y = 29.8; cap.mode = 'stand'; }
+        if (!ok) { cap.bubble = '🚫 이동 경로를 찾지 못했습니다'; }
       }
     });
     wingBtn?.addEventListener('click', () => {
       SFX.tap();
       touchCaptainInput();
       const cap = npcs.captain;
+      cap.customSeat = null;
       if (cap.x < 100) {
-        // 신관 복싱짐 샌드백 앞으로 바로 이동!
+        // 신관 복싱짐 샌드백 앞으로 걸어서 이동!
         const ok = walkCaptainSafe(122.5, 76.0, {
+          speedMult: 1.9,
           bubble: '🥊 신관 복싱짐으로 이동!',
           onArrive: () => { cap.mode = 'stand'; cap.dir = 'west'; cap.bubble = '🥊 샌드백 쳐볼까! (3 발차기 · 4 주먹)'; setTimeout(() => { if (cap.bubble.includes('샌드백')) cap.bubble = ''; }, 3000); }
         });
-        if (!ok) { cap.x = 122.5; cap.y = 76.0; cap.mode = 'stand'; cap.dir = 'west'; }
+        if (!ok) { cap.bubble = '🚫 이동 경로를 찾지 못했습니다'; }
       } else {
-        // 본관 중앙으로 복귀!
+        // 본관 중앙으로 걸어서 복귀!
         const ok = walkCaptainSafe(50.0, 29.8, {
+          speedMult: 1.9,
           bubble: '🏢 본관으로 복귀!',
           onArrive: () => { cap.mode = 'stand'; cap.dir = 'front'; }
         });
-        if (!ok) { cap.x = 50.0; cap.y = 29.8; cap.mode = 'stand'; }
+        if (!ok) { cap.bubble = '🚫 이동 경로를 찾지 못했습니다'; }
       }
     });
     const modalBack = root.querySelector('.oa-modal-back');
@@ -1510,20 +1513,199 @@
       // 방문 현황 담당(선별팀 팀장) 30분 보고 (2026-11-24, 캡틴 다-1) — 서버 dashboard/visits.py 의 report
       let latestVisits = null;
       let latestQuota = { u5: 0, uw: 0 };
-      const openDashPage = (pageId, fallbackUrl = '/') => {
-        const nav = document.querySelector(`[data-page="${pageId}"]`);
-        if (nav) { nav.click(); return true; }
-        window.open(fallbackUrl, '_blank', 'noopener');
-        return false;
-      };
+      const westModalBack = root.querySelector('[data-west-modal-back]');
+      const westModal = root.querySelector('[data-west-modal]');
+      const closeWestModal = () => { if (westModalBack) westModalBack.hidden = true; };
+      westModalBack?.addEventListener('click', e => { if (e.target === westModalBack) closeWestModal(); });
+      window.addEventListener('keydown', e => { if (e.key === 'Escape' && westModalBack && !westModalBack.hidden) closeWestModal(); });
+      const wEsc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      async function openWestModal(kind) {
+        if (kind === 'west_craft') { openTalkModal('sua'); return; }
+        if (!westModalBack || !westModal) return;
+        const TITLES = {
+          west_ctrl: ['📊 실시간 방문·성과 관제판', '오늘 방문자 · 인기 가게 · 클로드 사용량'],
+          west_map:  ['🗺️ 베트남 영업 지도 · 가게 현황', '운영 중인 전체 가게 검색 · 바로 열기'],
+          west_con1: ['📋 결재함 · 최근 지시', '대기 중인 결재와 최근 완료 작업'],
+          west_con2: ['✅ 남은 할 일', '가게별 · 항목별 해야 할 작업 목록'],
+          west_con3: ['📁 영업 자료실', 'QR메뉴판 영업 링크 · 안내 도구'],
+          west_qr:   ['📱 정식 QR 메뉴판 쇼케이스', '정식 계약 12개 매장 사진·메뉴판 바로 열기'],
+        };
+        const [title, sub] = TITLES[kind] || ['🏢 서관 관제실', '실시간 업무 현황'];
+        westModalBack.hidden = false;
+        westModal.innerHTML = `
+          <div class="oa-wm-head">
+            <div><b>${title}</b><small>${sub}</small></div>
+            <button type="button" class="oa-wm-x" data-wm-close aria-label="닫기">×</button>
+          </div>
+          <div class="oa-wm-body" data-wm-body><div class="oa-wm-loading">데이터 불러오는 중…</div></div>`;
+        westModal.querySelector('[data-wm-close]')?.addEventListener('click', closeWestModal);
+        const body = westModal.querySelector('[data-wm-body]');
+        if (!body) return;
+
+        if (kind === 'west_ctrl') {
+          const renderVisits = async (forcePost = false) => {
+            try {
+              const r = await fetch(forcePost ? '/api/visits/report' : '/api/visits/today', forcePost ? { method: 'POST', headers: { 'X-Dashboard': '1' } } : { cache: 'no-store' });
+              const d = await r.json();
+              const rep = d.report || latestVisits || {};
+              if (d.report) latestVisits = d.report;
+              const series = Array.isArray(d.series) ? d.series : [];
+              const maxV = Math.max(1, ...series.map(x => Number(x.new ?? x.v ?? x.vis ?? 0)));
+              const barsHtml = series.length ? `<div class="oa-wm-chart">${series.slice(-18).map(x => {
+                const v = Number(x.new ?? x.v ?? x.vis ?? 0);
+                const pct = Math.max(4, Math.round((v / maxV) * 100));
+                return `<div class="oa-wm-bar-col" title="${wEsc(x.hm || '')}: ${v}명"><i style="height:${pct}%"></i><span>${wEsc((x.hm || '').slice(0, 2))}</span></div>`;
+              }).join('')}</div>` : '';
+              const lines = Array.isArray(rep.lines) ? rep.lines : [];
+              body.innerHTML = `
+                <div class="oa-wm-kpis">
+                  <div class="oa-wm-kpi"><small>오늘 방문자</small><b>${Number(rep.vis || 0)}명</b><span>지난 30분 +${Number(rep.d30 || 0)}</span></div>
+                  <div class="oa-wm-kpi"><small>페이지 열림</small><b>${Number(rep.pv || 0)}회</b><span>가게 ${Number(rep.shopCount || 0)}곳</span></div>
+                  <div class="oa-wm-kpi"><small>외국인 / 모바일</small><b>${Number(rep.foreignPct || 0)}% / ${Number(rep.mobilePct || 0)}%</b><span>${wEsc(rep.hm || '')} 기준</span></div>
+                  <div class="oa-wm-kpi"><small>클로드 잔여</small><b>5h ${100 - latestQuota.u5}%</b><span>주간 ${100 - latestQuota.uw}% 남음</span></div>
+                </div>
+                ${barsHtml}
+                <div class="oa-wm-sec-row"><b>📋 최신 방문 보고</b><button type="button" class="oa-wm-btn" data-wm-refresh>🔄 지금 보고해</button></div>
+                <ul class="oa-wm-lines">${lines.length ? lines.map(l => `<li>${wEsc(l)}</li>`).join('') : '<li>아직 보고 기록이 없습니다.</li>'}</ul>`;
+              body.querySelector('[data-wm-refresh]')?.addEventListener('click', () => { SFX.tap(); renderVisits(true); });
+            } catch {
+              body.innerHTML = '<div class="oa-wm-empty">방문 기록을 불러오지 못했습니다.</div>';
+            }
+          };
+          renderVisits(false);
+          return;
+        }
+
+        if (kind === 'west_map') {
+          try {
+            const r = await fetch('/api/stores', { cache: 'no-store' });
+            const d = await r.json();
+            const list = Array.isArray(d.stores) ? d.stores : [];
+            const fullCnt = list.filter(s => s.kind === 'full').length;
+            let filt = 'all', q = '';
+            const drawList = () => {
+              const filtered = list.filter(s => {
+                if (filt === 'full' && s.kind !== 'full') return false;
+                if (filt === 'listing' && s.kind === 'full') return false;
+                if (q && !(`${s.name || ''} ${s.id || ''} ${s.region || ''}`).toLowerCase().includes(q)) return false;
+                return true;
+              });
+              const box = body.querySelector('[data-wm-stores]');
+              if (!box) return;
+              box.innerHTML = filtered.slice(0, 60).map(s => {
+                const url = s.url || (s.id ? `https://${s.id}.qrmenuasia.com` : '');
+                return `<div class="oa-wm-row">
+                  <span class="oa-wm-badge ${s.kind === 'full' ? 'full' : ''}">${s.kind === 'full' ? '정식' : '찾기'}</span>
+                  <div class="oa-wm-row-txt"><b>${wEsc(s.name || s.id)}</b><small>${wEsc(s.region || s.id || '')}</small></div>
+                  ${url ? `<a class="oa-wm-link" href="${wEsc(url)}" target="_blank" rel="noopener">열기 ↗</a>` : ''}
+                </div>`;
+              }).join('') || '<div class="oa-wm-empty">검색 결과가 없습니다.</div>';
+            };
+            body.innerHTML = `
+              <div class="oa-wm-kpis">
+                <div class="oa-wm-kpi"><small>전체 운영</small><b>${list.length}곳</b></div>
+                <div class="oa-wm-kpi"><small>정식 계약</small><b>${fullCnt}곳</b></div>
+                <div class="oa-wm-kpi"><small>가게 찾기용</small><b>${list.length - fullCnt}곳</b></div>
+              </div>
+              <div class="oa-wm-toolbar">
+                <input type="text" class="oa-wm-inp" placeholder="가게 이름·지역 검색…" data-wm-q>
+                <button type="button" class="oa-wm-tab on" data-wf="all">전체</button>
+                <button type="button" class="oa-wm-tab" data-wf="full">정식</button>
+                <button type="button" class="oa-wm-tab" data-wf="listing">찾기용</button>
+              </div>
+              <div class="oa-wm-list" data-wm-stores></div>`;
+            body.querySelector('[data-wm-q]')?.addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); drawList(); });
+            body.querySelectorAll('[data-wf]').forEach(btn => btn.addEventListener('click', () => {
+              filt = btn.dataset.wf;
+              body.querySelectorAll('[data-wf]').forEach(b => b.classList.toggle('on', b === btn));
+              drawList();
+            }));
+            drawList();
+          } catch {
+            body.innerHTML = '<div class="oa-wm-empty">가게 목록을 불러오지 못했습니다.</div>';
+          }
+          return;
+        }
+
+        if (kind === 'west_con1') {
+          const all = (latestOrders || []).slice(0, 15);
+          body.innerHTML = `
+            <div class="oa-wm-kpis">
+              <div class="oa-wm-kpi"><small>결재·확인 대기</small><b>${pendingApprovals.length}건</b></div>
+              <div class="oa-wm-kpi"><small>최근 지시</small><b>${all.length}건</b></div>
+            </div>
+            <div class="oa-wm-list">${all.length ? all.map(o => {
+              const isDep = o.status === 'done' && !o.approval && !o.needAnswer && o.deploy?.length && o.deployState !== 'done' && o.deployState !== 'running';
+              const isFix = o.approval || o.needAnswer || o.status === 'wait';
+              const tag = isDep ? '<span class="oa-wm-badge dep">배포확인</span>' : isFix ? '<span class="oa-wm-badge fix">확인필요</span>' : `<span class="oa-wm-badge">${wEsc(o.status || '완료')}</span>`;
+              return `<div class="oa-wm-row">${tag}<div class="oa-wm-row-txt"><b>${wEsc(o.title || o.text || o.id)}</b><small>${wEsc((o.reply || '').slice(0, 70))}</small></div></div>`;
+            }).join('') : '<div class="oa-wm-empty">현재 대기 중인 결재나 지시가 없습니다.</div>'}</div>
+            <div class="oa-wm-foot"><button type="button" class="oa-wm-btn" data-wm-claude>💬 비서실장에게 바로 지시하기</button></div>`;
+          body.querySelector('[data-wm-claude]')?.addEventListener('click', () => { closeWestModal(); openTalkModal('claude'); });
+          return;
+        }
+
+        if (kind === 'west_con2') {
+          try {
+            const r = await fetch('/api/todo', { cache: 'no-store' });
+            const d = await r.json();
+            const groups = Array.isArray(d.groups) ? d.groups : [];
+            const totalItems = groups.reduce((acc, g) => acc + (g.items?.length || 0), 0);
+            body.innerHTML = `
+              <div class="oa-wm-kpis">
+                <div class="oa-wm-kpi"><small>남은 묶음</small><b>${groups.length}묶음</b></div>
+                <div class="oa-wm-kpi"><small>세부 항목</small><b>${totalItems}개</b></div>
+              </div>
+              <div class="oa-wm-list">${groups.slice(0, 30).map(g => `
+                <div class="oa-wm-todo-g">
+                  <b>${wEsc(g.title || g.shop || '항목')} <small>(${g.items?.length || 0})</small></b>
+                  <ul>${(g.items || []).slice(0, 5).map(it => `<li>${wEsc(it)}</li>`).join('')}</ul>
+                </div>`).join('') || '<div class="oa-wm-empty">남은 할 일이 없습니다!</div>'}</div>`;
+          } catch {
+            body.innerHTML = '<div class="oa-wm-empty">할 일 목록을 불러오지 못했습니다.</div>';
+          }
+          return;
+        }
+
+        if (kind === 'west_con3') {
+          body.innerHTML = `
+            <div class="oa-wm-list">
+              <div class="oa-wm-row"><span class="oa-wm-badge full">영업</span><div class="oa-wm-row-txt"><b>QR메뉴판 공식 소개 사이트</b><small>https://qrmenuasia.com</small></div><a class="oa-wm-link" href="https://qrmenuasia.com" target="_blank" rel="noopener">열기 ↗</a></div>
+              <div class="oa-wm-row"><span class="oa-wm-badge full">찾기</span><div class="oa-wm-row-txt"><b>베트남 가게 찾기 모음 (stores)</b><small>https://stores.qrmenuasia.com</small></div><a class="oa-wm-link" href="https://stores.qrmenuasia.com" target="_blank" rel="noopener">열기 ↗</a></div>
+              <div class="oa-wm-row"><span class="oa-wm-badge">홍보</span><div class="oa-wm-row-txt"><b>유리 SNS·블로그 홍보글 자동 작성</b><small>매장 선택 후 원클릭 지시문 복사</small></div><button type="button" class="oa-wm-btn" data-wm-yuri>유리 호출</button></div>
+            </div>`;
+          body.querySelector('[data-wm-yuri]')?.addEventListener('click', () => { closeWestModal(); openTalkModal('yuri'); });
+          return;
+        }
+
+        if (kind === 'west_qr') {
+          let storeUrls = {};
+          try {
+            const r = await fetch('/api/stores', { cache: 'no-store' });
+            const d = await r.json();
+            for (const s of (d.stores || [])) { if (s.id) storeUrls[s.id] = s.url || `https://${s.id}.qrmenuasia.com`; }
+          } catch {}
+          const list = imgs.tvStores || [];
+          body.innerHTML = `
+            <div class="oa-wm-qr-grid">${list.map(st => {
+              const url = storeUrls[st.slug] || `https://${st.slug}.qrmenuasia.com`;
+              return `<a class="oa-wm-qr-card" href="${wEsc(url)}" target="_blank" rel="noopener">
+                <div class="oa-wm-qr-img"><img src="/static/office-anime/assets/tv/${wEsc(st.slug)}.webp?v=tv2" alt="${wEsc(st.name)}"></div>
+                <b>${wEsc(st.name)}</b>
+                <small>${wEsc(st.sub || '')}</small>
+              </a>`;
+            }).join('')}</div>`;
+          return;
+        }
+      }
       const WEST_DISPLAYS = [
-        { id: 'west_map',   x: -73.5, y: 14.0, stand: [-73.5, 40.5], box: [-83.5,  5.5, -63.5, 22.0], label: '베트남 영업 지도 · 가게 현황 열기', run: () => openDashPage('tab:stores', '/#stores') },
-        { id: 'west_ctrl',  x: -26.5, y: 28.0, stand: [-29.0, 50.5], box: [-40.0, 18.5, -12.0, 39.5], label: '실시간 방문·성과 관제판 열기',   run: () => openDashPage('tab:visits', '/#visits') },
-        { id: 'west_con1',  x: -33.2, y: 38.4, stand: [-33.2, 50.5], box: [-35.8, 36.2, -30.8, 41.0], label: '결재함 바로 열기',               run: () => openDashPage('inbox', '/#inbox') },
-        { id: 'west_con2',  x: -29.0, y: 39.2, stand: [-29.0, 50.5], box: [-30.7, 36.8, -26.8, 41.8], label: '할 일 바로 열기',                run: () => openDashPage('tab:todo', '/#todo') },
-        { id: 'west_con3',  x: -24.8, y: 40.1, stand: [-24.8, 50.5], box: [-26.7, 37.6, -22.2, 42.6], label: '영업 자료 바로 열기',            run: () => openDashPage('tab:sales', '/#sales') },
-        { id: 'west_qr',    x: -69.0, y: 57.5, stand: [-53.0, 76.0], box: [-76.5, 54.0, -60.0, 61.5], label: '정식 QR 메뉴판 모음(가게 찾기)', run: () => window.open('https://stores.qrmenuasia.com', '_blank', 'noopener') },
-        { id: 'west_craft', x: -77.5, y: 66.0, stand: [-77.5, 88.5], box: [-84.5, 61.5, -70.0, 71.5], label: '수아 초안 · 메뉴판 공방 열기',   run: () => openDashPage('tab:muse', '/#muse') },
+        { id: 'west_map',   x: -73.5, y: 14.0, stand: [-73.5, 40.5], box: [-83.5,  5.5, -63.5, 22.0], label: '베트남 영업 지도 · 가게 현황 보기', run: () => openWestModal('west_map') },
+        { id: 'west_ctrl',  x: -26.5, y: 28.0, stand: [-29.0, 50.5], box: [-40.0, 18.5, -12.0, 39.5], label: '실시간 방문·성과 관제판 보기',   run: () => openWestModal('west_ctrl') },
+        { id: 'west_con1',  x: -33.2, y: 38.4, stand: [-33.2, 50.5], box: [-35.8, 36.2, -30.8, 41.0], label: '결재함 확인',                   run: () => openWestModal('west_con1') },
+        { id: 'west_con2',  x: -29.0, y: 39.2, stand: [-29.0, 50.5], box: [-30.7, 36.8, -26.8, 41.8], label: '남은 할 일 확인',               run: () => openWestModal('west_con2') },
+        { id: 'west_con3',  x: -24.8, y: 40.1, stand: [-24.8, 50.5], box: [-26.7, 37.6, -22.2, 42.6], label: '영업 자료실 보기',              run: () => openWestModal('west_con3') },
+        { id: 'west_qr',    x: -69.0, y: 57.5, stand: [-53.0, 76.0], box: [-76.5, 54.0, -60.0, 61.5], label: '정식 QR 메뉴판 12곳 보기',      run: () => openWestModal('west_qr') },
+        { id: 'west_craft', x: -77.5, y: 66.0, stand: [-77.5, 88.5], box: [-84.5, 61.5, -70.0, 71.5], label: '수아 공방 열기',                run: () => openWestModal('west_craft') },
       ];
     const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
     const lsSet = (k, v) => { try { localStorage.setItem(k, String(v)); } catch {} };
@@ -1650,7 +1832,7 @@
       return null;
     }
 
-    function sendPath(id, pts, { bubble = '', bubbleType = '', onArrive = null, force = false } = {}) {
+    function sendPath(id, pts, { bubble = '', bubbleType = '', onArrive = null, force = false, speedMult = 1.0 } = {}) {
       const n = npcs[id];
       if (busyBlocked(id, pts, force)) return false;
       // 가는 곳에 이미 누가 있거나 가는 중이면 바로 옆 빈 바닥으로 목적지를 바꿈(보고 정렬 중엔 정해진 줄 그대로)
@@ -1664,6 +1846,7 @@
         }
       }
       n.path = pts.map(p => [p[0], p[1]]);
+      n.pathSpeedMult = speedMult || 1.0;
       n.mode = 'walk';
       n.bubble = bubble;
       n.bubbleType = bubbleType;
@@ -2816,12 +2999,13 @@
         const [tx, ty] = n.path[0];
         const dx = tx - n.x, dy = ty - n.y;
         const dist = Math.hypot(dx, dy);
-        const spdMult = (briefingActive && n.id === 'sua') ? 1.75 : 1.0;
+        const spdMult = (briefingActive && n.id === 'sua') ? 1.75 : (n.pathSpeedMult || 1.0);
         const step = n.speed * spdMult * dt;
         if (dist <= step + 0.2) {
           n.walkDist += dist;
           n.x = tx; n.y = ty; n.path.shift();
           if (!n.path.length) {
+            n.pathSpeedMult = 1.0;
             if (n.onArrive) { const cb = n.onArrive; n.onArrive = null; cb(); }
             else if (n.id === 'captain') { n.mode = 'stand'; }
           }
@@ -2977,7 +3161,7 @@
           }
           ctx.restore();
         }
-        // ④ 왼쪽 아래 선반 위 QR 메뉴판 스탠드 5개 (흰 태블릿 베젤 안쪽 비율 크롭!)
+        // ④ 왼쪽 아래 선반 위 QR 메뉴판 스탠드 5개 (로고·음식 사진 잘림 없는 contain + 하단 가게 이름 매칭!)
         if (imgs.tvStores?.length) {
           const stands = [
             { x: -75.45, y: 55.25, w: 1.48, h: 4.15 },
@@ -2993,20 +3177,22 @@
             if (!pim || !pim.naturalWidth) return;
             const sx = (st.x / 100) * W, sy = (st.y / 100) * H;
             const sw = (st.w / 100) * W, sh = (st.h / 100) * H;
-            const srcAsp = pim.naturalWidth / pim.naturalHeight;
-            const dstAsp = sw / sh;
-            let cx0 = 0, cy0 = 0, cw0 = pim.naturalWidth, ch0 = pim.naturalHeight;
-            if (srcAsp > dstAsp) { cw0 = pim.naturalHeight * dstAsp; cx0 = (pim.naturalWidth - cw0) * 0.5; }
-            else { ch0 = pim.naturalWidth / dstAsp; cy0 = (pim.naturalHeight - ch0) * 0.5; }
+            const imgH = sh * 0.72;
+            const fit = Math.min((sw - 2) / pim.naturalWidth, (imgH - 2) / pim.naturalHeight);
+            const dw = pim.naturalWidth * fit, dh = pim.naturalHeight * fit;
             ctx.save();
             ctx.transform(1, 0.08, -0.05, 1, sx, sy);
             ctx.beginPath(); ctx.roundRect(0, 0, sw, sh, 2); ctx.clip();
-            ctx.drawImage(pim, cx0, cy0, cw0, ch0, 0, 0, sw, sh);
-            const sg = ctx.createLinearGradient(0, 0, sw, sh);
-            sg.addColorStop(0, 'rgba(255,255,255,0.2)');
-            sg.addColorStop(0.5, 'rgba(255,255,255,0)');
-            ctx.fillStyle = sg;
+            ctx.fillStyle = '#0f172a';
             ctx.fillRect(0, 0, sw, sh);
+            ctx.drawImage(pim, (sw - dw) * 0.5, (imgH - dh) * 0.5, dw, dh);
+            // 하단 가게 이름 라벨(스탠드 사진과 가게명 100% 일치!)
+            ctx.fillStyle = 'rgba(2,6,23,0.92)';
+            ctx.fillRect(0, imgH, sw, sh - imgH);
+            ctx.fillStyle = '#fde047';
+            ctx.font = '800 5.4px "Malgun Gothic", sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(store.name.slice(0, 4), sw * 0.5, imgH + (sh - imgH) * 0.52);
             ctx.restore();
           });
         }
