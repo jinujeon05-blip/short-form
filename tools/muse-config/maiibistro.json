@@ -1,0 +1,183 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs maiibistro --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "Maii Bistro",
+    "en": "Maii Bistro"
+  },
+  "phone": "0336 384 646",
+  "address": "46 Đ. Tây Hồ, Tây Hồ, Hà Nội",
+  "hours": "11:00 – 14:00",
+  "source": "가게 찾기용 (Maii Bistro, Hà Nội)",
+  "cats": [
+    [
+      "appetizers",
+      "Appetizers",
+      null,
+      "전채"
+    ],
+    [
+      "rolls-and-pancakes",
+      "Rolls & Pancakes",
+      null,
+      "롤·전·쌈"
+    ],
+    [
+      "salads",
+      "Salads",
+      null,
+      "샐러드"
+    ],
+    [
+      "noodles",
+      "Noodles",
+      null,
+      "면·분"
+    ],
+    [
+      "mains",
+      "Mains",
+      null,
+      "메인"
+    ],
+    [
+      "desserts",
+      "Desserts",
+      null,
+      "디저트"
+    ],
+    [
+      "sets-and-hotpots",
+      "Sets & Hotpots",
+      null,
+      "세트·훠궈"
+    ],
+    [
+      "set-course-ben",
+      "Set Course (Bên Hẹn Nhài)",
+      null,
+      "세트 코스 (Bên Hẹn Nhài)"
+    ],
+    [
+      "craft-beer",
+      "Craft Beer",
+      null,
+      "크래프트 맥주"
+    ],
+    [
+      "juices-and-kombucha",
+      "Juices & Kombucha",
+      null,
+      "주스·콤부차"
+    ],
+    [
+      "tea-and-others",
+      "Tea & Others",
+      null,
+      "차·기타 음료"
+    ],
+    [
+      "cocktails",
+      "Cocktails",
+      null,
+      "칵테일"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "람부탄 샐러드 (새우·깔라만시 소스)": {
+      "vi": "Gỏi chôm chôm, quả bần, rong sụn ăn kèm tôm sú nướng tái và xốt quả tắc"
+    },
+    "와규 타르트 (캐비아·꽈이)": {
+      "ko": "와규 타르타르 (캐비아·꽈이)"
+    },
+    "양고기 깻잎말이 (피스타치오·토기 볶음밥)": {
+      "ko": "양고기 롤롯잎말이 (피스타치오·토기 볶음밥)"
+    },
+    "스프링 샐러드 (채식)": {
+      "vi": "Salad rau thơm mùa xuân (chay) (VEG/VG)"
+    },
+    "퍼 꼬 호이안": {
+      "en": "Phở Cổ Hội An (pho-spiced cocktail)"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "소고기 카르파치오 (유자 소스·베트남 페스토)": "dish1",
+    "마늘 오리 가슴살 (검은 마늘 퓌레·맥맛 소스)": "dish2",
+    "파파야·망고 샐러드 (멸치 튀김)": "dish3",
+    "마늘 소고기 샐러드": "dish4"
+  },
+  "priceLabel": "ask",
+  "page": {
+    "ko": {
+      "tagline": "하노이 서호의 모던 베트남 비스트로",
+      "chips": [
+        "베트남 요리",
+        "크래프트 맥주·칵테일"
+      ],
+      "team": "서호 호숫가에서 전통 베트남 맛을 현대적으로 풀어낸 Maii Bistro입니다."
+    },
+    "en": {
+      "tagline": "Modern Vietnamese bistro in Tay Ho, Hanoi",
+      "chips": [
+        "Vietnamese cuisine",
+        "Craft beer & cocktails"
+      ],
+      "team": "Maii Bistro brings traditional Vietnamese flavors to the table in a modern way, in Tay Ho."
+    },
+    "zh": {
+      "tagline": "河内西湖的现代越南小酒馆",
+      "chips": [
+        "越南料理",
+        "精酿啤酒与鸡尾酒"
+      ],
+      "team": "Maii Bistro 位于西湖区，以现代手法呈现传统越南风味。"
+    },
+    "ja": {
+      "tagline": "ハノイ・西湖のモダンベトナムビストロ",
+      "chips": [
+        "ベトナム料理",
+        "クラフトビール＆カクテル"
+      ],
+      "team": "西湖にある Maii Bistro は、伝統的なベトナムの味をモダンに楽しめるお店です。"
+    },
+    "vi": {
+      "tagline": "Bistro Việt hiện đại ở Tây Hồ, Hà Nội",
+      "chips": [
+        "Ẩm thực Việt",
+        "Bia thủ công & cocktail"
+      ],
+      "team": "Maii Bistro mang hương vị Việt truyền thống đến bàn ăn theo phong cách hiện đại tại Tây Hồ.",
+      "desc": "Maii Bistro tại Tây Hồ, Hà Nội: món Việt hiện đại, set course, lẩu, bia thủ công và cocktail."
+    }
+  },
+  "register": {
+    "sub": "Hanoi Tay Ho · 베트남 비스트로",
+    "region": "hanoi",
+    "cats": [
+      "vietnamese"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "베트남 비스트로",
+      "en": "Vietnamese bistro",
+      "zh": "越南小酒馆",
+      "ja": "ベトナムビストロ",
+      "vi": "Bistro Việt"
+    },
+    "keywords": "Maii Bistro, 마이 비스트로, 하노이 서호 맛집, 베트남 음식, 크래프트 맥주, 칵테일, Tay Ho, Hanoi, Vietnamese bistro",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Vietnamese"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/Maii+Bistro/@21.0652852,105.8213407,17z/data=!4m6!3m5!1s0x3135abf597b44f59:0xe25f78463fc6a303!8m2!3d21.0652852!4d105.8239156!16s%2Fg%2F11v5k53thc?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

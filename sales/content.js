@@ -319,6 +319,8 @@ window.DEMOS = [
     name: "Pizza 4P's Au Co Pizza 4P's Au Co", type: { ko: "피자·이탈리안", vi: "Pizza & món Ý", en: "Pizza & Italian", zh: "披萨·意大利餐", ja: "ピザ・イタリアン" } },
   { id: "olivenbasil", hidden: true, url: "https://olivenbasil.qrmenuasia.com", shot: "img/demo-olivenbasil.jpg", qr: "img/qr-olivenbasil.svg",
     name: "Olive & Basil Pizza Olive & Basil Pizza", type: { ko: "이탈리안 피자·파스타", vi: "Pizza & mì Ý", en: "Italian pizza & pasta", zh: "意大利披萨·意面", ja: "イタリアン ピザ・パスタ" } },
+  { id: "maiibistro", hidden: true, url: "https://maiibistro.qrmenuasia.com", shot: "img/demo-maiibistro.jpg", qr: "img/qr-maiibistro.svg",
+    name: "Maii Bistro Maii Bistro", type: { ko: "베트남 비스트로", vi: "Bistro Việt", en: "Vietnamese bistro", zh: "越南小酒馆", ja: "ベトナムビストロ" } },
 ];
 
 window.T = {

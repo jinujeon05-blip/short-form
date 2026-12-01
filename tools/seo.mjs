@@ -217,6 +217,7 @@ const SHOPS = {
   chosim: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   pizza4psauco: { type: 'Restaurant', cuisine: ['Italian', 'Pizza'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   olivenbasil: { type: 'Restaurant', cuisine: ['Italian', 'Pizza'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
+  maiibistro: { type: 'Restaurant', cuisine: ['Korean', 'Vietnamese'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
 };
 
 const today = new Date().toISOString().slice(0, 10);

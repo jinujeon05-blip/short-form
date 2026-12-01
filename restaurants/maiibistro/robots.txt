@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maiibistro.qrmenuasia.com/sitemap.xml

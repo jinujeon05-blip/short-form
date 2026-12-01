@@ -1164,6 +1164,12 @@ window.STORES = [
     type: { ko: "이탈리안 피자·파스타", vi: "Pizza & mì Ý", en: "Italian pizza & pasta", zh: "意大利披萨·意面", ja: "イタリアン ピザ・パスタ" },
     keywords: "Olive & Basil Pizza, 올리브앤바질, 하노이 피자, 서호 피자, 하노이 이탈리안, Tay Ho pizza"
   },
+  { id: "maiibistro", name: "Maii Bistro Maii Bistro", sub: "Hanoi Tay Ho · 베트남 비스트로", url: "https://maiibistro.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["vietnamese"], tags: ["photos"],
+    address: "46 Đ. Tây Hồ, Tây Hồ, Hà Nội", map: "https://www.google.com/maps/place/Maii+Bistro/@21.0652852,105.8213407,17z/data=!4m6!3m5!1s0x3135abf597b44f59:0xe25f78463fc6a303!8m2!3d21.0652852!4d105.8239156!16s%2Fg%2F11v5k53thc?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "베트남 비스트로", vi: "Bistro Việt", en: "Vietnamese bistro", zh: "越南小酒馆", ja: "ベトナムビストロ" },
+    keywords: "Maii Bistro, 마이 비스트로, 하노이 서호 맛집, 베트남 음식, 크래프트 맥주, 칵테일, Tay Ho, Hanoi, Vietnamese bistro"
+  },
 ];
 window.SI = {
   ko: {

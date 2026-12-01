@@ -162,6 +162,7 @@ name() {
     chosim) echo "미딩초심" ;;
     pizza4psauco) echo "Pizza 4P's Au Co" ;;
     olivenbasil) echo "Olive & Basil Pizza" ;;
+    maiibistro) echo "Maii Bistro" ;;
     *) echo "$1" ;;
   esac
 }

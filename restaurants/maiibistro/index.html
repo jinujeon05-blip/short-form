@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b3326">
+<title>Maii Bistro Maii Bistro 메뉴</title>
+<meta name="description" content="Maii Bistro Maii Bistro · Maii Bistro tại Tây Hồ, Hà Nội: món Việt hiện đại, set course, lẩu, bia thủ công và cocktail. — 46 Đ. Tây Hồ, Tây Hồ, Hà Nội">
+<style>
+  :root {
+    --paper: #fcfaf5;
+    --paper-2: #f1ebe0;
+    --band: #5b3326;
+    --band-2: #432519;
+    --ink: #2a211c;
+    --muted: #7a6e63;
+    --line: #e6ddd0;
+    --rust: #b8693a;
+    --gold: #c28a4a;
+    --blue: #34506f;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+  body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans SC", "Noto Sans JP", sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.4;
+  }
+  :lang(ko) body { word-break: keep-all; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+  /* ── 상단 ── */
+  header { position: relative; overflow: hidden; text-align: center; padding: 12px 0 30px; border-top: 6px solid var(--band); }
+  /* 간판 속 격자(루버) 문처럼 나무 살 띠 */
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: repeating-linear-gradient(90deg, var(--band) 0 5px, #8a5a3c 5px 7px, var(--band) 7px 12px); pointer-events: none; }
+  .corner { display: none; }
+  .langs { position: relative; z-index: 1; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+  .langs button { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: rgba(255,255,255,.6); border: 1px solid #d6c9b6; border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { color: #fff; background: var(--band); border-color: var(--band); }
+  .logo { display: block; width: 132px; height: auto; margin: 26px auto 0; }
+  .logo.sign { width: 100%; max-width: 440px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; margin-top: 18px; }
+  h1 { margin: 6px 0 0; font-size: 38px; font-weight: 800; letter-spacing: 3px; line-height: 1; color: var(--band); white-space: nowrap; }
+  .en { margin: 6px 0 0; font-size: 16px; font-weight: 700; letter-spacing: 5px; color: var(--rust); }
+  .tagline { margin: 12px 0 0; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+  .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 14px; position: relative; z-index: 1; }
+  .chips span { font-size: 12.5px; font-weight: 700; color: var(--blue); background: #fff; border: 1px solid #c3cedb; border-radius: 999px; padding: 4px 11px; }
+
+  /* ── 카테고리 탭 ── */
+  nav { position: sticky; top: 0; z-index: 10; background: var(--band); box-shadow: 0 4px 12px rgba(60,48,36,.18); }
+  nav .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding-top: 7px; padding-bottom: 7px; }
+  nav .wrap::-webkit-scrollbar { display: none; }
+  nav a { flex: none; color: #ece4d6; text-decoration: none; font-size: 14px; font-weight: 700; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+  nav a.active { color: var(--band-2); background: #fcfaf5; box-shadow: inset 0 -3px 0 var(--rust); }
+
+  /* ── 메뉴 ── */
+  section { padding: 30px 0 6px; }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .head::before, .head::after { content: ""; flex: 1; height: 3px; border-top: 1px solid var(--rust); border-bottom: 1px solid var(--rust); }
+  h2 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: 1px; color: var(--band); text-align: center; }
+  h2 small { display: block; margin-top: 3px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .note { margin: 12px 0 0; font-size: 13.5px; color: var(--blue); background: #edf1f5; border-left: 3px solid var(--blue); border-radius: 0 10px 10px 0; padding: 8px 12px; }
+  .tip { margin: 14px 0 0; font-size: 13.5px; color: var(--ink); background: #fff; border: 1px dashed #cdbfa9; border-radius: 12px; padding: 10px 12px; }
+  .tip b { color: var(--rust); margin-right: 4px; }
+
+  ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  li { display: flex; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  li:last-child { border-bottom: 0; }
+  .thumb { flex: none; width: 96px; height: 72px; border-radius: 12px; overflow: hidden; padding: 0; border: 1px solid var(--line); background: var(--paper); cursor: zoom-in; }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .info { flex: 1; min-width: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
+  .tags span { font-size: 10.5px; font-weight: 800; letter-spacing: .3px; color: #fff; background: var(--rust); border-radius: 3px; padding: 1px 6px; }
+  .tags .best { background: var(--band-2); }
+  .tags .special { background: var(--gold); }
+  .tags .hot { background: #fff; color: #c2402a; border: 1px solid #e6b3a6; }
+  .row { display: flex; align-items: baseline; gap: 8px; }
+  .row b { font-size: 17px; font-weight: 800; }
+  .row .unit { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .row .leader { flex: 1; min-width: 10px; border-bottom: 2px dotted #cdbfa9; transform: translateY(-4px); }
+  .price { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .price small { font-size: 11px; color: var(--muted); margin-left: 1px; }
+  .sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+  .sizes span { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; }
+  .sizes span i { font-style: normal; font-size: 11px; font-weight: 800; color: #fff; background: var(--blue); border-radius: 4px; padding: 0 4px; margin-right: 5px; }
+  .desc { margin-top: 4px; font-size: 13px; color: #5d544b; }
+  .sub { margin-top: 3px; font-size: 13px; color: var(--muted); }
+  .sub.it { font-style: italic; }
+
+  /* ── 가게 정보 ── */
+  footer { margin-top: 40px; background: var(--band); color: #f3ecdf; padding: 30px 0 calc(28px + env(safe-area-inset-bottom)); }
+  .quote { text-align: center; font-size: 15px; line-height: 1.7; margin: 0 0 18px; }
+  .quote small { display: block; margin-top: 4px; font-size: 12.5px; opacity: .8; }
+  .pills { display: grid; gap: 10px; }
+  .pill { display: flex; align-items: center; gap: 12px; width: 100%; font: inherit; text-align: left; color: var(--ink); text-decoration: none; background: var(--paper); border: 0; border-radius: 16px; padding: 10px 14px 10px 10px; cursor: pointer; }
+  .pill i { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--rust); }
+  .pill i svg { width: 20px; height: 20px; color: #fff; }
+  .pill div { flex: 1; min-width: 0; }
+  .pill small { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .pill strong { display: block; font-size: 16px; font-weight: 800; word-break: break-word; }
+  .pill em { flex: none; font-style: normal; font-size: 12px; font-weight: 700; color: var(--rust); }
+  .vnd { text-align: center; margin: 16px 0 0; font-size: 12px; opacity: .8; }
+
+  .zoom { position: fixed; inset: 0; z-index: 30; display: none; place-items: center; padding: 16px; background: rgba(43,38,34,.88); cursor: zoom-out; }
+  .zoom.show { display: grid; }
+  .zoom figure { margin: 0; max-width: 560px; width: 100%; }
+  .zoom img { width: 100%; border-radius: 16px; display: block; background: var(--paper); }
+  .zoom figcaption { margin-top: 10px; text-align: center; font-size: 16px; font-weight: 800; color: #fff; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 40; background: var(--band-2); color: #fff; font-size: 14px; font-weight: 700; padding: 10px 18px; border-radius: 999px; opacity: 0; transition: .2s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<style id="partner-theme">
+  /* 하단 파트너 배너(다산·JS welink) 색을 이 메뉴판에 맞춘다 */
+  :root { --pt-mode: light; --pt-bg: #fff; --pt-ink: #2a211c; --pt-muted: #7a6e63; --pt-line: #e6ddd0; --pt-accent: #5b3326; --pt-btn: #432519; --pt-btn-ink: #fff; --pt-shadow: 0 6px 16px rgba(60,48,36,.12); }
+</style>
+<!-- seo:start (tools/seo.mjs 가 만듦, 직접 고치지 말 것) -->
+<link rel="canonical" href="https://maiibistro.qrmenuasia.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maii Bistro Maii Bistro 메뉴">
+<meta property="og:description" content="Maii Bistro Maii Bistro · Maii Bistro tại Tây Hồ, Hà Nội: món Việt hiện đại, set course, lẩu, bia thủ công và cocktail. — 46 Đ. Tây Hồ, Tây Hồ, Hà Nội">
+<meta property="og:url" content="https://maiibistro.qrmenuasia.com/">
+<meta property="og:image" content="https://maiibistro.qrmenuasia.com/img/sign.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Maii Bistro Maii Bistro","url":"https://maiibistro.qrmenuasia.com/","address":{"@type":"PostalAddress","streetAddress":"46 Đ. Tây Hồ, Tây Hồ, Hà Nội","addressCountry":"VN"},"telephone":"0336384646","image":"https://maiibistro.qrmenuasia.com/img/sign.jpg","servesCuisine":["Korean","Vietnamese"],"hasMenu":{"@type":"Menu","name":"Maii Bistro Maii Bistro menu","inLanguage":["ko","en","zh","ja","vi"],"hasMenuSection":[{"@type":"MenuSection","name":"Appetizers","hasMenuItem":[{"@type":"MenuItem","name":"Vietnamese Cold Cut and Cheese Platter","alternateName":["베트남식 콜드컷·치즈 플래터","Khay đồ nguội kiểu Việt Nam","越南式冷肉奶酪拼盘","ベトナム式コールドカット＆チーズプラッター"],"offers":{"@type":"Offer","price":350000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sautéed sweet corn with cream-of-corn foam","alternateName":["옥수수 크림폼 볶음","Ngô xào tép với kem ngô béo","玉米奶油泡沫炒玉米","スイートコーンのクリームフォーム炒め"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Oyster tempura with Kho-Quet sauce","alternateName":["굴 템푸라 (코퀘 소스)","Tempura Hàu xốt kho quẹt","牡蛎天妇罗（焦糖肉虾酱）","カキの天ぷら（コークエットソース）"],"offers":{"@type":"Offer","price":220000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Maii's fries with cheese powder and furikake","alternateName":["마이 감자튀김 (치즈가루)","Khoai tây chiên lắc phô-mai kiểu Maii","迈氏芝士粉薯条","マイ風チーズパウダーフライドポテト"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Soft-tofu tempura with mushroom floss and salted-eggs powder","alternateName":["연두부 템푸라 (버섯실·소금달걀가루)","Đậu hũ non tẩm bột chiên phủ bột trứng muối và ruốc nấm","嫩豆腐天妇罗（蘑菇松·咸蛋黄粉）","やわらか豆腐の天ぷら（きのこフレーク・塩卵パウダー）"],"offers":{"@type":"Offer","price":170000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Deep-fried tofu with chilli-salt sauce and prawn floss","alternateName":["랑머 두부 튀김 (고추소금·새우실)","Đậu phụ làng Mơ chiên giòn xốt muối ớt và ruốc tôm","莫村炸豆腐（辣椒盐·虾松）","モー村の揚げ豆腐（チリソルト・えびフレーク）"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mushroom Quesadillas with Vietnamese herb pesto","alternateName":["버섯 케사디야 (베트남 허브 페스토)","Bánh Quesadillas nấm nướng kèm xốt pesto tía tô và kinh giới","蘑菇 quesadilla（越南香草青酱）","マッシュルームケサディーヤ（ベトナムハーブペスト）"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled shrimp skewers with tamarind sauce","alternateName":["새우 꼬치 (타마린드 소스)","Xiên tôm xốt me","烤虾串（罗望子酱）","エビ串焼き（タマリンドソース）"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled chicken skewers with pandan leaves","alternateName":["닭 꼬치 (판단잎)","Xiên gà lá dứa","烤鸡串（香兰叶）","チキン串焼き（パンダンリーフ）"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sweet-potato skewer with honey and Béchamel sauce","alternateName":["고구마 꼬치 (베샤멜 소스)","Xiên khoai lang nướng xốt Béchamel","烤红薯串（贝夏梅尔酱）","さつまいも串焼き（ベシャメルソース）"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"BBQ pork skewers with Vietnamese herbal sauce","alternateName":["돼지고기 꼬치 (옛날식 허브 소스)","Xiên heo nướng vị xưa","烤猪肉串（传统香草酱）","ポーク串焼き（昔ながらのハーブソース）"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sweet-corn on cob with scallion butter and bacon crumbles","alternateName":["옥수수 꼬치 (파·버터)","Xiên ngô nướng mỡ hành","烤玉米棒（葱油黄油）","とうもろこし串焼き（ねぎバター）"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Selection of Vietnamese street-style grilled skewers","alternateName":["길거리식 꼬치 모음","Xiên nướng đường phố","街头风味烤串拼盘","屋台風グリル串盛り合わせ"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Northern delicacy Clam Worm omelet","alternateName":["갯지렁이 오믈렛 (투끼)","Chả rươi Tứ Kỳ với trứng và vỏ quýt thơm","四岐沙蚕煎蛋","トゥキー産イソメのオムレツ"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sautéed sweet corn with prawn floss & parmesan cheese","alternateName":["옥수수 볶음 (새우실·파마산)","Ngô xào tép với chả bông tôm và phô-mai parmesan","炒玉米（虾松·帕玛森奶酪）","スイートコーン炒め（えびフレーク・パルメザン）"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sautéed river-eel with shrimp-satay sauce and coconut crackers","alternateName":["장어 볶음 (레몬그라스·고추)","Lươn xào sả ớt xúc bánh đa dừa Tây Ninh","炒鳗鱼（柠檬草辣椒·椰子脆饼）","うなぎ炒め（レモングラス・チリ）"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled Tiger prawn with Tobiko and coconut anchovy butter","alternateName":["타이거 새우 구이 (날치알·코코넛 앤초비 버터)","Tôm nướng phủ trứng cá chuồn xốt bơ mắm dừa","烤虎虾（飞鱼籽·椰子凤尾鱼黄油）","タイガーエビのグリル（トビコ・ココナッツアンチョビバター）"],"offers":{"@type":"Offer","price":320000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Scorched rice. Chicken floss. Butter flavored \"kho-quet\"","alternateName":["누룽지 닭고기실 (코퀘 버터)","Cơm cháy chả bông gà ăn kèm bơ kho quẹt","锅巴鸡肉松（焦糖鱼露黄油）","おこげチキンフロス（コークエットバター）"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Stuffed and steamed river snails. Minced pork. Dried mushrooms. Ginger. Lemongrass.","alternateName":["민물달팽이 찜 (생강·레몬그라스)","Ốc nhồi hấp gừng xả","姜丝蒸田螺（肉末·干香菇）","タニシの蒸し物（生姜・レモングラス）"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beef Carpaccio with Vietnamese pesto and Yuzu sauce","alternateName":["소고기 카르파치오 (유자 소스·베트남 페스토)","Bò tái chanh xốt quất Thanh Yên và pesto rau ngổ","生牛肉片（柚子酱·越南青酱）","牛のカルパッチョ（ゆずソース・ベトナムペスト）"],"offers":{"@type":"Offer","price":280000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled sweet corn on cob Maii's style","alternateName":["마이식 구운 옥수수","Ngô nướng bơ hành xốt mắm tép với vụn ba chỉ hun khói","迈氏烤玉米棒","マイ風焼きとうもろこし"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Rolls & Pancakes","hasMenuItem":[{"@type":"MenuItem","name":"Vegetarian fresh spring-rolls","alternateName":["채식 고이 꾸온","Gỏi cuốn chay","素春卷","ベジタリアン生春巻き"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Vegetarian Bánh Xèo pancake","alternateName":["버섯 반쎄오","Bánh Xèo nấm đặc biệt","蘑菇班烧","きのこのバインセオ"],"offers":{"@type":"Offer","price":170000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fresh Vietnamese spring-rolls","alternateName":["새우·돼지고기 고이 꾸온","Gỏi cuốn tôm thịt","虾肉春卷","エビと豚肉の生春巻き"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Maii's special crispy Bánh-Xeo pancake","alternateName":["마이식 반쎄오","Bánh Xèo kiểu Maii","迈氏班烧","マイ特製バインセオ"],"offers":{"@type":"Offer","price":220000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Saigon special fried Rế egg-rolls","alternateName":["사이공 레 짜조","Chả giò Rế Sài Gòn","西贡蕾丝春卷","サイゴン風レ春巻き"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fried vegetarian Rế egg-roll","alternateName":["채식 레 짜조","Chả giò Rế chay","素蕾丝春卷","ベジタリアンレ春巻き"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Nem Lui style grilled pork-paste on lemongrass sticks","alternateName":["네엠 루이 (냐짱)","Cuốn Nem lụi Nha Trang","芽庄香茅烤肉卷","ニャチャン風ネムルイ"],"offers":{"@type":"Offer","price":220000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Northern style river-snail crispy rolls","alternateName":["민물달팽이 튀김롤 (북부식)","Nem rán ốc Bắc Bộ","北部田螺脆卷","北部風タニシの揚げ春巻き"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"La-Vong grilled catfish on a hot stove","alternateName":["차까 라봉","Chả cá Lã Vọng","拉望烤鲶鱼","チャーカー・ラヴォン"],"offers":{"@type":"Offer","price":220000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Hue-style grilled shrimp-paste on lemongrass sticks","alternateName":["후에식 새우살 꼬치 모음","Mẹt chạo tôm cuộn bọc cốm","顺化虾肉香茅串拼盘","フエ風エビペースト串盛り合わせ"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Country-style grilled combo","alternateName":["시골식 꼬치 모음","Mẹt cuốn Đồng Quê","乡村烤串拼盘","田舎風グリル盛り合わせ"],"offers":{"@type":"Offer","price":320000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Nghệ An river-eel mix platter","alternateName":["응에안 장어 모음","Mẹt cuốn lươn đồng Nghệ An","义安鳗鱼拼盘","ゲアン風うなぎ盛り合わせ"],"offers":{"@type":"Offer","price":220000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled beef-and-pork-paste in betel leaves with Bánh Hỏi","alternateName":["깻잎말이 (반호이·차오 소스)","Cuốn chả lá lốt ăn kèm Bánh Hỏi và xốt chao nhà làm","荖叶牛肉猪肉卷（细米粉·腐乳酱）","ロットリーフの牛肉豚肉巻き（バインホイ・チャオソース）"],"offers":{"@type":"Offer","price":190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Thanh Hoa style grilled prawn paste","alternateName":["타인호아식 새우살 구이","Chả tôm Thanh Hoá","清化烤虾饼","タインホア風エビペースト焼き"],"offers":{"@type":"Offer","price":170000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Salads","hasMenuItem":[{"@type":"MenuItem","name":"Five-color chicken salad with fried Tortilla chips","alternateName":["오색 닭고기 샐러드 (또띠야 칩)","Gỏi gà Ngũ Sắc ăn kèm bánh Tortilla chiên","五彩鸡肉沙拉（炸玉米片）","五色チキンサラダ（トルティーヤチップス）"],"offers":{"@type":"Offer","price":190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Green papaya and mango salad with fried Vietnamese anchovies","alternateName":["파파야·망고 샐러드 (멸치 튀김)","Gỏi đu đủ xoài xanh rong sụn ăn kèm cá cơm chiên giòn","青木瓜芒果沙拉（炸凤尾鱼）","青パパイヤマンゴーサラダ（アンチョビフライ）"],"offers":{"@type":"Offer","price":170000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Steamed duck salad with tropical fruits and greens","alternateName":["오리 샐러드 (열대과일·허브)","Gỏi xoài cóc với vịt trời hấp và xốt rau thơm","鸭肉沙拉（热带水果·香草）","鴨肉サラダ（トロピカルフルーツ・ハーブ）"],"offers":{"@type":"Offer","price":190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Stir-fried baby pumpkin and smoked pork","alternateName":["애호박순 볶음 (훈제 돼지고기)","Nụ bí xào thịt heo gác bếp","炒南瓜花（烟熏猪肉）","かぼちゃのつぼみ炒め（燻製豚肉）"],"offers":{"@type":"Offer","price":190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Stir-fried morning glory with Vietnamese beefsteak and X.O. sauce","alternateName":["공심채 볶음 (소고기 스테이크·XO 소스)","Rau muống xào thịt bít-tết xốt X.O.","炒空心菜（牛排·XO酱）","空心菜炒め（ビーフステーキ・XOソース）"],"offers":{"@type":"Offer","price":220000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Char-grilled Chinese cabbage with Kho-Quet butter and Furikake powder","alternateName":["배추 구이 (코퀘 버터·후리카케)","Cải thảo nướng than phủ xốt bơ kho quẹt và bột rong biển","炭烤白菜（焦糖肉虾黄油·海苔粉）","白菜の炭火焼き（コークエットバター・ふりかけ）"],"offers":{"@type":"Offer","price":190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled whole eggplant with fermented tofu sauce","alternateName":["가지 구이 (차오 소스)","Cà tím nướng xốt chao","烤茄子（腐乳酱）","なすのグリル（チャオソース）"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Spring salad with grilled Sông Đà catfish","alternateName":["송다 메기 스프링 샐러드","Salad cá Sông Đà nướng với rau thơm nhà Maii","宋达烤鲶鱼春季沙拉","ソンダ産ナマズのスプリングサラダ"],"offers":{"@type":"Offer","price":190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Spring Salad (VEG/VG)","alternateName":["스프링 샐러드 (채식)","Salad rau thơm mùa xuân (chay) (VEG/VG)","春季沙拉（素食）","スプリングサラダ（ベジタリアン）"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Roasted garlic-beef salad with mixed lettuce and herbs","alternateName":["마늘 소고기 샐러드","Salad bò cháy tỏi và các loại rau thơm","蒜香牛肉沙拉","ガーリックビーフサラダ"]},{"@type":"MenuItem","name":"Young bamboo-shoot salad with smoked pork jerky","alternateName":["죽순 샐러드 (훈제 돼지고기)","Gỏi măng thịt gác bếp Tây Bắc","竹笋沙拉（烟熏猪肉干）","たけのこサラダ（燻製ポークジャーキー）"],"offers":{"@type":"Offer","price":170000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Eggplants and mushroom tempura with Masala sauce","alternateName":["가지·버섯 템푸라 (마살라 소스)","Cà tím và Nấm tẩm bột chiên ăn kèm xốt Masala Cam","茄子蘑菇天妇罗（马萨拉酱）","なすときのこの天ぷら（マサラソース）"],"offers":{"@type":"Offer","price":170000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Noodles","hasMenuItem":[{"@type":"MenuItem","name":"Maii's special Wagyu-beef noodle soup","alternateName":["마이식 와규 소고기 쌀국수","Bún Bò Wagyu đặc biệt kiểu Maii","迈氏和牛牛肉米粉","マイ特製和牛ビーフヌードルスープ"]},{"@type":"MenuItem","name":"Glass noodles with snail-and-pork-paste","alternateName":["분짜·달팽이 분 (강황 소스)","Miến trộn ăn kèm chả ốc cuộn mỡ chài và xốt nghệ đặc biệt của Maii","蜗牛肉馅粉丝（姜黄酱）","タニシ肉ペースト入り春雨"],"offers":{"@type":"Offer","price":190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled beef-and-pork-paste and fried Rế egg-rolls with rice vermicelli mix","alternateName":["분짜 (깻잎말이·레 짜조)","Bún chả lá lốt & Chả giò Rế","米粉（荖叶肉卷·蕾丝春卷）","ブンチャー（ロットリーフ・レ春巻き）"],"offers":{"@type":"Offer","price":190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Lã Vọng style grilled catfish with rice vermicelli mix","alternateName":["차까 라봉 분","Bún trộn Chả cá Lã Vọng","拉望烤鲶鱼米粉","チャーカー・ラヴォンのブン"],"offers":{"@type":"Offer","price":190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Vegetarian rice vermicelli in Chao soup","alternateName":["채식 분 (차오 수프)","Bún rau củ ăn kèm chả chay và nước xúp Chao","素米粉（腐乳汤）","ベジタリアンブン（チャオスープ）"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fried Rế egg-rolls and grilled pork with rice vermicelli mix","alternateName":["분짜 (레 짜조·돼지고기 구이)","Bún chả giò Rế thịt nướng","米粉（蕾丝春卷·烤猪肉）","ブンチャー（レ春巻き・焼き豚）"],"offers":{"@type":"Offer","price":190000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Mains","hasMenuItem":[{"@type":"MenuItem","name":"Pan-seared duck breast with black garlic purée and Mắc Mật sauce","alternateName":["마늘 오리 가슴살 (검은 마늘 퓌레·맥맛 소스)","Vịt cháy tỏi ăn kèm tỏi đen nghiền, rau củ nướng và xốt mắc mật","香煎鸭胸（黑蒜泥·麦密酱）","鴨胸肉のソテー（黒にんにくピュレ・マックマットソース）"],"offers":{"@type":"Offer","price":320000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled beef with lemongrass and herbs in bamboo tube","alternateName":["대나무통 소고기 구이","Bò nướng ống tre","竹筒烤牛肉","竹筒焼きビーフ"],"offers":{"@type":"Offer","price":280000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled frog legs with creamy coconut curry sauce and steamed rice","alternateName":["개구리 다리 구이 (코코넛 카레 소스)","Ếch nướng xốt cà-ri kem cốt dừa","烤蛙腿（椰香咖喱酱）","カエルのもも焼き（ココナッツカレーソース）"],"offers":{"@type":"Offer","price":280000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beef-tongue stew in a thousand-layered tart","alternateName":["소혀 스튜 타르트","Tart ngàn lớp với lưỡi bò hầm và hạt sen nghiền","牛舌炖菜千层挞","牛タンのシチュー入りミルフィーユタルト"],"offers":{"@type":"Offer","price":280000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beer-steamed Wagyu beef in claypot","alternateName":["와규 맥주찜 (토기)","Bò xông hơi","啤酒蒸和牛（砂锅）","和牛のビール蒸し（土鍋）"],"offers":{"@type":"Offer","price":320000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Smoked Five-spice beef tongue","alternateName":["훈제 오향 소혀","Lưỡi bò nướng tái đốt thảo mộc","烟熏五香牛舌","燻製五香牛タン"],"offers":{"@type":"Offer","price":320000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Massaman chicken curry served with Naan or Steamed Rice","alternateName":["마사만 닭고기 카레 (난·밥)","Cà ri Massaman Gà ăn kèm bánh Naan hoặc cơm trắng","玛莎曼鸡肉咖喱（馕或米饭）","マッサマンカレー（チキン・ナンまたはご飯）"]},{"@type":"MenuItem","name":"Tiger prawn and Bulot in Tom Yum sauce, served with sourdough bread","alternateName":["타이거 새우·불로 조개 톰얌","Tôm và ốc Bulot xốt Tom Yum chua cay","虎虾与海螺冬阴功酱","タイガーエビとツブ貝のトムヤムソース"],"offers":{"@type":"Offer","price":350000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Braised pigeon with young rice stuffing and green peppercorn","alternateName":["비둘기 찜 (어린 쌀 속·청고추)","Chim câu nhồi cốm hầm tiêu xanh","炖鸽子（嫩米馅·青胡椒）","ハトの煮込み（若米詰め・青胡椒）"]},{"@type":"MenuItem","name":"Massaman vegetarian curry served with Naan or Steamed Rice","alternateName":["마사만 채식 카레 (난·밥)","Cà ri Massaman chay ăn kèm bánh Naan hoặc cơm trắng","玛莎曼素咖喱（馕或米饭）","マッサマンカレー（ベジタリアン・ナンまたはご飯）"]},{"@type":"MenuItem","name":"Northern style braised pork and soft-boiled egg with steamed rice","alternateName":["돼지고기 조림·반숙달걀 (밥)","Thịt kho trứng lòng đào ăn kèm cơm trắng","北部红烧肉半熟蛋（米饭）","北部風豚肉の煮込みと半熟卵（ご飯付き）"],"offers":{"@type":"Offer","price":330000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Maii's Special fried rice with roasted Wagyu beef in claypot","alternateName":["와규 소고기 볶음밥 (토기)","Cơm rang bò Wagyu trong tô","和牛炒饭（砂锅）","和牛のチャーハン（土鍋）"],"offers":{"@type":"Offer","price":320000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled red tilapia fish with Spanish tomato sauce and salsa","alternateName":["홍틸라피아 구이 (스페인 토마토 소스·망고 살사)","Cá điêu hồng nướng ăn kèm xốt cà chua kiểu Tây Ban Nha và salsa xoài","烤红罗非鱼（西班牙番茄酱·芒果莎莎）","レッドティラピアのグリル（スペイン風トマトソース・マンゴーサルサ）"],"offers":{"@type":"Offer","price":280000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sông Đà catfish porridge","alternateName":["송다 메기죽","Cháo cá lăng Sông Đà","宋达鲶鱼粥","ソンダ産ナマズのおかゆ"],"offers":{"@type":"Offer","price":190000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Maii's special beef stir-fried Pho","alternateName":["마이식 소고기 쌀국수 볶음","Phở xào bò áp chảo kiểu Maii","迈氏牛肉炒河粉","マイ特製牛肉フォー炒め"],"offers":{"@type":"Offer","price":250000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Roasted pigeon with soft chicken eggs in caramel garlic sauce and yellow sticky rice","alternateName":["비둘기 구이·찰밥 (카라멜 마늘 소스)","Xôi chim quay trứng non xốt mắm keo","烤鸽子糯米饭（焦糖蒜酱）","ハトのローストと黄色もち米（カラメルガーリックソース）"],"offers":{"@type":"Offer","price":290000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Curry crab and Tobiko fried-rice","alternateName":["카레 게살 볶음밥 (날치알)","Cơm rang cà-ri cua trứng Tobiko","咖喱蟹肉炒饭（飞鱼籽）","カレー蟹チャーハン（トビコ）"],"offers":{"@type":"Offer","price":350000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Special beef fried-rice with onsen egg","alternateName":["소고기 볶음밥 (온천달걀)","Cơm rang bò với trứng Onsen","牛肉炒饭（温泉蛋）","ビーフチャーハン（温泉卵）"],"offers":{"@type":"Offer","price":320000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Deep-fried Tilapia (fish) with Vietnamese herb sauce","alternateName":["틸라피아 튀김 (허브 소스)","Cá rô phi chiên giòn xốt rau thơm","炸罗非鱼（香草酱）","ティラピアのフライ（ベトナムハーブソース）"],"offers":{"@type":"Offer","price":320000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Char-grilled ribs in Măng Đen ant-salt","alternateName":["돼지갈비 구이 (개미소금)","Sườn nướng muối kiến Măng Đen","炭烤排骨（芒登蚁盐）","スペアリブの炭火焼き（マン・デンアントソルト）"],"offers":{"@type":"Offer","price":380000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Desserts","hasMenuItem":[{"@type":"MenuItem","name":"Grilled banana and young-rice crêpe with coconut sago and orange caramel sauce","alternateName":["바나나 크레페 (어린 쌀·코코넛 사고)","Bánh crêpe chuối bọc cốm nướng ăn kèm Sago cốt dừa và xốt caramel vị cam","香蕉糯米煎饼（椰汁西米·橙味焦糖）","バナナと若米のクレープ（ココナッツサゴ・オレンジキャラメル）"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fresh mango and coconut popiah","alternateName":["망고 보비아","Bò bía xoài","芒果椰丝薄饼卷","マンゴーとココナッツのポピア"],"offers":{"@type":"Offer","price":100000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grandma's special young rice cake and ice-cream","alternateName":["마이식 어린 쌀떡 (아이스크림)","Cốm xào kiểu Maii","迈氏嫩米糕（冰淇淋）","マイ風若米餅（アイスクリーム添え）"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Durian burnt Crème Brûlée","alternateName":["두리안 크렘 브륄레","Kem cháy sầu riêng","榴莲焦糖布丁","ドリアンのブリュレ"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mien-Tay style banana ice-cream with roasted coconut and young-rice krispies","alternateName":["바나나 아이스크림 (서부식)","Kem chuối dừa lắc kiểu miền Tây","西部风香蕉冰淇淋（烤椰子·嫩米脆）","西部風バナナアイスクリーム（ローストココナッツ・若米クリスピー）"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Sets & Hotpots","hasMenuItem":[{"@type":"MenuItem","name":"Country-style grilled Chicken set","alternateName":["닭고기 모듬 세트","Mẹt Gà xông Thảo mộc","乡村烤鸡套餐","田舎風グリルチキンセット"],"offers":{"@type":"Offer","price":790000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Highland Pork-Feast set","alternateName":["돼지고기 모듬 세트","Mẹt Heo vùng cao","高原猪肉大餐套餐","高原ポークフィーストセット"],"offers":{"@type":"Offer","price":750000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Porridge hot-pot with stuffed pigeon, salted-egg meatball and soft chicken eggs","alternateName":["비둘기 죽 훠궈","Lẩu cháo chim bồ câu nhồi cốm ăn kèm trứng gà non và mọc trứng muối","鸽子粥火锅（嫩米馅鸽·咸蛋肉丸）","ハト粥鍋（若米詰めハト・塩卵肉団子）"],"offers":{"@type":"Offer","price":950000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Shrimp hotpot with Tom Yum coconut soup and bottle-gourd","alternateName":["새우 톰얌 훠궈","Lẩu tôm sú bấu Tomyum","虾仁冬阴功火锅","エビのトムヤム鍋"],"offers":{"@type":"Offer","price":850000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Set Course (Bên Hẹn Nhài)","hasMenuItem":[{"@type":"MenuItem","name":"Mango tart with grilled sweet shrimp and mango jelly","alternateName":["망고 타르트 (새우·망고 젤리)","Bánh tart xoài Cát Chu vàng với tôm ngọt nướng tái và gel thạch xoài","芒果挞（烤甜虾·芒果啫喱）","マンゴータルト（甘エビ・マンゴーゼリー）"]},{"@type":"MenuItem","name":"Sea urchin mousse with soy sauce and salted egg, served with toasted sourdough","alternateName":["성게 무스 (간장 소스·소금달걀)","Mousse nhum đảo Phú Quý với xốt đậu nành và trứng muối béo, ăn kèm bánh mì sourdough nướng giòn","海胆慕斯（酱油·咸蛋·酸面包）","ウニのムース（醤油・塩卵・サワードウ）"]},{"@type":"MenuItem","name":"Cold clam cocktail with lemon cream and Bắc Kạn fat","alternateName":["차가운 조개 칵테일 (레몬 크림)","Cocktail sò dương lạnh ăn kèm kem béo vị chanh và tuyết tuỷ mỡ Bắc Kạn","冷贝鸡尾酒（柠檬奶油）","冷たい貝のカクテル（レモンクリーム）"]},{"@type":"MenuItem","name":"Smoked Wagyu tartare with caviar and crispy phở-flavoured quẩy","alternateName":["와규 타르타르 (캐비아·꽈이)","Bò Wagyu A4 xông khói kiểu tartar ăn kèm caviar và quẩy giòn vị phở","烟熏和牛塔塔（鱼子酱·河粉味油条）","燻製和牛のタルタル（キャビア・フォー風揚げパン）"]},{"@type":"MenuItem","name":"Rambutan salad with grilled prawns and calamansi dressing","alternateName":["람부탄 샐러드 (새우·깔라만시 소스)","Gỏi chôm chôm, quả bần, rong sụn ăn kèm tôm sú nướng tái và xốt quả tắc","红毛丹沙拉（烤虾·金桔酱）","ランブータンサラダ（エビ・カラマンシーソース）"]},{"@type":"MenuItem","name":"Creamy Cà Mau crab soup with crab ravioli, caviar and toasted bread","alternateName":["까마우 게 크림수프 (라비올리·캐비아)","Xúp kem gạch cua Cà Mau ăn kèm ravioli nhân thịt cua, trứng cá caviar và bánh mì nướng giòn","卡毛蟹奶油汤（蟹肉饺·鱼子酱）","カマウ蟹のクリームスープ（蟹ラビオリ・キャビア）"]},{"@type":"MenuItem","name":"Grilled Nha Trang flounder in banana leaf with turmeric cream and stir-fried banana blossom","alternateName":["냐짱 가자미 구이 (바나나잎·강황 크림)","Cá bơn Nha Trang bọc lá chuối nướng ăn kèm xốt kem nghệ và hoa chuối xào","芽庄烤比目鱼（香蕉叶·姜黄奶油）","ニャチャン産カレイのグリル（バナナの葉・ターメリッククリーム）"]},{"@type":"MenuItem","name":"Sous-vide stuffed pigeon with lotus seed purée and mushroom sauce","alternateName":["비둘기 속채움 수비드 (연자 퓌레·버섯 소스)","Chim câu nhồi cốm non sous-vide ăn kèm hạt sen nghiền và xốt nấm cô đặc","低温慢煮酿鸽子（莲子泥·蘑菇酱）","ハトの詰め物スーヴィード（蓮の実ピュレ・きのこソース）"]},{"@type":"MenuItem","name":"Snow ice with grilled pineapple, chilli and salt","alternateName":["파인애플 눈꽃 아이스크림","Kem tuyết vị dứa nướng muối ớt","菠萝雪花冰（辣椒盐）","パイナップルの雪花アイス"]},{"@type":"MenuItem","name":"Slow-grilled lamb in betel leaves with pistachio, claypot fried rice and mắc mật sauce","alternateName":["양고기 롤롯잎말이 (피스타치오·토기 볶음밥)","Thịt cừu cuộn lá lốt phủ hạt dẻ cười nướng chậm ăn kèm cơm chiên tộ và xốt quả mắc mật","荖叶羊肉卷（开心果·砂锅炒饭）","ラムのロットリーフ巻き（ピスタチオ・土鍋チャーハン）"]},{"@type":"MenuItem","name":"Grilled banana and young-rice crêpe with coconut sago and orange caramel sauce","alternateName":["바나나 크레페 (어린 쌀·코코넛 사고)","Bánh crepe chuối bọc cốm nướng ăn kèm sago cốt dừa và xốt caramel vị cam","香蕉糯米煎饼（椰汁西米·橙味焦糖）","バナナと若米のクレープ（ココナッツサゴ・オレンジキャラメル）"]}]},{"@type":"MenuSection","name":"Craft Beer","hasMenuItem":[{"@type":"MenuItem","name":"Belgo Amber","alternateName":["벨고 앰버","Bia Belgo Amber","Belgo 琥珀啤酒","ベルゴ アンバー"],"offers":{"@type":"Offer","price":135000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Belgo Artisan Pilsner","alternateName":["벨고 아티산 필스너","Bia Belgo Artisan Pilsner","Belgo 手工皮尔森","ベルゴ アーティザンピルスナー"],"offers":{"@type":"Offer","price":125000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Belgo Blonde","alternateName":["벨고 블론드","Bia Belgo Blonde","Belgo 金黄啤酒","ベルゴ ブロンド"],"offers":{"@type":"Offer","price":135000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Belgo Belgian IPA","alternateName":["벨고 벨지안 IPA","Bia Belgo Belgian IPA","Belgo 比利时IPA","ベルゴ ベルジャンIPA"],"offers":{"@type":"Offer","price":145000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sa Huỳnh","alternateName":["사후인","Bia Sa Huỳnh","沙黄啤酒","サフイン"],"offers":{"@type":"Offer","price":155000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mộc Hương","alternateName":["목흐엉","Bia Mộc Hương","木香啤酒","モックフオン"],"offers":{"@type":"Offer","price":145000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Tây Bắc","alternateName":["떠이박","Bia Tây Bắc","西北啤酒","タイバック"],"offers":{"@type":"Offer","price":145000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Quýt Tale","alternateName":["꾸잇 테일","Bia Quýt Tale","橘子故事啤酒","クイットテール"],"offers":{"@type":"Offer","price":155000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Truc Bach Beer 330ml (Bottle)","alternateName":["쭉박 맥주 330ml (병)","Bia Trúc Bạch 330ml (chai)","竹白啤酒330ml（瓶）","チュックバックビール330ml（瓶）"],"offers":{"@type":"Offer","price":60000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Sapporo Draft Beer 330ml (Glass)","alternateName":["삿포로 생맥주 330ml (잔)","Bia Sapporo 330ml (ly)","札幌生啤330ml（杯）","サッポロ生ビール330ml（グラス）"],"offers":{"@type":"Offer","price":85000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Juices & Kombucha","hasMenuItem":[{"@type":"MenuItem","name":"Childhood Tamarind Ice","alternateName":["메 다 뜨이 터 (타마린드·청사과)","Me Đá Tươi Thơ","童年罗望子冰饮","タマリンドアイス（子供の頃の味）"],"offers":{"@type":"Offer","price":95000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Afternoon Fruit","alternateName":["꾸아 찌에우 (과일)","Quả Chiều","午后果汁","午後のフルーツ"],"offers":{"@type":"Offer","price":95000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grandma's Porch","alternateName":["히엔 냐 바 (자몽·파인애플)","Hiên Nhà Bà","奶奶家门廊果汁","おばあちゃんの縁側"],"offers":{"@type":"Offer","price":95000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Summer Noon","alternateName":["쯔아 헤 (코코넛·나비완두)","Trưa Hè","夏日正午果汁","夏の正午"],"offers":{"@type":"Offer","price":95000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Ginger Lime","alternateName":["진저 라임 콤부차","Chanh Gừng","姜青柠康普茶","ジンジャーライムコンブチャ"],"offers":{"@type":"Offer","price":105000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mango Passion Fruit","alternateName":["망고 패션프루트 콤부차","Xoài Chanh Leo","芒果百香果康普茶","マンゴーパッションフルーツコンブチャ"],"offers":{"@type":"Offer","price":105000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Roasted-Rice Kumquat","alternateName":["구운 쌀·금귤 콤부차","Quất Gạo Rang","烤米金桔康普茶","炒り米キンカンコンブチャ"],"offers":{"@type":"Offer","price":105000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Jasmine Kumquat","alternateName":["재스민 금귤 준부차","Quất Nhài","茉莉金桔君布茶","ジャスミンキンカンジュンブチャ"],"offers":{"@type":"Offer","price":125000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Ginger Strawberry","alternateName":["진저 딸기 준부차","Dâu Gừng","姜草莓君布茶","ジンジャーストロベリージュンブチャ"],"offers":{"@type":"Offer","price":125000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Salted Apricot","alternateName":["소금 살구 준부차","Mơ Muối","盐渍杏君布茶","塩漬けアンズジュンブチャ"],"offers":{"@type":"Offer","price":125000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Tea & Others","hasMenuItem":[{"@type":"MenuItem","name":"Eastern Beauty Tea","alternateName":["이스턴 뷰티 티","Trà Long Nhãn Táo Đỏ Hoa Hồng","东方美人茶","イースタンビューティーティー"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Calming Tea","alternateName":["카밍 티","Trà Cúc Cam Thảo","安神茶","カーミングティー"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Special Blooming Flower Tea (Pot)","alternateName":["스페셜 블루밍 플라워 티 (주전자)","Trà Hoa Nở Đặc Biệt (Ấm)","特制开花花茶（壶）","スペシャルブルーミングフラワーティー（ポット）"],"offers":{"@type":"Offer","price":140000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Shiso Ruby Red Grapefruit Tea","alternateName":["시소 루비 자몽 티","Trà Tía Tô Bưởi Đỏ","紫苏红宝石柚子茶","シソルビーグレープフルーツティー"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Lemon Tea with Preserved Apricot and Palm Sugar","alternateName":["레몬 티 (살구·야자설탕)","Trà Chanh Xí Muội Mật Thốt Nốt","柠檬茶（话梅·棕榈糖）","レモンティー（梅干し・パームシュガー）"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Orange Lemongrass Peach Tea","alternateName":["오렌지 레몬그라스 복숭아 티","Trà Đào Cam Sả","橙子香茅桃子茶","オレンジレモングラスピーチティー"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Lavie Water (Glass Bottle), 450ml","alternateName":["라비 생수 450ml (유리병)","Nước Lavie (Chai Thủy Tinh), 450ml","拉维矿泉水450ml（玻璃瓶）","ラヴィウォーター450ml（ガラス瓶）"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Lavie Sparkling Water (Glass Bottle), 450ml","alternateName":["라비 탄산수 450ml (유리병)","Nước Lavie Có Ga (Chai Thủy Tinh), 450ml","拉维气泡水450ml（玻璃瓶）","ラヴィスパークリングウォーター450ml（ガラス瓶）"],"offers":{"@type":"Offer","price":90000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Coca Cola","alternateName":["코카콜라","Coca-Cola","可口可乐","コカ・コーラ"],"offers":{"@type":"Offer","price":40000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Coca Cola Zero","alternateName":["코카콜라 제로","Coca-Cola Zero","零度可口可乐","コカ・コーラ ゼロ"],"offers":{"@type":"Offer","price":45000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bar Bites","alternateName":["바 바이트","酒吧小食","バーバイツ"],"offers":{"@type":"Offer","price":150000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Cocktails","hasMenuItem":[{"@type":"MenuItem","name":"Bia Hoi","alternateName":["비아 허이","Bia Hơi","河内生啤鸡尾酒","ビアホイ"],"offers":{"@type":"Offer","price":260000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Phở Cổ Hội An (pho-spiced cocktail)","alternateName":["퍼 꼬 호이안","Phở Cổ Hội An","会安古香料鸡尾酒","フォーコーホイアン"],"offers":{"@type":"Offer","price":240000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Flower Tea","alternateName":["플라워 티","花茶鸡尾酒","フラワーティー"],"offers":{"@type":"Offer","price":240000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Hues of Hue","alternateName":["후에의 색","顺化色彩鸡尾酒","ヒューズオブフエ"],"offers":{"@type":"Offer","price":240000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Cơm Tấm","alternateName":["껌떰","碎米饭鸡尾酒","コムタム"],"offers":{"@type":"Offer","price":260000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fansipan","alternateName":["판시판","番西邦鸡尾酒","ファンシーパン"],"offers":{"@type":"Offer","price":260000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Bazan","alternateName":["바잔","玄武岩鸡尾酒","バザン"],"offers":{"@type":"Offer","price":260000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Gimlet","alternateName":["김렛","吉姆雷特","ギムレット"],"offers":{"@type":"Offer","price":220000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Negroni","alternateName":["네그로니","内格罗尼","ネグローニ"],"offers":{"@type":"Offer","price":220000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Last Word","alternateName":["라스트 워드","最后一言","ラストワード"],"offers":{"@type":"Offer","price":280000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Old Fashioned","alternateName":["올드 패션드","老式鸡尾酒","オールドファッションド"],"offers":{"@type":"Offer","price":240000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Whisky Sour","alternateName":["위스키 사워","威士忌酸","ウイスキーサワー"],"offers":{"@type":"Offer","price":240000,"priceCurrency":"VND"}}]}]}}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+  <span class="corner l"></span><span class="corner r"></span>
+  <div class="wrap">
+    <div class="langs" id="langs"></div>
+    <img class="logo sign" src="img/sign.jpg" alt="">
+    <h1>Maii Bistro</h1>
+    <p class="en">Maii Bistro</p>
+    <p class="tagline" id="tagline"></p>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<nav><div class="wrap" id="nav"></div></nav>
+
+<main class="wrap" id="menu"></main>
+
+<footer>
+  <div class="wrap">
+    <p class="quote" id="quote"></p>
+    <div class="pills">
+      <button class="pill" id="wifi" type="button" hidden>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></i>
+        <div><small id="wifiLabel"></small><strong id="wifiText"></strong></div>
+        <em id="wifiCopy"></em>
+      </button>
+      <div class="pill" id="hours" hidden>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></i>
+        <div><small id="hoursLabel"></small><strong id="hoursText"></strong></div>
+      </div>
+      <a class="pill" id="call">
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></i>
+        <div><small id="callLabel"></small><strong id="callText"></strong></div>
+      </a>
+      <a class="pill" id="map" target="_blank" rel="noopener">
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i>
+        <div><small id="mapLabel"></small><strong id="mapText"></strong></div>
+      </a>
+    </div>
+    <p class="vnd" id="foot"></p>
+  </div>
+</footer>
+
+<div class="zoom" id="zoom"><figure><img id="zoomImg" alt=""><figcaption id="zoomCap"></figcaption></figure></div>
+<div class="toast" id="toast"></div>
+
+<script src="menu.js"></script>
+<!-- override:start (tools/analytics.mjs 가 만듦, 직접 고치지 말 것) -->
+<script src="https://qrmenuasia.com/api/override?shop=maiibistro"></script>
+<!-- override:end -->
+<script>
+  const LANGS = [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["vi", "Tiếng Việt"]];
+  const UI = {
+    ko: { title: "메뉴", tagline: "하노이 서호의 모던 베트남 비스트로", chips: ["베트남 요리", "크래프트 맥주·칵테일"],
+      must: "Must Try", best: "BEST", special: "스페셜", spicy: "🌶 매콤", tip: "TIP", market: "가격 문의",
+      quote: "좋은 사람들과 함께하는 맛있는 한 끼,<br>행복한 순간이 되셨으면 진심으로 좋겠습니다.<small>– 서호 호숫가에서 전통 베트남 맛을 현대적으로 풀어낸 Maii Bistro입니다. –</small>",
+      copy: "복사", copied: "비밀번호를 복사했어요", hours: "영업시간", call: "전화 · 예약 · 배달", map: "주소 · 지도", vnd: "가격 단위: 베트남 동(VND) · 메뉴·가격은 구글 지도에 올린 메뉴판 기준이며 바뀔 수 있어요" },
+    en: { title: "Menu", tagline: "Modern Vietnamese bistro in Tay Ho, Hanoi", chips: ["Vietnamese cuisine", "Craft beer & cocktails"],
+      must: "Must Try", best: "BEST", special: "Special", spicy: "🌶 Spicy", tip: "TIP", market: "Ask for price",
+      quote: "We sincerely hope your meal with good company<br>becomes a happy moment.<small>– Maii Bistro brings traditional Vietnamese flavors to the table in a modern way, in Tay Ho. –</small>",
+      copy: "Copy", copied: "Password copied", hours: "Opening hours", call: "Call · Reservations · Delivery", map: "Address · Map", vnd: "Prices in Vietnamese đồng (VND) · Menu and prices are based on the menu posted on Google Maps and may change" },
+    zh: { title: "菜单", tagline: "河内西湖的现代越南小酒馆", chips: ["越南料理", "精酿啤酒与鸡尾酒"],
+      must: "必吃", best: "人气", special: "特色", spicy: "🌶 辣", tip: "小贴士", market: "请询价",
+      quote: "与好友共享美味的一餐，<br>衷心希望成为您幸福的时刻。<small>– Maii Bistro 位于西湖区，以现代手法呈现传统越南风味。 –</small>",
+      copy: "复制", copied: "密码已复制", hours: "营业时间", call: "电话 · 预订 · 外送", map: "地址 · 地图", vnd: "价格单位：越南盾（VND）· 菜单和价格以谷歌地图上发布的菜单为准，可能会有变动" },
+    ja: { title: "メニュー", tagline: "ハノイ・西湖のモダンベトナムビストロ", chips: ["ベトナム料理", "クラフトビール＆カクテル"],
+      must: "Must Try", best: "BEST", special: "スペシャル", spicy: "🌶 辛口", tip: "TIP", market: "要問合せ",
+      quote: "大切な人と囲む美味しいひととき、<br>幸せな時間になりますように。<small>– 西湖にある Maii Bistro は、伝統的なベトナムの味をモダンに楽しめるお店です。 –</small>",
+      copy: "コピー", copied: "パスワードをコピーしました", hours: "営業時間", call: "電話・ご予約・デリバリー", map: "住所・地図", vnd: "価格はベトナムドン（VND）です・メニューと価格はGoogleマップに掲載されたメニュー表に基づいており、変更される場合があります" },
+    vi: { title: "Thực đơn", tagline: "Bistro Việt hiện đại ở Tây Hồ, Hà Nội", chips: ["Ẩm thực Việt", "Bia thủ công & cocktail"],
+      must: "Must Try", best: "BEST", special: "Đặc biệt", spicy: "🌶 Cay", tip: "TIP", market: "Liên hệ",
+      quote: "Chúc quý khách có một bữa ăn ngon miệng.<small>– Maii Bistro mang hương vị Việt truyền thống đến bàn ăn theo phong cách hiện đại tại Tây Hồ. –</small>",
+      copy: "Sao chép", copied: "Đã sao chép mật khẩu", hours: "Giờ mở cửa", call: "Gọi điện · Đặt bàn · Giao hàng", map: "Địa chỉ · Bản đồ", vnd: "Giá tính bằng VND · Thực đơn và giá theo menu đăng trên Google Maps, có thể thay đổi" },
+  };
+  const SUPPORTED = LANGS.map(([c]) => c);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const storage = (fn) => { try { return fn(localStorage); } catch { return null; } };
+  let observer;
+
+  // 우선순위: ?lang= → 손님이 직접 고른 언어 → 휴대폰 언어 → 영어
+  function detectLang() {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (SUPPORTED.includes(q)) return q;
+    const saved = storage((s) => s.getItem("menu-lang"));
+    if (SUPPORTED.includes(saved)) return saved;
+    for (const l of navigator.languages || [navigator.language]) {
+      const code = (l || "").toLowerCase().split("-")[0];
+      if (SUPPORTED.includes(code)) return code;
+    }
+    return "en";
+  }
+
+  const fmt = (n) => n.toLocaleString("en-US");
+
+  function priceHtml(it, t) {
+    if (it.sizes) return `<div class="sizes">${it.sizes.map(([s, p]) => `<span><i>${s}</i>${fmt(p)}<small>₫</small></span>`).join("")}</div>`;
+    return "";
+  }
+
+  function render(lang) {
+    const t = UI[lang], R = window.RESTAURANT;
+    // 아랫줄: 한국어 화면 → 베트남어(직원용), 그 외 → 한국어
+    const second = lang === "ko" ? "vi" : "ko";
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+    document.title = `${R.brand.ko} ${R.brand.en} · ${t.title}`;
+
+    $("langs").innerHTML = LANGS.map(([c, label]) => `<button type="button" data-lang="${c}" aria-pressed="${c === lang}">${label}</button>`).join("");
+    $("tagline").textContent = t.tagline;
+    $("chips").innerHTML = t.chips.map((c) => `<span>${esc(c)}</span>`).join("");
+    $("nav").innerHTML = MENU.map((cat) => `<a href="#${cat.id}">${esc(cat.name[lang])}</a>`).join("");
+
+    $("menu").innerHTML = MENU.map((cat) => `
+      <section id="${cat.id}">
+        <div class="head"><h2>${esc(cat.name[lang])}${lang !== "vi" ? `<small>${esc(cat.name.vi)}</small>` : `<small>${esc(cat.name.ko)}</small>`}</h2></div>
+        ${cat.note ? `<p class="note">${esc(cat.note[lang])}</p>` : ""}
+        <ul>${cat.items.map((it) => {
+          const tags = [it.tag ? `<span class="${it.tag}">${esc(t[it.tag])}</span>` : "", it.spicy ? `<span class="hot">${esc(t.spicy)}</span>` : ""].join("");
+          const single = it.sizes ? "" : `<span class="leader"></span><span class="price">${it.price == null ? esc(t.market) : `${fmt(it.price)}<small>₫</small>`}</span>`;
+          return `
+          <li>
+            ${it.photo ? `<button class="thumb" type="button" data-photo="${it.photo}" data-cap="${esc(it.name[lang])}"><img src="${it.photo}" alt="${esc(it.name[lang])}" loading="lazy"></button>` : ""}
+            <div class="info">
+              ${tags.trim() ? `<div class="tags">${tags}</div>` : ""}
+              <div class="row"><b>${esc(it.name[lang])}</b>${it.unit ? `<span class="unit">${esc(it.unit)}</span>` : ""}${single}</div>
+              ${priceHtml(it, t)}
+              ${it.desc ? `<div class="desc">${esc(it.desc[lang])}</div>` : ""}
+              <div class="sub ${second === "vi" ? "it" : ""}">${esc(it.name[second])}</div>
+            </div>
+          </li>`; }).join("")}
+        </ul>
+        ${cat.tip ? `<p class="tip"><b>${esc(t.tip)}</b>${esc(cat.tip[lang])}</p>` : ""}
+      </section>`).join("");
+
+    $("quote").innerHTML = t.quote;
+    if (R.wifi) {
+      $("wifi").hidden = false;
+      $("wifiLabel").textContent = `Wi-Fi · ${R.wifi.ssid}`;
+      $("wifiText").textContent = R.wifi.password;
+      $("wifiCopy").textContent = t.copy;
+    }
+    if (R.hours) {
+      $("hours").hidden = false;
+      $("hoursLabel").textContent = t.hours;
+      $("hoursText").textContent = typeof R.hours === "string" ? R.hours : R.hours[lang];
+    }
+    $("callLabel").textContent = t.call;
+    $("callText").textContent = R.phone;
+    $("call").href = "tel:" + R.phone.replace(/[^\d+]/g, "");
+    $("mapLabel").textContent = t.map;
+    $("mapText").textContent = R.address;
+    $("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(R.brand.en + " " + R.address);
+    $("foot").textContent = t.vnd;
+    observeSections();
+  }
+
+  let lang = detectLang();
+  render(lang);
+
+  $("langs").addEventListener("click", (e) => {
+    const c = e.target.closest("button")?.dataset.lang;
+    if (!c || c === lang) return;
+    lang = c;
+    storage((s) => s.setItem("menu-lang", c));
+    render(lang);
+  });
+
+  $("menu").addEventListener("click", (e) => {
+    const b = e.target.closest(".thumb");
+    if (!b) return;
+    $("zoomImg").src = b.dataset.photo;
+    $("zoomCap").textContent = b.dataset.cap;
+    $("zoom").classList.add("show");
+  });
+  $("zoom").addEventListener("click", () => $("zoom").classList.remove("show"));
+
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => el.classList.remove("show"), 1600);
+  }
+  $("wifi").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(RESTAURANT.wifi.password); toast(UI[lang].copied); }
+    catch { toast(RESTAURANT.wifi.password); }
+  });
+
+  // 스크롤 위치에 맞춰 상단 카테고리 강조
+  function observeSections() {
+    observer?.disconnect();
+    observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        document.querySelectorAll("nav a").forEach((a) => {
+          const on = a.getAttribute("href") === "#" + e.target.id;
+          a.classList.toggle("active", on);
+          if (on) a.parentElement.scrollTo({ left: a.offsetLeft - a.parentElement.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth" });
+        });
+      }
+    }, { rootMargin: "-70px 0px -70% 0px" });
+    document.querySelectorAll("main section").forEach((s) => observer.observe(s));
+  }
+</script>
+<script src="dasan.js"></script>
+<script src="stores-link.js"></script>
+<script src="lang-menu.js"></script>
+<script src="qr-home.js"></script>
+<!-- analytics:start (tools/analytics.mjs 가 만듦, 직접 고치지 말 것) -->
+<script>(function(){var q=new URLSearchParams(location.search),ig=0;try{var s=localStorage;if(q.has('notrack'))s.setItem('qm_ignore','1');if(q.has('track'))s.removeItem('qm_ignore');ig=s.getItem('qm_ignore')}catch(e){}if(ig)return;try{navigator.sendBeacon('https://qrmenuasia.com/api/hit',JSON.stringify({h:location.hostname,p:location.pathname,l:document.documentElement.lang,s:q.get('utm_source')||'',r:document.referrer,w:screen.width}))}catch(e){}})()</script>
+<!-- analytics:end -->
+</body>
+</html>
