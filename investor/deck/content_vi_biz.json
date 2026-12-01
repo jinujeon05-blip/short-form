@@ -1,0 +1,745 @@
+{
+  "lang": "vi",
+  "font": "Noto Sans KR",
+  "footer": "QR MENU ASIA · Đề xuất kinh doanh",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "QR MENU ASIA · Đề xuất kinh doanh · Tháng 12/2026",
+      "title": "Khách nước ngoài\nđọc được thực đơn",
+      "sub": "Thực đơn QR 5 ngôn ngữ dành cho nhà hàng Việt Nam",
+      "stats": [
+        [
+          "200 quán",
+          "thực đơn làm trong 7 tuần"
+        ],
+        [
+          "5 ngôn ngữ",
+          "tự đổi theo ngôn ngữ điện thoại"
+        ],
+        [
+          "Năm 2",
+          "bắt đầu có lãi (kế hoạch)"
+        ]
+      ],
+      "phones": [
+        "sales/img/demo-sutkkui.jpg",
+        "sales/img/demo-gamasot.jpg",
+        "sales/img/demo-chibaengi.jpg"
+      ]
+    },
+    {
+      "type": "letter",
+      "kicker": "Lời mở đầu",
+      "title": "Chúng tôi bắt đầu từ một\nquán thịt nướng ở Bắc Ninh",
+      "paras": [
+        "Ngày 14 tháng 10 năm 2026, chúng tôi làm thực đơn đầu tiên cho quán thịt nướng Sutkkui ở Bắc Ninh. Thực đơn tự đổi sang tiếng Hàn, Việt, Anh, Trung, Nhật theo ngôn ngữ điện thoại của khách.",
+        "Sau 7 tuần, chúng tôi đã làm thực đơn cho 200 cửa hàng tại Hà Nội, Bắc Ninh và các nơi khác. Màn hình chủ quán tự sửa, đặt món xuống bếp và tích điểm khách quen cũng do chúng tôi tự xây dựng.",
+        "Nay chúng tôi muốn phát triển việc này thành một công ty. Đề xuất này là kế hoạch kinh doanh đó."
+      ],
+      "sign": "Trân trọng, Đại diện QR MENU ASIA",
+      "image": "sales/img/demo-sutkkui.jpg",
+      "caption": "Thực đơn đầu tiên · Sutkkui (Bắc Ninh)"
+    },
+    {
+      "type": "problem",
+      "kicker": "Vấn đề",
+      "title": "Một thực đơn,\nkhách đến từ năm nước",
+      "items": [
+        [
+          "Không hiểu, không gọi món",
+          "Món lạ thường bị khách bỏ qua."
+        ],
+        [
+          "Đổi giá phải in lại",
+          "Nên nhiều nơi để nguyên giá cũ."
+        ],
+        [
+          "Gọi món dễ nhầm",
+          "Bất đồng ngôn ngữ có thể ra nhầm món."
+        ],
+        [
+          "Chủ quán không có số liệu",
+          "Khách nước nào đến, lúc nào, chỉ đoán theo cảm giác."
+        ]
+      ],
+      "note": "Khi làm 200 thực đơn, chúng tôi trực tiếp đọc ảnh thực đơn trên Google Maps và thấy cùng một quán nhưng mỗi ảnh một giá là chuyện thường gặp.",
+      "image": "restaurants/seoulbrothers/img/sign.jpg"
+    },
+    {
+      "type": "solution",
+      "kicker": "Giải pháp",
+      "title": "Quét QR một lần,\nđúng ngôn ngữ",
+      "lead": "Khách quét mã QR trên bàn, thực đơn mở ra bằng ngôn ngữ của điện thoại.",
+      "langs": [
+        "한국어",
+        "Tiếng Việt",
+        "English",
+        "中文",
+        "日本語"
+      ],
+      "points": [
+        [
+          "Không cần cài ứng dụng",
+          "Quét bằng camera là mở ngay."
+        ],
+        [
+          "Chủ quán tự sửa bằng điện thoại",
+          "Giá, hết món, ảnh thường đổi trong 1 phút."
+        ],
+        [
+          "Chỉ cần một tấm ảnh thực đơn",
+          "Dịch và thiết kế là việc của chúng tôi."
+        ]
+      ],
+      "image": "owner-book/img/ko/g02-lang.jpg"
+    },
+    {
+      "type": "product",
+      "kicker": "Sản phẩm",
+      "title": "Từ thực đơn đến nhà bếp, một luồng liền mạch",
+      "shots": [
+        [
+          "owner-book/img/ko/g04-item.jpg",
+          "Thực đơn cho khách",
+          "Xem ảnh rồi chọn món"
+        ],
+        [
+          "owner-book/img/ko/g07-sheet.jpg",
+          "Phiếu gọi món",
+          "Hiển thị theo ngôn ngữ nhân viên"
+        ],
+        [
+          "owner-book/img/ko/o02-editor.jpg",
+          "Màn hình chủ quán sửa",
+          "Sửa giá, hết món bằng điện thoại"
+        ],
+        [
+          "owner-book/img/ko/k02-new.jpg",
+          "Màn hình nhà bếp",
+          "Đơn gửi thẳng xuống bếp"
+        ]
+      ],
+      "note": "Các màn hình là ví dụ chụp từ dữ liệu cửa hàng thử nghiệm."
+    },
+    {
+      "type": "market",
+      "kicker": "Thị trường",
+      "title": "Khách nước ngoài cao kỷ lục,\n330.000 cửa hàng ăn uống",
+      "stats": [
+        [
+          "329.000",
+          "Số quán ăn, cà phê ở Việt Nam",
+          "Ước tính cuối năm 2025"
+        ],
+        [
+          "21,2 triệu",
+          "Khách quốc tế năm 2025",
+          "Cao kỷ lục · tăng 20% so với năm trước"
+        ],
+        [
+          "4,3 triệu",
+          "Trong đó là người Hàn Quốc",
+          "Thứ 2 sau Trung Quốc · 20,5%"
+        ],
+        [
+          "1.141",
+          "Dự án Hàn Quốc ở Bắc Ninh",
+          "Hơn 15,7 tỷ USD"
+        ]
+      ],
+      "tail": "Chỉ cần 1% trong số đó, khoảng 3.300 cửa hàng, dùng gói quản lý hằng tháng (trung bình 315.000 đồng/tháng), doanh thu định kỳ mỗi năm đã khoảng 12,5 tỷ đồng.",
+      "source": "Nguồn: Báo cáo F&B Việt Nam 2025 của iPOS.vn (VIR, 04/2026, ước tính theo khảo sát mẫu) · Thống kê du lịch Việt Nam (Vietnam News, 01/2026) · Đầu tư tại Bắc Ninh (Vietnam News, 2026). Phép tính 1% là ước lượng của chúng tôi."
+    },
+    {
+      "type": "traction",
+      "kicker": "Đến nay",
+      "title": "200 cửa hàng trong 7 tuần",
+      "big": "200",
+      "bigLabel": "thực đơn đã làm",
+      "regions": [
+        [
+          "Hà Nội",
+          122
+        ],
+        [
+          "Bắc Ninh",
+          75
+        ],
+        [
+          "Khác",
+          3
+        ]
+      ],
+      "milestones": [
+        [
+          "10.14",
+          "Thực đơn đầu tiên"
+        ],
+        [
+          "Cuối T10",
+          "Màn hình chủ quán sửa"
+        ],
+        [
+          "Tháng 11",
+          "Đặt món xuống bếp · tích điểm"
+        ],
+        [
+          "11.18",
+          "Cửa hàng đầu tiên dùng đặt món"
+        ]
+      ],
+      "note": "Phần lớn là bản mẫu làm trước khi ký hợp đồng để cho chủ quán xem. Biến bản mẫu thành hợp đồng là bước tiếp theo.",
+      "gallery": [
+        "gamasot",
+        "eros",
+        "anvoi",
+        "chibaengi",
+        "biwon",
+        "jinmi",
+        "bacninhbanjeom",
+        "baba",
+        "doya",
+        "chingu",
+        "jongno",
+        "madang"
+      ]
+    },
+    {
+      "type": "signs",
+      "title": "Những biển hiệu này,\nchúng tôi đều đã có thực đơn",
+      "sub": "Các nhà hàng ở Hà Nội và Bắc Ninh. Ảnh là ảnh cửa hàng công khai trên Google Maps.",
+      "images": [
+        "butumak",
+        "cheonguk",
+        "chingu",
+        "doya",
+        "eosusa",
+        "palgakdo",
+        "jinmi",
+        "jjajang",
+        "jongno",
+        "bacninhbanjeom",
+        "badasho",
+        "seoseo",
+        "sujeong",
+        "taebaeksan",
+        "inyeon",
+        "kkeutdon",
+        "texasbbq",
+        "donamdong"
+      ]
+    },
+    {
+      "type": "why",
+      "kicker": "Vì sao chọn chúng tôi",
+      "title": "Ba điểm mạnh của chúng tôi",
+      "cols": [
+        [
+          "Làm trước, cho xem trước",
+          "Trước khi ký hợp đồng, chúng tôi làm thực đơn thật của quán và cho xem ngay trên điện thoại. Chủ quán thấy sản phẩm hoàn chỉnh, không phải bản giới thiệu nên quyết định nhanh.",
+          "investor/deck/img/stores-ko.png",
+          "Trang tìm quán qrmenuasia.com"
+        ],
+        [
+          "Đội AI giúp chi phí thấp",
+          "AI chia nhau đọc thực đơn, dịch, thiết kế và kiểm tra. Nhờ vậy một người làm được 200 cửa hàng trong 7 tuần.",
+          "sales/img/demo-madang.jpg",
+          "Quán Hàn 78 món cũng làm cùng cách"
+        ],
+        [
+          "Mỗi quán một thiết kế",
+          "Khung giống nhau nhưng màu và họa tiết đổi theo biển hiệu, thực đơn của quán. Để chủ quán thấy đúng là quán của mình.",
+          "sales/img/demo-eros.jpg",
+          "Bar EROS · vàng và đen"
+        ]
+      ]
+    },
+    {
+      "type": "compare",
+      "kicker": "So sánh",
+      "title": "Các cách khác chủ quán có thể chọn",
+      "head": [
+        "",
+        "Thực đơn giấy",
+        "PDF·ảnh gắn QR",
+        "Hệ thống gọi món của POS",
+        "QR MENU ASIA"
+      ],
+      "rows": [
+        [
+          "Tự động 5 ngôn ngữ",
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          "Sửa giá ngay",
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          "Thiết kế riêng cho quán",
+          2,
+          1,
+          0,
+          2
+        ],
+        [
+          "Chỉ cần đưa ảnh là làm",
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          "Kết nối gọi món · nhà bếp",
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          "Mang khách mới đến",
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "legend": "● Tốt   ◐ Một phần   ○ Không — Mỗi công ty một khác; đây là đánh giá của chúng tôi cho trường hợp thông thường.",
+      "note": "Với các công ty POS, chúng tôi có thể là đối tác dùng chung hơn là đối thủ. Chúng tôi bắt đầu từ thực đơn của các nhà hàng có khách nước ngoài."
+    },
+    {
+      "type": "pricing",
+      "kicker": "Cách kiếm tiền",
+      "title": "Thu một lần, thu hằng tháng",
+      "cards": [
+        [
+          "Cơ bản",
+          "2.500.000",
+          "đồng · 1 lần",
+          "Thực đơn 5 ngôn ngữ, thẻ QR, ảnh mạng xã hội"
+        ],
+        [
+          "Cao cấp",
+          "5.000.000",
+          "đồng · 1 lần",
+          "Thiết kế riêng cho quán, chỉnh ảnh món, video quảng bá"
+        ],
+        [
+          "Quản lý hằng tháng",
+          "350.000",
+          "đồng · mỗi tháng (sau 2 năm: 400.000)",
+          "Màn hình chủ quán sửa, báo cáo lượt xem, sửa hộ"
+        ]
+      ],
+      "highlight": 2,
+      "extra": "Tùy chọn: giỏ hàng·phiếu gọi món 2.500.000 đồng · tên miền riêng từ 500.000 đồng/năm · hệ thống gọi món xuống bếp tính riêng",
+      "future": "Sẽ bổ sung: gói thuê bao hệ thống gọi món, quảng cáo trên trang tìm quán, phí hợp tác với công ty máy in·thanh toán",
+      "note": "Giá công khai (tăng từ 2 triệu·4 triệu·300.000 đồng hồi 11/2026). Phí hằng tháng dự kiến lên 400.000 đồng sau 2 năm (gồm cửa hàng cũ, báo trước 6 tháng)."
+    },
+    {
+      "type": "unit",
+      "kicker": "Hiệu quả kinh tế của một cửa hàng",
+      "title": "Theo kế hoạch, mỗi cửa hàng mang về\nhơn 5 lần chi phí có được",
+      "big": "5,4 lần",
+      "bigLabel": "doanh thu cả vòng đời ÷ chi phí có được",
+      "bars": [
+        [
+          "Doanh thu cả vòng đời một cửa hàng",
+          20.8,
+          "~20,8 triệu đồng"
+        ],
+        [
+          "Chi phí có một cửa hàng",
+          3.9,
+          "~3,9 triệu đồng"
+        ]
+      ],
+      "facts": [
+        [
+          "Doanh thu năm đầu",
+          "7.430.000 đồng"
+        ],
+        [
+          "Thời gian dùng trung bình",
+          "khoảng 50 tháng"
+        ],
+        [
+          "Chi phí máy chủ",
+          "5.000 đ/tháng"
+        ]
+      ],
+      "note": "Giả định: phí làm trung bình 3.250.000 đồng (7 Cơ bản · 3 Cao cấp), tùy chọn 400.000 đồng, phí quản lý hằng tháng trung bình 315.000 đồng (đã gồm giảm giá trả theo năm; từ tháng thứ 25 tính 360.000 đồng theo mức 400.000), mỗi tháng 2% hủy. Chi phí có được gồm lương kinh doanh, marketing, hoa hồng, in ấn; chưa tính lương đại diện, xe và thuế."
+    },
+    {
+      "type": "sales",
+      "kicker": "Kinh doanh",
+      "title": "Mang bản mẫu đến gặp chủ quán",
+      "steps": [
+        [
+          "Làm trước",
+          "Dùng ảnh Google Maps làm sẵn thực đơn của quán"
+        ],
+        [
+          "Đến gặp",
+          "\"Đây là thực đơn quán của anh/chị\", cho xem trên điện thoại"
+        ],
+        [
+          "Dùng thử miễn phí",
+          "Đặt thẻ QR và cho xem số lượt khách truy cập"
+        ],
+        [
+          "Hợp đồng",
+          "Ký phí làm và phí quản lý hằng tháng"
+        ]
+      ],
+      "goal": "Mục tiêu: Năm 1 mỗi tháng ký mới 15 cửa hàng",
+      "goalSub": "2 nhân viên mỗi tháng gặp ~50 quán, ký 5 cửa hàng mỗi người; đại diện cũng ký 5 cửa hàng (tỷ lệ ký ~10%). Từ Năm 2, nhờ giới thiệu và hợp tác khu người Hàn, mục tiêu 7–8 cửa hàng/người.",
+      "image": "investor/deck/img/stores-ko.png"
+    },
+    {
+      "type": "plan",
+      "kicker": "Kế hoạch 3 năm · Cơ bản",
+      "title": "Năm 1 chuẩn bị, từ Năm 2 có lãi,\nNăm 3 lợi nhuận hoạt động 2,59 tỷ đồng",
+      "cats": [
+        "Năm 1",
+        "Năm 2",
+        "Năm 3"
+      ],
+      "series": [
+        [
+          "Tổng doanh thu",
+          [
+            10.0,
+            28.69,
+            57.58
+          ]
+        ],
+        [
+          "Trong đó doanh thu quản lý hằng tháng",
+          [
+            3.43,
+            13.36,
+            33.49
+          ]
+        ],
+        [
+          "Tổng chi phí",
+          [
+            14.51,
+            23.01,
+            31.73
+          ]
+        ]
+      ],
+      "unit": "Đơn vị: 100 triệu đồng",
+      "facts": [
+        [
+          "+2,59 tỷ đồng",
+          "Lợi nhuận hoạt động Năm 3"
+        ],
+        [
+          "+570 triệu đồng",
+          "Lợi nhuận hoạt động Năm 2 (năm đầu có lãi)"
+        ],
+        [
+          "Tháng thứ 14",
+          "Bắt đầu có lãi mỗi tháng"
+        ],
+        [
+          "987 cửa hàng",
+          "Số cửa hàng thuê bao cuối Năm 3"
+        ]
+      ],
+      "note": "Giả định: ký mới/tháng 15 → 35 → 55 (gồm 5 của đại diện), nhân viên 2 → 4 → 6. Phí hằng tháng từ Năm 3: 350.000 → 400.000 đồng (gồm cửa hàng cũ). Chưa tính thuế."
+    },
+    {
+      "type": "pl",
+      "kicker": "Thu chi 3 năm · Kế hoạch cơ bản (đơn vị: 100 triệu đồng)",
+      "title": "Doanh thu và chi phí theo từng khoản",
+      "cols": [
+        "Năm 1",
+        "Năm 2",
+        "Năm 3"
+      ],
+      "rows": [
+        [
+          "Tổng doanh thu",
+          "10,00",
+          "28,69",
+          "57,58"
+        ],
+        [
+          "· Phí làm (Cơ bản 2.500.000 · Cao cấp 5.000.000 đồng)",
+          "5,85",
+          "13,65",
+          "21,45"
+        ],
+        [
+          "· Tùy chọn (giỏ hàng, tên miền...)",
+          "0,72",
+          "1,68",
+          "2,64"
+        ],
+        [
+          "· Quản lý hằng tháng (350.000, từ Năm 3: 400.000 đồng)",
+          "3,43",
+          "13,36",
+          "33,49"
+        ],
+        [
+          "Tổng chi phí",
+          "14,51",
+          "23,01",
+          "31,73"
+        ],
+        [
+          "· Lương nhân viên (kinh doanh·sản xuất·quản lý)",
+          "4,20",
+          "10,08",
+          "14,28"
+        ],
+        [
+          "· Lương đại diện (30.000.000 đồng/tháng)",
+          "3,60",
+          "3,60",
+          "3,60"
+        ],
+        [
+          "· Xe·tài xế (đi làm, kinh doanh quán Hàn)",
+          "3,60",
+          "3,60",
+          "3,60"
+        ],
+        [
+          "· Quảng cáo·marketing",
+          "1,20",
+          "1,80",
+          "3,60"
+        ],
+        [
+          "· Hoa hồng 10%·in thẻ QR",
+          "0,66",
+          "1,80",
+          "2,94"
+        ],
+        [
+          "· Văn phòng·máy chủ·công cụ AI",
+          "1,25",
+          "2,13",
+          "3,71"
+        ],
+        [
+          "Lợi nhuận hoạt động",
+          "−4,52",
+          "+5,68",
+          "+25,85"
+        ],
+        [
+          "Cuối năm: cửa hàng thuê bao · nhân sự",
+          "161 CH · 4 người",
+          "503 CH · 8 người",
+          "987 CH · 11 người"
+        ]
+      ],
+      "bold": [
+        1,
+        5,
+        12
+      ],
+      "note": "Giả định: ký mới 15 → 35 → 55 cửa hàng/tháng (gồm 5 của đại diện, không hoa hồng), làm mới trung bình 3,25 triệu, tùy chọn 400.000, phí hằng tháng 315.000 đồng, hủy 2%/tháng; từ Năm 3 phí 400.000 đồng (TB 360.000)."
+    },
+    {
+      "type": "monthly",
+      "kicker": "Chi phí một tháng năm đầu",
+      "title": "Năm đầu mỗi tháng chi khoảng 120 triệu đồng",
+      "center": "120",
+      "unit": "triệu đồng / tháng",
+      "items": [
+        [
+          "Lương nhân viên",
+          35,
+          "Kinh doanh 2 người (mỗi người 12.000.000)·sản xuất 1 người (11.000.000)"
+        ],
+        [
+          "Lương đại diện",
+          30,
+          "1 đại diện"
+        ],
+        [
+          "Xe·tài xế",
+          30,
+          "Xe 7 chỗ + tài xế · đi làm và kinh doanh quán Hàn"
+        ],
+        [
+          "Quảng cáo·marketing",
+          10,
+          "Quảng cáo online·tờ rơi·cộng đồng người Hàn"
+        ],
+        [
+          "Văn phòng",
+          5,
+          "Thuê văn phòng nhỏ"
+        ],
+        [
+          "Máy chủ·công cụ AI",
+          5,
+          "Thuê bao AI·máy chủ·tên miền"
+        ],
+        [
+          "Hoa hồng kinh doanh",
+          3,
+          "10% phí làm cho mỗi hợp đồng của nhân viên (không gồm đại diện)"
+        ],
+        [
+          "In thẻ QR",
+          2,
+          "Thẻ·chân đế 150.000 đồng/cửa hàng (15 cửa hàng/tháng)"
+        ]
+      ],
+      "box": "Doanh thu tháng đầu khoảng 60.000.000 đồng, tháng thứ 12 khoảng 106.000.000 đồng (gồm 5 hợp đồng của đại diện). Trong chi phí, 60.000.000 đồng (lương đại diện·xe) là cố định nên cửa hàng thuê bao càng tăng, lợi nhuận tăng càng nhanh."
+    },
+    {
+      "type": "scenario",
+      "kicker": "Lúc tốt và lúc xấu",
+      "title": "Chúng tôi đã tính cả lúc xấu",
+      "cols": [
+        "Thận trọng",
+        "Cơ bản",
+        "Tích cực"
+      ],
+      "rows": [
+        [
+          "Nhân viên kinh doanh",
+          "Giữ 2 người",
+          "2 → 4 → 6 người",
+          "3 → 5 → 10 người"
+        ],
+        [
+          "Ký mới mỗi tháng (gồm 5 của đại diện)",
+          "Giữ 15 CH",
+          "15 → 35 → 55 CH",
+          "20 → 45 → 85 CH"
+        ],
+        [
+          "Cửa hàng thuê bao cuối Năm 3",
+          "388 CH",
+          "987 CH",
+          "1.428 CH"
+        ],
+        [
+          "Doanh thu Năm 3",
+          "2,14 tỷ đồng",
+          "5,76 tỷ đồng",
+          "8,42 tỷ đồng"
+        ],
+        [
+          "Lợi nhuận hoạt động (Năm 1·2·3, 100 triệu đồng)",
+          "−4,5 / +0,4 / +5,9",
+          "−4,5 / +5,7 / +25,9",
+          "−3,5 / +11,5 / +43,7"
+        ],
+        [
+          "Bắt đầu có lãi mỗi tháng",
+          "Tháng thứ 18",
+          "Tháng thứ 14",
+          "Tháng thứ 13"
+        ]
+      ],
+      "warn": "Chúng tôi tính đại diện cũng trực tiếp bán hàng, mỗi tháng ký 5 cửa hàng. Kịch bản thận trọng (2 nhân viên kinh doanh 10 cửa hàng + đại diện 5 cửa hàng, giữ nguyên) vẫn có lãi từ tháng thứ 18, nhưng lợi nhuận Năm 2 chỉ 40 triệu đồng. Vì vậy cứ 6 tháng chúng tôi kiểm tra số hợp đồng, khi số hợp đồng mỗi người tăng thì mới thêm nhân viên kinh doanh. Việc tăng phí quản lý hằng tháng (400.000 đồng sau 2 năm) cũng đã nằm trong mọi kế hoạch.",
+      "rh": 50
+    },
+    {
+      "type": "roadmap",
+      "kicker": "Phía trước",
+      "title": "Từ Việt Nam ra châu Á",
+      "steps": [
+        [
+          "Nửa đầu 2027",
+          "Xây nền tảng",
+          "Thành lập công ty, đội kinh doanh, biến bản mẫu Bắc Ninh·Hà Nội thành hợp đồng"
+        ],
+        [
+          "Nửa cuối 2027",
+          "100 cửa hàng đầu tiên",
+          "Chế độ giới thiệu, hợp tác khu người Hàn, phát triển trang tìm quán"
+        ],
+        [
+          "2028",
+          "Toàn Việt Nam",
+          "TP.HCM·Đà Nẵng·Nha Trang·Phú Quốc, thuê bao hệ thống gọi món"
+        ],
+        [
+          "2029",
+          "Ra châu Á",
+          "Cùng cách làm tại Thái Lan, Philippines... và các điểm du lịch Hàn Quốc"
+        ]
+      ],
+      "vision": "Khách nước ngoài vào nhà hàng nào cũng đọc thực đơn và gọi món bằng ngôn ngữ của mình.\nCàng nhiều cửa hàng, càng thành 'bản đồ nhà hàng được khách nước ngoài tin tưởng'.",
+      "image": "restaurants/jongno/img/sign.jpg"
+    },
+    {
+      "type": "risk",
+      "kicker": "Rủi ro và cách ứng phó",
+      "title": "Chúng tôi không chỉ nói điều tốt",
+      "items": [
+        [
+          "Hợp đồng có thể chậm",
+          "Cho dùng thử miễn phí để thấy số liệu trước, cứ 6 tháng kiểm tra và giảm chi phí."
+        ],
+        [
+          "Có thể nhiều cửa hàng hủy",
+          "Giữ chân bằng tính năng dùng hằng ngày (sửa·gọi món·khách quen); việc tăng phí sau 2 năm được báo trước 6 tháng. Lý do hủy được ghi lại mỗi tháng."
+        ],
+        [
+          "Công ty POS lớn có thể bám theo",
+          "Thế mạnh là đa ngôn ngữ, thiết kế riêng và chi phí thấp. Cũng có thể dùng chung với POS."
+        ],
+        [
+          "Phụ thuộc vào một người đại diện",
+          "Quy trình làm và quy tắc đều đã được lưu thành văn bản. Khi công ty lớn lên sẽ giao lại cho nhân viên."
+        ],
+        [
+          "Bản mẫu làm khi chưa được đồng ý",
+          "Làm từ thông tin công khai và ghi rõ nguồn. Gỡ xuống nếu chủ quán yêu cầu."
+        ],
+        [
+          "Sai giá·sai bản dịch",
+          "3 bước: đọc → đối chiếu lại → kiểm tra cuối. Kiểm tra để lỗi giá bị chặn trước khi công khai."
+        ]
+      ]
+    },
+    {
+      "type": "closing",
+      "kicker": "Mời đồng hành cùng chúng tôi",
+      "title": "Sản phẩm đã vận hành.\nGiờ chúng tôi cần sức mạnh bán hàng.",
+      "steps": [
+        [
+          "Xem trực tiếp",
+          "Mở thực đơn của 200 cửa hàng trên điện thoại tại qrmenuasia.com"
+        ],
+        [
+          "Gặp và giải thích",
+          "Chúng tôi giải thích chi tiết màn hình chủ quán, màn hình bếp và các số liệu"
+        ],
+        [
+          "Cách đồng hành",
+          "Số vốn đầu tư và điều kiện sẽ trao đổi khi gặp mặt"
+        ]
+      ],
+      "contactTitle": "Liên hệ",
+      "contacts": [
+        "qrmenuasia.com",
+        "Tiếng Hàn 0917 302 200 (điện thoại·Zalo) · KakaoTalk jjw4164",
+        "Tiếng Việt 0937 250 787 (điện thoại·Zalo)"
+      ],
+      "disclaimer": "Các con số kế hoạch trong đề xuất này là ước tính theo giả định và không đảm bảo lợi nhuận trong tương lai."
+    }
+  ],
+  "docName": "사업제안서"
+}
