@@ -1,12 +1,13 @@
 // QR메뉴 운영자 팝업(2026-12-02 캡틴 가-1·나-1): 가게마다 켜고 끈다.
 // - 기본값: 가게 찾기 목록(stores/data.js)에서 listing: true 인 가게만 켜짐, 정식 가게는 꺼짐.
-// - 관리 화면 스위치로 바꾼 값은 cfg/popup.json(공개 파일, 비밀 아님)의 shops[가게] = true/false 로 남고 기본값보다 앞선다.
+// - 관리 화면 스위치로 바꾼 값은 cfg/popup-<무작위>.json 의 shops[가게] = true/false 로 남고 기본값보다 앞선다.
+//   덮어쓴 Blob 은 CDN 이 옛 내용을 주므로(2026-11-16 주방 건) 쓸 때마다 새 이름 파일로 저장한다(setSecret 방식).
 // - 관리 화면에서 영업 상태를 '정식·계약'으로 바꾸면 admin.js 가 이 가게를 false 로 적는다(추천 3).
 const fs = require('fs');
 const path = require('path');
 const S = require('./_store');
 
-const CFG = 'cfg/popup.json';
+const CFG = 'cfg/popup';
 let listing = null;
 function listingSet() {
   if (listing) return listing;
@@ -24,7 +25,7 @@ function listingSet() {
 let cache = null, cacheAt = 0;
 async function readCfg(fresh) {
   if (!fresh && cache && Date.now() - cacheAt < 60000) return cache;
-  const c = await S.getJson(CFG, null);
+  const c = await S.getSecret(CFG, null);
   cache = c && typeof c === 'object' && c.shops ? c : { shops: {} };
   cacheAt = Date.now();
   return cache;
@@ -41,7 +42,7 @@ async function setOn(shop, on) {
   const shops = { ...c.shops };
   if (on === null) delete shops[shop]; else shops[shop] = !!on;
   const next = { shops, updatedAt: Date.now() };
-  await S.setPublic(CFG, next);
+  await S.setSecret(CFG, next);
   cache = next; cacheAt = Date.now();
   return next;
 }

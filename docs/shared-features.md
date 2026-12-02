@@ -19,7 +19,7 @@
 ## QR메뉴 운영자 팝업 (2026-12-02 캡틴 가-1·나-1·추천 1·3)
 - 손님 메뉴판이 열리면 1.2초 뒤 가운데 작은 창: 'QR메뉴 안내' + 안내 문구(공개 정보로 만든 안내용, 주문 전 직원 확인) + [주변 가게 메뉴판 더 보기](qrmenuasia.com/stores, 새 탭) + [사장님 상담](Zalo, 베트남어 화면은 베트남어 번호) + 닫기. 5개 언어, 메뉴판 언어를 따라 바뀜. **한 번 닫거나 버튼을 누르면 그 폰·그 가게는 오늘 하루 안 뜸**(`localStorage qm_pop_<가게>`). `?nopop`·단골 도장 QR(`?stamp`·`?use`)로 들어오면 안 뜸, 사진 크게 보기·단골 창이 열려 있으면 기다렸다 뜸.
 - **가게 배포 불필요**: 모든 메뉴판이 이미 부르는 `/api/override`가 켜진 가게에만 `/popup-rt.js`를 붙인다 → `qrmenu-intro` 배포 한 번으로 전 가게 적용. 원본 `sales/popup-rt.js`, 켜짐 판단 `sales/api/_popup.js`.
-- **켜짐 기준**: 관리 화면 스위치로 정한 값(`cfg/popup.json`, 공개 Blob) → 없으면 기본값 = `sales/stores/data.js`에서 `listing: true`인 가게만 켜짐(정식 가게·목록에 없는 가게는 꺼짐). `data.js`는 `vercel.json`의 `includeFiles`로 함수에 같이 올라간다.
+- **켜짐 기준**: 관리 화면 스위치로 정한 값(`cfg/popup-<무작위>.json`, 쓸 때마다 새 이름 — 덮어쓴 Blob은 CDN이 옛 내용을 줌) → 없으면 기본값 = `sales/stores/data.js`에서 `listing: true`인 가게만 켜짐(정식 가게·목록에 없는 가게는 꺼짐). `data.js`는 `vercel.json`의 `includeFiles`로 함수에 같이 올라간다.
 - **관리 화면**(`/admin` 가게 관리): 상태 옆 '운영자 팝업' 칸 버튼(켜짐/꺼짐, 작은 '기본' = 아직 손대지 않음)으로 켜고 끔(확인 창). 위 안내 상자에 켜진 가게 수. **상태를 '정식·계약'으로 바꾸면 자동으로 꺼짐**(`admin.js` crm-set). 반영은 서버 캐시 15초~1분 + 손님 브라우저가 한 번 옛 답을 쓸 수 있음(다음 열 때 반영).
 - **숫자**(추천 1): 팝업이 `/api/hit`에 `{e, shop}`을 보내 `pev/<날짜>/<가게>/<show|stores|talk|close>.<방문자>.<무작위>`로 남김(`qm_ignore` 폰은 안 남김). `/api/stats` 응답 `popup` = 가게별 하루 단위 사람 수. 관리 화면 리포트 탭 위 합계 줄 + 표 '팝업' 칸(본/가게 더 보기/상담) + CSV 3칸.
 - 상담 번호는 `sales/content.js` `CONTACT`와 같게 `popup-rt.js`의 `ZALO`에 따로 적혀 있다 → **번호가 바뀌면 두 곳을 같이 고친다.**
