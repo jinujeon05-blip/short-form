@@ -1611,6 +1611,39 @@
       };
       westModalBack?.addEventListener('click', e => { if (e.target === westModalBack) closeWestModal(); });
       const wEsc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      function openYuriPromptModal(pr, copied) {
+        if (!westModalBack || !westModal || !pr) return;
+        westModal.innerHTML = `
+          <div class="oa-wm-head"><b>${wEsc(pr.label)}</b></div>
+          <button type="button" class="oa-wm-x" data-wm-close aria-label="닫기">×</button>
+          <div class="oa-wm-body" style="gap:8px;">
+            <div class="oa-wm-pr-top${copied ? '' : ' warn'}" data-pr-top>
+              <span class="oa-wm-pr-stat" data-pr-stat>${copied ? '✅ 클립보드에 자동 복사 완료! AI 채팅창에 바로 Ctrl+V로 붙여넣으세요.' : '⚠️ 자동 복사가 막혀 있어요. 아래 [다시 복사]를 누르거나 원문을 선택해 복사하세요.'}</span>
+              <button type="button" class="oa-wm-btn" data-pr-copy>📋 프롬프트 다시 복사</button>
+            </div>
+            <div class="oa-wm-pr-grid">
+              <div class="oa-wm-pr-card"><small>📌 이 프롬프트 설명</small><p>${wEsc(pr.desc || '사무실 에셋 생성용 표준 프롬프트입니다.')}</p></div>
+              <div class="oa-wm-pr-card"><small>🖼️ 첨부할 기준 이미지</small><p>${wEsc(pr.ref || '해당 캐릭터의 기존 정면 기준 PNG 1장')}</p></div>
+              <div class="oa-wm-pr-card"><small>💾 저장 위치 · 팁</small><p>${wEsc(pr.save || 'dashboard/static/office-anime/assets/ 폴더에 저장 후 AI에게 "넣었어"라고 알려주세요.')}</p></div>
+            </div>
+            <div class="oa-wm-sec-row"><b>📜 복사된 프롬프트 원문 (클릭하면 전체 선택)</b></div>
+            <pre class="oa-wm-pr-pre">${wEsc(pr.prompt)}</pre>
+          </div>`;
+        westModal.querySelector('[data-wm-close]')?.addEventListener('click', closeWestModal);
+        const copyBtn = westModal.querySelector('[data-pr-copy]');
+        const topEl = westModal.querySelector('[data-pr-top]');
+        const statEl = westModal.querySelector('[data-pr-stat]');
+        copyBtn?.addEventListener('click', async () => {
+          const ok = await copyText(pr.prompt);
+          SFX.tap();
+          if (topEl) topEl.classList.toggle('warn', !ok);
+          if (statEl) statEl.textContent = ok
+            ? '✅ 다시 복사 완료! 원하는 AI 채팅창에 바로 Ctrl+V로 붙여넣으세요.'
+            : '⚠️ 자동 복사가 막혀 있어요. 아래 원문을 직접 클릭해 복사해 주세요.';
+        });
+        westModalBack.hidden = false;
+        pushModalHist();
+      }
       async function openWestModal(kind) {
         if (kind === 'west_craft') { openTalkModal('sua'); return; }
         if (!westModalBack || !westModal) return;
@@ -4996,38 +5029,104 @@
           const presets = [
             {
               label: '[사진1] 책상 앞모습 앉기 4컷 시트',
+              desc: '본관·서관 책상에 앞을 보고 앉아 일하는 직원의 상반신 4가지 동작(타이핑·통화·메모·응원)을 한 번에 뽑는 16:9 가로 4컷 시트입니다.',
+              ref: '해당 직원의 정면 전신 기준 PNG 1장 (예: 비서실장-원본.png, 자료 해석 비서.png)',
+              save: 'assets/ 폴더에 저장 → AI가 4장으로 자동 분할해 <직원>-seat-1~4.webp로 적용합니다.',
               prompt: `[수행비서 유리 · 책상 앞모습 앉기 4컷 이미지 프롬프트]\n대상 캐릭터: ${topic}\n\n아래 영문 프롬프트를 그대로 사용해 16:9 가로 4컷(1행 4열) 스프라이트 시트를 생성하세요:\nUsing the attached Korean webtoon 2D anime character as exact reference (keep identical face, hairstyle, outfit, ID lanyard). Clean flat solid light-gray background (#E8ECF2), zero desk, zero chair, zero text. 4x1 horizontal sprite sheet of 4 equal-sized upper-body front-facing seated desk poses cleanly cropped straight at desk-top waist level: (1) typing focused with both hands resting at bottom edge, (2) smiling brightly talking on smartphone held to ear, (3) looking down writing notes with a pen, (4) cheerful encouraging smile raising one fist lightly. Crisp Korean webtoon cel-shaded illustration style, consistent proportions across all 4 panels.`
             },
             {
-              label: '[사진2] 책상 뒷모습 앉기 4컷 시트',
+              label: '[사진2] 책상 뒷모습 앉기 4컷 시트 (수아·감찰관 등)',
+              desc: '모니터를 바라보며 등을 보이고 앉아 일하는 직원의 뒷모습 4컷 시트입니다. 서관 수아 책상이나 본관 북향 책상에 쓰입니다.',
+              ref: '해당 직원의 뒷모습 기준 PNG 1장 (예: sua-ref-back.png)',
+              save: 'assets/ 폴더에 저장 → AI가 의자 등받이 마스크와 각도를 맞춰 착석 적용합니다.',
               prompt: `[수행비서 유리 · 책상 뒷모습 앉기 4컷 이미지 프롬프트]\n대상 캐릭터: ${topic}\n\n아래 영문 프롬프트를 그대로 사용해 16:9 가로 4컷(1행 4열) 뒷모습 시트를 생성하세요:\nUsing the attached Korean webtoon 2D anime character as exact reference (keep identical back hairstyle, jacket, skirt, posture). Clean flat solid light-gray background (#E8ECF2), zero desk, zero chair, zero text. 4x1 horizontal sprite sheet of 4 equal-sized rear-view seated desk poses facing directly away from camera, cleanly cropped at hip/seat level: (1) hands up typing/working at desk, (2) left hand raised adjusting glasses or hair, (3) poised upright working posture, (4) right hand holding a pen lightly raised while reviewing. Crisp Korean webtoon cel-shaded illustration style, consistent scale across all 4 panels.`
             },
             {
-              label: '[사진3] 신관 12컷 시트 (소파8·음료2·스낵2)',
+              label: '[사진3] 신관 12컷 휴식 시트 (소파8·음료2·스낵2)',
+              desc: '신관 라운지 소파에 앉아 쉬거나 냉장고 음료·스낵바 커피와 크루아상을 즐기는 전신 12가지 동작 시트(세로 2:3)입니다.',
+              ref: '해당 직원의 정면 전신 기준 PNG 1장 (예: yuri-ref-front.png, sua-ref-front.png)',
+              save: 'assets/ 폴더에 "<이름>-12컷.png"로 저장 → AI가 소파·음료·스낵 동작으로 분할 적용합니다.',
               prompt: `[수행비서 유리 · 신관 12컷 휴식 시트 이미지 프롬프트]\n대상 캐릭터: ${topic}\n\n아래 영문 프롬프트를 그대로 사용해 세로 2:3 비율 4열×3행(총 12컷) 시트를 생성하세요:\nUsing the attached Korean webtoon 2D anime character as exact reference (keep 100% identical face, hair, outfit, shoes across all 12 poses). Pure solid flat white background (#FFFFFF), ZERO sofa, ZERO chair, ZERO white cube/box, ZERO floor shadow, ZERO text. Clean 4-column x 3-row grid (12 separate full-body poses with generous white spacing):\n- Row 1 (4 front-facing seated poses, legs together/crossed, floating cleanly with no chair): (1) hands folded politely, (2) holding clipboard, (3) friendly presenting gesture, (4) relaxed hands resting at sides.\n- Row 2 (4 side-facing LEFT seated poses, legs crossed, no chair): (1) poised glancing front, (2) reading clipboard, (3) graceful open-hand gesture, (4) thoughtful chin rest.\n- Row 3 (4 front-facing standing full-body poses): (1) holding beverage cup/can, (2) sipping beverage happily, (3) holding coffee mug and small croissant plate, (4) winking smile holding coffee mug and croissant plate.\nCrisp Korean webtoon 2D anime style, identical character height and clean edges.`
             },
             {
-              label: '[영상1] 캐릭터 걷기·인사 영상 (9:16 순백)',
-              prompt: `[수행비서 유리 · 2D 애니 캐릭터 걷기/인사 영상 프롬프트 작성]\n대상: ${topic}\n\n첨부한 순백(#FFFFFF) 9:16 기준 이미지를 유지하며 Google Flow / Veo 3.1 Fast / Kling 3.0용 영문 프롬프트를 작성해 주세요.\n- 필수 조건: 순백 단색 배경(#FFFFFF), 소품·그림자·그라데이션 없음, 카메라 완전 고정(줌/패닝 금지), 머리~구두 끝까지 여백 넉넉한 전신, 자연스러운 반복 루프(treadmill walk 또는 45도 인사).`
+              label: '[사진4] 새 캐릭터 4방향 전신 턴어라운드 시트',
+              desc: '새로운 직원이나 VIP 손님을 사무실에 추가할 때 가장 먼저 만드는 정면·뒷면·좌측·우측 4방향 전신 기준 이미지입니다.',
+              ref: '새로 만들 캐릭터 참고 사진(선택) 또는 텍스트 설명만 입력',
+              save: 'assets/ 폴더에 "<이름>-턴어라운드.png"로 저장 → 이후 걷기·앉기·상태창의 원본이 됩니다.',
+              prompt: `[수행비서 유리 · 새 캐릭터 4방향 전신 턴어라운드 프롬프트]\n대상 캐릭터: ${topic}\n\n아래 영문 프롬프트를 사용해 16:9 가로 4방향 전신 캐릭터 시트를 생성하세요:\nKorean 2D webtoon manhwa anime character turnaround sheet of ${topic}, full-body standing poses arranged cleanly side by side in 4 views: (1) Front view, (2) Right side profile view, (3) Back view, (4) Left side profile view. Pure flat solid bright chroma-key green background (#00FF00), zero floor shadows, zero props, zero text, zero labels. Keep 100% identical face, hairstyle, outfit details, proportions, and shoe height aligned on the exact same horizontal floor line across all 4 views. Crisp clean anime cel-shaded line art, high resolution.`
             },
             {
-              label: '[영상2] 상태창 16:9 프로필 영상 (황금 러그)',
-              prompt: `[수행비서 유리 · 상태창 16:9 프로필 영상 프롬프트 작성]\n대상: ${topic}\n\nUI 없는 status-bg-pc 황금 러그 위 16:9 단일 기준 이미지를 유지하는 영문 프롬프트를 작성해 주세요.\n- 필수 조건: strictly 100% static locked tripod camera (ZERO zoom, ZERO push-in, ZERO pan), 배경·의상·얼굴 변형 금지, 부드러운 눈 깜빡임·미소·작은 손인사 후 시작 자세로 자연스럽게 복귀하는 루프.`
+              label: '[사진5] 오피스 배경·신관/서관 확장 16:9 쇼룸',
+              desc: '본관 사무실과 바닥 나무결·가구 크기가 1:1로 자연스럽게 이어지는 서관·신관 확장 배경 이미지를 생성하는 프롬프트입니다.',
+              ref: '기존 본관 배경(bg-office.webp)을 스타일·가구 비율 참고 이미지로 첨부',
+              save: 'assets/ 폴더에 저장 → AI가 경량 WebP로 변환해 본관 옆 확장 맵으로 연결합니다.',
+              prompt: `[수행비서 유리 · 오피스 확장 배경 16:9 쇼룸 프롬프트]\n공간 주제: ${topic}\n\n기존 본관 배경(bg-office.webp)을 참고 이미지로 첨부한 뒤 아래 영문 프롬프트로 16:9 배경을 생성하세요:\nHigh-angle isometric cutaway 2D Korean webtoon anime illustration of a bright sunlit modern futuristic office extension wing (${topic}), matching the EXACT warm honey-oak wood floor tone, compact miniature furniture scale, lighting, and clean anime line art of the attached main office background. Generous open walkable wood-floor corridors connecting smoothly to the right edge with no dividing wall. Clean architectural layout with compact desks, glowing wall displays, indoor green plants, and warm sunlight through panoramic windows. ZERO characters, ZERO people, ZERO text, ZERO watermarks. Ultra-crisp 16:9 resolution.`
             },
             {
-              label: '[영상3] 신관 대기·스트레칭·휴식 동작 (9:16)',
-              prompt: `[수행비서 유리 · 신관 제자리 대기/휴식 동작 프롬프트 작성]\n대상: ${topic}\n\n순백(#FFFFFF) 9:16 세로 비율 기준 이미지로 제자리 대기 동작(스트레칭·스마트폰 확인·메모·음료) 영문 프롬프트를 작성해 주세요.\n- 필수 조건: 팔을 올려도 손끝이 안 잘리게 머리 위 여백 확보, 두 발 제자리 고정, 카메라 완전 고정, 자연스러운 루프.`
+              label: '[사진6] 베트남·한국 전술 지도 (서관 대형 스크린용)',
+              desc: '서관 대형 벽면 스크린에 들어가는 실제 지리 비율의 베트남·한국 빛의 궤적 전술 지도 이미지 생성 프롬프트입니다.',
+              ref: '첨부 이미지 없음 (텍스트 프롬프트만 입력)',
+              save: 'assets/ 폴더에 저장 → AI가 west-map-vn-kr.webp로 교체하고 6개 거점 레이더를 띄웁니다.',
+              prompt: `[수행비서 유리 · 베트남·한국 전술 지도 이미지 프롬프트]\n\n첨부 이미지 없이 아래 영문 프롬프트로 16:9 전술 지도 이미지를 생성하세요:\nFuturistic high-tech 2D anime command-center tactical map display (16:9), showing geographically accurate East and Southeast Asia in glowing deep cobalt-blue holographic grid style. Highlight the exact real geographic silhouette of Vietnam (S-shaped country) in radiant luminous gold-amber glow, and highlight South Korea in bright neon cyan-blue glow. Connect northern Vietnam and South Korea with a sleek glowing golden arc of light. Subtle futuristic HUD grid lines and thin glowing cyan corner border frame. ZERO text, ZERO city names, ZERO pins, ZERO UI clutter, crisp ultra-clean vector-like digital screen look.`
             },
             {
-              label: '[영상4] 매장·음식 SNS 홍보 숏폼 영상',
-              prompt: `[수행비서 유리 · 매장/음식 SNS 숏폼 홍보 영상 프롬프트 작성]\n대상: ${topic}\n\n인스타그램 릴스·틱톡·유튜브 쇼츠(9:16, 8초)용 시네마틱 음식·매장 홍보 영상 프롬프트(영문 + 한글 자막 카피 3줄 + QR메뉴판 안내 CTA)를 작성해 주세요.`
+              label: '[사진7] RPG 게임 UI 창·버튼 스킨 (크로마키 #00FF00)',
+              desc: '웹창 느낌을 없애고 사무실 황금 게임창(내용창·[F] 상호작용 버튼 등)과 통일된 딥네이비+황금 테두리 게임 UI 파츠를 만드는 프롬프트입니다.',
+              ref: '내용창.png (스타일·황금 광택 통일용 참고 이미지로 첨부)',
+              save: 'assets/ 폴더에 저장 → AI가 초록 배경(#00FF00)을 깔끔하게 제거해 게임 UI에 입힙니다.',
+              prompt: `[수행비서 유리 · RPG 게임 UI 창/버튼 스킨 프롬프트]\n제작할 UI 종류: ${topic}\n\n내용창.png를 스타일 참고 이미지로 첨부하고 아래 영문 프롬프트로 16:9 UI 에셋을 생성하세요:\n2D mobile RPG / anime game UI asset matching the exact deep glossy navy-blue and brushed metallic gold beveled trim style of the reference image (${topic}). Pure flat solid bright chroma-key green background (#00FF00) only, ZERO drop shadows outside the frame, ZERO text, ZERO letters, ZERO numbers, ZERO Korean or English words anywhere. Clean chamfered metallic gold corners, subtle inner blue-gold glow, completely blank dark-navy interior space for in-game text. Crisp vector-like anime game UI edges, 16:9 high resolution.`
             },
             {
-              label: '[영상5] 캡틴 새로운 10단 콤보 (격투·태권도 Vol.2)',
+              label: '[영상1] 캐릭터 걷기·인사 영상 (9:16 크로마키)',
+              desc: '사무실을 걸어 다니거나 45도 공손히 인사하는 캐릭터 12~24프레임 스프라이트 추출용 9:16 크로마키 영상 프롬프트입니다.',
+              ref: '해당 캐릭터의 정면/측면/뒷면 전신 기준 PNG 1장',
+              save: 'assets/ 폴더에 저장 → AI가 초록 배경을 제거해 12~24프레임 걷기/인사 WebP로 추출합니다.',
+              prompt: `[수행비서 유리 · 2D 애니 캐릭터 걷기/인사 영상 프롬프트]\n대상: ${topic}\n\n해당 캐릭터의 전신 기준 이미지를 첨부하고 아래 영문 프롬프트를 그대로 사용하세요 (Google Flow / Veo 3.1 / Kling):\nKorean 2D webtoon manhwa anime illustration style, full-body view of the attached character (${topic}). Keep 100% identical face, hairstyle, outfit, and shoes. Smooth seamless 5-second loop of a natural confident in-place treadmill walk cycle (or polite 45-degree bow greeting and smooth return to upright standing pose). CRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only, zero floor shadows, zero props, zero gradients. 100% static locked tripod camera (ZERO zoom, ZERO pan, ZERO shake). Keep full body from head to shoes completely inside the 9:16 frame with generous margins on all sides. Crisp clean anime line art, smooth 24fps, no text, no watermark.`
+            },
+            {
+              label: '[영상2] 상태창 16:9 프로필 영상 (황금 러그 · 고정 카메라)',
+              desc: '직원을 클릭했을 때 열리는 전체화면 상태창 배경 영상입니다. 반드시 UI 없는 황금 러그 단일 기준 이미지 1장만 첨부해야 합니다.',
+              ref: '상태창-영상기준-<직원이름>.png 1장만 첨부 (예: 상태창-영상기준-수아.png · 2장 첨부 금지!)',
+              save: 'assets/ 폴더에 "<이름>-상태창-영상.mp4"로 저장 → AI가 status/<id>-full.mp4로 고화질 적용합니다.',
+              prompt: `[수행비서 유리 · 상태창 16:9 고화질 프로필 영상 프롬프트]\n대상: ${topic}\n\n반드시 UI 없는 황금 러그 16:9 단일 기준 이미지 1장만 첨부하고 아래 영문 프롬프트를 그대로 사용하세요:\nAnimate from this exact 16:9 first frame in ultra-sharp, clean Korean 2D webtoon anime illustration quality (crisp line art, clear facial details, high clarity, zero blur). 100% STATIC LOCKED TRIPOD CAMERA. ZERO zoom, ZERO pan, ZERO tilt, ZERO camera movement. The entire office background, panoramic windows, city skyline, wooden executive desk, plants, polished floor, and golden oval floor rug must remain 100% frozen and unchanged. Preserve the EXACT character face, eyes, hair, outfit, accessories, and shoes from frame 1 without ANY alteration. Both feet stay planted cleanly on the center of the golden oval rug throughout the entire clip. Smooth 8-second seamless loop: (0s-4s) gentle breathing, natural eye blinks, subtle hair sway, warm confident smile; (4s-8s) gracefully raise one hand slightly in a polite welcoming gesture with a gentle nod, then smoothly return to the exact starting pose of frame 1. No text, no UI boxes, no watermark, clean 24fps.`
+            },
+            {
+              label: '[영상3] 신관 대기·스트레칭·휴식 동작 (9:16 크로마키)',
+              desc: '직원이 제자리에 서서 가볍게 스트레칭하거나 메모·휴식을 취하는 24프레임 대기 동작 추출용 영상 프롬프트입니다.',
+              ref: '해당 직원의 정면 전신 기준 PNG 1장',
+              save: 'assets/ 폴더에 저장 → AI가 초록 배경을 제거해 24프레임 대기 WebP로 추출합니다.',
+              prompt: `[수행비서 유리 · 제자리 대기/스트레칭 동작 영상 프롬프트]\n대상: ${topic}\n\n해당 직원의 전신 기준 이미지를 첨부하고 아래 영문 프롬프트를 사용하세요:\nKorean 2D webtoon manhwa anime illustration style, full-body front-facing standing view of the attached character (${topic}). Smooth 5-second seamless loop: starts in a relaxed upright standing pose, gently stretches arms or glances at a memo/tablet with a warm relaxed smile, then smoothly returns to the exact starting pose. CRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only, zero floor shadows, zero props, zero gradients. 100% locked static camera, zero zoom, zero pan. Generous headroom above head so raised hands never clip the 9:16 frame. Feet stay planted on the exact same spot. Crisp anime line art, 24fps, no text.`
+            },
+            {
+              label: '[영상4] 캡틴 서서 대기 모션 (손목시계·넥타이 정돈)',
+              desc: '캡틴이 바닥에 가만히 서 있을 때 손목시계를 확인하고 정장 소매·넥타이를 정돈한 뒤 팔짱을 끼는 CEO 대기 모션 프롬프트입니다.',
+              ref: '캡틴-3D변환용-기준.png (네이비 정장 · 버건디 넥타이 전신 기준)',
+              save: 'assets/캡틴-대기모션.mp4로 저장 → AI가 24프레임(captain-idle2-1~24.webp)으로 적용합니다.',
+              prompt: `[수행비서 유리 · 캡틴 서서 대기 모션 영상 프롬프트]\n기준 이미지: 캡틴-3D변환용-기준.png 첨부\n\nKorean 2D webtoon manhwa anime illustration style, full-body front-facing standing view of a tall handsome Korean male CEO in his 30s with neat short black hair, wearing a tailored dark navy suit, crisp white dress shirt, dark burgundy necktie, and polished black leather dress shoes. Action sequence (smooth 5-second seamless loop): Starts in a relaxed upright standing pose, raises his left wrist to briefly check a sleek wristwatch, smoothly lowers his arm and adjusts his right suit cuff and tie with calm confidence, then gently folds his arms across his chest with a subtle confident nod, and smoothly returns to the exact starting standing pose. CRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only, zero floor shadows, zero background objects, zero gradients. 100% locked static camera, no zoom, no pan, no shake. Keep full body from head to shoes completely inside the frame with generous margin. Feet stay planted on the exact same spot. Clean crisp anime line art, 24fps, no text, no watermark.`
+            },
+            {
+              label: '[영상5] 수행비서 유리 서서 대기 모션 (스마트폰·머리 넘기기)',
+              desc: '수행비서 유리가 대기할 때 스마트폰 일정을 확인하고 긴 웨이브 머리를 귀 뒤로 넘기며 미소 짓는 대기 모션 프롬프트입니다.',
+              ref: 'yuri-ref-front.png (베이지 투피스 정장 전신 기준)',
+              save: 'assets/유리-대기모션.mp4로 저장 → AI가 24프레임(yuri-wait2-1~24.webp)으로 적용합니다.',
+              prompt: `[수행비서 유리 · 유리 서서 대기 모션 영상 프롬프트]\n기준 이미지: yuri-ref-front.png 첨부\n\nKorean 2D webtoon manhwa anime illustration style, full-body front-facing standing view of an elegant Korean female executive secretary in her 20s with long dark brown wavy hair, wearing a light beige cropped tailored jacket with gold buttons, white inner top, matching beige mini-skirt, and beige pointed-toe high heels. Action sequence (smooth 5-second seamless loop): Starts in a poised upright standing pose holding a slim smartphone lightly in one hand, glances briefly at the smartphone screen to check the schedule with a gentle attentive smile, lowers the phone and gracefully tucks a strand of wavy hair behind her ear with her other hand, lightly smooths her beige jacket hem, then looks forward warmly with a polite composed posture and smoothly returns to the exact starting standing pose. CRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only, zero floor shadows, zero background objects, zero gradients. 100% locked static camera, no zoom, no pan, no shake. Keep full body from head to heels completely inside the frame with generous margin. Feet stay planted on the exact same spot. Clean crisp anime line art, 24fps, no text, no watermark.`
+            },
+            {
+              label: '[영상6] 매장·음식 SNS 홍보 숏폼 영상 (9:16 릴스·쇼츠)',
+              desc: '인스타그램 릴스·틱톡·유튜브 쇼츠에 바로 올릴 수 있는 매장 음식 시네마틱 홍보 영상 프롬프트와 한글 자막 카피 3줄을 요청합니다.',
+              ref: '홍보할 매장의 대표 음식 사진 1~2장 (선택)',
+              save: '생성된 9:16 숏폼 영상은 인스타그램·틱톡·유튜브 쇼츠 및 서관 홍보 스크린에 활용합니다.',
+              prompt: `[수행비서 유리 · 매장/음식 SNS 숏폼 홍보 영상 프롬프트 작성]\n대상: ${topic}\n\n인스타그램 릴스·틱톡·유튜브 쇼츠(9:16, 8초)용 시네마틱 음식·매장 홍보 영상 프롬프트(영문 영상 프롬프트 + 한글 자막 카피 3줄 + QR메뉴판 안내 CTA)를 작성해 주세요.`
+            },
+            {
+              label: '[영상7] 캡틴 새로운 10단 콤보 (격투·태권도 Vol.2)',
+              desc: '캡틴의 9번 [필살] 연속 30단 콤보에 들어가는 고화질 격투·태권도 10단 콤보 영상 생성용 영문 프롬프트입니다.',
+              ref: '캡틴-10단콤보-기준.png (또는 정장 차림의 격투 자세 남성.png)',
+              save: 'assets/ 폴더에 저장 → AI가 48프레임 투명 WebP(captain-combo3)로 추출해 스킬에 연결합니다.',
               prompt: `[수행비서 유리 · 캡틴 새로운 10단 콤보(Vol.2) 영상 생성 프롬프트]\n대상: ${topic === '<캐릭터 또는 매장명>' ? '캡틴 (네이비 정장 · 버건디 넥타이)' : topic}\n\n첨부한 캡틴 격투 자세 기준 이미지를 넣고 아래 영문 프롬프트를 그대로 사용해 16:9 격투 10단 콤보(Vol.2) 영상을 생성하세요 (Google Flow / Veo 3.1 / Kling / Gemini Video):\nUsing the attached Korean webtoon 2D anime male character as exact reference (keep 100% identical face, short black hair, tailored navy suit, white shirt, burgundy necktie, black dress shoes). Pure flat solid clean light-gray studio background (#E8ECF2), ZERO floor grid, ZERO shadows, ZERO props, ZERO text, ZERO hit-spark VFX. Strictly 100% static locked tripod side-view camera (ZERO zoom, ZERO pan, ZERO camera shake). Wide 16:9 full-body framing with generous empty margins around head and shoes so high kicks and jumps never clip. Facing right in martial-arts guard stance, the character stays centered in-place (minimal horizontal drift) and executes a brand-new, crisp, explosive 10-hit fighting-game martial arts combo in 8 seconds: (1) sharp lead low-kick sweep, (2) snappy left body hook, (3) right body hook, (4) rising explosive uppercut, (5) fast switch knee strike, (6) spinning back-fist, (7) crisp mid-level side thrust kick, (8) lightning spinning back kick, (9) high airborne 360-degree tornado roundhouse kick, (10) dramatic jumping downward axe-kick finisher, landing smoothly back into the exact starting right-facing guard stance. Crisp Korean webtoon cel-shaded 2D animation, clean silhouette edges, smooth fluid fighting-game keyframes.`
             },
           ];
-          say('원하는 에셋 프롬프트 유형을 누르면 바로 복사돼요!');
+          say('원하는 에셋 프롬프트를 누르면 자동 복사되고 설명 창이 열려요! (총 14종)');
           if (listEl) {
             listEl.innerHTML = presets.map((pr, idx) =>
               `<button type="button" class="oa-f-choice" data-yuri-preset="${idx}">${escHtml(pr.label)}</button>`
@@ -5041,8 +5140,9 @@
                 SFX.send();
                 voice('yuri', 'ok', 0.15, { interrupt: true });
                 say(ok
-                  ? `"${pr.label}" 프롬프트 지시문을 복사했어요! AI 채팅창에 바로 붙여넣으세요.`
-                  : '지시문을 만들었지만 이 화면에선 자동 복사가 막혔어요.');
+                  ? `"${pr.label}" 복사 완료! 새 게임창에서 설명과 원문을 확인해 주세요.`
+                  : `"${pr.label}" 설명 창을 열었어요. 창 안에서 [다시 복사]를 눌러 주세요.`);
+                openYuriPromptModal(pr, ok);
               });
             });
           }
