@@ -26,7 +26,7 @@ module.exports = async (req, res) => {
     } catch (e) { console.error('override voice 실패', shop, e && e.message); }
     // QR메뉴 운영자 팝업(2026-12-02): 켜진 가게만 /popup-rt.js 를 불러온다(기본값: 가게 찾기용만 켜짐)
     try {
-      if (await require('./_popup').isOn(shop)) loyal += `window.QM_POPUP={shop:${JSON.stringify(shop)},base:new URL(document.currentScript.src).origin};(function(){var s=document.createElement('script');s.src=window.QM_POPUP.base+'/popup-rt.js?v=2';s.async=true;document.head.appendChild(s)})();`;
+      if (await require('./_popup').isOn(shop)) loyal += `window.QM_POPUP={shop:${JSON.stringify(shop)},base:new URL(document.currentScript.src).origin};(function(){var s=document.createElement('script');s.src=window.QM_POPUP.base+'/popup-rt.js?v=3';s.async=true;document.head.appendChild(s)})();`;
     } catch (e) { console.error('override popup 실패', shop, e && e.message); }
     const doc = await S.getJson(`menu/${shop}.json`);
     if (!doc || !Array.isArray(doc.menu)) return res.status(200).send(loyal || '/* default */');

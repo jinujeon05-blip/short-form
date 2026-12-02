@@ -26,9 +26,9 @@
   function done() { try { localStorage.setItem(KEY, today); } catch (e) {} }
 
   var css = document.createElement('style');
-  css.textContent = '.qm-pop{position:fixed;inset:0;z-index:2147482999;display:grid;place-items:center;padding:18px;background:rgba(12,12,14,.62);opacity:0;transition:opacity .2s}' +
-    '.qm-pop.show{opacity:1}.qm-pop .bx{position:relative;width:100%;max-width:360px;background:#fff;color:#1f2430;border-radius:20px;padding:22px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.4);font:15px/1.5 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;transform:translateY(10px);transition:transform .2s}' +
-    '.qm-pop.show .bx{transform:none}.qm-pop .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#888;font-size:22px;line-height:1;cursor:pointer}' +
+  css.textContent = '.qm-pop{position:fixed;inset:0;z-index:2147482999;display:grid;place-items:center;padding:18px;background:rgba(12,12,14,.62)}' +
+    '.qm-pop .bx{position:relative;width:100%;max-width:360px;background:#fff;color:#1f2430;border-radius:20px;padding:22px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.4);font:15px/1.5 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}' +
+    '.qm-pop .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#888;font-size:22px;line-height:1;cursor:pointer}' +
     '.qm-pop .kick{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#16130f;background:linear-gradient(135deg,#ffe28a,#f2a03d);border-radius:999px;padding:4px 11px 4px 7px}' +
     '.qm-pop .kick svg{width:14px;height:14px}.qm-pop h3{margin:12px 0 6px;font-size:18px;line-height:1.35;word-break:keep-all}.qm-pop p{margin:0 0 14px;color:#555;font-size:14px;word-break:keep-all}' +
     '.qm-pop a,.qm-pop .cl{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 12px;margin-top:8px;cursor:pointer;word-break:keep-all}' +
@@ -53,7 +53,7 @@
     done(); if (ev) send(ev);
     el.classList.remove('show');
     var e = el; el = null;
-    setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 220);
+    if (e.parentNode) e.parentNode.removeChild(e);
     document.removeEventListener('keydown', onKey);
   }
   function onKey(e) { if (e.key === 'Escape') close('close'); }
@@ -74,7 +74,7 @@
     });
     document.addEventListener('keydown', onKey);
     document.body.appendChild(el);
-    void el.offsetWidth; el.classList.add('show'); // requestAnimationFrame 은 숨은 창·일부 앱 안 브라우저에서 늦게 와서 반투명으로 남았다(2026-12-02 실서버 확인)
+    el.classList.add('show'); // 흐려졌다 나타나는 효과는 뺐다: 일부 창에서 효과가 멈춰 반투명으로 남았다(2026-12-02 실서버 확인)
     send('show');
   }
   // 손님이 언어를 바꾸면 팝업 글도 따라 바뀐다
