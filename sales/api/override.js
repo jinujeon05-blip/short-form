@@ -24,6 +24,10 @@ module.exports = async (req, res) => {
       const v = await require('./loyal').readVoice(shop);
       if (v.on) loyal += `window.QM_VOICE=Object.assign(${JSON.stringify({ shop, review: v.review }).replace(/</g, '\\u003c').replace(new RegExp('[\\u2028\\u2029]', 'g'), '')},{base:new URL(document.currentScript.src).origin});(function(){var s=document.createElement('script');s.src=window.QM_VOICE.base+'/voice-rt.js?v=1';s.async=true;document.head.appendChild(s)})();`;
     } catch (e) { console.error('override voice 실패', shop, e && e.message); }
+    // QR메뉴 운영자 팝업(2026-12-02): 켜진 가게만 /popup-rt.js 를 불러온다(기본값: 가게 찾기용만 켜짐)
+    try {
+      if (await require('./_popup').isOn(shop)) loyal += `window.QM_POPUP={shop:${JSON.stringify(shop)},base:new URL(document.currentScript.src).origin};(function(){var s=document.createElement('script');s.src=window.QM_POPUP.base+'/popup-rt.js?v=1';s.async=true;document.head.appendChild(s)})();`;
+    } catch (e) { console.error('override popup 실패', shop, e && e.message); }
     const doc = await S.getJson(`menu/${shop}.json`);
     if (!doc || !Array.isArray(doc.menu)) return res.status(200).send(loyal || '/* default */');
     if (!doc.v) { try { const d = await M.loadDefault(shop); doc.menu = M.restoreFromDefault(doc.menu, d.menu); } catch {} } // 예전 저장본 복구

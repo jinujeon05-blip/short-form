@@ -24,6 +24,10 @@ module.exports = async (req, res) => {
       for (const b of await S.listAll('menu/')) { const m = b.pathname.match(/^menu\/([a-z0-9]+)\.json$/); if (m) custom[m[1]] = S.ts(b); }
       return res.json({ crm, owners, custom });
     }
+    if (action === 'popup-get') { // 운영자 팝업: 스위치로 정한 값 + 기본으로 켜지는 가게(가게 찾기용) 목록
+      const P = require('./_popup');
+      return res.json({ shops: (await P.readCfg(true)).shops, defaults: [...P.listingSet()] });
+    }
     if (action === 'log-list') {
       const days = [0, 1, 2].map((i) => L.dateOf(Date.now() - i * 86400000));
       const rows = [];
@@ -42,7 +46,8 @@ module.exports = async (req, res) => {
       const crm = await S.getSecret('sec/crm', { shops: {} });
       const cur = (crm.shops[shop] ||= { status: 'listing', contact: {}, memo: '', next: '', fee: '', history: [] });
       const p = body.patch || {};
-      if (STATUS.includes(p.status)) cur.status = p.status;
+      let popupOff = false;
+      if (STATUS.includes(p.status)) { if (p.status === 'contracted' && cur.status !== 'contracted') popupOff = true; cur.status = p.status; }
       if (p.contact && typeof p.contact === 'object') cur.contact = { name: str(p.contact.name, 60), phone: str(p.contact.phone, 40), zalo: str(p.contact.zalo, 40), kakao: str(p.contact.kakao, 40), note: str(p.contact.note, 200) };
       if (typeof p.memo === 'string') cur.memo = str(p.memo, 2000);
       if (typeof p.next === 'string') cur.next = /^\d{4}-\d{2}-\d{2}$/.test(p.next) ? p.next : '';
@@ -50,7 +55,16 @@ module.exports = async (req, res) => {
       if (body.note && String(body.note).trim()) { cur.history = [{ ts: Date.now(), text: str(String(body.note).trim(), 300) }, ...(cur.history || [])].slice(0, 100); }
       await S.setSecret('sec/crm', crm);
       await L.logEvent('admin', 'crm', shop);
-      return res.json({ ok: true, entry: cur });
+      // 정식 계약으로 바꾸면 운영자 팝업을 자동으로 끈다(2026-12-02 추천 3)
+      let popup;
+      if (popupOff) { try { popup = (await require('./_popup').setOn(shop, false)).shops; await L.logEvent('admin', 'popup-off', shop); } catch (e) { console.error('popup 자동 끄기 실패', shop, e && e.message); } }
+      return res.json({ ok: true, entry: cur, popup });
+    }
+    if (action === 'popup-set') {
+      const on = body.on === true ? true : body.on === false ? false : null;
+      const c = await require('./_popup').setOn(shop, on);
+      await L.logEvent('admin', on === null ? 'popup-def' : on ? 'popup-on' : 'popup-off', shop);
+      return res.json({ ok: true, shops: c.shops });
     }
     if (action === 'owner-pw') {
       const password = L.newPassword();

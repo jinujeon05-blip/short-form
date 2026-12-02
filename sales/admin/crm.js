@@ -8,10 +8,10 @@
   const nameOf = (id) => (STORES.find((s) => s.id === id) || { name: id }).name;
   const STATUS = { listing: '가게 찾기용(동의 전)', pitched: '제안함', talking: '협의 중', contracted: '정식·계약', paused: '보류' };
   const defStatus = (s) => (s.listing ? 'listing' : 'contracted');
-  const ACT = { 'menu-save': '메뉴 저장', 'menu-restore': '이전 버전으로 복원', 'menu-reset': '기본 메뉴로 초기화', photo: '사진 올림', login: '점주 로그인', 'owner-pw': '점주 비밀번호 발급', 'owner-off': '점주 로그인 끔', crm: '영업 정보 수정', 'k-login': '주방 기기 로그인', 'k-set': '주방 주문 설정', 'k-pin': '주방 PIN 발급', 'k-logout': '주방 기기 모두 로그아웃', 'k-test': '시험 주문' };
+  const ACT = { 'menu-save': '메뉴 저장', 'menu-restore': '이전 버전으로 복원', 'menu-reset': '기본 메뉴로 초기화', photo: '사진 올림', login: '점주 로그인', 'owner-pw': '점주 비밀번호 발급', 'owner-off': '점주 로그인 끔', crm: '영업 정보 수정', 'k-login': '주방 기기 로그인', 'k-set': '주방 주문 설정', 'k-pin': '주방 PIN 발급', 'k-logout': '주방 기기 모두 로그아웃', 'k-test': '시험 주문', 'popup-on': '운영자 팝업 켬', 'popup-off': '운영자 팝업 끔', 'popup-def': '운영자 팝업 기본값' };
   const ACTOR = { admin: '관리자', owner: '점주', kitchen: '주방' };
   const fmtT = (ts) => new Date(ts).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-  let crm = { shops: {} }, owners = {}, custom = {}, sel = null, editor = null, menuShop = null, statsCache = null;
+  let crm = { shops: {} }, owners = {}, custom = {}, pop = { shops: {}, defaults: [] }, sel = null, editor = null, menuShop = null, statsCache = null;
 
   const css = document.createElement('style');
   css.textContent = `
@@ -37,6 +37,9 @@
     return r.json();
   }
   const entry = (id) => crm.shops[id] || { status: defStatus(STORES.find((s) => s.id === id) || {}), contact: {}, memo: '', next: '', fee: '', history: [] };
+  // 운영자 팝업: 스위치로 정한 값이 없으면 기본값(가게 찾기용만 켜짐)
+  const popOn = (id) => (typeof pop.shops[id] === 'boolean' ? pop.shops[id] : pop.defaults.includes(id));
+  const popBtn = (id) => { const on = popOn(id), set = typeof pop.shops[id] === 'boolean'; return `<button class="btn popsw${on ? ' primary' : ''}" data-pop="${id}" title="${set ? '직접 정함' : '기본값(가게 찾기용만 켜짐)'}">${on ? '켜짐' : '꺼짐'}${set ? '' : ' <small style="opacity:.7">기본</small>'}</button>`; };
   const copyText = async (t, btn) => { try { await navigator.clipboard.writeText(t); if (btn) btn.textContent = '복사했어요'; } catch { prompt('복사해 주세요', t); } };
   function modal(html) {
     const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div>${html}<div style="margin-top:12px"><button class="btn" data-x="1">닫기</button></div></div>`;
@@ -46,7 +49,7 @@
   // ───── 가게 관리 ─────
   async function loadShops() {
     const box = $('tab-shops'); box.innerHTML = '<div class="card">불러오는 중…</div>';
-    try { ({ crm, owners, custom } = await api('crm-get')); } catch { box.innerHTML = '<div class="card">불러오지 못했어요. 새로고침해 주세요.</div>'; return; }
+    try { [{ crm, owners, custom }, pop] = await Promise.all([api('crm-get'), api('popup-get').catch(() => ({ shops: {}, defaults: [] }))]); } catch { box.innerHTML = '<div class="card">불러오지 못했어요. 새로고침해 주세요.</div>'; return; }
     paintShops();
   }
   function paintShops() {
@@ -54,13 +57,15 @@
     const counts = {}; STORES.forEach((s) => { const st = entry(s.id).status; counts[st] = (counts[st] || 0) + 1; });
     const due = STORES.filter((s) => { const n = entry(s.id).next; return n && n <= new Date().toISOString().slice(0, 10); });
     const cards = Object.entries(STATUS).map(([k, v]) => `<div class="card"><small>${v}</small><b>${counts[k] || 0}</b></div>`).join('');
+    const popN = STORES.filter((s) => popOn(s.id)).length;
     const rows = STORES.map((s) => { const e = entry(s.id); return `<tr data-id="${s.id}" class="${s.id === sel ? 'sel' : ''}"><td class="name">${esc(s.name)}<small>${s.id}.qrmenuasia.com</small></td>
-      <td><select class="inl" data-st="${s.id}">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${k === e.status ? ' selected' : ''}>${v}</option>`).join('')}</select></td>
+      <td><select class="inl" data-st="${s.id}">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${k === e.status ? ' selected' : ''}>${v}</option>`).join('')}</select></td><td>${popBtn(s.id)}</td>
       <td class="num hide-m">${esc(e.next || '–')}</td><td><span class="dot ${owners[s.id] ? 'on' : ''}" title="점주 로그인"></span></td><td><span class="dot ${custom[s.id] ? 'on' : ''}" title="직접 고친 메뉴"></span></td>
       <td class="hide-m" style="text-align:left;max-width:240px;overflow:hidden;text-overflow:ellipsis">${esc((e.history[0] || {}).text || e.memo || '')}</td></tr>`; }).join('');
     box.innerHTML = `<div class="cards" style="grid-template-columns:repeat(5,1fr)">${cards}</div>
+      <div class="card" style="margin-bottom:12px;font-size:14px"><b>운영자 팝업</b> 켜진 가게 ${popN}곳 / ${STORES.length}곳 · 기본은 가게 찾기용만 켜짐 · 상태를 '정식·계약'으로 바꾸면 자동으로 꺼져요 · 바꾸면 15초~1분 안에 메뉴판에 반영</div>
       ${due.length ? `<div class="card" style="margin-bottom:12px;border-color:var(--accent)"><b>오늘까지 연락할 곳</b>: ${due.map((s) => esc(s.name)).join(' · ')}</div>` : ''}
-      <div class="card">${searchBox('shopQ', STORES.length)}<div class="scroll"><table><thead><tr><th>가게</th><th>상태</th><th class="hide-m">다음 연락</th><th>점주 로그인</th><th>맞춤 메뉴</th><th class="hide-m">최근 기록·메모</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+      <div class="card">${searchBox('shopQ', STORES.length)}<div class="scroll"><table><thead><tr><th>가게</th><th>상태</th><th title="손님 메뉴판에 뜨는 QR메뉴 안내 팝업">운영자 팝업</th><th class="hide-m">다음 연락</th><th>점주 로그인</th><th>맞춤 메뉴</th><th class="hide-m">최근 기록·메모</th></tr></thead><tbody>${rows}</tbody></table></div></div>
       <div id="shopDetail"></div>`;
     bindSearch('shopQ', '#tab-shops tbody tr[data-id]');
     if (sel) detail(sel);
@@ -100,9 +105,17 @@
   }
   $('tab-shops').addEventListener('change', async (e) => {
     const id = e.target.dataset.st; if (!id) return;
-    try { const j = await api('crm-set', { shop: id, patch: { status: e.target.value } }); crm.shops[id] = j.entry; const prev = sel; paintShops(); sel = prev; } catch {}
+    try { const j = await api('crm-set', { shop: id, patch: { status: e.target.value } }); crm.shops[id] = j.entry; if (j.popup) pop.shops = j.popup; const prev = sel; paintShops(); sel = prev; } catch {}
   });
   $('tab-shops').addEventListener('click', async (e) => {
+    const pb = e.target.closest('[data-pop]');
+    if (pb) {
+      const id = pb.dataset.pop, on = !popOn(id);
+      if (!confirm(`${nameOf(id)} 메뉴판의 운영자 팝업을 ${on ? '켤' : '끌'}까요?`)) return;
+      pb.disabled = true;
+      try { pop.shops = (await api('popup-set', { shop: id, on })).shops; } catch (er) { if (er.message !== 'auth' && er.message !== 'blocked') alert('바꾸지 못했어요. 잠시 뒤 다시 해 주세요.'); }
+      const prev = sel; paintShops(); sel = prev; return;
+    }
     const tr = e.target.closest('tbody tr[data-id]'); if (tr && !e.target.closest('select')) return detail(tr.dataset.id);
     const b = e.target.closest('[data-a]'); if (!b || !sel) return;
     const a = b.dataset.a;
@@ -149,14 +162,17 @@
       const r = await fetch('/api/stats?days=30', { headers: H() }); if (r.status === 401) return location.reload();
       statsCache = await r.json(); ({ crm } = await api('crm-get'));
     } catch { box.innerHTML = '<div class="card">불러오지 못했어요.</div>'; return; }
-    const sh = statsCache.shops;
+    const sh = statsCache.shops, pp = statsCache.popup || {};
+    const pt = Object.values(pp).reduce((a, x) => ({ show: a.show + x.show, stores: a.stores + x.stores, talk: a.talk + x.talk }), { show: 0, stores: 0, talk: 0 });
+    const popCell = (id) => { const x = pp[id]; return x ? `${x.show} / ${x.stores} / ${x.talk}` : '–'; };
     const rows = STORES.map((s) => { const d = sh[s.id] || { vis: 0, pv: 0 }; return { s, vis: d.vis, pv: d.pv }; }).sort((a, b) => b.vis - a.vis);
     box.innerHTML = `<div class="card"><p style="margin-top:0;font-size:14px">최근 30일 방문자가 많은 순서예요. <b>링크 복사</b>를 누르면 사장님께 보낼 리포트 주소가 복사돼요(비밀번호 없이 열림, 한국어/베트남어, 인쇄·PDF 저장 가능).</p>
+      <p style="font-size:14px;margin:0 0 10px"><b>운영자 팝업(30일, 사람 수)</b> 본 사람 ${pt.show} · 가게 더 보기 ${pt.stores} · 사장님 상담 ${pt.talk} <small style="color:var(--muted)">(표의 '팝업' 칸 = 본 / 가게 더 보기 / 상담)</small></p>
       <div class="tg" style="margin:0 0 10px"><button class="btn" id="csv">전체 요약 엑셀(CSV) 내려받기</button></div>
-      <div class="scroll"><table><thead><tr><th>가게</th><th>방문자(30일)</th><th class="hide-m">페이지뷰</th><th class="hide-m">상태</th><th>리포트</th></tr></thead><tbody>${rows.map(({ s, vis, pv }) => `<tr style="cursor:default"><td class="name">${esc(s.name)}</td><td class="num">${vis}</td><td class="num hide-m">${pv}</td><td class="hide-m">${STATUS[entry(s.id).status]}</td><td><button class="btn" data-copy="${s.id}">링크 복사</button></td></tr>`).join('')}</tbody></table></div></div>`;
+      <div class="scroll"><table><thead><tr><th>가게</th><th>방문자(30일)</th><th class="hide-m">페이지뷰</th><th class="hide-m">상태</th><th class="hide-m">팝업</th><th>리포트</th></tr></thead><tbody>${rows.map(({ s, vis, pv }) => `<tr style="cursor:default"><td class="name">${esc(s.name)}</td><td class="num">${vis}</td><td class="num hide-m">${pv}</td><td class="hide-m">${STATUS[entry(s.id).status]}</td><td class="num hide-m">${popCell(s.id)}</td><td><button class="btn" data-copy="${s.id}">링크 복사</button></td></tr>`).join('')}</tbody></table></div></div>`;
     $('csv').onclick = () => {
-      const lines = ['가게,아이디,상태,방문자(30일),페이지뷰(30일),모바일 비율,QR 꼬리표 방문자,다음 연락일'];
-      rows.forEach(({ s, vis, pv }) => { const d = sh[s.id] || { dev: {}, src: {} }; const mob = vis ? Math.round(((d.dev.mobile || 0) / vis) * 100) : 0; lines.push([s.name, s.id, STATUS[entry(s.id).status], vis, pv, mob + '%', (d.src && d.src.qr) || 0, entry(s.id).next || ''].map((x) => `"${String(x).replace(/"/g, '""')}"`).join(',')); });
+      const lines = ['가게,아이디,상태,방문자(30일),페이지뷰(30일),모바일 비율,QR 꼬리표 방문자,다음 연락일,팝업 본 사람,팝업 가게 더 보기,팝업 상담'];
+      rows.forEach(({ s, vis, pv }) => { const d = sh[s.id] || { dev: {}, src: {} }; const mob = vis ? Math.round(((d.dev.mobile || 0) / vis) * 100) : 0; lines.push([s.name, s.id, STATUS[entry(s.id).status], vis, pv, mob + '%', (d.src && d.src.qr) || 0, entry(s.id).next || '', (pp[s.id] || {}).show || 0, (pp[s.id] || {}).stores || 0, (pp[s.id] || {}).talk || 0].map((x) => `"${String(x).replace(/"/g, '""')}"`).join(',')); });
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' })); a.download = `qr-menu-summary-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
     };
     box.querySelectorAll('[data-copy]').forEach((b) => (b.onclick = async () => { try { const j = await api('report-link', { shop: b.dataset.copy, days: 30 }); await copyText(j.url, b); } catch {} }));

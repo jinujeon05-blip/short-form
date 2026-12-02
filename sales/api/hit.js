@@ -13,6 +13,15 @@ module.exports = async (req, res) => {
     b = b && typeof b === 'object' ? b : {};
     const ua = String(req.headers['user-agent'] || '');
     if (!ua || L.BOT.test(ua)) return res.status(204).end(); // 로봇 제외
+    // 운영자 팝업 숫자(2026-12-02): e = show(보임) · stores(가게 더 보기) · talk(사장님 상담) · close(닫기)
+    if (b.e) {
+      const ev = String(b.e), pshop = String(b.shop || '');
+      if (!['show', 'stores', 'talk', 'close'].includes(ev) || !L.validShop(pshop)) return res.status(204).end();
+      const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim();
+      const date = L.dateOf();
+      await put(`pev/${date}/${pshop}/${ev}.${L.visitorId(ip, ua, date, pshop)}.${require('crypto').randomBytes(3).toString('hex')}`, '1', { access: 'public', addRandomSuffix: false, contentType: 'text/plain' });
+      return res.status(204).end();
+    }
     const shop = L.shopFrom(String(b.h || '').slice(0, 80), String(b.p || '').slice(0, 120));
     if (!shop) return res.status(204).end();
     const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim();

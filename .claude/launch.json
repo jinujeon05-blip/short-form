@@ -56,6 +56,15 @@
       },
       "port": 8897,
       "autoPort": false
+    },
+    {
+      "name": "popup-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        ".scratch/popup-test/server.cjs"
+      ],
+      "port": 5195,
+      "autoPort": false
     }
   ]
 }
