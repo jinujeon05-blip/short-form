@@ -20,7 +20,7 @@
 | `restaurants/jokbal` | 족발신선생 박닌점 Jokbal Sinseonsaeng (195 Ngọc Hân Công Chúa, Bắc Ninh) — **가게 찾기용** | `jokbal-menu` (팀 jinwoo8) | https://jokbal.qrmenuasia.com |
 | `restaurants/daekuk` | 대국 NHÀ HÀNG DAEKUK (16 Bùi Thị Xuân, Bắc Ninh) — **가게 찾기용** | `daekuk-menu` (팀 jinwoo8) | https://daekuk.qrmenuasia.com |
 | `restaurants/boknara` | 복나라 NHÀ HÀNG BOKNARA 복어·활어회 (Ngọc Hân Công Chúa, Bắc Ninh) — **가게 찾기용** | `boknara-menu` (팀 jinwoo8) | https://boknara.qrmenuasia.com |
-| `restaurants/chibaengi` | 치뱅이 박닌본점 GOLBAENGI CHICKEN 치킨·골뱅이 호프 (16 Ngọc Hân Công Chúa, Bắc Ninh) — **정식(사장님 의뢰)**, 장바구니·Zalo 주문·QR 카드 | `chibaengi-menu` (팀 jinwoo8) | https://chibaengi.qrmenuasia.com |
+| `restaurants/chibaengi` | 치뱅이 박닌본점 GOLBAENGI CHICKEN 치킨·골뱅이 호프 (16 Ngọc Hân Công Chúa, Bắc Ninh) — **정식(사장님 의뢰)**, 장바구니·Zalo 주문·QR 카드 · **2026-12-02 메뉴 사진 43장 추가 배포**(메뉴책 스크린샷에서 잘라 `menu.js` 항목 `photo` 필드로 연결, 58개 중 44개에 썸네일, 누르면 확대·탭하면 닫힘, 메뉴·가격·주문 기능 그대로, 커밋 fbcde7ff, 실주소 확인) | `chibaengi-menu` (팀 jinwoo8) | https://chibaengi.qrmenuasia.com |
 | `restaurants/samwon` | 삼원 박닌점 NHÀ HÀNG SAMWON 숯불구이 (1 Ngọc Hân Công Chúa, Bắc Ninh) — **가게 찾기용** | `samwon-menu` (팀 jinwoo8) | https://samwon.qrmenuasia.com |
 | `restaurants/bangatgan` | 방앗간 박닌 본점 BANG A GAN Korean Pocha (20N3 Ngọc Hân Công Chúa, Bắc Ninh) — **가게 찾기용** | `bangatgan-menu` (팀 jinwoo8) | https://bangatgan.qrmenuasia.com |
 | `restaurants/chuam` | 추암 Choo Am 약선요리식당 (Lô 1N3 Hoàng Hoa Thám, Bắc Ninh) — **가게 찾기용** | `chuam-menu` (팀 jinwoo8) | https://chuam.qrmenuasia.com |
