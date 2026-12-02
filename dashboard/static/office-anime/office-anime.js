@@ -4671,8 +4671,8 @@
       auditor:    { bgVideo: 'status/auditor-full.mp4?v=2' },
       sua:        { bgVideo: 'status/sua-full.mp4?v=3' },
       yuri:       { bgVideo: 'status/yuri-full.mp4?v=1' },
-      // 운영 감찰관: 배경이 들어 있는 16:9 영상(전체 배경 영상)
-      inspector:  { bgVideo: 'status/inspector-full.mp4?v=2' },
+      // 운영 감찰관(2026-12-02 캡틴): '수석 감찰관-프로필 영상new'(초록 배경) 누끼 → 투명 webm(앞뒤 반복). 예전 inspector-full.mp4는 지우지 않음
+      inspector:  { video: 'status/inspector-full.webm?v=1' },
       // 시각 정보 비서: 초록 배경을 지운 투명 영상(webm 알파)을 상태창 배경 위에 얹음
       finder:     { video: 'status/finder-full.webm?v=2' },
       agy: { dir: 'front' }, reader: { dir: 'front' },
