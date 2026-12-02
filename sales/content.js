@@ -329,6 +329,8 @@ window.DEMOS = [
     name: "남산순대국 Namsan Sundae Guk", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国餐厅", ja: "韓国料理店" } },
   { id: "mailgukbap", hidden: true, url: "https://mailgukbap.qrmenuasia.com", shot: "img/demo-mailgukbap.jpg", qr: "img/qr-mailgukbap.svg",
     name: "마실콩나물국밥 Masil Bean Sprout Rice Soup", type: { ko: "한식당(콩나물국밥)", vi: "Nhà hàng Hàn Quốc (canh cơm giá đỗ)", en: "Korean restaurant (bean sprout rice soup)", zh: "韩餐厅（豆芽汤饭）", ja: "韓国料理店（豆もやしクッパ）" } },
+  { id: "kimbapcafe", hidden: true, url: "https://kimbapcafe.qrmenuasia.com", shot: "img/demo-kimbapcafe.jpg", qr: "img/qr-kimbapcafe.svg",
+    name: "김밥까페 Kimbap Cafe", type: { ko: "한식 분식집", vi: "Quán ăn vặt Hàn Quốc", en: "Korean snack bar", zh: "韩式小吃店", ja: "韓国式軽食店" } },
 ];
 
 window.T = {
@@ -375,8 +377,8 @@ window.T = {
     perMonth: "/ 월",
     popular: "추천",
     plans: {
-      basic: ["기본형", ["5개 언어 메뉴판", "기존 메뉴판 사진·로고 활용", "테이블 QR 카드 PDF (A6 · A4)", "SNS 홍보 이미지 2종", "와이파이 · 전화 · 지도 버튼"]],
-      premium: ["프리미엄", ["기본형 전체 포함", "가게 분위기 맞춤 디자인", "음식 사진 정리 · 배치", "시안 수정 포함", "가게 SNS 홍보영상 2회 제작"]],
+      basic: ["기본형", ["5개 언어 메뉴판", "기존 메뉴판 사진·로고 활용", "테이블 QR 카드 PDF (A6 · A4)", "SNS 홍보 이미지 2종", "장바구니 · 주문서 화면 (직원에게 보여주기)", "와이파이 · 전화 · 지도 버튼"]],
+      premium: ["프리미엄", ["기본형 전체 포함", "Zalo 주문 전송 · 주방 연결(주방 화면·프린터)", "가게 분위기 맞춤 디자인", "음식 사진 정리 · 배치", "시안 수정 포함", "SNS 홍보 이미지 2종", "가게 SNS 홍보영상 2회 제작"]],
       monthly: ["월 관리", ["메뉴판 사이트 유지", "사장님 수정 화면 (품절·가격·사진)", "직접 수정은 횟수 제한 없음 · 맡기는 수정은 월 2회까지", "방문 리포트", "연 결제 시 {yearly} (2개월 무료)"]],
     },
     optTitle: "추가 옵션",
@@ -384,7 +386,6 @@ window.T = {
     opts: [
       ["QR 아크릴 스탠드 제작", "별도 견적"],
       ["전용 도메인 (예: 가게이름.vn)", "연 {domain}부터"],
-      ["장바구니 · 주문서 화면", "+ {cart}"],
       ["테이블 주문 시스템 (주문 알림 화면)", "별도 상담"],
     ],
     faqTitle: "자주 묻는 질문",
@@ -392,7 +393,7 @@ window.T = {
       ["음식 사진이 없어도 되나요?", "네, 메뉴판 사진만 있으면 돼요. 음식 사진이 있으면 더 보기 좋아져요."],
       ["번역은 누가 하나요?", "저희가 5개 언어로 번역하고, 사장님이 확인하신 뒤에 올려요."],
       ["직접 만드는 QR 메뉴 앱과 무엇이 다른가요?", "사장님이 가입·메뉴 입력·번역 설정을 하실 필요 없이 저희가 다 만들어 드려요. 첫해는 {basic} + 연 관리 {yearly}, 다음 해부터는 연 {yearly}이고, QR 메뉴판 가게 찾기에도 가게가 함께 나와요."],
-      ["손님이 바로 주문할 수도 있나요?", "기본은 메뉴 보기예요. 장바구니 주문서 화면이나 테이블 주문 시스템을 옵션으로 추가할 수 있어요."],
+      ["손님이 바로 주문할 수도 있나요?", "기본형부터 손님이 메뉴를 담아 직원에게 주문서를 보여줄 수 있어요. 프리미엄은 Zalo로 주문서를 보내고 주방 화면·프린터로 주문이 바로 들어와요. 테이블 주문 시스템은 별도 상담이에요."],
       ["월 관리를 그만두면 어떻게 되나요?", "월 관리비가 끊기면 메뉴판 사이트 운영이 중단돼요."],
     ],
     contactTitle: "문의하기",
@@ -451,8 +452,8 @@ window.T = {
     perMonth: "/ tháng",
     popular: "Đề xuất",
     plans: {
-      basic: ["Cơ bản", ["Thực đơn 5 ngôn ngữ", "Dùng ảnh và logo từ thực đơn cũ", "File PDF thẻ QR để bàn (A6 · A4)", "2 hình ảnh quảng bá SNS","Nút Wi-Fi · Gọi điện · Bản đồ"]],
-      premium: ["Cao cấp", ["Bao gồm toàn bộ gói Cơ bản", "Thiết kế theo phong cách quán", "Chỉnh sửa và sắp xếp ảnh món ăn", "Bao gồm chỉnh sửa bản mẫu", "Làm 2 video quảng bá quán cho mạng xã hội"]],
+      basic: ["Cơ bản", ["Thực đơn 5 ngôn ngữ", "Dùng ảnh và logo từ thực đơn cũ", "File PDF thẻ QR để bàn (A6 · A4)", "2 hình ảnh quảng bá SNS", "Màn hình giỏ hàng · phiếu gọi món (cho nhân viên xem)", "Nút Wi-Fi · Gọi điện · Bản đồ"]],
+      premium: ["Cao cấp", ["Bao gồm toàn bộ gói Cơ bản", "Gửi đơn qua Zalo · kết nối bếp (màn hình bếp · máy in)", "Thiết kế theo phong cách quán", "Chỉnh sửa và sắp xếp ảnh món ăn", "Bao gồm chỉnh sửa bản mẫu", "2 hình ảnh quảng bá SNS", "Làm 2 video quảng bá quán cho mạng xã hội"]],
       monthly: ["Bảo trì hàng tháng", ["Duy trì trang thực đơn", "Trang chỉnh sửa cho chủ quán (hết món · giá · ảnh)", "Tự sửa không giới hạn · nhờ chúng tôi sửa tối đa 2 lần/tháng", "Báo cáo lượt xem", "Trả theo năm {yearly} (miễn phí 2 tháng)"]],
     },
     optTitle: "Tùy chọn thêm",
@@ -460,7 +461,6 @@ window.T = {
     opts: [
       ["Làm kệ mica để thẻ QR", "Báo giá riêng"],
       ["Tên miền riêng (vd: tenquan.vn)", "Từ {domain}/năm"],
-      ["Màn hình giỏ hàng · phiếu gọi món", "+ {cart}"],
       ["Hệ thống gọi món tại bàn (màn hình báo đơn)", "Tư vấn riêng"],
     ],
     faqTitle: "Câu hỏi thường gặp",
@@ -468,7 +468,7 @@ window.T = {
       ["Không có ảnh món ăn có được không?", "Được, chỉ cần ảnh thực đơn. Có ảnh món ăn thì trang sẽ đẹp hơn."],
       ["Ai dịch thực đơn?", "Chúng tôi dịch sang 5 ngôn ngữ, chủ quán kiểm tra xong mới đăng."],
       ["Khác gì so với ứng dụng thực đơn QR tự làm?", "Chủ quán không cần đăng ký, nhập món hay cài đặt dịch — chúng tôi làm hết. Năm đầu {basic} + bảo trì năm {yearly}, từ năm sau chỉ {yearly}/năm, và quán còn được hiện trong trang Tìm quán của QR Menu."],
-      ["Khách có gọi món trực tiếp được không?", "Gói cơ bản là xem thực đơn. Có thể thêm màn hình giỏ hàng hoặc hệ thống gọi món tại bàn."],
+      ["Khách có gọi món trực tiếp được không?", "Từ gói Cơ bản, khách đã có thể chọn món và đưa phiếu gọi món cho nhân viên. Gói Cao cấp còn gửi đơn qua Zalo và kết nối thẳng tới màn hình bếp · máy in. Hệ thống gọi món tại bàn sẽ tư vấn riêng."],
       ["Nếu ngừng gói bảo trì thì sao?", "Khi ngừng thanh toán phí hàng tháng, trang thực đơn sẽ tạm ngừng hoạt động."],
     ],
     contactTitle: "Liên hệ",
@@ -527,8 +527,8 @@ window.T = {
     perMonth: "/ month",
     popular: "Popular",
     plans: {
-      basic: ["Basic", ["5-language menu", "Uses photos & logo from your current menu", "Table QR card PDFs (A6 · A4)", "2 social media promo images","Wi-Fi · Call · Map buttons"]],
-      premium: ["Premium", ["Everything in Basic", "Custom design for your venue", "Food photo clean-up & layout", "Draft revisions included", "2 social media promo videos for your restaurant"]],
+      basic: ["Basic", ["5-language menu", "Uses photos & logo from your current menu", "Table QR card PDFs (A6 · A4)", "2 social media promo images", "Cart & order slip screen (show it to staff)", "Wi-Fi · Call · Map buttons"]],
+      premium: ["Premium", ["Everything in Basic", "Order sending via Zalo · kitchen connection (kitchen screen · printer)", "Custom design for your venue", "Food photo clean-up & layout", "Draft revisions included", "2 social media promo images", "2 social media promo videos for your restaurant"]],
       monthly: ["Monthly care", ["Menu site kept online", "Owner edit page (sold out · prices · photos)", "Unlimited self-edits · up to 2 edits a month done by us", "Visit report", "Yearly: {yearly} (2 months free)"]],
     },
     optTitle: "Add-ons",
@@ -536,7 +536,6 @@ window.T = {
     opts: [
       ["Acrylic QR table stands", "Quoted separately"],
       ["Custom domain (e.g. yourvenue.vn)", "From {domain} / year"],
-      ["Cart & order slip screen", "+ {cart}"],
       ["Table ordering system (order alert screen)", "Ask us"],
     ],
     faqTitle: "FAQ",
@@ -544,7 +543,7 @@ window.T = {
       ["Do I need food photos?", "No, a photo of your menu is enough. Food photos make it look even better."],
       ["Who does the translation?", "We translate into 5 languages, and it goes live after you check it."],
       ["How is this different from DIY QR menu apps?", "You don't sign up, type in dishes or set up translation — we build everything for you. The first year is {basic} + {yearly} yearly care, then {yearly} a year, and your restaurant is also listed in the QR Menu store finder."],
-      ["Can guests order from the menu?", "The basic plan is for viewing. You can add a cart screen or a table ordering system."],
+      ["Can guests order from the menu?", "Yes. From the Basic plan, guests can add dishes and show the order slip to staff. Premium also sends the order by Zalo and connects to a kitchen screen or printer. A table ordering system is quoted separately."],
       ["What if I stop the monthly plan?", "If the monthly fee stops, the menu site is taken offline."],
     ],
     contactTitle: "Contact",
@@ -603,8 +602,8 @@ window.T = {
     perMonth: "/ 月",
     popular: "推荐",
     plans: {
-      basic: ["基础版", ["5种语言菜单", "使用原菜单的照片和标志", "二维码桌牌PDF（A6 · A4）", "2张社交媒体宣传图","Wi-Fi · 电话 · 地图按钮"]],
-      premium: ["高级版", ["包含基础版全部内容", "按店铺风格定制设计", "菜品照片整理与排版", "包含样稿修改", "制作2条店铺社交媒体宣传视频"]],
+      basic: ["基础版", ["5种语言菜单", "使用原菜单的照片和标志", "二维码桌牌PDF（A6 · A4）", "2张社交媒体宣传图", "购物车 · 点单页面（给店员看）", "Wi-Fi · 电话 · 地图按钮"]],
+      premium: ["高级版", ["包含基础版全部内容", "Zalo发送订单 · 对接后厨（后厨屏幕·打印机）", "按店铺风格定制设计", "菜品照片整理与排版", "包含样稿修改", "2张社交媒体宣传图", "制作2条店铺社交媒体宣传视频"]],
       monthly: ["月度维护", ["保持菜单网站运行", "店主修改页面（售罄·价格·照片）", "自己修改不限次数 · 委托修改每月最多2次", "访问报告", "按年付费 {yearly}（免2个月）"]],
     },
     optTitle: "附加选项",
@@ -612,7 +611,6 @@ window.T = {
     opts: [
       ["亚克力二维码桌牌架制作", "另行报价"],
       ["专属域名（如：店名.vn）", "每年 {domain} 起"],
-      ["购物车 · 点单页面", "+ {cart}"],
       ["桌边点餐系统（订单提醒屏幕）", "另行咨询"],
     ],
     faqTitle: "常见问题",
@@ -620,7 +618,7 @@ window.T = {
       ["没有菜品照片可以吗？", "可以，有菜单照片就够了。有菜品照片的话效果会更好。"],
       ["谁来翻译？", "我们负责翻译成5种语言，老板确认后再上线。"],
       ["和自己动手做的QR菜单应用有什么不同？", "老板不用注册、录入菜品或设置翻译，全部由我们来做。第一年 {basic} + 年度维护 {yearly}，之后每年 {yearly}，店铺还会出现在QR菜单的找店页面。"],
-      ["客人可以直接点餐吗？", "基础版用于浏览菜单。可以加购购物车点单页面或桌边点餐系统。"],
+      ["客人可以直接点餐吗？", "可以。基础版起，客人就能把菜品加入购物车，并把点单页面出示给店员。高级版还能通过Zalo发送订单，并对接后厨屏幕或打印机。桌边点餐系统另行咨询。"],
       ["停止月度维护会怎样？", "停止支付月费后，菜单网站将暂停运行。"],
     ],
     contactTitle: "联系我们",
@@ -679,8 +677,8 @@ window.T = {
     perMonth: "/ 月",
     popular: "おすすめ",
     plans: {
-      basic: ["ベーシック", ["5言語メニュー", "今のメニューの写真・ロゴを活用", "テーブル用QRカードPDF（A6・A4）", "SNS用宣伝画像 2種","Wi-Fi・電話・地図ボタン"]],
-      premium: ["プレミアム", ["ベーシックの内容をすべて含む", "お店に合わせたオリジナルデザイン", "料理写真の整理・レイアウト", "デザイン案の修正込み", "お店のSNS用PR動画を2本制作"]],
+      basic: ["ベーシック", ["5言語メニュー", "今のメニューの写真・ロゴを活用", "テーブル用QRカードPDF（A6・A4）", "SNS用宣伝画像 2種", "カート・注文票画面（スタッフに見せる）", "Wi-Fi・電話・地図ボタン"]],
+      premium: ["プレミアム", ["ベーシックの内容をすべて含む", "Zaloで注文送信・厨房連携（厨房画面・プリンター）", "お店に合わせたオリジナルデザイン", "料理写真の整理・レイアウト", "デザイン案の修正込み", "SNS用宣伝画像 2種", "お店のSNS用PR動画を2本制作"]],
       monthly: ["月額サポート", ["メニューサイトの維持", "オーナー用修正画面（売り切れ・価格・写真）", "ご自身での修正は回数無制限 · 依頼での修正は月2回まで", "アクセスレポート", "年払い {yearly}（2か月分無料）"]],
     },
     optTitle: "オプション",
@@ -688,7 +686,6 @@ window.T = {
     opts: [
       ["アクリルQRスタンド制作", "別途お見積り"],
       ["独自ドメイン（例：店名.vn）", "年 {domain}〜"],
-      ["カート・注文票画面", "+ {cart}"],
       ["テーブル注文システム（注文通知画面）", "別途ご相談"],
     ],
     faqTitle: "よくある質問",
@@ -696,7 +693,7 @@ window.T = {
       ["料理の写真がなくても大丈夫？", "はい、メニューの写真だけで作れます。料理の写真があれば、さらに見栄えが良くなります。"],
       ["翻訳は誰がしますか？", "私たちが5言語に翻訳し、オーナー様の確認後に公開します。"],
       ["自分で作るQRメニューアプリと何が違いますか？", "登録・メニュー入力・翻訳設定は不要で、すべて私たちが作ります。初年度は {basic} + 年間サポート {yearly}、翌年からは年 {yearly} で、QRメニューのお店探しにもお店が載ります。"],
-      ["お客様がそのまま注文できますか？", "基本はメニューの閲覧です。カート注文画面やテーブル注文システムをオプションで追加できます。"],
+      ["お客様がそのまま注文できますか？", "はい。ベーシックからお客様がメニューをカートに入れ、注文票をスタッフに見せられます。プレミアムはZaloでの注文送信と、厨房画面・プリンターへの連携も含みます。テーブル注文システムは別途ご相談ください。"],
       ["月額サポートをやめるとどうなりますか？", "月額料金のお支払いが止まると、メニューサイトの運用は停止します。"],
     ],
     contactTitle: "お問い合わせ",
