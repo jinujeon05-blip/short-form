@@ -1200,6 +1200,12 @@ window.STORES = [
     type: { ko: "한식 분식집", vi: "Quán ăn vặt Hàn Quốc", en: "Korean snack bar", zh: "韩式小吃店", ja: "韓国式軽食店" },
     keywords: "김밥까페, 쩐주이흥 한식, 하노이 김밥, Kimbap Cafe Hanoi, Korean food Trần Duy Hưng, kimbap Hà Nội"
   },
+  { id: "okukochicken", name: "오꾸꼬치킨 Okuko Chicken", sub: "Gà nướng BBQ · gà bake kiểu Hàn", url: "https://okukochicken.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["chicken"], tags: ["photos"],
+    address: "Ngách 1/2 Đường Hoàng Trọng Mậu, Phường, Từ Liêm, Hà Nội 12016 베트남", map: "https://www.google.com/maps/place/%EC%98%A4%EA%BE%B8%EA%BC%AC+%EC%B9%98%ED%82%A8+(+Okuko+Chicken)/@21.0183506,105.7732879,21z/data=!4m6!3m5!1s0x31345553444c1e77:0x1f90d9c55e6ad889!8m2!3d21.0184554!4d105.7734814!16s%2Fg%2F11z1zrj3dv?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "치킨 전문점", vi: "Quán gà", en: "Chicken restaurant", zh: "炸鸡店", ja: "チキン専門店" },
+    keywords: "오꾸꼬치킨, Okuko Chicken, 치킨, 바베큐치킨, 현미베이크, gà nướng, Từ Liêm, Hà Nội"
+  },
 ];
 window.SI = {
   ko: {

@@ -331,6 +331,8 @@ window.DEMOS = [
     name: "마실콩나물국밥 Masil Bean Sprout Rice Soup", type: { ko: "한식당(콩나물국밥)", vi: "Nhà hàng Hàn Quốc (canh cơm giá đỗ)", en: "Korean restaurant (bean sprout rice soup)", zh: "韩餐厅（豆芽汤饭）", ja: "韓国料理店（豆もやしクッパ）" } },
   { id: "kimbapcafe", hidden: true, url: "https://kimbapcafe.qrmenuasia.com", shot: "img/demo-kimbapcafe.jpg", qr: "img/qr-kimbapcafe.svg",
     name: "김밥까페 Kimbap Cafe", type: { ko: "한식 분식집", vi: "Quán ăn vặt Hàn Quốc", en: "Korean snack bar", zh: "韩式小吃店", ja: "韓国式軽食店" } },
+  { id: "okukochicken", hidden: true, url: "https://okukochicken.qrmenuasia.com", shot: "img/demo-okukochicken.jpg", qr: "img/qr-okukochicken.svg",
+    name: "오꾸꼬치킨 Okuko Chicken", type: { ko: "치킨 전문점", vi: "Quán gà", en: "Chicken restaurant", zh: "炸鸡店", ja: "チキン専門店" } },
 ];
 
 window.T = {

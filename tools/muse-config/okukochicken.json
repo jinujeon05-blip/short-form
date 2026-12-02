@@ -1,0 +1,155 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs okukochicken --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "오꾸꼬치킨",
+    "en": "Okuko Chicken"
+  },
+  "phone": "0908 126 408",
+  "address": "Ngách 1/2 Đường Hoàng Trọng Mậu, Phường, Từ Liêm, Hà Nội 12016 베트남",
+  "hours": "15:30 – 00:30",
+  "source": "가게 찾기용 (오꾸꼬 치킨 ( Okuko Chicken), Hà Nội 12016 베트남)",
+  "cats": [
+    [
+      "roast-chicken",
+      "Roast Chicken",
+      null,
+      "로스트치킨"
+    ],
+    [
+      "baked-chicken",
+      "Baked Chicken",
+      null,
+      "베이크치킨"
+    ],
+    [
+      "side-menu",
+      "Side Menu",
+      null,
+      "사이드메뉴"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "양념 현미베이크": {
+      "vi": "Gà gạo lứt sốt cay ngọt kiểu Hàn"
+    },
+    "마늘간장 바베큐 치킨": {
+      "vi": "Gà BBQ sốt tỏi nước tương"
+    },
+    "간장달콤 현미베이크": {
+      "vi": "Gà gạo lứt sốt nước tương ngọt"
+    },
+    "장안동 국물떡볶이": {
+      "vi": "Tteokbokki nước Jangandong"
+    },
+    "오븐만두 12개": {
+      "vi": "Bánh xếp nướng lò (12 cái)"
+    },
+    "매콤 오븐만두 12개": {
+      "vi": "Bánh xếp nướng lò cay (12 cái)"
+    },
+    "뿌링클 현미베이크": {
+      "en": "Bburinkle (Cheese Seasoning) Brown Rice Baked Chicken",
+      "ja": "ブリンクル玄米ベイクチキン"
+    },
+    "매콤 무뼈 불닭발": {
+      "ja": "辛口骨なしプルタッカルバル"
+    },
+    "닭똥집 야채볶음": {
+      "vi": "Mề gà xào rau củ",
+      "ja": "鶏砂肝と野菜の炒め"
+    },
+    "소시지 야채볶음": {
+      "vi": "Xúc xích xào rau củ",
+      "ja": "ソーセージと野菜の炒め"
+    },
+    "로스트 바베큐 치킨": {
+      "zh": "BBQ烤鸡"
+    },
+    "먹태": {
+      "vi": "Khô cá minh thái (mukttae)"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "로스트 바베큐 치킨": "dish1",
+    "마늘간장 바베큐 치킨": "dish2",
+    "뿌링클 현미베이크": "dish3",
+    "윙봉 현미베이크": "dish4",
+    "순살 현미베이크": "dish5",
+    "바삭현미베이크": "dish6",
+    "장안동 국물떡볶이": "dish7"
+  },
+  "page": {
+    "ko": {
+      "tagline": "바베큐·현미베이크 치킨 전문점",
+      "chips": [
+        "로스트 바베큐 치킨",
+        "현미베이크 치킨"
+      ],
+      "team": "오꾸꼬치킨 팀"
+    },
+    "en": {
+      "tagline": "Korean roast BBQ & baked chicken",
+      "chips": [
+        "Roast BBQ Chicken",
+        "Baked Chicken"
+      ],
+      "team": "Okuko Chicken Team"
+    },
+    "zh": {
+      "tagline": "韩式烤鸡与焗烤炸鸡专门店",
+      "chips": [
+        "烤鸡",
+        "焗烤鸡"
+      ],
+      "team": "Okuko Chicken 团队"
+    },
+    "ja": {
+      "tagline": "韓国式ローストチキン・ベイクチキン専門店",
+      "chips": [
+        "ローストチキン",
+        "ベイクチキン"
+      ],
+      "team": "オクコチキンチーム"
+    },
+    "vi": {
+      "tagline": "Gà nướng BBQ & gà bake kiểu Hàn",
+      "chips": [
+        "Gà nướng BBQ",
+        "Gà bake gạo lứt"
+      ],
+      "team": "Đội ngũ Okuko Chicken",
+      "desc": "Okuko Chicken – gà nướng BBQ và gà bake gạo lứt kiểu Hàn tại Từ Liêm, Hà Nội. Mở cửa 15:30 – 00:30."
+    }
+  },
+  "register": {
+    "sub": "Gà nướng BBQ · gà bake kiểu Hàn",
+    "region": "hanoi",
+    "cats": [
+      "chicken"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "치킨 전문점",
+      "en": "Chicken restaurant",
+      "zh": "炸鸡店",
+      "ja": "チキン専門店",
+      "vi": "Quán gà"
+    },
+    "keywords": "오꾸꼬치킨, Okuko Chicken, 치킨, 바베큐치킨, 현미베이크, gà nướng, Từ Liêm, Hà Nội",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Chicken"
+    ],
+    "og": "img/logo.png",
+    "map": "https://www.google.com/maps/place/%EC%98%A4%EA%BE%B8%EA%BC%AC+%EC%B9%98%ED%82%A8+(+Okuko+Chicken)/@21.0183506,105.7732879,21z/data=!4m6!3m5!1s0x31345553444c1e77:0x1f90d9c55e6ad889!8m2!3d21.0184554!4d105.7734814!16s%2Fg%2F11z1zrj3dv?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}
