@@ -71,6 +71,10 @@
   ul { list-style: none; margin: 10px 0 0; padding: 0; }
   li { padding: 13px 0; border-bottom: 1px solid var(--line); }
   li:last-child { border-bottom: 0; }
+  /* 메뉴 사진 (2026-12-02 추가): 사진 있는 항목만 썸네일 표시 */
+  li.with-photo { display: flex; gap: 12px; align-items: flex-start; }
+  li .info { flex: 1; min-width: 0; }
+  li .thumb { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; flex: 0 0 auto; margin-top: 2px; }
   .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
   .tags span { font-size: 10.5px; font-weight: 800; letter-spacing: .3px; color: #fff; background: var(--brick); border-radius: 3px; padding: 1px 6px; }
   .tags .special { background: var(--ink); }
@@ -211,12 +215,15 @@
     const sizes = it.sizes ? it.sizes.map(([label, p]) => `<span><i>${esc(label[lang])}</i>${won(p)}</span>`)
       : it.dessert ? [`<span class="after"><i>${esc(t.after)}</i>${won(it.dessert)}</span>`] : [];
     return `
-      <li>
+      <li${it.photo ? ` class="with-photo"` : ""}>
+        ${it.photo ? `<img class="thumb" src="${it.photo}" alt="" loading="lazy">` : ""}
+        <div class="info">
         ${tags.trim() ? `<div class="tags">${tags}</div>` : ""}
         <div class="row"><b>${esc(it.name[lang])}</b>${it.unit ? `<span class="unit">${esc(it.unit)}</span>` : ""}${single}</div>
         ${sizes.length ? `<div class="sizes">${sizes.join("")}</div>` : ""}
         ${it.desc ? `<div class="desc">${esc(it.desc[lang])}</div>` : ""}
         <div class="sub">${esc(it.name[second])}</div>
+        </div>
       </li>`;
   }
 
