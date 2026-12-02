@@ -1194,6 +1194,12 @@ window.STORES = [
     type: { ko: "한식당(콩나물국밥)", vi: "Nhà hàng Hàn Quốc (canh cơm giá đỗ)", en: "Korean restaurant (bean sprout rice soup)", zh: "韩餐厅（豆芽汤饭）", ja: "韓国料理店（豆もやしクッパ）" },
     keywords: "마실콩나물국밥, 콩나물국밥, 하노이 한식, 딘통, Masil bean sprout rice soup, Korean restaurant Hanoi, Dinh Thon"
   },
+  { id: "kimbapcafe", name: "김밥까페 Kimbap Cafe", sub: "Korean Snack Bar · Trần Duy Hưng", url: "https://kimbapcafe.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["korean","noodle"], tags: ["photos"],
+    address: "베트남 Hà Nội, Yên Hòa, Đ. Trần Duy Hưng, C2, DCapitale", map: "https://www.google.com/maps/place/Kimbap+cafe+%ED%95%9C%EC%8B%9D%EB%8B%B9+%EA%B9%80%EB%B0%A5%EA%B9%8C%ED%8E%98/@21.00446,105.794285,21z/data=!4m6!3m5!1s0x3135ad4576668ef1:0x49df1403356a089e!8m2!3d21.0044962!4d105.7939802!16s%2Fg%2F11hfr68ht8?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식 분식집", vi: "Quán ăn vặt Hàn Quốc", en: "Korean snack bar", zh: "韩式小吃店", ja: "韓国式軽食店" },
+    keywords: "김밥까페, 쩐주이흥 한식, 하노이 김밥, Kimbap Cafe Hanoi, Korean food Trần Duy Hưng, kimbap Hà Nội"
+  },
 ];
 window.SI = {
   ko: {

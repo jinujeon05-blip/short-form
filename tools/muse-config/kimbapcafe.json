@@ -1,0 +1,170 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs kimbapcafe --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "김밥까페",
+    "en": "Kimbap Cafe"
+  },
+  "phone": "02462924700",
+  "address": "베트남 Hà Nội, Yên Hòa, Đ. Trần Duy Hưng, C2, DCapitale",
+  "hours": "07:00 – 22:00",
+  "source": "가게 찾기용 (Kimbap cafe 한식당 김밥까페, DCapitale)",
+  "cats": [
+    [
+      "kimbap",
+      "Kimbap",
+      null,
+      "김밥류"
+    ],
+    [
+      "noodles",
+      "Noodles",
+      null,
+      "면류"
+    ],
+    [
+      "rice-dishes",
+      "Rice Dishes",
+      null,
+      "밥류"
+    ],
+    [
+      "soups-and-stews",
+      "Soups & Stews",
+      null,
+      "찌개·탕류"
+    ],
+    [
+      "cutlets-meat-and",
+      "Cutlets, Meat & Snacks",
+      null,
+      "돈가스·고기·안주류"
+    ],
+    [
+      "drinks",
+      "Drinks",
+      null,
+      "주류·음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "오삼불고기": {
+      "en": "Spicy Stir-fried Squid & Pork",
+      "zh": "辣炒鱿鱼五花肉",
+      "vi": "Mực Xào Thịt Ba Chỉ Cay"
+    },
+    "해물파전": {
+      "vi": "Bánh Hành Hải Sản Kiểu Hàn"
+    },
+    "황태해장국": {
+      "en": "Dried Pollock Hangover Soup",
+      "zh": "明太鱼醒酒汤",
+      "vi": "Canh Cá Minh Thái Khô Giải Rượu"
+    },
+    "스페셜돈가스": {
+      "en": "Special Pork Cutlet Set (with Jjolmyeon & Kimbap)",
+      "zh": "特色炸猪排套餐（含拌面、紫菜包饭）",
+      "ja": "スペシャルトンカツ（チョルミョン・キムパプ付）",
+      "vi": "Cốt Lết Đặc Biệt (kèm Mì Trộn, Kimbap)"
+    },
+    "돈가스샐러드": {
+      "vi": "Salad Cốt Lết"
+    },
+    "사골김치찌개": {
+      "vi": "Canh Kimchi Xương Bò"
+    },
+    "사골떡국": {
+      "vi": "Canh Xương Bò Bánh Gạo"
+    },
+    "막걸리": {
+      "zh": "韩式米酒"
+    },
+    "계란말이김밥": {
+      "zh": "蛋卷紫菜包饭"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "김밥": "dish1",
+    "치즈떡볶이": "dish2",
+    "치즈돈가스": "dish3",
+    "돌솥비빔밥": "dish4",
+    "해물파전": "dish5",
+    "바지락칼국수": "dish6",
+    "냉면": "dish7"
+  },
+  "priceLabel": "ask",
+  "page": {
+    "ko": {
+      "tagline": "쩐주이흥 한식 분식집 김밥까페",
+      "chips": [
+        "김밥·분식",
+        "면·덮밥·돈가스"
+      ],
+      "team": "메뉴 보기 전용 페이지입니다. 최신 가격은 매장에서 확인해 주세요."
+    },
+    "en": {
+      "tagline": "Korean snack-bar dishes in Trần Duy Hưng",
+      "chips": [
+        "Kimbap & snacks",
+        "Noodles, rice & cutlets"
+      ],
+      "team": "Menu preview only. Please confirm current prices at the shop."
+    },
+    "zh": {
+      "tagline": "陈维兴街的韩式小吃店",
+      "chips": [
+        "紫菜包饭·小吃",
+        "面·盖饭·炸猪排"
+      ],
+      "team": "仅供查看菜单，最新价格请以店内为准。"
+    },
+    "ja": {
+      "tagline": "チャンズイフンの韓国式軽食店",
+      "chips": [
+        "キムパプ・軽食",
+        "麺・丼・とんかつ"
+      ],
+      "team": "メニュー閲覧用ページです。最新の価格は店舗でご確認ください。"
+    },
+    "vi": {
+      "tagline": "Quán ăn vặt Hàn Quốc ở Trần Duy Hưng",
+      "chips": [
+        "Kimbap & món ăn vặt",
+        "Mì, cơm & cốt lết"
+      ],
+      "team": "Trang chỉ để xem thực đơn. Vui lòng xác nhận giá mới nhất tại quán.",
+      "desc": "Thực đơn quán Kimbap Cafe tại Trần Duy Hưng, Hà Nội: kimbap, mì, cơm trộn, cốt lết và các món ăn vặt Hàn Quốc."
+    }
+  },
+  "register": {
+    "sub": "Korean Snack Bar · Trần Duy Hưng",
+    "region": "hanoi",
+    "cats": [
+      "korean",
+      "noodle"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식 분식집",
+      "en": "Korean snack bar",
+      "zh": "韩式小吃店",
+      "ja": "韓国式軽食店",
+      "vi": "Quán ăn vặt Hàn Quốc"
+    },
+    "keywords": "김밥까페, 쩐주이흥 한식, 하노이 김밥, Kimbap Cafe Hanoi, Korean food Trần Duy Hưng, kimbap Hà Nội",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Snack Bar"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/Kimbap+cafe+%ED%95%9C%EC%8B%9D%EB%8B%B9+%EA%B9%80%EB%B0%A5%EA%B9%8C%ED%8E%98/@21.00446,105.794285,21z/data=!4m6!3m5!1s0x3135ad4576668ef1:0x49df1403356a089e!8m2!3d21.0044962!4d105.7939802!16s%2Fg%2F11hfr68ht8?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

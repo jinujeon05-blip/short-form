@@ -167,6 +167,7 @@ name() {
     daepaelang) echo "대패랑" ;;
     namsansundaeguk) echo "남산순대국" ;;
     mailgukbap) echo "마실콩나물국밥" ;;
+    kimbapcafe) echo "김밥까페" ;;
     *) echo "$1" ;;
   esac
 }
