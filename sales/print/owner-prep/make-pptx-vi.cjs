@@ -141,7 +141,7 @@ const must = [
   head(s, 'CÓ THÌ TỐT HƠN', 'Thông tin bổ sung', 'Không có vẫn làm được. Có thì thực đơn sẽ chu đáo hơn với khách.');
   const it = [['Wi-Fi cho khách', 'Tên và mật khẩu → hiện trên thực đơn kèm nút sao chép', 'Tùy chọn'], ['Gợi ý & lưu ý món', 'Món gợi ý, độ cay, nguyên liệu (hải sản, đậu phộng), bỏ rau mùi', 'Tùy chọn'],
               ['Lời giới thiệu ngắn', 'Điều quán tự hào, màu sắc, phong cách mong muốn', 'Tùy chọn'], ['Số bàn', 'Để in đúng số thẻ QR. Kệ mica QR tư vấn riêng', 'Tùy chọn'],
-              ['Đặt món qua Zalo', 'Khách chọn món, gửi đơn vào Zalo của quán. Cần số Zalo của quán', 'Gói thêm'], ['Gắn Google Maps', 'Chỉ cần mời chúng tôi làm "quản lý" — không cần mật khẩu', 'Tùy chọn']];
+              ['Gửi đơn qua Zalo', 'Khách chọn món, gửi đơn vào Zalo của quán (giỏ hàng có từ gói Cơ bản). Cần số Zalo', 'Cao cấp'], ['Gắn Google Maps', 'Chỉ cần mời chúng tôi làm "quản lý" — không cần mật khẩu', 'Tùy chọn']];
   const w = 2.88, h = 1.55, g = 0.18;
   it.forEach(([t, d, tag], i) => {
     const x = 0.5 + (i % 3) * (w + g), y = 1.7 + Math.floor(i / 3) * (h + 0.2);
@@ -199,10 +199,10 @@ const must = [
   const hdr = { fontFace: F, bold: true, color: 'FFFFFF', fill: { color: '3A332B' }, fontSize: 10 };
   const r = (a, b, c) => [{ text: a, options: { bold: true, fontSize: 11 } }, { text: b, options: { fontSize: 9 } }, { text: c, options: { bold: true, align: 'right', fontSize: 10.5 } }];
   s.addTable([[{ text: 'Gói', options: hdr }, { text: 'Bao gồm', options: hdr }, { text: 'Giá', options: Object.assign({}, hdr, { align: 'right' }) }],
-    r('Cơ bản', 'Thực đơn 5 ngôn ngữ, dùng ảnh thực đơn và logo sẵn có, thẻ QR (PDF), 2 ảnh SNS, nút Wi-Fi · gọi điện · bản đồ', '2.500.000 (1 lần)'),
-    r('Cao cấp', 'Toàn bộ gói Cơ bản + thiết kế riêng, sắp xếp ảnh món, sửa bản mẫu, 2 video quảng cáo SNS', '5.000.000 (1 lần)'),
+    r('Cơ bản', 'Thực đơn 5 ngôn ngữ, dùng ảnh thực đơn và logo sẵn có, thẻ QR (PDF), 2 ảnh SNS, giỏ hàng · phiếu gọi món, nút Wi-Fi · gọi điện · bản đồ', '2.500.000 (1 lần)'),
+    r('Cao cấp', 'Toàn bộ gói Cơ bản + gửi đơn qua Zalo · kết nối bếp, thiết kế riêng, sắp xếp ảnh món, sửa bản mẫu, 2 ảnh SNS, 2 video quảng cáo SNS', '5.000.000 (1 lần)'),
     r('Quản lý', 'Duy trì web, trang sửa, tự sửa không giới hạn, nhờ sửa 2 lần/tháng, báo cáo lượt xem (3.500.000/năm = tặng 2 tháng)', '350.000 / tháng'),
-    r('Gói thêm', 'Đặt món qua Zalo (giỏ hàng) +2.500.000 · Tên miền riêng từ 500.000/năm · Kệ mica, gọi món tại bàn: tư vấn riêng', 'Riêng')],
+    r('Gói thêm', 'Tên miền riêng từ 500.000/năm · Kệ mica, gọi món tại bàn: tư vấn riêng', 'Riêng')],
     { x: 0.5, y: 1.6, w: 9, colW: [1.1, 6.0, 1.9], rowH: 0.46, fontFace: F, color: K.ink, fill: { color: 'FFFFFF' }, border: { type: 'solid', pt: 0.5, color: K.line }, valign: 'middle', margin: [0.03, 0.09, 0.03, 0.09] });
   T(s, '※ Khi ngừng gói quản lý, trang thực đơn cũng ngừng hoạt động.', { x: 0.5, y: 4.05, w: 9, h: 0.25, fontSize: 9.5, color: 'B9B0A3' });
   card(s, 0.5, 4.4, 4.4, 0.9, K.dark2, K.dark2); card(s, 5.1, 4.4, 4.4, 0.9, K.dark2, K.dark2);
