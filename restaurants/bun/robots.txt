@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bun.qrmenuasia.com/sitemap.xml

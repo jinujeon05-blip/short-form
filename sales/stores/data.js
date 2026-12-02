@@ -1206,6 +1206,12 @@ window.STORES = [
     type: { ko: "치킨 전문점", vi: "Quán gà", en: "Chicken restaurant", zh: "炸鸡店", ja: "チキン専門店" },
     keywords: "오꾸꼬치킨, Okuko Chicken, 치킨, 바베큐치킨, 현미베이크, gà nướng, Từ Liêm, Hà Nội"
   },
+  { id: "bun", name: "분보남보 박프엉 Bun Bo Nam Bo Bac Phuong", sub: "하노이 구시가지 분보남보", url: "https://bun.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["vietnamese","noodle"], tags: ["photos"],
+    address: "73-75 Hàng Điếu, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội", map: "https://www.google.com/maps/place/%EB%B6%84%EB%B3%B4%EB%82%A8%EB%B3%B4+%EB%B0%95%ED%94%84%EC%97%89/@21.0321585,105.8469112,19z/data=!4m6!3m5!1s0x3135abbe091af1ef:0x24b6c2f008630cf3!8m2!3d21.0321585!4d105.8469112!16s%2Fg%2F11b7q6f7d4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "베트남 쌀국수·분보남보", vi: "Quán bún Việt Nam", en: "Vietnamese Noodles", zh: "越南米粉", ja: "ベトナム麺料理" },
+    keywords: "분보남보, 하노이 맛집, 구시가지, Bun Bo Nam Bo, Hanoi Old Quarter"
+  },
 ];
 window.SI = {
   ko: {

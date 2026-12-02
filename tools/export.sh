@@ -169,6 +169,7 @@ name() {
     mailgukbap) echo "마실콩나물국밥" ;;
     kimbapcafe) echo "김밥까페" ;;
     okukochicken) echo "오꾸꼬치킨" ;;
+    bun) echo "분보남보 박프엉" ;;
     *) echo "$1" ;;
   esac
 }

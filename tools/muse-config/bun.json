@@ -1,0 +1,141 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs bun --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "분보남보 박프엉",
+    "en": "Bun Bo Nam Bo Bac Phuong"
+  },
+  "phone": "0911 529 166",
+  "address": "73-75 Hàng Điếu, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+  "hours": "07:30 – 22:30",
+  "source": "가게 찾기용 (분보남보 박프엉, Hà Nội)",
+  "cats": [
+    [
+      "main",
+      "Main",
+      null,
+      "메인"
+    ],
+    [
+      "side-dishes-and",
+      "Side Dishes & Extras",
+      null,
+      "사이드·추가"
+    ],
+    [
+      "fresh-juice",
+      "Fresh Juice",
+      null,
+      "생과일주스"
+    ],
+    [
+      "beer",
+      "Beer",
+      null,
+      "맥주"
+    ],
+    [
+      "drinks",
+      "Drinks",
+      null,
+      "음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "넴 chua 튀김 (1접시)": {
+      "ko": "넴쭈아 튀김 (1접시)"
+    },
+    "넴 chua (1개)": {
+      "ko": "넴쭈아 (1개)"
+    },
+    "넴 chua (2개)": {
+      "ko": "넴쭈아 (2개)"
+    },
+    "분보남보 특별": {
+      "en": "Special Beef Noodle Salad",
+      "vi": "Bún Bò Nam Bộ Đặc Biệt"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "분보남보": "dish1",
+    "약재 오골계찜": "dish2",
+    "넴 chua 튀김 (1접시)": "dish3",
+    "코코넛 만두 (1개)": "dish4",
+    "넴 chua (1개)": "dish5",
+    "지오루아 (1개)": "dish6",
+    "사이공 맥주": "dish7"
+  },
+  "page": {
+    "ko": {
+      "tagline": "하노이 구시가지의 분보남보 전문점",
+      "chips": [
+        "분보남보",
+        "넴 chua"
+      ],
+      "team": "하노이 항디에우 거리에서 정성껏 분보남보를 만드는 가게입니다."
+    },
+    "en": {
+      "tagline": "Bun Bo Nam Bo specialist in Hanoi Old Quarter",
+      "chips": [
+        "Bun Bo Nam Bo",
+        "Nem chua"
+      ],
+      "team": "We serve carefully made bun bo nam bo on Hang Dieu Street in Hanoi."
+    },
+    "zh": {
+      "tagline": "河内古城的南部牛肉拌粉专门店",
+      "chips": [
+        "南部牛肉拌粉",
+        "酸肉卷"
+      ],
+      "team": "我们在河内杭迭街用心制作南部牛肉拌粉。"
+    },
+    "ja": {
+      "tagline": "ハノイ旧市街のブンボーナムボー専門店",
+      "chips": [
+        "ブンボーナムボー",
+        "ネムチュア"
+      ],
+      "team": "ハノイのハンディエウ通りで心を込めてブンボーナムボーを作っています。"
+    },
+    "vi": {
+      "tagline": "Quán bún bò Nam Bộ ở Phố cổ Hà Nội",
+      "chips": [
+        "Bún bò Nam Bộ",
+        "Nem chua"
+      ],
+      "team": "Chúng tôi nấu bún bò Nam Bộ tận tâm tại phố Hàng Điếu, Hà Nội.",
+      "desc": "Quán bún bò Nam Bộ Bắc Phương tại phố Hàng Điếu, Phố cổ Hà Nội, có nem chua, giò lụa và đồ uống."
+    }
+  },
+  "register": {
+    "sub": "하노이 구시가지 분보남보",
+    "region": "hanoi",
+    "cats": [
+      "vietnamese",
+      "noodle"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "베트남 쌀국수·분보남보",
+      "en": "Vietnamese Noodles",
+      "zh": "越南米粉",
+      "ja": "ベトナム麺料理",
+      "vi": "Quán bún Việt Nam"
+    },
+    "keywords": "분보남보, 하노이 맛집, 구시가지, Bun Bo Nam Bo, Hanoi Old Quarter",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Vietnamese"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EB%B6%84%EB%B3%B4%EB%82%A8%EB%B3%B4+%EB%B0%95%ED%94%84%EC%97%89/@21.0321585,105.8469112,19z/data=!4m6!3m5!1s0x3135abbe091af1ef:0x24b6c2f008630cf3!8m2!3d21.0321585!4d105.8469112!16s%2Fg%2F11b7q6f7d4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

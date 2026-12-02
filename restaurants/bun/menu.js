@@ -1,0 +1,95 @@
+// 분보남보 박프엉 Bun Bo Nam Bo Bac Phuong 메뉴 데이터 — 가게 찾기용 (분보남보 박프엉, Hà Nội)
+// 원본: 뮤즈(수아) 메뉴판 HTML 의 MENU 를 가마솥 표준 형식으로 변환(tools/muse-to-menu.mjs, 설정 tools/muse-config/bun.json)
+// 가격: 메뉴판 사진끼리 다른 건은 높은 쪽. 단위 VND
+window.RESTAURANT = {
+  brand: { ko: "분보남보 박프엉", en: "Bun Bo Nam Bo Bac Phuong" },
+  phone: "0911 529 166",
+  address: "73-75 Hàng Điếu, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+  hours: "07:30 – 22:30",
+  wifi: null,
+};
+
+window.MENU = [
+  {
+    id: "main",
+    name: { ko: "메인", en: "Main", zh: "主菜", ja: "メイン", vi: "Món Chính" },
+    items: [
+      { price: 75000, photo: "img/dish1.jpg",
+        name: { ko: "분보남보", en: "Beef Noodle Salad", zh: "越南拌牛肉米粉", ja: "ブンボーナンボー", vi: "Bún Bò Nam Bộ" } },
+      { price: 100000,
+        name: { ko: "분보남보 특별", en: "Special Beef Noodle Salad", zh: "越南拌牛肉米粉（加牛肉）", ja: "ブンボーナンボー・スペシャル", vi: "Bún Bò Nam Bộ Đặc Biệt" } },
+      { price: 100000, photo: "img/dish2.jpg",
+        name: { ko: "약재 오골계찜", en: "Herbal Black Chicken Stew", zh: "药材乌鸡炖汤", ja: "薬膳烏骨鶏煮込み", vi: "Gà ác tần thuốc bắc" } },
+    ],
+  },
+  {
+    id: "side-dishes-and",
+    name: { ko: "사이드·추가", en: "Side Dishes & Extras", zh: "配菜·加菜", ja: "サイド・追加", vi: "Món Ăn Kèm" },
+    items: [
+      { price: 60000, photo: "img/dish3.jpg",
+        name: { ko: "넴쭈아 튀김 (1접시)", en: "Fried Fermented Pork Roll (1 plate)", zh: "炸发酵猪肉卷（1盘）", ja: "ネムチュア揚げ（1皿）", vi: "Nem chua rán (1 đĩa)" } },
+      { price: 60000,
+        name: { ko: "지오루아 튀김 (1접시)", en: "Fried Pork Roll (1 plate)", zh: "炸猪肉卷（1盘）", ja: "ジョールア揚げ（1皿）", vi: "Giò lụa rán (1 đĩa)" } },
+      { price: 7000, photo: "img/dish6.jpg",
+        name: { ko: "지오루아 (1개)", en: "Steamed Pork Roll (1 pc)", zh: "蒸猪肉卷（1个）", ja: "ジョールア1個", vi: "Giò lụa (1 chiếc)" } },
+      { price: 15000,
+        name: { ko: "지오루아 (2개)", en: "Steamed Pork Roll (2 pcs)", zh: "蒸猪肉卷（2个）", ja: "ジョールア2個", vi: "Giò lụa (2 chiếc)" } },
+      { price: 7000, photo: "img/dish5.jpg",
+        name: { ko: "넴쭈아 (1개)", en: "Fermented Pork Roll (1 pc)", zh: "发酵猪肉卷（1个）", ja: "ネムチュア1個", vi: "Nem chua (1 chiếc)" } },
+      { price: 15000,
+        name: { ko: "넴쭈아 (2개)", en: "Fermented Pork Roll (2 pcs)", zh: "发酵猪肉卷（2个）", ja: "ネムチュア2個", vi: "Nem chua (2 chiếc)" } },
+      { price: 7000, photo: "img/dish4.jpg",
+        name: { ko: "코코넛 만두 (1개)", en: "Coconut Dumpling (1 pc)", zh: "椰子饺子（1个）", ja: "ココナッツ餃子1個", vi: "Bánh bao chay (1 chiếc)" } },
+      { price: 15000,
+        name: { ko: "코코넛 만두 (2개)", en: "Coconut Dumpling (2 pcs)", zh: "椰子饺子（2个）", ja: "ココナッツ餃子2個", vi: "Bánh bao chay (2 chiếc)" } },
+      { price: 10000,
+        name: { ko: "면 추가", en: "Extra Noodles", zh: "加面", ja: "麺追加", vi: "Mì thêm" } },
+    ],
+  },
+  {
+    id: "fresh-juice",
+    name: { ko: "생과일주스", en: "Fresh Juice", zh: "鲜榨果汁", ja: "生ジュース", vi: "Nước Ép" },
+    items: [
+      { price: 40000,
+        name: { ko: "수박주스", en: "Watermelon Juice", zh: "西瓜汁", ja: "スイカジュース", vi: "Dưa Hấu" } },
+      { price: 40000,
+        name: { ko: "구아바주스", en: "Guava Juice", zh: "番石榴汁", ja: "グアバジュース", vi: "Ổi" } },
+      { price: 50000,
+        name: { ko: "석류주스", en: "Pomegranate Juice", zh: "石榴汁", ja: "ザクロジュース", vi: "Lựu" } },
+      { price: 50000,
+        name: { ko: "사과주스", en: "Apple Juice", zh: "苹果汁", ja: "リンゴジュース", vi: "Táo" } },
+    ],
+  },
+  {
+    id: "beer",
+    name: { ko: "맥주", en: "Beer", zh: "啤酒", ja: "ビール", vi: "Bia" },
+    items: [
+      { price: 35000,
+        name: { ko: "쭉박 맥주", en: "Trúc Bạch Beer", zh: "竹白啤酒", ja: "チュックバックビール", vi: "Trúc Bạch" } },
+      { price: 30000,
+        name: { ko: "하노이 맥주", en: "Hanoi Beer", zh: "河内啤酒", ja: "ハノイビール", vi: "Hà Nội" } },
+      { price: 30000, photo: "img/dish7.jpg",
+        name: { ko: "사이공 맥주", en: "Saigon Beer", zh: "西贡啤酒", ja: "サイゴンビール", vi: "Sài Gòn" } },
+      { price: 30000,
+        name: { ko: "하이네켄 맥주", en: "Heineken Beer", zh: "喜力啤酒", ja: "ハイネケン", vi: "Heineken" } },
+    ],
+  },
+  {
+    id: "drinks",
+    name: { ko: "음료", en: "Drinks", zh: "饮料", ja: "ドリンク", vi: "Đồ Uống" },
+    items: [
+      { price: 20000,
+        name: { ko: "레드불", en: "Red Bull", zh: "红牛", ja: "レッドブル", vi: "Bò húc" } },
+      { price: 15000,
+        name: { ko: "아쿠아피나", en: "Aquafina Water", zh: "Aquafina纯净水", ja: "アクアフィーナ", vi: "Aquafina" } },
+      { price: 20000,
+        name: { ko: "세븐업", en: "7Up", zh: "七喜", ja: "セブンアップ", vi: "7Up" } },
+      { price: 20000,
+        name: { ko: "펩시", en: "Pepsi", zh: "百事可乐", ja: "ペプシ", vi: "Pepsi" } },
+      { price: 20000,
+        name: { ko: "우롱차", en: "Oolong Tea", zh: "乌龙茶", ja: "ウーロン茶", vi: "Trà Olong" } },
+      { price: 15000,
+        name: { ko: "트위스터", en: "Twister", zh: "Twister果汁", ja: "ツイスター", vi: "Twister" } },
+    ],
+  },
+];
