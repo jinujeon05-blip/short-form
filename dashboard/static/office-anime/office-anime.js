@@ -1618,8 +1618,19 @@
       };
       westModalBack?.addEventListener('click', e => { if (e.target === westModalBack) closeWestModal(); });
       const wEsc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-      function openYuriPromptModal(pr, copied) {
+      function openYuriPromptModal(pr, copied, initialTopic = '') {
         if (!westModalBack || !westModal || !pr) return;
+        const applyTopicToPrompt = (raw, t) => {
+          const val = String(t || '').trim();
+          if (!val) return raw;
+          return raw
+            .replaceAll('<캐릭터 또는 매장명>', val)
+            .replaceAll('조운 - 용담창 스킬', val)
+            .replaceAll('chibi/SD Zhao Yun with silver dragon spear', val)
+            .replaceAll('수행비서 유리 (yuri-ref-front.png 첨부)', val)
+            .replaceAll('캡틴 (네이비 정장 · 버건디 넥타이)', val);
+        };
+        let curPrompt = applyTopicToPrompt(pr.prompt, initialTopic);
         westModal.innerHTML = `
           <div class="oa-wm-head"><b>${wEsc(pr.label)}</b></div>
           <button type="button" class="oa-wm-x" data-wm-close aria-label="닫기">×</button>
@@ -1628,26 +1639,49 @@
               <span class="oa-wm-pr-stat" data-pr-stat>${copied ? '✅ 클립보드에 자동 복사 완료! AI 채팅창에 바로 Ctrl+V로 붙여넣으세요.' : '⚠️ 자동 복사가 막혀 있어요. 아래 [다시 복사]를 누르거나 원문을 선택해 복사하세요.'}</span>
               <button type="button" class="oa-wm-btn" data-pr-copy>📋 프롬프트 다시 복사</button>
             </div>
+            <div class="oa-wm-toolbar">
+              <input type="text" class="oa-wm-inp" data-pr-topic value="${wEsc(initialTopic)}" placeholder="캐릭터·스킬명 직접 입력 (예: 조운 백룡회오리) 후 적용 클릭">
+              <button type="button" class="oa-wm-btn" data-pr-apply>✨ 적용 &amp; 복사</button>
+            </div>
             <div class="oa-wm-pr-grid">
               <div class="oa-wm-pr-card"><small>📌 이 프롬프트 설명</small><p>${wEsc(pr.desc || '사무실 에셋 생성용 표준 프롬프트입니다.')}</p></div>
               <div class="oa-wm-pr-card"><small>🖼️ 첨부할 기준 이미지</small><p>${wEsc(pr.ref || '해당 캐릭터의 기존 정면 기준 PNG 1장')}</p></div>
               <div class="oa-wm-pr-card"><small>💾 저장 위치 · 팁</small><p>${wEsc(pr.save || 'dashboard/static/office-anime/assets/ 폴더에 저장 후 AI에게 "넣었어"라고 알려주세요.')}</p></div>
             </div>
             <div class="oa-wm-sec-row"><b>📜 복사된 프롬프트 원문 (클릭하면 전체 선택)</b></div>
-            <pre class="oa-wm-pr-pre">${wEsc(pr.prompt)}</pre>
+            <pre class="oa-wm-pr-pre" data-pr-pre>${wEsc(curPrompt)}</pre>
           </div>`;
         westModal.querySelector('[data-wm-close]')?.addEventListener('click', closeWestModal);
         const copyBtn = westModal.querySelector('[data-pr-copy]');
+        const applyBtn = westModal.querySelector('[data-pr-apply]');
+        const topicInp = westModal.querySelector('[data-pr-topic]');
+        const preEl = westModal.querySelector('[data-pr-pre]');
         const topEl = westModal.querySelector('[data-pr-top]');
         const statEl = westModal.querySelector('[data-pr-stat]');
-        copyBtn?.addEventListener('click', async () => {
-          const ok = await copyText(pr.prompt);
+        const doCopyNow = async msgOk => {
+          let ok = false;
+          try { await navigator.clipboard.writeText(curPrompt); ok = true; } catch {
+            const ta = document.createElement('textarea');
+            ta.value = curPrompt; ta.style.cssText = 'position:fixed;left:-9999px';
+            document.body.appendChild(ta); ta.select();
+            try { ok = document.execCommand('copy'); } catch {}
+            ta.remove();
+          }
           SFX.tap();
           if (topEl) topEl.classList.toggle('warn', !ok);
           if (statEl) statEl.textContent = ok
-            ? '✅ 다시 복사 완료! 원하는 AI 채팅창에 바로 Ctrl+V로 붙여넣으세요.'
+            ? msgOk
             : '⚠️ 자동 복사가 막혀 있어요. 아래 원문을 직접 클릭해 복사해 주세요.';
-        });
+        };
+        copyBtn?.addEventListener('click', () => doCopyNow('✅ 다시 복사 완료! 원하는 AI 채팅창에 바로 Ctrl+V로 붙여넣으세요.'));
+        const doApply = () => {
+          const v = (topicInp?.value || '').trim();
+          curPrompt = applyTopicToPrompt(pr.prompt, v);
+          if (preEl) preEl.textContent = curPrompt;
+          doCopyNow(v ? `✅ "${v}" 반영 및 복사 완료! AI 채팅창에 Ctrl+V로 붙여넣으세요.` : '✅ 기본 프롬프트 복사 완료!');
+        };
+        applyBtn?.addEventListener('click', doApply);
+        topicInp?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doApply(); } });
         westModalBack.hidden = false;
         pushModalHist();
       }
@@ -5200,7 +5234,7 @@
               prompt: `[수행비서 유리 · 필라테스 다리 찢기 연결 영상(2편) 프롬프트]\n기준 이미지: 유리-필라테스-연결기준.png 1장 첨부 (1편 마지막 장면)\n\nAnimate smoothly from this exact 16:9 first frame in crisp Korean 2D webtoon manhwa anime illustration style. Preserve the EXACT character face, eyes, long dark brown wavy hair, white athletic sports crop top, black high-waisted yoga leggings, bare feet, and slate-blue yoga mat from frame 1 without ANY alteration.\nAction sequence (smooth, graceful 8-to-10-second seamless Pilates leg-split flexibility loop on the yoga mat):\n- (0s–2s) Starting from the exact kneeling prayer pose of frame 1, she places her hands lightly on the mat, shifts gracefully onto her seat, and smoothly extends both legs out wide to the left and right into an elegant seated Pilates wide-legged straddle / full side-split stretch across the yoga mat with pointed toes and straight posture.\n- (2s–4.5s) Holding the wide leg-split stretch gracefully, she raises her left arm overhead and bends smoothly toward her right leg, reaching her fingertips toward her right foot in a graceful Pilates side stretch, then smoothly flows across to stretch toward her left foot.\n- (4.5s–7s) Returning upright in the wide split, she gently leans her torso forward with both hands sliding lightly forward along the center of the mat in a deep, poised Pilates straddle forward-fold stretch with a calm, focused smile.\n- (7s–10s) She smoothly lifts her torso back up, gracefully draws both legs back together, and returns smoothly into the exact starting kneeling prayer pose of frame 1 so the video loops seamlessly back into part 1.\nCRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only everywhere around the character and mat. ZERO floor shadows, ZERO gym equipment, ZERO walls, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake). The slate-blue yoga mat stays 100% fixed in the exact same position on screen throughout the entire clip. Keep full extended legs, feet, and raised arms completely inside the 16:9 frame with generous green margin. Crisp clean anime line art, smooth 24fps.`
             },
           ];
-          say('원하는 에셋 프롬프트를 누르면 자동 복사되고 설명 창이 열려요! (총 19종)');
+          say('원하는 에셋 프롬프트를 누르세요! (총 19종 · 아래 입력창이나 새 게임창 안에서 캐릭터·스킬명을 바로 넣을 수 있어요)');
           if (listEl) {
             listEl.innerHTML = presets.map((pr, idx) =>
               `<button type="button" class="oa-f-choice" data-yuri-preset="${idx}">${escHtml(pr.label)}</button>`
@@ -5209,14 +5243,23 @@
             listEl.querySelectorAll('[data-yuri-preset]').forEach(btn => {
               btn.addEventListener('click', async () => {
                 const pr = presets[Number(btn.dataset.yuriPreset)];
-                const ok = await copyText(pr.prompt);
+                const liveTopic = (inp?.value || '').trim() || (topic !== '<캐릭터 또는 매장명>' ? topic : '');
+                const finalPrompt = liveTopic
+                  ? pr.prompt
+                      .replaceAll('<캐릭터 또는 매장명>', liveTopic)
+                      .replaceAll('조운 - 용담창 스킬', liveTopic)
+                      .replaceAll('chibi/SD Zhao Yun with silver dragon spear', liveTopic)
+                      .replaceAll('수행비서 유리 (yuri-ref-front.png 첨부)', liveTopic)
+                      .replaceAll('캡틴 (네이비 정장 · 버건디 넥타이)', liveTopic)
+                  : pr.prompt;
+                const ok = await copyText(finalPrompt);
                 if (inp) inp.value = '';
                 SFX.send();
                 voice('yuri', 'ok', 0.15, { interrupt: true });
                 say(ok
-                  ? `"${pr.label}" 복사 완료! 새 게임창에서 설명과 원문을 확인해 주세요.`
-                  : `"${pr.label}" 설명 창을 열었어요. 창 안에서 [다시 복사]를 눌러 주세요.`);
-                openYuriPromptModal(pr, ok);
+                  ? `"${pr.label}"${liveTopic ? ` (${liveTopic})` : ''} 복사 완료! 새 게임창에서 확인하거나 바로 수정할 수 있어요.`
+                  : `"${pr.label}" 설명 창을 열었어요. 창 안에서 [적용 & 복사]를 눌러 주세요.`);
+                openYuriPromptModal(pr, ok, liveTopic);
               });
             });
           }
