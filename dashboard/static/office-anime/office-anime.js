@@ -538,6 +538,9 @@
     let wheelCamLock = 0;
     stage.addEventListener('wheel', e => {
       if (!modalBack.hidden || briefingActive) return;
+      // 서관 황금 팝업창이 열려 있으면 휠은 창 안쪽 스크롤에 양보(카메라 전환 안 함, 2026-12-02)
+      const wmBack = stage.querySelector('[data-west-modal-back]');
+      if (wmBack && !wmBack.hidden) return;
       if (Math.abs(e.deltaY) < 4) return;
       e.preventDefault();
       const now = performance.now();
@@ -1607,6 +1610,7 @@
           try { history.back(); } catch { modalHistBack = false; }
         }
         SFX.close();
+        unmountSales();
         westModalBack.hidden = true;
       };
       westModalBack?.addEventListener('click', e => { if (e.target === westModalBack) closeWestModal(); });
@@ -1653,6 +1657,7 @@
           west_con1: ['📋 결재함 · 최근 지시', '대기 중인 결재와 최근 완료 작업'],
           west_con2: ['✅ 남은 할 일', '가게별 · 항목별 해야 할 작업 목록'],
           west_con3: ['📁 영업 자료실', 'QR메뉴판 영업 링크 · 안내 도구'],
+          west_sales: ['📈 영업 · Zalo 영업 관리', '가게 찾기용·정식 가게 영업 메시지 만들기 · 보낸 기록'],
           west_qr:   ['📱 정식 QR 메뉴판 쇼케이스', '정식 계약 12개 매장 사진·메뉴판 바로 열기'],
         };
         const [title, sub] = TITLES[kind] || ['🏢 서관 관제실', '실시간 업무 현황'];
@@ -1665,6 +1670,11 @@
         westModal.querySelector('[data-wm-close]')?.addEventListener('click', closeWestModal);
         const body = westModal.querySelector('[data-wm-body]');
         if (!body) return;
+        if (kind === 'west_sales') {  // 영업 화면(sales.js)을 이 게임 전용창 안으로 옮겨 온다. 창을 닫으면 원래 자리로
+          body.innerHTML = '<div class="oa-wm-sales" data-sales-slot></div>';
+          mountSales(body.querySelector('[data-sales-slot]'));
+          return;
+        }
 
         // 가게 '열기' 링크를 누르면 새 탭 대신 이 게임창 안에서 바로 가게 화면(iframe)을 띄운다(2026-12-02 캡틴 요청)
         westModal.onclick = e => {
@@ -4302,7 +4312,7 @@
     const DIALOG_CFG = {
       // 상태창에서 PC·폰 모두 한 줄로 보이게 짧게(캡틴 지시 2026-11-27). 버튼 = [보이는 말, 실제로 보내는 지시 글]
       captain:    { greet: '오늘 어떤 지시를 내릴까요?', quick: [['새 가게 지시', '🏪 새 가게 찾기 제작 지시'], ['커피 휴식', '☕ 커피 한 잔 하며 휴식'], ['직원 격려', '👋 전체 직원 격려 인사'], ['대표석 복귀', '🪑 대표석으로 복귀']] },
-      claude:     { greet: '캡틴, 지시하실 일 있으세요?', quick: [['커피 서빙', '☕ 캡틴 커피 서빙해 줘'], ['진행 현황 보고', '📋 현재 전체 진행 현황 보고'], ['팀장 회의 소집', '💬 팀장급 복도 회의 소집'], ['수아 초안 받기', '수아 초안 넘기기']] },
+      claude:     { greet: '캡틴, 지시하실 일 있으세요?', quick: [['진행 현황 보고', '📋 현재 전체 진행 현황 보고'], ['팀장 회의 소집', '💬 팀장급 복도 회의 소집'], ['수아 초안 받기', '수아 초안 넘기기']] },
       finder:     { greet: '캡틴, 사진 작업 있으세요?', quick: [['사진 고르기', '📸 새 가게 음식 사진 고르기'], ['사진 화질 개선', '✨ 흐린 메뉴 사진 화질 개선'], ['작업 현황 보고', '📋 현재 사진 작업 현황 보고']] },
       agy:        { greet: '어느 가게 메뉴판 볼까요?', quick: [['가격·오타 점검', '🔍 메뉴판 가격·오타 전수 점검'], ['폰 화면 확인', '📱 모바일 화면 깨짐 확인'], ['검수 현황 보고', '📋 검수 완료 리스트 보고']] },
       translator: { greet: '캡틴, 번역할 메뉴 있으세요?', quick: [['새 메뉴 번역', '🌐 새 메뉴 4개국어 번역 시작'], ['베트남어 다듬기', '✍️ 베트남어 현지 표현 자연스럽게 다듬기'], ['번역 현황 보고', '📋 번역 완료 현황 보고']] },
@@ -4547,6 +4557,23 @@
       }
     });
 
+    // 영업 화면(#tab-sales)을 프로필 안으로 잠깐 옮겨 온다. 닫으면 원래 자리로(sales.js 가 #tab-sales 를 id로 찾기 때문에 복사 대신 이동)
+    let salesHome = null;
+    function mountSales(slot) {
+      const t = document.getElementById('tab-sales'); if (!t || !slot) return;
+      if (!salesHome) salesHome = { parent: t.parentNode, next: t.nextSibling, hidden: t.hidden };
+      slot.append(t); t.hidden = false;
+      if (window.Sales) window.Sales.open();
+      // 영업 화면이 그려지면서 브라우저가 게임 화면(.oa-rot-wrap)을 옆으로 밀어 창이 잘려 보이는 것을 막는다
+      const wrap = slot.closest('.oa-rot-wrap');
+      const fix = () => { if (wrap) { wrap.scrollLeft = 0; wrap.scrollTop = 0; } };
+      fix(); [100, 400, 1200].forEach(ms => setTimeout(fix, ms));
+    }
+    function unmountSales() {
+      const t = document.getElementById('tab-sales'); if (!t || !salesHome) return;
+      salesHome.parent.insertBefore(t, salesHome.next && salesHome.next.parentNode === salesHome.parent ? salesHome.next : null);
+      t.hidden = salesHome.hidden; salesHome = null;
+    }
     function closeTalkModal(keepOrderBubble = false) {
       if (modalHist && !modalBack.hidden) {
         modalHist = false;
@@ -4695,6 +4722,7 @@
       const fallbackOrder = npcAppr || latestOrders.find(o => (o.worked || []).includes(dashId)) || latestOrders[0];
       const orderBtn = (opts.onOpenOrder && fallbackOrder)
         ? `<button type="button" class="oa-q-btn appr-link" data-open-order="${escHtml(fallbackOrder.id)}">📋 ${npcAppr ? '결재 내용 보기' : '결재·지시 보기'}</button>` : '';
+      const salesBtn = (hit === 'claude' && window.Sales) ? `<button type="button" class="oa-q-btn" data-open-sales>영업 자료</button>` : '';
       const detailBtn = opts.onOpenDetail
         ? `<button type="button" class="oa-q-btn detail" data-open-detail>👤 직원 상세</button>` : '';
       const q = activeQuests[hit];
@@ -4761,6 +4789,7 @@
           <div class="oa-f-btns">
             ${orderBtn}
             ${dcfg.quick.map(q => { const [lb, od] = Array.isArray(q) ? q : [q, q]; return `<button type="button" class="oa-q-btn" data-q="${escHtml(od)}">${escHtml(lb)}</button>`; }).join('')}
+            ${salesBtn}
             ${detailBtn}
           </div>
         </div>
@@ -4853,6 +4882,7 @@
           setTimeout(() => closeTalkModal(true), 850);
         });
       });
+      modal.querySelector('[data-open-sales]')?.addEventListener('click', () => { SFX.tap(); closeTalkModal(false); openWestModal('west_sales'); });
       modal.querySelector('[data-open-detail]')?.addEventListener('click', () => {
         SFX.tap();
         closeTalkModal(false);
