@@ -256,7 +256,7 @@
         imgs.walk[id].wait2 = [];
         for (let i = 1; i <= 24; i++) qHigh(imgs.walk[id].wait2, i - 1, `/static/office-anime/assets/walk/yuri-wait2-${i}.webp?v=yuri_w2`);
         imgs.walk[id].yoga = [];
-        for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].yoga, i - 1, `/static/office-anime/assets/walk/yuri-yoga-${i}.webp?v=yoga1`);
+        for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].yoga, i - 1, `/static/office-anime/assets/walk/yuri-yoga-${i}.webp?v=yoga2`);
         imgs.walk[id].bench = [];
         for (let i = 1; i <= 4; i++) qLow(imgs.walk[id].bench, i - 1, `/static/office-anime/assets/walk/yuri-bench-${i}.webp?v=yuri2`);
       }
@@ -3099,7 +3099,7 @@
         playCaptainAction('greet');
       } else if (k === '2') {
         e.preventDefault();
-        toggleYuriYoga();
+        if (!e.repeat) toggleYuriYoga(); // 꾹 누름 자동 반복으로 시작·종료가 번갈아 도는 것 방지
       } else if (k === '3' || k === ' ') {
         e.preventDefault();
         playCaptainAction('kick');
@@ -5829,7 +5829,6 @@
           yr.emoteStart = performance.now() / 1000;
           yr.bubble = '🧘‍♀️ 레깅스로 갈아입고 요가·필라테스 시작할게요!';
           yr.bubbleType = 'ok';
-          voice('yuri', 'ok', 0.2);
           log('🧘‍♀️ 수행비서 유리 — 레깅스 요가·필라테스 연속 루프 시작 (2번 다시 누르면 종료)');
           setTimeout(() => { if (yr.bubble?.includes('요가·필라테스 시작')) yr.bubble = ''; }, 4500);
         };
