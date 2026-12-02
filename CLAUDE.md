@@ -80,7 +80,7 @@
 | **reviewer** | sonnet (정식 가게는 `model: "opus"`) | 완성본·배포 전 마지막 점검. 보는 순서: 예쁨·가게 느낌 → 번역 → 메뉴·가격. 가격 오류는 배포를 막는다. 직접 고치지 않는다 |
 
 - 순서: finder(사진 고르기) → 메뉴판 읽기 → 메인이 `new-shop.mjs`·`menu.js` → **designer(꾸미기)** → polisher(번역) → reviewer → 메인이 고치고 보고. 메인은 화면을 직접 꾸미지 않는다(2026-10-27 종로포차 건).
-- **메뉴판 읽기**: PC 로컬 세션은 안티그래비티 `agy --model gemini-4-neon-medium`(Gemini 4 Neon, 2026-11-19 이름 바뀜·시험 합격)가 먼저, 정식 가게는 항상 **제미나이 4 Argon**, 2회 실패하면 menu-reader. 클라우드 세션은 menu-reader.
+- **메뉴판 읽기**: PC 로컬 세션은 안티그래비티 `agy --model gemini-4-neon-low`(Gemini 4 Neon low, 2026-12-02 확정 — 흐린 메뉴판은 medium)가 먼저, 정식 가게는 항상 **제미나이 4 Argon**, 2회 실패하면 menu-reader. 클라우드 세션은 menu-reader.
 - **두 번째 검토(운영 감찰관)** = agy 안의 Claude Sonnet으로 가격·빠진 메뉴 재대조. agy 명령엔 **"명령 도구는 쓰지 말고 파일 보기 도구로만"**을 꼭 넣고, 사진은 줄여서 **한 번에 5장 이하**. 코덱스·GPT-OSS는 안 쓴다.
 - **이미지 생성** = agy(무료). AI 음식 사진은 메뉴 사진으로 쓰지 않는다.
 - 사용자의 요금제는 클로드 Pro다(주간 한도로 정식 가게 약 10곳). opus는 정식 가게 마지막 검토에만 쓴다.
