@@ -4675,7 +4675,9 @@
       inspector:  { video: 'status/inspector-full.webm?v=1' },
       // 시각 정보 비서: 초록 배경을 지운 투명 영상(webm 알파)을 상태창 배경 위에 얹음
       finder:     { video: 'status/finder-full.webm?v=2' },
-      agy: { dir: 'front' }, reader: { dir: 'front' },
+      agy: { dir: 'front' },
+      // 자료 해석 비서(2026-12-02 캡틴): '자료 해석 비서-프로필 영상new'(초록 배경) 누끼 → 투명 webm(앞뒤 반복, 0.75배속)
+      reader:     { video: 'status/reader-full.webm?v=1' },
     };
 
     // 상태창 글자에서 이모지 빼기(캡틴 지시 2026-11-27). 버튼의 data-q 값(지시 판단용)은 그대로 둔다
