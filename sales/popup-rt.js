@@ -69,6 +69,15 @@
       zh: { kick: '温馨提示', title: '点餐前请确认价格', body: '本菜单根据公开信息制作，仅供参考，价格和菜品可能与实际不同。请向店员确认一下。' },
       ja: { kick: 'ご確認ください', title: 'ご注文前に価格をご確認ください', body: '公開情報をもとに作った参考用メニューのため、価格や内容が実際と異なる場合があります。スタッフに一度ご確認ください。' } },
   };
+  // 영업용(2026-12-02 캡틴): 주소 끝에 ?owner=1 을 붙여 열면 이 문구만 뜬다. 관리 화면 문구 목록(MSGS)과 따로 둔다.
+  // 하루 한 번 제한·숫자 기록은 건너뛴다(영업하며 몇 번이고 볼 수 있게). 버튼은 상담 하나만 보인다.
+  var OWNERT = {
+    ko: { kick: '사장님께', title: '사장님, 이 메뉴판을 무료로 가져가세요', body: '손님이 보는 QR 메뉴판을 이렇게 만들어 두었어요. 마음에 드시면 사장님 가게 메뉴판으로 쓰실 수 있어요. 편하게 연락 주세요.', btn: '사장님 상담하기', close: '닫기' },
+    vi: { kick: 'Gửi chủ quán', title: 'Chủ quán ơi, hãy nhận thực đơn này miễn phí', body: 'Đây là thực đơn QR mà khách sẽ xem. Nếu bạn thích, có thể dùng làm thực đơn cho quán của mình. Hãy liên hệ với chúng tôi nhé.', btn: 'Tư vấn cho chủ quán', close: 'Đóng' },
+    en: { kick: 'For owners', title: 'Owners, take this menu for free', body: 'This is the QR menu your guests would see. If you like it, you can use it as your own restaurant menu. Get in touch anytime.', btn: 'Talk to us', close: 'Close' },
+    zh: { kick: '致店主', title: '店主，免费带走这份菜单', body: '这就是顾客看到的 QR 菜单。如果喜欢，可以作为您自己店铺的菜单使用。欢迎随时联系。', btn: '联系我们', close: '关闭' },
+    ja: { kick: 'オーナー様へ', title: 'オーナー様、このメニューを無料でお持ち帰りください', body: 'お客様が見るQRメニューはこのようになります。気に入ったら、お店のメニューとしてお使いいただけます。お気軽にご連絡ください。', btn: 'ご相談はこちら', close: '閉じる' },
+  };
   var MSG_LIST = Object.keys(MSGS).map(function (id) { return { id: id, name: MSGS[id].name, desc: MSGS[id].desc, ko: Object.assign({}, T.ko, MSGS[id].ko || {}) }; });
   var ids = DESIGNS.map(function (d) { return d.id; });
   var LOGO = '<svg viewBox="0 0 24 24" fill="#16130f"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z"/></svg>';
@@ -176,12 +185,23 @@
       '<span class="kick">' + LOGO + '<span></span></span>' +
       '<h3></h3><p></p><a class="s" target="_blank" rel="noopener"></a><a class="t" target="_blank" rel="noopener"></a><button class="cl" type="button"></button></div>';
   }
-  function paintEl(el, L, shop, msg) {
+  function paintEl(el, L, shop, msg, owner) {
     var t = Object.assign({}, T[L] || T.en, (MSGS[msg] && MSGS[msg][L]) || {});
     el.querySelector('.kick span').textContent = t.kick;
     el.querySelector('h3').textContent = t.title;
     el.querySelector('p').textContent = t.body;
     var s = el.querySelector('.s'), k = el.querySelector('.t');
+    if (owner) { // 영업용: 상담 버튼 하나만
+      var o = OWNERT[L] || OWNERT.en;
+      el.querySelector('.kick span').textContent = o.kick;
+      el.querySelector('h3').textContent = o.title;
+      el.querySelector('p').textContent = o.body;
+      s.textContent = o.btn; s.href = 'https://zalo.me/' + (L === 'vi' ? ZALO.vi : ZALO.def);
+      k.style.display = 'none';
+      el.querySelector('.cl').textContent = o.close;
+      el.querySelector('.x').setAttribute('aria-label', o.close);
+      return;
+    }
     s.textContent = t.stores; s.href = 'https://qrmenuasia.com/stores/?lang=' + L + '&utm_source=popup-' + shop;
     k.textContent = t.talk; k.href = 'https://zalo.me/' + (L === 'vi' ? ZALO.vi : ZALO.def);
     el.querySelector('.cl').textContent = t.close;
@@ -195,7 +215,8 @@
   if (q.has('nopop') || q.has('stamp') || q.has('use')) return; // 단골 도장 QR로 들어온 화면에는 띄우지 않는다
   // ?popdesign=noir : 운영자가 실제 메뉴판에서 디자인을 미리 보는 주소. 하루 한 번 제한·숫자 기록을 건너뛴다.
   var tryD = q.get('popdesign'), tryM0 = q.get('popmsg');
-  var tryOn = ids.indexOf(tryD) >= 0 || !!(tryM0 && MSGS[tryM0]);
+  var ownerOn = q.get('owner') === '1'; // 영업용 팝업(?owner=1)
+  var tryOn = ownerOn || ids.indexOf(tryD) >= 0 || !!(tryM0 && MSGS[tryM0]);
   var design = ids.indexOf(tryD) >= 0 ? tryD : (ids.indexOf(C.design) >= 0 ? C.design : 'basic');
   // ?popmsg=owner : 문구도 주소로 미리 볼 수 있다(디자인 미리보기와 같이 쓰면 하루 한 번 제한을 건너뜀)
   var tryM = q.get('popmsg'), tryMOn = !!(tryM && MSGS[tryM]);
@@ -214,7 +235,7 @@
   document.head.appendChild(css);
 
   var el;
-  function paint() { if (el) paintEl(el, lang(), C.shop, msg); }
+  function paint() { if (el) paintEl(el, lang(), C.shop, msg, ownerOn); }
   function close(ev) {
     if (!el) return;
     done(); if (ev) send(ev);
@@ -242,6 +263,15 @@
   }
   // 손님이 언어를 바꾸면 팝업 글도 따라 바뀐다
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  function start() { setTimeout(open, 1200); }
+  // 손님 화면: 열리자마자 띄우지 않고, 4초 뒤 또는 손님이 화면을 한 번 내린 뒤(둘 중 먼저)에 띄운다(2026-12-02 캡틴).
+  // 영업용·디자인 미리보기는 보는 사람이 일부러 연 화면이라 1.2초 뒤에 바로 띄운다.
+  function start() {
+    var fired = false;
+    function go() { if (fired) return; fired = true; window.removeEventListener('scroll', onScroll); open(); }
+    function onScroll() { if ((window.pageYOffset || 0) > 120) { window.removeEventListener('scroll', onScroll); setTimeout(go, 700); } }
+    if (tryOn) return setTimeout(go, 1200);
+    setTimeout(go, 4000);
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

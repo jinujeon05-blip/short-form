@@ -27,7 +27,10 @@ module.exports = async (req, res) => {
     // QR메뉴 운영자 팝업(2026-12-02): 켜진 가게만 /popup-rt.js 를 불러온다(기본값: 가게 찾기용만 켜짐)
     try {
       const PP = require('./_popup');
-      if (await PP.isOn(shop)) loyal += `window.QM_POPUP={shop:${JSON.stringify(shop)},design:${JSON.stringify(await PP.designOf(shop))},msg:${JSON.stringify(await PP.msgOf(shop))},base:new URL(document.currentScript.src).origin};(function(){var s=document.createElement('script');s.src=window.QM_POPUP.base+'/popup-rt.js?v=5';s.async=true;document.head.appendChild(s)})();`;
+      // 꺼진 가게(정식 가게 등)도 주소 끝에 ?owner=1 을 붙여 열면 영업용 팝업만 뜬다(2026-12-02 캡틴)
+      const popOn = await PP.isOn(shop);
+      const popJs = `window.QM_POPUP={shop:${JSON.stringify(shop)},design:${JSON.stringify(await PP.designOf(shop))},msg:${JSON.stringify(await PP.msgOf(shop))},base:new URL(document.currentScript.src).origin};(function(){var s=document.createElement('script');s.src=window.QM_POPUP.base+'/popup-rt.js?v=6';s.async=true;document.head.appendChild(s)})();`;
+      loyal += popOn ? popJs : `if(/[?&]owner=1(&|$)/.test(location.search)){${popJs}}`;
     } catch (e) { console.error('override popup 실패', shop, e && e.message); }
     const doc = await S.getJson(`menu/${shop}.json`);
     if (!doc || !Array.isArray(doc.menu)) return res.status(200).send(loyal || '/* default */');

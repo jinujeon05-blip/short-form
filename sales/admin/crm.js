@@ -62,7 +62,7 @@
     if (kitP) return kitP;
     kitP = new Promise((ok, no) => {
       window.QM_POPUP = { preview: true };
-      const s = document.createElement('script'); s.src = '/popup-rt.js?v=5';
+      const s = document.createElement('script'); s.src = '/popup-rt.js?v=6';
       s.onload = () => (window.QMPopupKit ? ok(window.QMPopupKit) : no(new Error('kit'))); s.onerror = () => no(new Error('kit'));
       document.head.appendChild(s);
     }).catch((e) => { kitP = null; throw e; });
