@@ -74,7 +74,12 @@
   /* 메뉴 사진 (2026-12-02 추가): 사진 있는 항목만 썸네일 표시 */
   li.with-photo { display: flex; gap: 12px; align-items: flex-start; }
   li .info { flex: 1; min-width: 0; }
-  li .thumb { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; flex: 0 0 auto; margin-top: 2px; }
+  li .thumb { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; flex: 0 0 auto; margin-top: 2px; cursor: zoom-in; }
+  .zoom { position: fixed; inset: 0; z-index: 30; display: none; place-items: center; padding: 16px; background: rgba(29,27,26,.88); cursor: zoom-out; }
+  .zoom.show { display: grid; }
+  .zoom figure { margin: 0; max-width: 560px; width: 100%; }
+  .zoom img { width: 100%; border-radius: 16px; display: block; background: var(--paper); }
+  .zoom figcaption { margin-top: 10px; text-align: center; font-size: 16px; font-weight: 800; color: #fff; }
   .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
   .tags span { font-size: 10.5px; font-weight: 800; letter-spacing: .3px; color: #fff; background: var(--brick); border-radius: 3px; padding: 1px 6px; }
   .tags .special { background: var(--ink); }
@@ -163,6 +168,7 @@
   </div>
 </footer>
 
+<div class="zoom" id="zoom"><figure><img id="zoomImg" alt=""><figcaption id="zoomCap"></figcaption></figure></div>
 <div class="toast" id="toast"></div>
 
 <script src="menu.js"></script>
@@ -190,6 +196,11 @@
   };
   const SUPPORTED = LANGS.map(([c]) => c);
   const $ = (id) => document.getElementById(id);
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("img.thumb");
+    if (t) { $("zoomImg").src = t.src; $("zoomCap").textContent = t.alt; $("zoom").classList.add("show"); return; }
+    if (e.target.closest("#zoom")) $("zoom").classList.remove("show");
+  });
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const storage = (fn) => { try { return fn(localStorage); } catch { return null; } };
   const fmt = (n) => n.toLocaleString("en-US");
@@ -216,7 +227,7 @@
       : it.dessert ? [`<span class="after"><i>${esc(t.after)}</i>${won(it.dessert)}</span>`] : [];
     return `
       <li${it.photo ? ` class="with-photo"` : ""}>
-        ${it.photo ? `<img class="thumb" src="${it.photo}" alt="" loading="lazy">` : ""}
+        ${it.photo ? `<img class="thumb" src="${it.photo}" alt="${esc(it.name[lang])}" loading="lazy">` : ""}
         <div class="info">
         ${tags.trim() ? `<div class="tags">${tags}</div>` : ""}
         <div class="row"><b>${esc(it.name[lang])}</b>${it.unit ? `<span class="unit">${esc(it.unit)}</span>` : ""}${single}</div>
