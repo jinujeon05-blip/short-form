@@ -524,3 +524,9 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 @media (pointer: coarse), (max-width: 720px), (max-height: 540px) {
   .oa-skills { --s: 33px; --m: 48px; }
 }
+
+/* 게임창 안 가게 화면 보기(열기 버튼) */
+.oa-wm-viewer { position: absolute; top: 16.5%; left: 4.0%; right: 4.6%; bottom: 6.4%; z-index: 5; display: flex; flex-direction: column; gap: 6px; background: rgba(6, 14, 34, 0.97); border-radius: 8px; }
+.oa-wm-vbar { flex: none; display: flex; align-items: center; gap: 10px; padding: 2px 4px; }
+.oa-wm-vbar b { flex: 1; min-width: 0; color: #fde047; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.oa-wm-viewer iframe { flex: 1; min-height: 0; width: 100%; border: 1.5px solid rgba(250, 204, 21, 0.45); border-radius: 8px; background: #fff; }

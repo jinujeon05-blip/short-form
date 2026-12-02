@@ -1633,6 +1633,23 @@
         const body = westModal.querySelector('[data-wm-body]');
         if (!body) return;
 
+        // 가게 '열기' 링크를 누르면 새 탭 대신 이 게임창 안에서 바로 가게 화면(iframe)을 띄운다(2026-12-02 캡틴 요청)
+        westModal.onclick = e => {
+          if (e.target.closest('[data-wm-viewer]')) return;
+          const a = e.target.closest('a.oa-wm-link, a.oa-wm-qr-card');
+          if (!a || !a.href || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+          e.preventDefault();
+          SFX.tap();
+          const row = a.closest('.oa-wm-row, .oa-wm-qr-card');
+          const name = row?.querySelector('b')?.textContent || a.href;
+          const v = document.createElement('div');
+          v.className = 'oa-wm-viewer';
+          v.setAttribute('data-wm-viewer', '');
+          v.innerHTML = `<div class="oa-wm-vbar"><button type="button" class="oa-wm-btn" data-vback>← 목록</button><b>${wEsc(name)}</b><a class="oa-wm-link" href="${wEsc(a.href)}" target="_blank" rel="noopener">새 창 ↗</a></div><iframe src="${wEsc(a.href)}" title="${wEsc(name)}" loading="eager" allow="clipboard-write"></iframe>`;
+          v.querySelector('[data-vback]').addEventListener('click', () => { SFX.tap(); v.remove(); });
+          westModal.appendChild(v);
+        };
+
         if (kind === 'west_ctrl') {
           const renderVisits = async (forcePost = false) => {
             try {
@@ -3444,7 +3461,7 @@
         // ③ 관제판 앞 3개 미니 조작 콘솔: 태블릿 화면 네 모서리에 맞춰(3점 아핀) 화면 전체를 덮음 (2026-12-01 캡틴 요청 '작아서 비어 보임' 고침)
         {
           const cons = [
-            { tl: [-34.06, 36.93], tr: [-31.34, 37.35], bl: [-34.84, 38.31], txt: `결재 ${pendingApprovals.length}`, col: pendingApprovals.length ? '#f97316' : '#38bdf8' },
+            { tl: [-34.05, 36.87], tr: [-31.29, 37.40], bl: [-34.80, 38.34], txt: `결재 ${pendingApprovals.length}`, col: pendingApprovals.length ? '#f97316' : '#38bdf8' },
             { tl: [-30.14, 37.62], tr: [-27.15, 38.30], bl: [-30.92, 39.21], txt: '할 일', col: '#a855f7' },
             { tl: [-26.08, 38.64], tr: [-23.03, 39.36], bl: [-26.82, 40.21], txt: '영업자료', col: '#10b981' },
           ];
@@ -3510,20 +3527,130 @@
           });
         }
         // ⑤ 왼쪽 아래 우측 모니터 상단 안쪽 '수아 공방' 상태 배지
+        // → 2026-12-02 캡틴 가-1: 수아 왼쪽 모니터 = '수아의 메뉴판' 가게 카드(사진+이름, 6초마다 다음 가게). 화면 4모서리에 24조각으로 맞춤
+        if (imgs.tvStores?.length) {
+          const mTL = [-83.61, 62.68], mTR = [-77.50, 61.88], mBL = [-83.61, 68.42], mBR = [-77.50, 67.83];
+          const lw = 320, lh = 172;
+          const offCv = imgs._suaMonCvL || (imgs._suaMonCvL = Object.assign(document.createElement('canvas'), { width: lw, height: lh }));
+          const mainCtx = ctx;
+          const list = imgs.tvStores;
+          const idx = Math.floor(t / 6) % list.length;
+          const store = list[idx];
+          const pim = imgs.tv?.[store.slug];
+          {
+            const ctx = offCv.getContext('2d');
+            ctx.clearRect(0, 0, lw, lh);
+            const g = ctx.createLinearGradient(0, 0, 0, lh);
+            g.addColorStop(0, '#0b1d44'); g.addColorStop(1, '#06122c');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, lw, lh);
+            ctx.fillStyle = 'rgba(56,189,248,0.22)'; ctx.fillRect(0, 0, lw, 28);
+            ctx.font = '800 15px "Malgun Gothic", sans-serif';
+            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#e0f2fe'; ctx.fillText('수아의 메뉴판', 14, 15);
+            ctx.textAlign = 'right'; ctx.fillStyle = '#94a3b8';
+            ctx.fillText(`${idx + 1} / ${list.length}`, lw - 12, 15);
+            // 왼쪽: 가게 사진(비율 유지)
+            const bx = 14, by = 38, bw = 112, bh = 122;
+            ctx.fillStyle = 'rgba(148,163,184,0.15)';
+            ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 6); ctx.fill();
+            if (pim && pim.naturalWidth) {
+              const fit = Math.min((bw - 8) / pim.naturalWidth, (bh - 8) / pim.naturalHeight);
+              const dw = pim.naturalWidth * fit, dh = pim.naturalHeight * fit;
+              ctx.drawImage(pim, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+            }
+            // 오른쪽: 가게 이름 + 안내
+            const tx = 142, tw = lw - tx - 12;
+            let fs = 30;
+            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.font = `800 ${fs}px "Malgun Gothic", sans-serif`;
+            while (fs > 16 && ctx.measureText(store.name).width > tw) { fs -= 2; ctx.font = `800 ${fs}px "Malgun Gothic", sans-serif`; }
+            ctx.fillStyle = '#fde047'; ctx.fillText(store.name, tx, 78);
+            ctx.font = '700 14px "Malgun Gothic", sans-serif';
+            ctx.fillStyle = '#e2e8f0'; ctx.fillText('QR 메뉴판 · 5개 언어', tx, 108);
+            ctx.fillStyle = '#4ade80';
+            ctx.globalAlpha = 0.55 + 0.45 * pulse;
+            ctx.beginPath(); ctx.arc(tx + 5, 136, 4.5, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = '#94a3b8'; ctx.fillText('운영 중', tx + 16, 136);
+          }
+          const N = 24, sw = lw / N;
+          const lerp = (a, b, u) => a + (b - a) * u;
+          for (let s = 0; s < N; s++) {
+            const u0 = s / N, u1 = (s + 1) / N;
+            const tx0 = lerp(mTL[0], mTR[0], u0) / 100 * W, ty0 = lerp(mTL[1], mTR[1], u0) / 100 * H;
+            const tx1 = lerp(mTL[0], mTR[0], u1) / 100 * W, ty1 = lerp(mTL[1], mTR[1], u1) / 100 * H;
+            const bx0 = lerp(mBL[0], mBR[0], u0) / 100 * W, by0 = lerp(mBL[1], mBR[1], u0) / 100 * H;
+            mainCtx.save();
+            mainCtx.transform((tx1 - tx0) / sw, (ty1 - ty0) / sw, (bx0 - tx0) / lh, (by0 - ty0) / lh, tx0, ty0);
+            mainCtx.drawImage(offCv, s * sw, 0, sw, lh, 0, 0, sw + 0.7, lh);
+            mainCtx.restore();
+          }
+        }
+        // → 2026-12-02 캡틴 가-2: 모니터 화면 전체에 '메뉴판 제작 5단계 진행' 표시(일하면 빠르게, 쉬면 천천히). 3점 아핀으로 화면 모서리에 맞춤
         {
-          const dx = (-76.8 / 100) * W, dy = (63.1 / 100) * H;
-          ctx.save();
-          ctx.translate(dx, dy);
-          ctx.rotate(0.11);
-          ctx.fillStyle = 'rgba(8,20,48,0.82)';
-          ctx.beginPath(); ctx.roundRect(0, 0, 58, 12, 3); ctx.fill();
-          ctx.fillStyle = `rgba(74,222,128,${pulse.toFixed(2)})`;
-          ctx.beginPath(); ctx.arc(6, 6, 2.0, 0, Math.PI * 2); ctx.fill();
-          ctx.font = '800 7px "Malgun Gothic", sans-serif';
+          // 화면 네 모서리(아래쪽 변이 위쪽보다 더 기울어진 원근) — 세로 띠로 잘라 각 띠를 아핀으로 붙임 (2026-12-02 캡틴 '틀어짐' 수정)
+          const mTL = [-77.12, 61.99], mTR = [-71.62, 63.21], mBL = [-77.12, 67.94], mBR = [-71.62, 69.59];
+          const lw = 272, lh = 168;
+          const offCv = imgs._suaMonCv || (imgs._suaMonCv = Object.assign(document.createElement('canvas'), { width: lw, height: lh }));
+          const mainCtx = ctx;
+          const busy = realBusySet.has('sua');
+          const steps = ['사진 고르기', '메뉴 읽기', '번역', '꾸미기', '점검'];
+          const cyc = busy ? 2.2 : 6.0;                       // 한 단계에 머무는 초
+          const cur = Math.floor(t / cyc) % steps.length;
+          const prog = (t % cyc) / cyc;
+          {
+          const ctx = offCv.getContext('2d');   // 안쪽 그림은 따로 그린 뒤 아래에서 모니터 모양에 맞춰 붙임
+          ctx.clearRect(0, 0, lw, lh);
+          const g = ctx.createLinearGradient(0, 0, 0, lh);
+          g.addColorStop(0, '#0b1d44'); g.addColorStop(1, '#06122c');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, lw, lh);
+          // 제목줄
+          ctx.fillStyle = 'rgba(56,189,248,0.22)'; ctx.fillRect(0, 0, lw, 26);
+          ctx.fillStyle = busy ? '#4ade80' : '#fbbf24';
+          ctx.globalAlpha = 0.5 + 0.5 * pulse;
+          ctx.beginPath(); ctx.arc(14, 13, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.font = '800 14px "Malgun Gothic", sans-serif';
           ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-          ctx.fillStyle = '#e0f2fe';
-          ctx.fillText('수아 · 공방', 11, 6.3);
-          ctx.restore();
+          ctx.fillStyle = '#e0f2fe'; ctx.fillText('수아 · 메뉴판 제작', 26, 14);
+          ctx.textAlign = 'right'; ctx.fillStyle = busy ? '#4ade80' : '#94a3b8';
+          ctx.fillText(busy ? '작업 중' : '대기', lw - 10, 14);
+          // 5단계 막대
+          const top = 36, rowH = 26;
+          steps.forEach((s, i) => {
+            const y = top + i * rowH;
+            const done = i < cur, now = i === cur;
+            const col = done ? '#4ade80' : (now ? '#38bdf8' : '#475569');
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.arc(16, y + 9, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#06122c'; ctx.font = '800 10px "Malgun Gothic", sans-serif';
+            ctx.textAlign = 'center'; ctx.fillText(done ? '✓' : String(i + 1), 16, y + 9.5);
+            ctx.textAlign = 'left'; ctx.font = `800 13px "Malgun Gothic", sans-serif`;
+            ctx.fillStyle = (done || now) ? '#f8fafc' : '#94a3b8';
+            ctx.fillText(s, 32, y + 9.5);
+            const bx = 112, bw = lw - bx - 12;
+            ctx.fillStyle = 'rgba(148,163,184,0.25)';
+            ctx.beginPath(); ctx.roundRect(bx, y + 4, bw, 10, 5); ctx.fill();
+            const fr = done ? 1 : (now ? prog : 0);
+            if (fr > 0) {
+              ctx.fillStyle = col;
+              ctx.beginPath(); ctx.roundRect(bx, y + 4, Math.max(10, bw * fr), 10, 5); ctx.fill();
+            }
+          });
+          }
+          // 가로 24조각으로 잘라 각 조각을 화면 위·아래 변 높이에 맞춰 붙임
+          const N = 24, sw = lw / N;
+          const lerp = (a, b, u) => a + (b - a) * u;
+          for (let s = 0; s < N; s++) {
+            const u0 = s / N, u1 = (s + 1) / N;
+            const tx0 = lerp(mTL[0], mTR[0], u0) / 100 * W, ty0 = lerp(mTL[1], mTR[1], u0) / 100 * H;
+            const tx1 = lerp(mTL[0], mTR[0], u1) / 100 * W, ty1 = lerp(mTL[1], mTR[1], u1) / 100 * H;
+            const bx0 = lerp(mBL[0], mBR[0], u0) / 100 * W, by0 = lerp(mBL[1], mBR[1], u0) / 100 * H;
+            mainCtx.save();
+            mainCtx.transform((tx1 - tx0) / sw, (ty1 - ty0) / sw, (bx0 - tx0) / lh, (by0 - ty0) / lh, tx0, ty0);
+            mainCtx.drawImage(offCv, s * sw, 0, sw, lh, 0, 0, sw + 0.7, lh);
+            mainCtx.restore();
+          }
         }
       }
       if (imgs.bg && viewX0 < W) {
