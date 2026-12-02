@@ -220,6 +220,7 @@ const SHOPS = {
   maiibistro: { type: 'Restaurant', cuisine: ['Korean', 'Vietnamese'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   chopstayho: { type: 'Restaurant', cuisine: ['American', 'Burgers'], country: 'VN', currency: 'VND', og: 'img/logo.png' },
   daepaelang: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/logo.png' },
+  namsansundaeguk: { type: 'Restaurant', cuisine: ['Korean', 'Sundae soup'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
 };
 
 const today = new Date().toISOString().slice(0, 10);

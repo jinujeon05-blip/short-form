@@ -325,6 +325,8 @@ window.DEMOS = [
     name: "찹스 서호점 Chops Tay Ho", type: { ko: "버거·브런치", vi: "Burger & Brunch", en: "Burgers & Brunch", zh: "汉堡·早午餐", ja: "バーガー・ブランチ" } },
   { id: "daepaelang", hidden: true, url: "https://daepaelang.qrmenuasia.com", shot: "img/demo-daepaelang.jpg", qr: "img/qr-daepaelang.svg",
     name: "대패랑 Dae Pae Lang", type: { ko: "한식 · 대패삼겹살", vi: "Nhà hàng Hàn Quốc · Ba chỉ nướng", en: "Korean BBQ · Pork Belly", zh: "韩式烤肉 · 五花肉", ja: "韓国焼肉 · サムギョプサル" } },
+  { id: "namsansundaeguk", hidden: true, url: "https://namsansundaeguk.qrmenuasia.com", shot: "img/demo-namsansundaeguk.jpg", qr: "img/qr-namsansundaeguk.svg",
+    name: "남산순대국 Namsan Sundae Guk", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国餐厅", ja: "韓国料理店" } },
 ];
 
 window.T = {

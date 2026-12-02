@@ -165,6 +165,7 @@ name() {
     maiibistro) echo "Maii Bistro" ;;
     chopstayho) echo "찹스 서호점" ;;
     daepaelang) echo "대패랑" ;;
+    namsansundaeguk) echo "남산순대국" ;;
     *) echo "$1" ;;
   esac
 }

@@ -1,0 +1,156 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs namsansundaeguk --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "남산순대국",
+    "en": "Namsan Sundae Guk"
+  },
+  "phone": "0812 255 353",
+  "address": "43 P. Đỗ Đình Thiện, Từ Liêm, Hà Nội",
+  "hours": "10:30 – 23:59",
+  "source": "가게 찾기용 (남산순대국, Hà Nội)",
+  "cats": [
+    [
+      "meals",
+      "Meals",
+      null,
+      "식사류"
+    ],
+    [
+      "bar-food",
+      "Bar Food",
+      null,
+      "안주류"
+    ],
+    [
+      "pancakes",
+      "Pancakes",
+      null,
+      "전류"
+    ],
+    [
+      "drinks",
+      "Drinks",
+      null,
+      "주류"
+    ],
+    [
+      "kimchi-for-sale",
+      "Kimchi for Sale",
+      null,
+      "김치 판매"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "전통순대국": {
+      "vi": "Canh Dồi Heo Truyền Thống"
+    },
+    "고기만국밥": {
+      "vi": "Canh thịt heo (chỉ thịt)"
+    },
+    "순대만국밥": {
+      "vi": "Canh dồi (chỉ dồi)"
+    },
+    "얼큰순대국": {
+      "vi": "Canh dồi heo cay"
+    },
+    "돼지묵은지김치찌개": {
+      "vi": "Canh kim chi thịt heo"
+    },
+    "홍어삼합": {
+      "vi": "Samhap cá đuối lên men (hongeo)"
+    },
+    "돼지고기묵은지전골": {
+      "vi": "Lẩu thịt heo kim chi"
+    },
+    "매콤메밀전병": {
+      "vi": "Bánh cuốn kiều mạch cay"
+    },
+    "보드카캔 (300ml)": {
+      "vi": "Vodka lon (300ml)"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "전통순대국": "dish1",
+    "돼지묵은지김치찌개": "dish2",
+    "돼지곱창볶음": "dish3",
+    "배추전": "dish4",
+    "제육볶음+소면": "dish5",
+    "얼큰순대국": "dish6",
+    "불오징어볶음": "dish7"
+  },
+  "page": {
+    "ko": {
+      "tagline": "든든한 순대국과 한식 안주",
+      "chips": [
+        "순대국·찌개",
+        "안주·전·주류"
+      ],
+      "team": "남산순대국 팀"
+    },
+    "en": {
+      "tagline": "Hearty Korean sundae soup and bar bites",
+      "chips": [
+        "Soups & stews",
+        "Bar food, pancakes & drinks"
+      ],
+      "team": "Namsan Sundae Guk team"
+    },
+    "zh": {
+      "tagline": "实在的韩式血肠汤与下酒菜",
+      "chips": [
+        "血肠汤·炖锅",
+        "下酒菜·煎饼·酒水"
+      ],
+      "team": "南山血肠汤团队"
+    },
+    "ja": {
+      "tagline": "ボリューム満点のスンデクッとおつまみ",
+      "chips": [
+        "スンデクッ・チゲ",
+        "おつまみ・チヂミ・お酒"
+      ],
+      "team": "南山スンデクッ チーム"
+    },
+    "vi": {
+      "tagline": "Súp dồi Hàn Quốc đậm đà và món nhắm",
+      "chips": [
+        "Súp dồi · Lẩu",
+        "Món nhắm · Bánh chiên · Đồ uống"
+      ],
+      "team": "Đội ngũ Namsan Sundae Guk",
+      "desc": "Nhà hàng Hàn Quốc tại Từ Liêm, Hà Nội với súp dồi, lẩu kim chi, món nhắm và đồ uống. Xem thực đơn có hình ảnh bằng 5 ngôn ngữ."
+    }
+  },
+  "register": {
+    "sub": "순대국·한식 안주 · 하노이",
+    "region": "hanoi",
+    "cats": [
+      "korean",
+      "bar"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식당",
+      "en": "Korean restaurant",
+      "zh": "韩国餐厅",
+      "ja": "韓国料理店",
+      "vi": "Nhà hàng Hàn Quốc"
+    },
+    "keywords": "남산순대국, 순대국, 하노이 한식당, Namsan Sundae Guk, Hanoi Korean restaurant, Từ Liêm",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Sundae soup"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EB%82%A8%EC%82%B0%EC%88%9C%EB%8C%80%EA%B5%AD/@21.0171908,105.7793958,19z/data=!4m6!3m5!1s0x31345500270e8003:0x8426f49014310697!8m2!3d21.0173401!4d105.779666!16s%2Fg%2F11ylzqs_5y?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

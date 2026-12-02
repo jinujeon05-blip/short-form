@@ -1182,6 +1182,12 @@ window.STORES = [
     type: { ko: "한식 · 대패삼겹살", vi: "Nhà hàng Hàn Quốc · Ba chỉ nướng", en: "Korean BBQ · Pork Belly", zh: "韩式烤肉 · 五花肉", ja: "韓国焼肉 · サムギョプサル" },
     keywords: "대패랑, Dae Pae Lang, 대패삼겹살, 미딩 한식, Mỹ Đình, Hà Nội, Korean BBQ, nhà hàng Hàn Quốc"
   },
+  { id: "namsansundaeguk", name: "남산순대국 Namsan Sundae Guk", sub: "순대국·한식 안주 · 하노이 뜨리엠", url: "https://namsansundaeguk.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["korean","bar"], tags: ["photos"],
+    address: "43 P. Đỗ Đình Thiện, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/%EB%82%A8%EC%82%B0%EC%88%9C%EB%8C%80%EA%B5%AD/@21.0171908,105.7793958,19z/data=!4m6!3m5!1s0x31345500270e8003:0x8426f49014310697!8m2!3d21.0173401!4d105.779666!16s%2Fg%2F11ylzqs_5y?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国餐厅", ja: "韓国料理店" },
+    keywords: "남산순대국, 순대국, 하노이 한식당, Namsan Sundae Guk, Hanoi Korean restaurant, Từ Liêm"
+  },
 ];
 window.SI = {
   ko: {
