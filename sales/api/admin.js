@@ -26,7 +26,8 @@ module.exports = async (req, res) => {
     }
     if (action === 'popup-get') { // 운영자 팝업: 스위치로 정한 값 + 기본으로 켜지는 가게(가게 찾기용) 목록
       const P = require('./_popup');
-      return res.json({ shops: (await P.readCfg(true)).shops, defaults: [...P.listingSet()] });
+      const c = await P.readCfg(true);
+      return res.json({ shops: c.shops, defaults: [...P.listingSet()], designs: c.designs || {}, design: c.design || 'basic' });
     }
     if (action === 'log-list') {
       const days = [0, 1, 2].map((i) => L.dateOf(Date.now() - i * 86400000));
@@ -40,6 +41,13 @@ module.exports = async (req, res) => {
     }
     if (req.method !== 'POST') return res.status(405).end();
     const body = L.readBody(req);
+    if (action === 'popup-design-all') { // 켜진 모든 가게에 같은 팝업 디자인(가게별로 따로 정한 것은 지움)
+      const P = require('./_popup');
+      if (!P.DESIGN_IDS.includes(body.design)) return res.status(400).json({ error: 'bad_design' });
+      const c = await P.setAllDesign(body.design);
+      await L.logEvent('admin', 'popup-design', 'all');
+      return res.json({ ok: true, designs: c.designs, design: c.design });
+    }
     const shop = String(body.shop || '');
     if (!L.validShop(shop)) return res.status(400).json({ error: 'bad_shop' });
     if (action === 'crm-set') {
@@ -65,6 +73,14 @@ module.exports = async (req, res) => {
       const c = await require('./_popup').setOn(shop, on);
       await L.logEvent('admin', on === null ? 'popup-def' : on ? 'popup-on' : 'popup-off', shop);
       return res.json({ ok: true, shops: c.shops });
+    }
+    if (action === 'popup-design') { // 이 가게만 팝업 디자인 바꾸기(design 이 null 이면 전체 기본을 따름)
+      const P = require('./_popup');
+      const design = body.design === null ? null : body.design;
+      if (design !== null && !P.DESIGN_IDS.includes(design)) return res.status(400).json({ error: 'bad_design' });
+      const c = await P.setDesign(shop, design);
+      await L.logEvent('admin', 'popup-design', shop);
+      return res.json({ ok: true, designs: c.designs, design: c.design });
     }
     if (action === 'owner-pw') {
       const password = L.newPassword();

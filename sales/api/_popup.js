@@ -40,15 +40,40 @@ async function isOn(shop) {
   const v = (await readCfg()).shops[shop];
   return typeof v === 'boolean' ? v : defaultOn(shop);
 }
+
+// 디자인(2026-12-02): 가게마다 고른 디자인 designs[가게] → 없으면 전체 기본 design → 'basic'.
+// id 목록은 sales/popup-rt.js 의 DESIGNS 와 같아야 한다.
+const DESIGN_IDS = ['basic', 'noir', 'pop', 'mint', 'ruby', 'ticket', 'aurora', 'sheet'];
+const okDesign = (d) => (DESIGN_IDS.includes(d) ? d : null);
+async function designOf(shop) {
+  const c = await readCfg();
+  return okDesign((c.designs || {})[shop]) || okDesign(c.design) || 'basic';
+}
+
+async function save(c, patch) {
+  const next = { shops: c.shops, designs: c.designs || {}, design: c.design || 'basic', ...patch, updatedAt: Date.now() };
+  await S.setSecret(CFG, next);
+  cache = next; cacheAt = Date.now();
+  return next;
+}
 // on: true/false = 스위치로 정함, null = 기본값으로 되돌림
 async function setOn(shop, on) {
   const c = await readCfg(true);
   const shops = { ...c.shops };
   if (on === null) delete shops[shop]; else shops[shop] = !!on;
-  const next = { shops, updatedAt: Date.now() };
-  await S.setSecret(CFG, next);
-  cache = next; cacheAt = Date.now();
-  return next;
+  return save(c, { shops });
+}
+// design: DESIGN_IDS 중 하나 = 이 가게만 그 디자인, null = 이 가게는 전체 기본을 따름
+async function setDesign(shop, design) {
+  const c = await readCfg(true);
+  const designs = { ...(c.designs || {}) };
+  if (design === null) delete designs[shop]; else designs[shop] = okDesign(design) || 'basic';
+  return save(c, { designs });
+}
+// 전체 기본 디자인을 바꾸고 가게별로 따로 정한 것은 모두 지운다(켜진 모든 가게에 같은 디자인)
+async function setAllDesign(design) {
+  const c = await readCfg(true);
+  return save(c, { design: okDesign(design) || 'basic', designs: {} });
 }
 
-module.exports = { isOn, setOn, readCfg, defaultOn, listingSet };
+module.exports = { isOn, setOn, readCfg, defaultOn, listingSet, DESIGN_IDS, designOf, setDesign, setAllDesign };

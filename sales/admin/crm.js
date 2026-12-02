@@ -8,10 +8,10 @@
   const nameOf = (id) => (STORES.find((s) => s.id === id) || { name: id }).name;
   const STATUS = { listing: '가게 찾기용(동의 전)', pitched: '제안함', talking: '협의 중', contracted: '정식·계약', paused: '보류' };
   const defStatus = (s) => (s.listing ? 'listing' : 'contracted');
-  const ACT = { 'menu-save': '메뉴 저장', 'menu-restore': '이전 버전으로 복원', 'menu-reset': '기본 메뉴로 초기화', photo: '사진 올림', login: '점주 로그인', 'owner-pw': '점주 비밀번호 발급', 'owner-off': '점주 로그인 끔', crm: '영업 정보 수정', 'k-login': '주방 기기 로그인', 'k-set': '주방 주문 설정', 'k-pin': '주방 PIN 발급', 'k-logout': '주방 기기 모두 로그아웃', 'k-test': '시험 주문', 'popup-on': '운영자 팝업 켬', 'popup-off': '운영자 팝업 끔', 'popup-def': '운영자 팝업 기본값' };
+  const ACT = { 'menu-save': '메뉴 저장', 'menu-restore': '이전 버전으로 복원', 'menu-reset': '기본 메뉴로 초기화', photo: '사진 올림', login: '점주 로그인', 'owner-pw': '점주 비밀번호 발급', 'owner-off': '점주 로그인 끔', crm: '영업 정보 수정', 'k-login': '주방 기기 로그인', 'k-set': '주방 주문 설정', 'k-pin': '주방 PIN 발급', 'k-logout': '주방 기기 모두 로그아웃', 'k-test': '시험 주문', 'popup-on': '운영자 팝업 켬', 'popup-off': '운영자 팝업 끔', 'popup-def': '운영자 팝업 기본값', 'popup-design': '운영자 팝업 디자인 바꿈' };
   const ACTOR = { admin: '관리자', owner: '점주', kitchen: '주방' };
   const fmtT = (ts) => new Date(ts).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-  let crm = { shops: {} }, owners = {}, custom = {}, pop = { shops: {}, defaults: [] }, sel = null, editor = null, menuShop = null, statsCache = null;
+  let crm = { shops: {} }, owners = {}, custom = {}, pop = { shops: {}, defaults: [], designs: {}, design: 'basic' }, sel = null, editor = null, menuShop = null, statsCache = null;
 
   const css = document.createElement('style');
   css.textContent = `
@@ -26,6 +26,15 @@
   .hist{font-size:13px;margin:6px 0;color:var(--muted)}.hist b{color:var(--ink);font-weight:600}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:60;padding:16px}.modal>div{background:var(--card);border-radius:14px;padding:18px;max-width:480px;width:100%}
   .copy{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;word-break:break-all;margin:10px 0}
+  .modal>div.wide{max-width:1000px;max-height:92vh;overflow:auto}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:12px;margin-top:12px}
+  .pcard{border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--bg)}.pcard.cur{border-color:var(--accent)}
+  .pvbox{position:relative;height:292px;overflow:hidden;border-radius:9px;background:linear-gradient(180deg,#2b2218,#171210);pointer-events:none}
+  .pvbox:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(255,255,255,.07) 46px 47px)}
+  .pvin{position:absolute;left:50%;top:0;width:360px;height:440px;transform:translateX(-50%) scale(.64);transform-origin:top center}
+  .pcard h4{margin:8px 2px 2px;font-size:15px}.pcard small{display:block;color:var(--muted);margin:0 2px 8px;min-height:34px}
+  .pcard .tg{margin-top:6px}.pcard .tg .btn{flex:1;padding:7px 6px;font-size:13px}
+  .popd{margin-top:4px;font-size:12px!important;padding:3px 8px!important}
   @media(max-width:720px){.f{grid-template-columns:1fr}}`;
   document.head.appendChild(css);
 
@@ -39,7 +48,53 @@
   const entry = (id) => crm.shops[id] || { status: defStatus(STORES.find((s) => s.id === id) || {}), contact: {}, memo: '', next: '', fee: '', history: [] };
   // 운영자 팝업: 스위치로 정한 값이 없으면 기본값(가게 찾기용만 켜짐)
   const popOn = (id) => (typeof pop.shops[id] === 'boolean' ? pop.shops[id] : pop.defaults.includes(id));
-  const popBtn = (id) => { const on = popOn(id), set = typeof pop.shops[id] === 'boolean'; return `<button class="btn popsw${on ? ' primary' : ''}" data-pop="${id}" title="${set ? '직접 정함' : '기본값(가게 찾기용만 켜짐)'}">${on ? '켜짐' : '꺼짐'}${set ? '' : ' <small style="opacity:.7">기본</small>'}</button>`; };
+  const popBtn = (id) => { const on = popOn(id), set = typeof pop.shops[id] === 'boolean'; return `<button class="btn popsw${on ? ' primary' : ''}" data-pop="${id}" title="${set ? '직접 정함' : '기본값(가게 찾기용만 켜짐)'}">${on ? '켜짐' : '꺼짐'}${set ? '' : ' <small style="opacity:.7">기본</small>'}</button><br><button class="btn popd" data-popd="${id}" title="팝업 디자인 고르기">디자인: ${esc(designName(designOf(id)))}</button>`; };
+  const designOf = (id) => (pop.designs || {})[id] || pop.design || 'basic';
+  const DNAMES = { basic: '기본 화이트', noir: '블랙 골드', pop: '노란 스티커', mint: '민트 파스텔', ruby: '레드 골드', ticket: '오렌지 티켓', aurora: '오로라 글래스', sheet: '아래에서 올라오는 창' };
+  const designName = (d) => DNAMES[d] || d;
+  // 팝업 디자인 고르기: 손님 화면에 실제로 뜨는 팝업(popup-rt.js)을 그대로 작게 그려 보여 준다
+  let kitP = null;
+  function loadKit() {
+    if (window.QMPopupKit) return Promise.resolve(window.QMPopupKit);
+    if (kitP) return kitP;
+    kitP = new Promise((ok, no) => {
+      window.QM_POPUP = { preview: true };
+      const s = document.createElement('script'); s.src = '/popup-rt.js?v=4';
+      s.onload = () => (window.QMPopupKit ? ok(window.QMPopupKit) : no(new Error('kit'))); s.onerror = () => no(new Error('kit'));
+      document.head.appendChild(s);
+    }).catch((e) => { kitP = null; throw e; });
+    return kitP;
+  }
+  async function openDesignPicker(shop) {
+    let kit; try { kit = await loadKit(); } catch { return alert('팝업 디자인을 불러오지 못했어요. 새로고침해 주세요.'); }
+    if (!document.getElementById('qmPopKitCss')) { const st = document.createElement('style'); st.id = 'qmPopKitCss'; st.textContent = kit.css; document.head.appendChild(st); }
+    const m = modal(''); m.firstElementChild.classList.add('wide');
+    const draw = () => {
+      const cur = designOf(shop), own = !!(pop.designs || {})[shop];
+      const body = `<div id="pdBody"><h2 style="margin:0 0 4px">${esc(nameOf(shop))} 팝업 디자인</h2>
+        <p style="margin:0;font-size:13px;color:var(--muted)">마음에 드는 디자인을 눌러 적용하세요. 지금 쓰는 것: <b style="color:var(--ink)">${esc(designName(cur))}</b>${own ? '' : ' (전체 기본을 따라가요)'} · 바꾸면 15초~1분 안에 메뉴판에 반영돼요 · 실제 화면으로 보려면 '메뉴판에서 보기'</p>
+        <div class="pgrid">${kit.designs.map((d) => `<div class="pcard${d.id === cur ? ' cur' : ''}"><div class="pvbox"><div class="pvin"><div class="qm-pop pv d-${d.id}">${kit.html()}</div></div></div>
+          <h4>${esc(d.name)}${d.id === cur ? ' <span class="pill">사용 중</span>' : ''}</h4><small>${esc(d.desc)}</small>
+          <div class="tg"><button class="btn primary" data-pick="${d.id}">이 가게에 적용</button><button class="btn" data-all="${d.id}" title="켜진 모든 가게에 이 디자인을 씁니다(가게별로 따로 고른 것은 지워져요)">모든 가게에</button></div>
+          <div class="tg"><a class="btn" style="flex:1;text-align:center;text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://${shop}.qrmenuasia.com/?popdesign=${d.id}">메뉴판에서 보기</a></div></div>`).join('')}</div>
+        ${own ? '<div class="tg"><button class="btn" data-clear="1">이 가게는 전체 기본을 따르기</button></div>' : ''}</div>`;
+      const old = m.querySelector('#pdBody'); if (old) old.remove();
+      m.firstElementChild.insertAdjacentHTML('afterbegin', body);
+      m.querySelectorAll('.pvin .qm-pop').forEach((el) => kit.paint(el, 'ko', shop));
+    };
+    draw();
+    m.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-pick],[data-all],[data-clear]'); if (!b) return;
+      if (b.dataset.all && !confirm(`켜진 모든 가게의 팝업을 '${designName(b.dataset.all)}' 디자인으로 바꿀까요?\n(가게별로 따로 고른 디자인은 지워져요)`)) return;
+      b.disabled = true;
+      try {
+        const j = b.dataset.all ? await api('popup-design-all', { shop, design: b.dataset.all })
+          : await api('popup-design', { shop, design: b.dataset.clear ? null : b.dataset.pick });
+        pop.designs = j.designs || {}; pop.design = j.design || 'basic';
+        draw(); const prev = sel; paintShops(); sel = prev;
+      } catch (er) { if (er.message !== 'auth' && er.message !== 'blocked') alert('바꾸지 못했어요. 잠시 뒤 다시 해 주세요.'); b.disabled = false; }
+    });
+  }
   const copyText = async (t, btn) => { try { await navigator.clipboard.writeText(t); if (btn) btn.textContent = '복사했어요'; } catch { prompt('복사해 주세요', t); } };
   function modal(html) {
     const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div>${html}<div style="margin-top:12px"><button class="btn" data-x="1">닫기</button></div></div>`;
@@ -49,7 +104,7 @@
   // ───── 가게 관리 ─────
   async function loadShops() {
     const box = $('tab-shops'); box.innerHTML = '<div class="card">불러오는 중…</div>';
-    try { [{ crm, owners, custom }, pop] = await Promise.all([api('crm-get'), api('popup-get').catch(() => ({ shops: {}, defaults: [] }))]); } catch { box.innerHTML = '<div class="card">불러오지 못했어요. 새로고침해 주세요.</div>'; return; }
+    try { [{ crm, owners, custom }, pop] = await Promise.all([api('crm-get'), api('popup-get').catch(() => ({ shops: {}, defaults: [], designs: {}, design: 'basic' }))]); } catch { box.innerHTML = '<div class="card">불러오지 못했어요. 새로고침해 주세요.</div>'; return; }
     paintShops();
   }
   function paintShops() {
@@ -108,6 +163,8 @@
     try { const j = await api('crm-set', { shop: id, patch: { status: e.target.value } }); crm.shops[id] = j.entry; if (j.popup) pop.shops = j.popup; const prev = sel; paintShops(); sel = prev; } catch {}
   });
   $('tab-shops').addEventListener('click', async (e) => {
+    const pd = e.target.closest('[data-popd]');
+    if (pd) return openDesignPicker(pd.dataset.popd);
     const pb = e.target.closest('[data-pop]');
     if (pb) {
       const id = pb.dataset.pop, on = !popOn(id);
