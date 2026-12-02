@@ -74,7 +74,7 @@
     });
     document.addEventListener('keydown', onKey);
     document.body.appendChild(el);
-    requestAnimationFrame(function () { if (el) el.classList.add('show'); });
+    void el.offsetWidth; el.classList.add('show'); // requestAnimationFrame 은 숨은 창·일부 앱 안 브라우저에서 늦게 와서 반투명으로 남았다(2026-12-02 실서버 확인)
     send('show');
   }
   // 손님이 언어를 바꾸면 팝업 글도 따라 바뀐다
