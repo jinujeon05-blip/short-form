@@ -1618,13 +1618,111 @@
       };
       westModalBack?.addEventListener('click', e => { if (e.target === westModalBack) closeWestModal(); });
       const wEsc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      function getYuriPresetMeta(pr) {
+        const lb = pr?.label || '';
+        if (lb.includes('[사진8]') || lb.includes('[영상7]') || lb.includes('[영상8]')) {
+          return {
+            cat: 'skill',
+            namePh: '캐릭터명 (예: 조운, 관우, 캡틴)',
+            descPh: '스킬·동작 설명 (예: 백룡회오리, 하얀 용이 회오리처럼 솟구침)',
+            chips: [
+              ['🌪️ 백룡 회오리', '백룡 회오리 회전 토네이도'],
+              ['🔥 화염 참격', '화염 폭발 참격 베기'],
+              ['⚡ 번개 찌르기', '번개 뇌격 고속 찌르기'],
+              ['❄️ 빙결 내려찍기', '얼음 빙결 점프 내려찍기'],
+              ['✨ 황금 빔', '황금 빛 에너지 빔 발사'],
+              ['🥋 격투 콤보', '태권도 발차기 주먹 격투 콤보'],
+            ]
+          };
+        }
+        if (lb.includes('[사진1]') || lb.includes('[사진2]') || lb.includes('[사진3]')) {
+          return {
+            cat: 'sheet',
+            namePh: '직원·캐릭터명 (예: 수아, 비서실장)',
+            descPh: '원하는 앉기·표정 분위기 (예: 밝게 웃으며 메모, 커피 들고 휴식)',
+            chips: [
+              ['💻 집중 타이핑', '집중해서 키보드 타이핑하고 메모하는 동작'],
+              ['📱 통화·미소', '밝게 미소 지으며 스마트폰 통화하는 동작'],
+              ['☕ 커피·휴식', '소파에서 커피와 크루아상을 즐기며 휴식'],
+              ['📋 보고·체크', '클립보드 자료를 점검하고 엄지척 응원'],
+            ]
+          };
+        }
+        if (lb.includes('[사진4]') || lb.includes('[사진9]')) {
+          return {
+            cat: 'char',
+            namePh: '캐릭터명 (예: 조운, 유리, 새 비서)',
+            descPh: '복장·헤어 특징 (예: 은빛 용갑옷과 흰 망토, 아이보리 스포츠 레깅스)',
+            chips: [
+              ['👔 네이비 정장', '네이비 정장과 버건디 넥타이 CEO 스타일'],
+              ['👗 베이지 오피스룩', '베이지 투피스 정장과 긴 웨이브 머리 비서'],
+              ['⚔️ 삼국지 장수', '은빛 용갑옷과 흰 망토, 용 무늬 창을 든 SD 장수'],
+              ['🧘 레깅스 운동복', '화이트 스포츠 크롭탑과 블랙 하이웨이스트 레깅스'],
+            ]
+          };
+        }
+        if (lb.includes('[사진5]') || lb.includes('[사진6]') || lb.includes('[사진7]')) {
+          return {
+            cat: 'env_ui',
+            namePh: '공간·UI 이름 (예: 서관 관제실, 스킬 버튼)',
+            descPh: '원하는 분위기·구성 (예: 딥네이비 황금 테두리 게임 팝업, 햇살 드는 쇼룸)',
+            chips: [
+              ['🏢 미래형 쇼룸', '햇살 가득한 미래형 오피스 쇼룸과 대형 전광판'],
+              ['🥊 럭셔리 복싱짐', '샌드백과 덤벨 랙, 대형 거울이 있는 모던 복싱짐'],
+              ['🗺️ 베트남·한국 지도', '황금빛 베트남과 시안빛 한국을 잇는 빛의 궤적 전술 지도'],
+              ['🛡️ 황금 RPG 창', '딥네이비 유리와 황금 메탈 테두리의 RPG 게임 팝업창'],
+              ['🔘 황금 상호작용 버튼', '왼쪽 황금 육각형과 시안 보석이 달린 RPG 가로 버튼'],
+            ]
+          };
+        }
+        if (lb.includes('[영상6]')) {
+          return {
+            cat: 'sns',
+            namePh: '매장명 (예: 숯꾸이, 진미식당)',
+            descPh: '대표 메뉴·연출 (예: 숯불 삼겹살 지글지글 굽는 클로즈업)',
+            chips: [
+              ['🥩 숯불 고기 구이', '지글지글 익어가는 숯불 삼겹살 육즙 클로즈업'],
+              ['🍜 김 나는 쌀국수', '뜨거운 국물에서 김이 모락모락 나는 진한 쌀국수'],
+              ['🍕 치즈 늘어나기', '갓 구운 화덕 피자 치즈가 길게 늘어나는 먹음직한 연출'],
+              ['☕ 감성 카페 음료', '햇살 아래 얼음이 찰랑이는 아이스 라떼 감성 컷'],
+            ]
+          };
+        }
+        if (lb.includes('[영상9]') || lb.includes('[영상10]')) {
+          return {
+            cat: 'fitness',
+            namePh: '캐릭터명 (예: 유리, 수아, 캡틴)',
+            descPh: '운동·요가 동작 (예: 요가 매트 위 상체 스트레칭, 다리 찢기 필라테스)',
+            chips: [
+              ['🧘 상체·옆구리 요가', '요가 매트 위 합장 후 팔 들기 및 좌우 옆구리 스트레칭'],
+              ['🤸 필라테스 다리 찢기', '양 다리를 넓게 찢고 좌우·앞으로 유연하게 숙이는 필라테스'],
+              ['🏋️ 덤벨·바벨 운동', '복싱짐에서 덤벨과 바벨을 힘차게 들어 올리는 근력 운동'],
+              ['🙆 전신 스트레칭', '가볍게 기지개를 켜며 어깨와 허리를 푸는 전신 스트레칭'],
+            ]
+          };
+        }
+        return {
+          cat: 'motion',
+          namePh: '캐릭터명 (예: 캡틴, 유리, 수아)',
+          descPh: '대기·인사 동작 (예: 손목시계 확인 후 넥타이 정돈, 미소 지으며 손인사)',
+          chips: [
+            ['🚶 당당한 걷기', '제자리에서 자신감 있게 걷는 자연스러운 보행 루프'],
+            ['🙇 45도 공손 인사', '상체를 45도 공손히 숙여 인사한 뒤 밝게 미소 지으며 복귀'],
+            ['⌚ 시계·넥타이 정돈', '손목시계를 확인하고 정장 소매와 넥타이를 정돈하는 CEO 대기'],
+            ['📱 스마트폰·머리 넘기기', '스마트폰 일정을 확인하고 긴 머리를 귀 뒤로 넘기며 미소'],
+            ['✨ 상태창 손인사', '황금 러그 위 제자리에 서서 눈을 깜빡이고 부드럽게 손인사'],
+          ]
+        };
+      }
+
       function buildSmartYuriPrompt(pr, nameRaw, descRaw) {
         const name = String(nameRaw || '').trim();
         const desc = String(descRaw || '').trim();
         const combined = `${name} ${desc}`.trim();
         if (!combined) return pr.prompt;
+        const meta = getYuriPresetMeta(pr);
 
-        // 1) 속성·색감 자동 분석 (한국어 키워드 → 정확한 영문 VFX 표현)
+        // 1) 속성·색감·분위기 자동 분석 (한국어 키워드 → 정확한 영문 표현)
         let elemEn = 'radiant cyan-blue and silver-gold';
         let auraEn = 'luminous energy aura';
         if (/백룡|하얀|백색|흰|은빛|설/.test(combined)) {
@@ -1655,20 +1753,17 @@
         const hasDragon = /용|드래곤|청룡|백룡|화룡|흑룡|금룡/.test(combined);
         const spiritEn = hasDragon ? `translucent glowing ${elemEn} dragon coiling dynamically` : auraEn;
 
-        // 2) 동작 안무 자동 분석 (한국어 키워드 → 맞춤형 영문 시퀀스)
+        // 2) 동작·연출 키워드 자동 분석
         const isWhirl = /회오리|토네이도|회전|돌풍|소용돌이|선풍|빙글/.test(combined);
         const isSlash = /베기|참격|검기|일섬|칼|도|언월도|가르기|횡베기/.test(combined);
         const isSlam  = /내려찍|점프|낙하|분쇄|강타|찍기|도약|지진/.test(combined);
         const isBeam  = /발사|소환|마법|빔|포|광선|화살|투사|날리/.test(combined);
         const isFight = /격투|발차기|주먹|펀치|콤보|태권|무술|연타/.test(combined);
-        const isYoga  = /요가|필라테스|스트레칭|다리|체조|운동|바벨|덤벨/.test(combined);
-
-        const isSprite12 = pr.label.includes('[사진8]');
-        const isSkillVid = pr.label.includes('[영상8]');
         const titleLine = name && desc ? `${name} — ${desc}` : combined;
+        const subjectEn = name || combined;
 
-        // 3) 게임 스킬 12컷 시트([사진8]) 맞춤 자동 조립 (공통 크로마키·크기 고정 규칙 100% 유지)
-        if (isSprite12) {
+        // [카테고리 A] 게임 스킬 12컷 시트 ([사진8])
+        if (pr.label.includes('[사진8]')) {
           let rowsEn = '';
           if (isWhirl) {
             rowsEn =
@@ -1696,11 +1791,11 @@
               `Row 2: (5) swirling ${elemEn} aura erupting around body, (6) ${spiritEn} surging behind the attack, (7) powerful forward signature lunge thrust releasing ${elemEn} burst, (8) peak impact flash bursting forward (character still full-body at same scale!).\n` +
               `Row 3: (9) piercing follow-through strike with sharp energy shards, (10) sweeping spin-slash finisher with sparkling aura, (11) graceful landing crouch with outfit/cape billowing, (12) calm victorious finish stance.`;
           }
-          return `[수행비서 유리 · 맞춤 게임 스킬 12컷 스프라이트 시트]\n대상·스킬: ${titleLine}\n\n캐릭터 전신 단독 기준 이미지 1장을 첨부하고 아래 영문 프롬프트를 그대로 사용하세요:\n2D mobile game sprite sheet animation sequence using the attached character (${name || combined}) as 100% exact reference (keep identical face, hair, armor/outfit, weapon, and accessories across all 12 frames).\nArrange exactly 12 equal-sized animation frames in a strict invisible 4-column x 3-row grid (left-to-right, top-to-bottom) on a PURE FLAT SOLID BRIGHT CHROMA-KEY GREEN BACKGROUND (#00FF00).\nCRITICAL GAME SPRITE RULES:\n- ZERO panel borders, ZERO grid lines, ZERO boxes, ZERO text, ZERO numbers, ZERO labels, ZERO floor shadows, ZERO full-panel background fills.\n- IDENTICAL character scale, IDENTICAL camera distance, and IDENTICAL horizontal baseline (feet aligned on the same level) across ALL 12 frames. NO close-ups, NO zoom-in, NO cut-in frames.\n- Character faces RIGHT in all 12 frames with generous empty green margin around weapon tips and effects so nothing clips or overlaps adjacent frames.\n12-frame "${titleLine}" special skill sequence:\n${rowsEn}\nCrisp 2D Korean game cel-shaded art style, clean dark outlines, ultra-clean edges against #00FF00 green.`;
+          return `[수행비서 유리 · 맞춤 게임 스킬 12컷 스프라이트 시트]\n대상·스킬: ${titleLine}\n\n캐릭터 전신 단독 기준 이미지 1장을 첨부하고 아래 영문 프롬프트를 그대로 사용하세요:\n2D mobile game sprite sheet animation sequence using the attached character (${subjectEn}) as 100% exact reference (keep identical face, hair, armor/outfit, weapon, and accessories across all 12 frames).\nArrange exactly 12 equal-sized animation frames in a strict invisible 4-column x 3-row grid (left-to-right, top-to-bottom) on a PURE FLAT SOLID BRIGHT CHROMA-KEY GREEN BACKGROUND (#00FF00).\nCRITICAL GAME SPRITE RULES:\n- ZERO panel borders, ZERO grid lines, ZERO boxes, ZERO text, ZERO numbers, ZERO labels, ZERO floor shadows, ZERO full-panel background fills.\n- IDENTICAL character scale, IDENTICAL camera distance, and IDENTICAL horizontal baseline (feet aligned on the same level) across ALL 12 frames. NO close-ups, NO zoom-in, NO cut-in frames.\n- Character faces RIGHT in all 12 frames with generous empty green margin around weapon tips and effects so nothing clips or overlaps adjacent frames.\n12-frame "${titleLine}" special skill sequence:\n${rowsEn}\nCrisp 2D Korean game cel-shaded art style, clean dark outlines, ultra-clean edges against #00FF00 green.`;
         }
 
-        // 4) 게임 스킬 크로마키 영상([영상8]) 맞춤 자동 조립 (공통 #00FF00 · 카메라 완전 고정 규칙 100% 유지)
-        if (isSkillVid) {
+        // [카테고리 B] 게임 스킬·격투 크로마키 영상 ([영상7], [영상8])
+        if (pr.label.includes('[영상8]') || pr.label.includes('[영상7]')) {
           let seqEn = '';
           if (isWhirl) {
             seqEn =
@@ -1726,12 +1821,12 @@
               `(1.8s–4.2s) ${spiritEn} manifests vividly as the character unleashes a blazing forward ${elemEn} energy beam/surge with crisp concentric rings.\n` +
               `(4.2s–6.0s) Holds the peak radiant release briefly with shimmering sparks bursting cleanly forward within the frame.\n` +
               `(6.0s–7.5s) Energy stream smoothly fades out as the character lowers their weapon/hands and returns to the exact starting stance.`;
-          } else if (isFight) {
+          } else if (isFight || pr.label.includes('[영상7]')) {
             seqEn =
-              `(0s–1.5s) Starts in tight martial-arts guard stance with subtle ${elemEn} energy sparks around fists and feet.\n` +
-              `(1.5s–4.0s) Executes a lightning-fast multi-hit strike combo: sharp punches, spinning kick, and rising uppercut leaving crisp ${elemEn} motion trails.\n` +
-              `(4.0s–6.0s) Finishes with an explosive airborne spinning kick unleashing ${spiritEn} burst forward.\n` +
-              `(6.0s–7.5s) Lands cleanly on the exact same floor spot and returns smoothly to the starting guard stance.`;
+              `(0s–1.5s) Starts in tight martial-arts guard stance with crisp posture.\n` +
+              `(1.5s–4.2s) Executes a lightning-fast multi-hit martial arts combo: sharp low kick, left-right body hooks, rising uppercut, knee strike, and spinning back-fist.\n` +
+              `(4.2s–6.2s) Chains into a blazing side thrust kick, spinning back kick, airborne 360-degree tornado roundhouse kick, and dramatic axe-kick finisher.\n` +
+              `(6.2s–8.0s) Lands cleanly on the exact same floor spot and returns smoothly to the starting guard stance.`;
           } else {
             seqEn =
               `(0s–1.5s) Starts in ready combat stance, gathers crackling ${elemEn} energy onto the weapon, and performs a crisp circular wind-up spin.\n` +
@@ -1739,49 +1834,96 @@
               `(3.5s–5.5s) Executes a blazing forward signature lunge thrust releasing a powerful ${elemEn} impact burst, followed by a sharp spin-slash finisher.\n` +
               `(5.5s–7.5s) Lands gracefully with outfit/cape fluttering and smoothly returns to the exact starting ready stance.`;
           }
-          return `[수행비서 유리 · 맞춤 게임 스킬 크로마키 영상 프롬프트]\n대상·스킬: ${titleLine}\n\n캐릭터 전신 단독 기준 이미지 1장을 첨부하고 아래 영문 프롬프트를 그대로 사용하세요 (Google Flow / Veo 3.1 / Kling):\nAnimate the attached 2D game character (${name || combined}) performing the "${titleLine}" special skill in crisp 2D Korean mobile RPG game animation style.\nPreserve the EXACT character face, hairstyle, armor/outfit, weapon, and accessories from the reference image without ANY alteration.\nAction sequence (smooth explosive 6-to-8-second game skill animation facing RIGHT, staying centered in-place with minimal horizontal drift):\n${seqEn}\n${desc ? `Additional user creative cue: ${desc} (visualize this action clearly with ${elemEn} effects).\n` : ''}CRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) EVERYWHERE. ZERO floor shadows, ZERO background scenery, ZERO full-screen color flashes, ZERO text, ZERO watermark. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO camera shake). Wide 16:9 full-body framing with generous empty green margin on all four sides so weapon tips and effects never clip. Clean crisp 2D game cel-shading, smooth 24fps.`;
+          return `[수행비서 유리 · 맞춤 게임 스킬 크로마키 영상 프롬프트]\n대상·스킬: ${titleLine}\n\n캐릭터 전신 단독 기준 이미지 1장을 첨부하고 아래 영문 프롬프트를 그대로 사용하세요 (Google Flow / Veo 3.1 / Kling):\nAnimate the attached 2D game character (${subjectEn}) performing the "${titleLine}" special skill in crisp 2D Korean mobile RPG game animation style.\nPreserve the EXACT character face, hairstyle, armor/outfit, weapon, and accessories from the reference image without ANY alteration.\nAction sequence (smooth explosive 6-to-8-second game skill animation facing RIGHT, staying centered in-place with minimal horizontal drift):\n${seqEn}\n${desc ? `Custom visual cue: ${desc} (render clearly with ${elemEn} styling).\n` : ''}CRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) EVERYWHERE. ZERO floor shadows, ZERO background scenery, ZERO full-screen color flashes, ZERO text, ZERO watermark. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO camera shake). Wide 16:9 full-body framing with generous empty green margin on all four sides so weapon tips and effects never clip. Clean crisp 2D game cel-shading, smooth 24fps.`;
         }
 
-        // 5) 그 외 모든 17종 프롬프트: 이름 치환 + 사용자 간단 설명(desc)을 영문 제작 지시 끝에 자연스럽게 반영
+        // [카테고리 C] 걷기·인사·대기·상태창 영상 ([영상1]~[영상5])
+        if (meta.cat === 'motion') {
+          const isStatus169 = pr.label.includes('[영상2]');
+          let actEn = 'performs a smooth, natural standing idle loop with subtle breathing, gentle eye blinks, and warm composed expression before returning cleanly to the starting pose';
+          if (/걷기|보행|걸어/.test(combined)) {
+            actEn = 'performs a smooth, confident in-place treadmill walk cycle with natural arm swing, clean footwork, and steady head height looping seamlessly';
+          } else if (/인사|숙여|45도/.test(combined)) {
+            actEn = 'starts upright, bows politely forward at a graceful 45-degree angle with a respectful smile, holds briefly, and smoothly rises back to the exact starting standing pose';
+          } else if (/시계|넥타이|소매|정돈/.test(combined)) {
+            actEn = 'raises left wrist briefly to check a sleek wristwatch, smoothly adjusts right suit cuff and tie with calm CEO confidence, folds arms lightly with a subtle nod, and returns smoothly to the exact starting pose';
+          } else if (/스마트폰|머리|넘기|메모/.test(combined)) {
+            actEn = 'glances briefly at a slim smartphone with a gentle attentive smile, lowers the phone and gracefully tucks a strand of wavy hair behind the ear, smooths jacket hem, and returns cleanly to the exact starting pose';
+          } else if (/손인사|안내|상태창/.test(combined)) {
+            actEn = '(0s-4s) gentle breathing, natural eye blinks, subtle hair sway, warm confident smile; (4s-8s) gracefully raises one hand in a polite welcoming gesture with a gentle nod, then smoothly lowers hand back to the exact starting pose of frame 1';
+          } else if (/스트레칭|기지개|휴식/.test(combined)) {
+            actEn = 'gently raises both arms for a light refreshing stretch, rolls shoulders back with a relaxed bright smile, and smoothly returns to the exact starting standing pose';
+          }
+          if (isStatus169) {
+            return `[수행비서 유리 · 맞춤 상태창 16:9 프로필 영상 프롬프트]\n대상·동작: ${titleLine}\n\nUI 없는 황금 러그 16:9 단일 기준 이미지 1장만 첨부하고 아래 영문 프롬프트를 그대로 사용하세요:\nAnimate from this exact 16:9 first frame (${subjectEn}) in ultra-sharp Korean 2D webtoon anime illustration quality (crisp line art, clear facial details, zero blur).\n100% STATIC LOCKED TRIPOD CAMERA. ZERO zoom, ZERO pan, ZERO tilt, ZERO camera movement.\nThe entire office background, panoramic windows, city skyline, wooden executive desk, plants, polished floor, and golden oval floor rug must remain 100% frozen and unchanged.\nPreserve the EXACT character face, eyes, hair, outfit, accessories, and shoes from frame 1 without ANY alteration. Both feet stay planted cleanly on the center of the golden oval rug.\nSmooth 8-second seamless loop: ${actEn}.${desc ? ` Custom cue: ${desc}.` : ''}\nNo text, no UI boxes, no watermark, clean 24fps.`;
+          }
+          return `[수행비서 유리 · 맞춤 캐릭터 동작 영상 프롬프트]\n대상·동작: ${titleLine}\n\n해당 캐릭터의 전신 기준 이미지 1장을 첨부하고 아래 영문 프롬프트를 그대로 사용하세요 (Google Flow / Veo 3.1 / Kling):\nKorean 2D webtoon manhwa anime illustration style, full-body view of the attached character (${subjectEn}). Keep 100% identical face, hairstyle, outfit, and shoes from the reference image without ANY alteration.\nAction sequence (smooth 5-to-8-second seamless loop): ${actEn}.${desc ? ` Custom cue: ${desc}.` : ''}\nCRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only, ZERO floor shadows, ZERO background objects, ZERO gradients. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO shake). Keep full body from head to shoes completely inside the frame with generous empty green margin on all sides. Feet stay planted on the exact same spot. Clean crisp anime line art, smooth 24fps, no text, no watermark.`;
+        }
+
+        // [카테고리 D] 요가·필라테스·운동 영상 ([영상9], [영상10])
+        if (meta.cat === 'fitness') {
+          let fitEn = '';
+          if (/다리|찢기|필라테스|스트래들/.test(combined)) {
+            fitEn = 'Starting from the kneeling pose of frame 1, shifts gracefully onto the mat, extends both legs wide into a sleek seated Pilates straddle leg-split stretch, reaches gracefully toward the right foot, then left foot, leans forward in a poised straddle stretch, and smoothly draws both legs back into the exact starting kneeling pose of frame 1.';
+          } else if (/덤벨|바벨|근력|웨이트/.test(combined)) {
+            fitEn = 'Standing firmly in athletic gym posture, performs crisp controlled dumbbell/barbell curl and overhead shoulder press repetitions with strong confident posture and smooth breathing, returning cleanly to the exact starting stance.';
+          } else {
+            fitEn = 'Starts kneeling gracefully in prayer pose on the yoga mat, raises both arms overhead in an upward stretch, flows smoothly into gentle right and left side-body yoga stretches, rolls shoulders back with a calm deep breath, and smoothly returns to the exact starting prayer pose of frame 1.';
+          }
+          return `[수행비서 유리 · 맞춤 요가/운동 크로마키 영상 프롬프트]\n대상·운동: ${titleLine}\n\n16:9 크로마키 기준 이미지 1장을 첨부하고 아래 영문 프롬프트를 그대로 사용하세요:\nAnimate smoothly from this exact 16:9 first frame (${subjectEn}) in crisp Korean 2D webtoon manhwa anime illustration style. Preserve the EXACT character face, hair, athletic outfit, and yoga mat/equipment from frame 1 without ANY alteration.\nAction sequence (smooth 8-to-10-second seamless loop): ${fitEn}${desc ? ` Custom cue: ${desc}.` : ''}\nCRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only everywhere. ZERO floor shadows, ZERO gym walls, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO shake). The mat/floor position stays 100% fixed throughout the clip. Generous green margin on all sides so extended arms/legs never clip. Clean crisp anime line art, smooth 24fps.`;
+        }
+
+        // [카테고리 E] 매장·음식 SNS 숏폼 ([영상6])
+        if (meta.cat === 'sns') {
+          return `[수행비서 유리 · 맞춤 매장·음식 SNS 숏폼 영상 프롬프트]\n매장·주제: ${titleLine}\n\n아래 영문 영상 프롬프트(9:16 릴스·틱톡·쇼츠 8초)와 한글 자막 카피 요청을 그대로 사용하세요:\nCinematic mouth-watering 9:16 vertical short-form food commercial video (8 seconds) for "${subjectEn}"${desc ? ` featuring: ${desc}` : ''}. Ultra-sharp macro food cinematography, warm appetizing restaurant lighting, rising steam, glistening textures, smooth slow-motion camera glide, vibrant natural colors, zero text overlays, zero watermarks, 24fps high clarity.\n\n[함께 작성 요청할 SNS 카피]:\n1) 시선을 끄는 3초 후킹 자막 + 본문 한글 자막 3줄\n2) 마지막 다국어 QR메뉴판 안내 CTA 문구\n3) 베트남·한국 손님 검색용 해시태그 10개`;
+        }
+
+        // [카테고리 F] 배경·지도·게임 UI ([사진5], [사진6], [사진7])
+        if (meta.cat === 'env_ui') {
+          if (pr.label.includes('[사진7]') || /버튼|창|UI|스킨|아이콘|프레임/i.test(combined)) {
+            return `[수행비서 유리 · 맞춤 RPG 게임 UI 스킨 프롬프트]\n제작할 UI: ${titleLine}\n\n내용창.png를 스타일 참고 이미지로 첨부하고 아래 영문 프롬프트를 사용하세요:\n2D mobile RPG / anime game UI asset for "${titleLine}", matching the exact deep glossy navy-blue and brushed metallic gold beveled trim style of the reference image. Pure flat solid bright chroma-key green background (#00FF00) only, ZERO drop shadows outside the frame, ZERO text, ZERO letters, ZERO numbers, ZERO Korean or English words anywhere. Clean chamfered metallic gold corners, subtle inner blue-gold glow, completely blank dark-navy interior space for in-game text. Crisp vector-like anime game UI edges, 16:9 high resolution.`;
+          }
+          if (pr.label.includes('[사진6]') || /지도|맵|베트남|한국/i.test(combined)) {
+            return `[수행비서 유리 · 맞춤 전술 지도 스크린 프롬프트]\n지도 주제: ${titleLine}\n\n아래 영문 프롬프트로 16:9 전술 지도 이미지를 생성하세요:\nFuturistic high-tech 2D anime command-center tactical map display (16:9) for "${titleLine}", showing geographically accurate East and Southeast Asia in glowing deep cobalt-blue holographic grid style. Highlight Vietnam in radiant luminous gold-amber glow and South Korea in bright neon cyan-blue glow, connected by sleek glowing golden light arcs. ZERO text, ZERO city names, ZERO pins, ZERO UI clutter, crisp ultra-clean digital screen look.`;
+          }
+          return `[수행비서 유리 · 맞춤 오피스 확장 배경 16:9 쇼룸 프롬프트]\n공간 주제: ${titleLine}\n\n기존 본관 배경(bg-office.webp)을 비율 참고 이미지로 첨부하고 아래 영문 프롬프트를 사용하세요:\nHigh-angle isometric cutaway 2D Korean webtoon anime illustration of "${titleLine}", matching the EXACT warm honey-oak wood floor tone, compact miniature furniture scale, lighting, and clean anime line art of the attached main office background. Generous open walkable wood-floor corridors connecting smoothly to adjacent rooms with no dividing wall. Clean architectural layout with compact furniture, glowing displays, indoor green plants, and warm sunlight through panoramic windows. ZERO characters, ZERO people, ZERO text, ZERO watermarks. Ultra-crisp 16:9 resolution.`;
+        }
+
+        // [카테고리 G] 캐릭터 턴어라운드·레깅스 기준 & 앉기/12컷 시트 ([사진1]~[사진4], [사진9])
         let out = pr.prompt
-          .replaceAll('<캐릭터 또는 매장명>', name || combined)
-          .replaceAll('조운 - 용담창 스킬', titleLine)
-          .replaceAll('chibi/SD Zhao Yun with silver dragon spear', name || combined)
-          .replaceAll('수행비서 유리 (yuri-ref-front.png 첨부)', name || combined)
-          .replaceAll('캡틴 (네이비 정장 · 버건디 넥타이)', name || combined);
+          .replaceAll('<캐릭터 또는 매장명>', subjectEn)
+          .replaceAll('수행비서 유리 (yuri-ref-front.png 첨부)', subjectEn)
+          .replaceAll('조운 - 용담창 스킬', titleLine);
         if (desc) {
-          out += `\n\n[Custom Action / Visual Note]: Reflect "${titleLine}" clearly (${elemEn}, ${isYoga ? 'graceful fitness/yoga posture' : auraEn}) while strictly keeping all camera-lock, pure background, and character-consistency rules above.`;
+          out += `\n\n[Custom Character / Pose Detail]: Emphasize "${titleLine}" clearly in outfit, expression, and pose details while strictly maintaining the exact grid layout, pure solid background, identical character scale, and zero-text rules above.`;
         }
         return out;
       }
 
       function openYuriPromptModal(pr, copied, initialTopic = '') {
         if (!westModalBack || !westModal || !pr) return;
+        const meta = getYuriPresetMeta(pr);
         let curName = String(initialTopic || '').trim();
         let curDesc = '';
         let curPrompt = buildSmartYuriPrompt(pr, curName, curDesc);
+        const chipsHtml = (meta.chips || []).map(([lbl, val]) =>
+          `<button type="button" class="oa-wm-pr-chip" data-pr-chip="${wEsc(val)}">${wEsc(lbl)}</button>`
+        ).join('');
         westModal.innerHTML = `
           <div class="oa-wm-head"><b>${wEsc(pr.label)}</b></div>
           <button type="button" class="oa-wm-x" data-wm-close aria-label="닫기">×</button>
           <div class="oa-wm-body" style="gap:8px;">
             <div class="oa-wm-pr-top${copied ? '' : ' warn'}" data-pr-top>
-              <span class="oa-wm-pr-stat" data-pr-stat>${copied ? '✅ 클립보드에 자동 복사 완료! 아래에서 이름·동작을 적으면 영문 안무까지 맞춤 생성돼요.' : '⚠️ 자동 복사가 막혀 있어요. 아래 [맞춤 생성 & 복사]를 눌러 주세요.'}</span>
+              <span class="oa-wm-pr-stat" data-pr-stat>${copied ? '✅ 클립보드에 자동 복사 완료! 아래에서 이름·간단 설명만 넣으면 영문 본문까지 맞춤 조립돼요.' : '⚠️ 자동 복사가 막혀 있어요. 아래 [맞춤 생성 & 복사]를 눌러 주세요.'}</span>
               <button type="button" class="oa-wm-btn" data-pr-copy>📋 다시 복사</button>
             </div>
             <div class="oa-wm-pr-builder">
               <div class="oa-wm-pr-row">
-                <input type="text" class="oa-wm-inp oa-wm-pr-name" data-pr-name value="${wEsc(curName)}" placeholder="캐릭터·대상 (예: 조운)">
-                <input type="text" class="oa-wm-inp oa-wm-pr-desc" data-pr-desc value="" placeholder="간단한 스킬·동작 설명 (예: 백룡회오리, 하얀 용이 회오리처럼 솟구침)">
+                <input type="text" class="oa-wm-inp oa-wm-pr-name" data-pr-name value="${wEsc(curName)}" placeholder="${wEsc(meta.namePh)}">
+                <input type="text" class="oa-wm-inp oa-wm-pr-desc" data-pr-desc value="" placeholder="${wEsc(meta.descPh)}">
                 <button type="button" class="oa-wm-btn" data-pr-apply>✨ 맞춤 생성 &amp; 복사</button>
               </div>
-              <div class="oa-wm-pr-chips">
-                <button type="button" class="oa-wm-pr-chip" data-pr-chip="백룡 회오리 회전 토네이도">🌪️ 백룡 회오리</button>
-                <button type="button" class="oa-wm-pr-chip" data-pr-chip="화염 폭발 참격 베기">🔥 화염 참격</button>
-                <button type="button" class="oa-wm-pr-chip" data-pr-chip="번개 뇌격 고속 찌르기">⚡ 번개 찌르기</button>
-                <button type="button" class="oa-wm-pr-chip" data-pr-chip="얼음 빙결 점프 내려찍기">❄️ 빙결 내려찍기</button>
-                <button type="button" class="oa-wm-pr-chip" data-pr-chip="황금 빛 에너지 빔 발사">✨ 황금 빔</button>
-                <button type="button" class="oa-wm-pr-chip" data-pr-chip="청룡 창 돌진 찌르기">🐉 청룡 돌진</button>
-              </div>
+              <div class="oa-wm-pr-chips">${chipsHtml}</div>
             </div>
             <div class="oa-wm-pr-grid">
               <div class="oa-wm-pr-card"><small>📌 이 프롬프트 설명</small><p>${wEsc(pr.desc || '사무실 에셋 생성용 표준 프롬프트입니다.')}</p></div>
@@ -1821,7 +1963,7 @@
           curPrompt = buildSmartYuriPrompt(pr, curName, curDesc);
           if (preEl) preEl.textContent = curPrompt;
           const summary = [curName, curDesc].filter(Boolean).join(' · ');
-          doCopyNow(summary ? `✅ "${summary}" 맞춤 안무·이펙트 프롬프트 생성 및 복사 완료!` : '✅ 기본 프롬프트 복사 완료!');
+          doCopyNow(summary ? `✅ "${summary}" 맞춤 프롬프트 생성 및 복사 완료!` : '✅ 기본 프롬프트 복사 완료!');
         };
         applyBtn?.addEventListener('click', doApply);
         [nameInp, descInp].forEach(el => el?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doApply(); } }));
