@@ -28,6 +28,48 @@
     { id: 'aurora', name: '오로라 글래스', desc: '반투명 유리에 보라·분홍 빛. 바·트렌디한 가게' },
     { id: 'sheet', name: '아래에서 올라오는 창', desc: '폰 앱처럼 화면 아래에 붙는 창. 손가락으로 누르기 편해요' },
   ];
+  // 운영자가 고르는 문구 예시(2026-12-02). 'notice' 는 위 기본 문구 그대로. 없는 칸(stores·talk)은 기본 문구를 쓴다.
+  // id 는 sales/api/_popup.js 의 MSG_IDS 와 같아야 한다. 가격·무료 같은 약속은 넣지 않는다(실제 조건과 달라질 수 있음).
+  var MSGS = {
+    notice: { name: '기본 안내', desc: '공개 정보로 만든 안내용 메뉴판이라는 설명(지금 쓰는 문구)' },
+    welcome: { name: '환영 인사', desc: '"오신 걸 환영해요" + 참고용 메뉴판 안내. 부드러운 첫인상',
+      ko: { kick: '환영해요', title: '오신 걸 환영해요', body: '편하게 메뉴를 둘러보시고, 궁금한 건 언제든 직원에게 물어보세요. 참고용 메뉴판이라 가격은 달라질 수 있어요. 맛있는 시간 보내세요!' },
+      vi: { kick: 'Chào mừng', title: 'Chào mừng bạn đến quán', body: 'Cứ thoải mái xem thực đơn, có gì thắc mắc hãy hỏi nhân viên. Đây là thực đơn tham khảo nên giá có thể khác. Chúc bạn ngon miệng!' },
+      en: { kick: 'Welcome', title: 'Welcome, we are glad you are here', body: 'Take your time with the menu and ask the staff anything. This is a reference menu, so prices may differ. Enjoy your meal!' },
+      zh: { kick: '欢迎光临', title: '欢迎您的到来', body: '请慢慢浏览菜单，有疑问随时询问店员。本菜单仅供参考，价格可能与实际不同。祝您用餐愉快！' },
+      ja: { kick: 'ようこそ', title: 'ご来店ありがとうございます', body: 'ゆっくりメニューをご覧ください。ご不明な点はスタッフにお尋ねください。参考用メニューのため価格は異なる場合があります。' } },
+    menu: { name: '메뉴 구경', desc: '사진·가격을 한눈에 보라는 가벼운 안내',
+      ko: { kick: '메뉴 안내', title: '메뉴를 편하게 둘러보세요', body: '사진과 가격을 한눈에 볼 수 있게 정리했어요. 가격은 바뀔 수 있으니 주문 전에 직원에게 확인해 주세요.' },
+      vi: { kick: 'Xem thực đơn', title: 'Xem thực đơn thật thoải mái', body: 'Ảnh và giá món được sắp xếp để bạn xem một lượt. Giá có thể thay đổi, vui lòng hỏi lại nhân viên trước khi gọi món.' },
+      en: { kick: 'Menu guide', title: 'Browse the menu at your own pace', body: 'Photos and prices are laid out so you can see everything at a glance. Prices can change, so please check with the staff before ordering.' },
+      zh: { kick: '菜单指南', title: '轻松浏览菜单', body: '图片和价格一目了然。价格可能变动，点餐前请向店员确认。' },
+      ja: { kick: 'メニューのご案内', title: 'ゆっくりメニューをご覧ください', body: '写真と価格をひと目で見られるようにまとめました。価格は変わることがあるため、ご注文前にスタッフにご確認ください。' } },
+    lang: { name: '외국인 손님 안내', desc: '5개 언어로 볼 수 있다는 안내(관광객 많은 가게)',
+      ko: { kick: '다국어 메뉴판', title: '5개 언어로 볼 수 있어요', body: '오른쪽 위 언어 버튼에서 한국어·베트남어·영어·중국어·일본어를 고를 수 있어요. 주문은 직원에게 편하게 말씀해 주세요.' },
+      vi: { kick: 'Đa ngôn ngữ', title: 'Xem được bằng 5 ngôn ngữ', body: 'Chọn tiếng Hàn, Việt, Anh, Trung hoặc Nhật ở nút ngôn ngữ phía trên bên phải. Khi gọi món, cứ nói trực tiếp với nhân viên nhé.' },
+      en: { kick: 'Multilingual menu', title: 'Available in 5 languages', body: 'Use the language button at the top right to switch between Korean, Vietnamese, English, Chinese and Japanese. Just tell the staff when you are ready to order.' },
+      zh: { kick: '多语言菜单', title: '支持 5 种语言', body: '点击右上角的语言按钮，可切换韩语、越南语、英语、中文和日语。点餐时直接告诉店员即可。' },
+      ja: { kick: '多言語メニュー', title: '5つの言語で見られます', body: '右上の言語ボタンから、韓国語・ベトナム語・英語・中国語・日本語を選べます。ご注文はスタッフにお気軽にお伝えください。' } },
+    nearby: { name: '주변 맛집 소개', desc: '근처 다른 가게 메뉴판으로 안내(가게 찾기 유도)',
+      ko: { kick: '주변 맛집', title: '근처 다른 가게도 궁금하세요?', body: '같은 방식으로 정리한 주변 가게 메뉴판을 모아 뒀어요. 메뉴와 가격을 비교해 보세요.', stores: '주변 가게 메뉴판 보러 가기' },
+      vi: { kick: 'Quán gần đây', title: 'Tò mò các quán gần đây?', body: 'Chúng tôi tập hợp thực đơn các quán quanh đây theo cùng một cách. Hãy so sánh món và giá nhé.', stores: 'Xem thực đơn các quán gần đây' },
+      en: { kick: 'Nearby places', title: 'Curious about other places nearby?', body: 'We have gathered menus from nearby restaurants in the same format. Compare dishes and prices.', stores: 'Browse nearby menus' },
+      zh: { kick: '附近美食', title: '想看看附近的其他餐厅吗？', body: '我们按相同方式整理了附近餐厅的菜单，可以对比菜品和价格。', stores: '浏览附近餐厅菜单' },
+      ja: { kick: '近くのお店', title: '近くのほかのお店も気になりますか？', body: '同じ形式で近くのお店のメニューをまとめました。メニューと価格を比べてみてください。', stores: '近くのお店のメニューを見る' } },
+    owner: { name: '사장님께 상담 제안', desc: '"내 가게도 이런 메뉴판" — 상담 버튼을 앞세움',
+      ko: { kick: '사장님께', title: '내 가게도 이런 QR 메뉴판을 만들 수 있어요', body: '사진·가격·5개 언어 번역까지 갖춘 메뉴판을 만들어 드려요. 편하게 상담해 보세요.', talk: '내 가게 QR메뉴 상담받기' },
+      vi: { kick: 'Gửi chủ quán', title: 'Quán của bạn cũng có thể có thực đơn QR như thế này', body: 'Chúng tôi làm thực đơn có ảnh, giá và bản dịch 5 ngôn ngữ. Hãy liên hệ để được tư vấn.', talk: 'Nhận tư vấn QR Menu cho quán' },
+      en: { kick: 'For owners', title: 'Your restaurant can have a QR menu like this', body: 'We build menus with photos, prices and translations in 5 languages. Get in touch and we will talk it through.', talk: 'Talk to QR Menu about my shop' },
+      zh: { kick: '致店主', title: '您的店也可以拥有这样的 QR 菜单', body: '我们制作带图片、价格和 5 种语言翻译的菜单。欢迎联系咨询。', talk: '咨询我店的 QR 菜单' },
+      ja: { kick: 'オーナー様へ', title: 'あなたのお店もこんなQRメニューにできます', body: '写真・価格・5か国語の翻訳つきのメニューをお作りします。お気軽にご相談ください。', talk: '自分の店のQRメニューを相談する' } },
+    caution: { name: '가격 확인 당부', desc: '주문 전 직원 확인을 가장 분명하게 안내',
+      ko: { kick: '확인해 주세요', title: '주문 전에 가격을 확인해 주세요', body: '이 메뉴판은 공개된 정보로 만든 참고용이라 가격·메뉴가 실제와 다를 수 있어요. 직원에게 한 번만 확인해 주세요.' },
+      vi: { kick: 'Xin lưu ý', title: 'Vui lòng kiểm tra giá trước khi gọi món', body: 'Thực đơn này làm từ thông tin công khai để tham khảo, giá và món có thể khác thực tế. Hãy hỏi lại nhân viên một lần nhé.' },
+      en: { kick: 'Please note', title: 'Please confirm prices before ordering', body: 'This reference menu was made from public information, so prices and dishes may differ from the real ones. Please check once with the staff.' },
+      zh: { kick: '温馨提示', title: '点餐前请确认价格', body: '本菜单根据公开信息制作，仅供参考，价格和菜品可能与实际不同。请向店员确认一下。' },
+      ja: { kick: 'ご確認ください', title: 'ご注文前に価格をご確認ください', body: '公開情報をもとに作った参考用メニューのため、価格や内容が実際と異なる場合があります。スタッフに一度ご確認ください。' } },
+  };
+  var MSG_LIST = Object.keys(MSGS).map(function (id) { return { id: id, name: MSGS[id].name, desc: MSGS[id].desc, ko: Object.assign({}, T.ko, MSGS[id].ko || {}) }; });
   var ids = DESIGNS.map(function (d) { return d.id; });
   var LOGO = '<svg viewBox="0 0 24 24" fill="#16130f"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z"/></svg>';
   var SANS = 'system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif';
@@ -134,8 +176,8 @@
       '<span class="kick">' + LOGO + '<span></span></span>' +
       '<h3></h3><p></p><a class="s" target="_blank" rel="noopener"></a><a class="t" target="_blank" rel="noopener"></a><button class="cl" type="button"></button></div>';
   }
-  function paintEl(el, L, shop) {
-    var t = T[L] || T.en;
+  function paintEl(el, L, shop, msg) {
+    var t = Object.assign({}, T[L] || T.en, (MSGS[msg] && MSGS[msg][L]) || {});
     el.querySelector('.kick span').textContent = t.kick;
     el.querySelector('h3').textContent = t.title;
     el.querySelector('p').textContent = t.body;
@@ -147,13 +189,17 @@
   }
 
   // 관리 화면 미리보기: 팝업을 띄우지 않고 부품만 넘긴다
-  if (C.preview) { window.QMPopupKit = { designs: DESIGNS, css: CSS, html: html, paint: paintEl }; return; }
+  if (C.preview) { window.QMPopupKit = { designs: DESIGNS, msgs: MSG_LIST, css: CSS, html: html, paint: paintEl }; return; }
 
   var q = new URLSearchParams(location.search);
   if (q.has('nopop') || q.has('stamp') || q.has('use')) return; // 단골 도장 QR로 들어온 화면에는 띄우지 않는다
   // ?popdesign=noir : 운영자가 실제 메뉴판에서 디자인을 미리 보는 주소. 하루 한 번 제한·숫자 기록을 건너뛴다.
-  var tryD = q.get('popdesign'), tryOn = ids.indexOf(tryD) >= 0;
-  var design = tryOn ? tryD : (ids.indexOf(C.design) >= 0 ? C.design : 'basic');
+  var tryD = q.get('popdesign'), tryM0 = q.get('popmsg');
+  var tryOn = ids.indexOf(tryD) >= 0 || !!(tryM0 && MSGS[tryM0]);
+  var design = ids.indexOf(tryD) >= 0 ? tryD : (ids.indexOf(C.design) >= 0 ? C.design : 'basic');
+  // ?popmsg=owner : 문구도 주소로 미리 볼 수 있다(디자인 미리보기와 같이 쓰면 하루 한 번 제한을 건너뜀)
+  var tryM = q.get('popmsg'), tryMOn = !!(tryM && MSGS[tryM]);
+  var msg = tryMOn ? tryM : (C.msg && MSGS[C.msg] ? C.msg : 'notice');
   var KEY = 'qm_pop_' + C.shop;
   var today = new Date().toISOString().slice(0, 10);
   var ignore = tryOn;
@@ -168,7 +214,7 @@
   document.head.appendChild(css);
 
   var el;
-  function paint() { if (el) paintEl(el, lang(), C.shop); }
+  function paint() { if (el) paintEl(el, lang(), C.shop, msg); }
   function close(ev) {
     if (!el) return;
     done(); if (ev) send(ev);

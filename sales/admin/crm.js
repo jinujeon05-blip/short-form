@@ -8,10 +8,10 @@
   const nameOf = (id) => (STORES.find((s) => s.id === id) || { name: id }).name;
   const STATUS = { listing: '가게 찾기용(동의 전)', pitched: '제안함', talking: '협의 중', contracted: '정식·계약', paused: '보류' };
   const defStatus = (s) => (s.listing ? 'listing' : 'contracted');
-  const ACT = { 'menu-save': '메뉴 저장', 'menu-restore': '이전 버전으로 복원', 'menu-reset': '기본 메뉴로 초기화', photo: '사진 올림', login: '점주 로그인', 'owner-pw': '점주 비밀번호 발급', 'owner-off': '점주 로그인 끔', crm: '영업 정보 수정', 'k-login': '주방 기기 로그인', 'k-set': '주방 주문 설정', 'k-pin': '주방 PIN 발급', 'k-logout': '주방 기기 모두 로그아웃', 'k-test': '시험 주문', 'popup-on': '운영자 팝업 켬', 'popup-off': '운영자 팝업 끔', 'popup-def': '운영자 팝업 기본값', 'popup-design': '운영자 팝업 디자인 바꿈' };
+  const ACT = { 'menu-save': '메뉴 저장', 'menu-restore': '이전 버전으로 복원', 'menu-reset': '기본 메뉴로 초기화', photo: '사진 올림', login: '점주 로그인', 'owner-pw': '점주 비밀번호 발급', 'owner-off': '점주 로그인 끔', crm: '영업 정보 수정', 'k-login': '주방 기기 로그인', 'k-set': '주방 주문 설정', 'k-pin': '주방 PIN 발급', 'k-logout': '주방 기기 모두 로그아웃', 'k-test': '시험 주문', 'popup-on': '운영자 팝업 켬', 'popup-off': '운영자 팝업 끔', 'popup-def': '운영자 팝업 기본값', 'popup-design': '운영자 팝업 디자인 바꿈', 'popup-msg': '운영자 팝업 문구 바꿈' };
   const ACTOR = { admin: '관리자', owner: '점주', kitchen: '주방' };
   const fmtT = (ts) => new Date(ts).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-  let crm = { shops: {} }, owners = {}, custom = {}, pop = { shops: {}, defaults: [], designs: {}, design: 'basic' }, sel = null, editor = null, menuShop = null, statsCache = null;
+  let crm = { shops: {} }, owners = {}, custom = {}, pop = { shops: {}, defaults: [], designs: {}, design: 'basic', msgs: {}, msg: 'notice' }, sel = null, editor = null, menuShop = null, statsCache = null;
 
   const css = document.createElement('style');
   css.textContent = `
@@ -48,8 +48,11 @@
   const entry = (id) => crm.shops[id] || { status: defStatus(STORES.find((s) => s.id === id) || {}), contact: {}, memo: '', next: '', fee: '', history: [] };
   // 운영자 팝업: 스위치로 정한 값이 없으면 기본값(가게 찾기용만 켜짐)
   const popOn = (id) => (typeof pop.shops[id] === 'boolean' ? pop.shops[id] : pop.defaults.includes(id));
-  const popBtn = (id) => { const on = popOn(id), set = typeof pop.shops[id] === 'boolean'; return `<button class="btn popsw${on ? ' primary' : ''}" data-pop="${id}" title="${set ? '직접 정함' : '기본값(가게 찾기용만 켜짐)'}">${on ? '켜짐' : '꺼짐'}${set ? '' : ' <small style="opacity:.7">기본</small>'}</button><br><button class="btn popd" data-popd="${id}" title="팝업 디자인 고르기">디자인: ${esc(designName(designOf(id)))}</button>`; };
+  const popBtn = (id) => { const on = popOn(id), set = typeof pop.shops[id] === 'boolean'; return `<button class="btn popsw${on ? ' primary' : ''}" data-pop="${id}" title="${set ? '직접 정함' : '기본값(가게 찾기용만 켜짐)'}">${on ? '켜짐' : '꺼짐'}${set ? '' : ' <small style="opacity:.7">기본</small>'}</button><br><button class="btn popd" data-popd="${id}" title="팝업 디자인·문구 고르기">${esc(designName(designOf(id)))} · ${esc(msgName(msgOf(id)))}</button>`; };
   const designOf = (id) => (pop.designs || {})[id] || pop.design || 'basic';
+  const msgOf = (id) => (pop.msgs || {})[id] || pop.msg || 'notice';
+  const MNAMES = { notice: '기본 안내', welcome: '환영 인사', menu: '메뉴 구경', lang: '외국인 손님 안내', nearby: '주변 맛집 소개', owner: '사장님께 상담 제안', caution: '가격 확인 당부' };
+  const msgName = (d) => MNAMES[d] || d;
   const DNAMES = { basic: '기본 화이트', noir: '블랙 골드', pop: '노란 스티커', mint: '민트 파스텔', ruby: '레드 골드', ticket: '오렌지 티켓', aurora: '오로라 글래스', sheet: '아래에서 올라오는 창' };
   const designName = (d) => DNAMES[d] || d;
   // 팝업 디자인 고르기: 손님 화면에 실제로 뜨는 팝업(popup-rt.js)을 그대로 작게 그려 보여 준다
@@ -59,7 +62,7 @@
     if (kitP) return kitP;
     kitP = new Promise((ok, no) => {
       window.QM_POPUP = { preview: true };
-      const s = document.createElement('script'); s.src = '/popup-rt.js?v=4';
+      const s = document.createElement('script'); s.src = '/popup-rt.js?v=5';
       s.onload = () => (window.QMPopupKit ? ok(window.QMPopupKit) : no(new Error('kit'))); s.onerror = () => no(new Error('kit'));
       document.head.appendChild(s);
     }).catch((e) => { kitP = null; throw e; });
@@ -70,28 +73,42 @@
     if (!document.getElementById('qmPopKitCss')) { const st = document.createElement('style'); st.id = 'qmPopKitCss'; st.textContent = kit.css; document.head.appendChild(st); }
     const m = modal(''); m.firstElementChild.classList.add('wide');
     const draw = () => {
-      const cur = designOf(shop), own = !!(pop.designs || {})[shop];
-      const body = `<div id="pdBody"><h2 style="margin:0 0 4px">${esc(nameOf(shop))} 팝업 디자인</h2>
-        <p style="margin:0;font-size:13px;color:var(--muted)">마음에 드는 디자인을 눌러 적용하세요. 지금 쓰는 것: <b style="color:var(--ink)">${esc(designName(cur))}</b>${own ? '' : ' (전체 기본을 따라가요)'} · 바꾸면 15초~1분 안에 메뉴판에 반영돼요 · 실제 화면으로 보려면 '메뉴판에서 보기'</p>
+      const cur = designOf(shop), own = !!(pop.designs || {})[shop], curM = msgOf(shop), ownM = !!(pop.msgs || {})[shop];
+      const body = `<div id="pdBody"><h2 style="margin:0 0 4px">${esc(nameOf(shop))} 팝업 디자인·문구</h2>
+        <p style="margin:0;font-size:13px;color:var(--muted)">① 디자인 → ② 문구 순서로 골라 적용하세요. 지금 쓰는 것: <b style="color:var(--ink)">${esc(designName(cur))}</b> · <b style="color:var(--ink)">${esc(msgName(curM))}</b>${own && ownM ? '' : ' (일부는 전체 기본을 따라가요)'} · 바꾸면 15초~1분 안에 메뉴판에 반영돼요 · 실제 화면으로 보려면 '메뉴판에서 보기'</p>
+        <h3 style="margin:14px 0 0;font-size:15px">① 디자인</h3>
         <div class="pgrid">${kit.designs.map((d) => `<div class="pcard${d.id === cur ? ' cur' : ''}"><div class="pvbox"><div class="pvin"><div class="qm-pop pv d-${d.id}">${kit.html()}</div></div></div>
           <h4>${esc(d.name)}${d.id === cur ? ' <span class="pill">사용 중</span>' : ''}</h4><small>${esc(d.desc)}</small>
           <div class="tg"><button class="btn primary" data-pick="${d.id}">이 가게에 적용</button><button class="btn" data-all="${d.id}" title="켜진 모든 가게에 이 디자인을 씁니다(가게별로 따로 고른 것은 지워져요)">모든 가게에</button></div>
           <div class="tg"><a class="btn" style="flex:1;text-align:center;text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://${shop}.qrmenuasia.com/?popdesign=${d.id}">메뉴판에서 보기</a></div></div>`).join('')}</div>
-        ${own ? '<div class="tg"><button class="btn" data-clear="1">이 가게는 전체 기본을 따르기</button></div>' : ''}</div>`;
+        ${own ? '<div class="tg"><button class="btn" data-clear="1">디자인은 전체 기본을 따르기</button></div>' : ''}
+        <h3 style="margin:18px 0 0;font-size:15px">② 문구 <small style="font-weight:400;color:var(--muted)">(한국어 예시 · 손님 언어에 맞춰 5개 언어로 나와요)</small></h3>
+        <div class="pgrid">${(kit.msgs || []).map((g) => `<div class="pcard mcard${g.id === curM ? ' cur' : ''}">
+          <h4>${esc(g.name)}${g.id === curM ? ' <span class="pill">사용 중</span>' : ''}</h4><small>${esc(g.desc)}</small>
+          <div style="font-size:13px;line-height:1.5;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 10px"><b>${esc(g.ko.title)}</b><br><span style="color:var(--muted)">${esc(g.ko.body)}</span><br><span class="pill" style="margin-top:6px">${esc(g.ko.stores)}</span> <span class="pill" style="margin-top:6px">${esc(g.ko.talk)}</span></div>
+          <div class="tg"><button class="btn primary" data-mpick="${g.id}">이 가게에 적용</button><button class="btn" data-mall="${g.id}" title="켜진 모든 가게에 이 문구를 씁니다(가게별로 따로 고른 것은 지워져요)">모든 가게에</button></div>
+          <div class="tg"><a class="btn" style="flex:1;text-align:center;text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://${shop}.qrmenuasia.com/?popmsg=${g.id}&popdesign=${cur}">메뉴판에서 보기</a></div></div>`).join('')}</div>
+        ${ownM ? '<div class="tg"><button class="btn" data-mclear="1">문구는 전체 기본을 따르기</button></div>' : ''}</div>`;
       const old = m.querySelector('#pdBody'); if (old) old.remove();
       m.firstElementChild.insertAdjacentHTML('afterbegin', body);
-      m.querySelectorAll('.pvin .qm-pop').forEach((el) => kit.paint(el, 'ko', shop));
+      m.querySelectorAll('.pvin .qm-pop').forEach((el) => kit.paint(el, 'ko', shop, curM));
     };
     draw();
     m.addEventListener('click', async (e) => {
-      const b = e.target.closest('[data-pick],[data-all],[data-clear]'); if (!b) return;
+      const b = e.target.closest('[data-pick],[data-all],[data-clear],[data-mpick],[data-mall],[data-mclear]'); if (!b) return;
       if (b.dataset.all && !confirm(`켜진 모든 가게의 팝업을 '${designName(b.dataset.all)}' 디자인으로 바꿀까요?\n(가게별로 따로 고른 디자인은 지워져요)`)) return;
+      if (b.dataset.mall && !confirm(`켜진 모든 가게의 팝업 문구를 '${msgName(b.dataset.mall)}'(으)로 바꿀까요?\n(가게별로 따로 고른 문구는 지워져요)`)) return;
       b.disabled = true;
       try {
-        const j = b.dataset.all ? await api('popup-design-all', { shop, design: b.dataset.all })
-          : await api('popup-design', { shop, design: b.dataset.clear ? null : b.dataset.pick });
-        pop.designs = j.designs || {}; pop.design = j.design || 'basic';
-        draw(); const prev = sel; paintShops(); sel = prev;
+        if (b.dataset.mall || b.dataset.mpick || b.dataset.mclear) {
+          const j = b.dataset.mall ? await api('popup-msg-all', { shop, msg: b.dataset.mall }) : await api('popup-msg', { shop, msg: b.dataset.mclear ? null : b.dataset.mpick });
+          pop.msgs = j.msgs || {}; pop.msg = j.msg || 'notice';
+        } else {
+          const j = b.dataset.all ? await api('popup-design-all', { shop, design: b.dataset.all })
+            : await api('popup-design', { shop, design: b.dataset.clear ? null : b.dataset.pick });
+          pop.designs = j.designs || {}; pop.design = j.design || 'basic';
+        }
+        const sc = m.firstElementChild.scrollTop; draw(); m.firstElementChild.scrollTop = sc; const prev = sel; paintShops(); sel = prev;
       } catch (er) { if (er.message !== 'auth' && er.message !== 'blocked') alert('바꾸지 못했어요. 잠시 뒤 다시 해 주세요.'); b.disabled = false; }
     });
   }
@@ -104,7 +121,7 @@
   // ───── 가게 관리 ─────
   async function loadShops() {
     const box = $('tab-shops'); box.innerHTML = '<div class="card">불러오는 중…</div>';
-    try { [{ crm, owners, custom }, pop] = await Promise.all([api('crm-get'), api('popup-get').catch(() => ({ shops: {}, defaults: [], designs: {}, design: 'basic' }))]); } catch { box.innerHTML = '<div class="card">불러오지 못했어요. 새로고침해 주세요.</div>'; return; }
+    try { [{ crm, owners, custom }, pop] = await Promise.all([api('crm-get'), api('popup-get').catch(() => ({ shops: {}, defaults: [], designs: {}, design: 'basic', msgs: {}, msg: 'notice' }))]); } catch { box.innerHTML = '<div class="card">불러오지 못했어요. 새로고침해 주세요.</div>'; return; }
     paintShops();
   }
   function paintShops() {

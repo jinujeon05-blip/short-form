@@ -27,7 +27,7 @@ module.exports = async (req, res) => {
     if (action === 'popup-get') { // 운영자 팝업: 스위치로 정한 값 + 기본으로 켜지는 가게(가게 찾기용) 목록
       const P = require('./_popup');
       const c = await P.readCfg(true);
-      return res.json({ shops: c.shops, defaults: [...P.listingSet()], designs: c.designs || {}, design: c.design || 'basic' });
+      return res.json({ shops: c.shops, defaults: [...P.listingSet()], designs: c.designs || {}, design: c.design || 'basic', msgs: c.msgs || {}, msg: c.msg || 'notice' });
     }
     if (action === 'log-list') {
       const days = [0, 1, 2].map((i) => L.dateOf(Date.now() - i * 86400000));
@@ -47,6 +47,13 @@ module.exports = async (req, res) => {
       const c = await P.setAllDesign(body.design);
       await L.logEvent('admin', 'popup-design', 'all');
       return res.json({ ok: true, designs: c.designs, design: c.design });
+    }
+    if (action === 'popup-msg-all') { // 켜진 모든 가게에 같은 팝업 문구(가게별로 따로 정한 것은 지움)
+      const P = require('./_popup');
+      if (!P.MSG_IDS.includes(body.msg)) return res.status(400).json({ error: 'bad_msg' });
+      const c = await P.setAllMsg(body.msg);
+      await L.logEvent('admin', 'popup-msg', 'all');
+      return res.json({ ok: true, msgs: c.msgs, msg: c.msg });
     }
     const shop = String(body.shop || '');
     if (!L.validShop(shop)) return res.status(400).json({ error: 'bad_shop' });
@@ -81,6 +88,14 @@ module.exports = async (req, res) => {
       const c = await P.setDesign(shop, design);
       await L.logEvent('admin', 'popup-design', shop);
       return res.json({ ok: true, designs: c.designs, design: c.design });
+    }
+    if (action === 'popup-msg') { // 이 가게만 팝업 문구 바꾸기(msg 가 null 이면 전체 기본을 따름)
+      const P = require('./_popup');
+      const msg = body.msg === null ? null : body.msg;
+      if (msg !== null && !P.MSG_IDS.includes(msg)) return res.status(400).json({ error: 'bad_msg' });
+      const c = await P.setMsg(shop, msg);
+      await L.logEvent('admin', 'popup-msg', shop);
+      return res.json({ ok: true, msgs: c.msgs, msg: c.msg });
     }
     if (action === 'owner-pw') {
       const password = L.newPassword();

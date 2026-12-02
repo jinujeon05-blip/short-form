@@ -50,8 +50,16 @@ async function designOf(shop) {
   return okDesign((c.designs || {})[shop]) || okDesign(c.design) || 'basic';
 }
 
+// 문구(2026-12-02): 가게마다 고른 문구 msgs[가게] → 전체 기본 msg → 'notice'. id 는 popup-rt.js 의 MSGS 와 같아야 한다.
+const MSG_IDS = ['notice', 'welcome', 'menu', 'lang', 'nearby', 'owner', 'caution'];
+const okMsg = (m) => (MSG_IDS.includes(m) ? m : null);
+async function msgOf(shop) {
+  const c = await readCfg();
+  return okMsg((c.msgs || {})[shop]) || okMsg(c.msg) || 'notice';
+}
+
 async function save(c, patch) {
-  const next = { shops: c.shops, designs: c.designs || {}, design: c.design || 'basic', ...patch, updatedAt: Date.now() };
+  const next = { shops: c.shops, designs: c.designs || {}, design: c.design || 'basic', msgs: c.msgs || {}, msg: c.msg || 'notice', ...patch, updatedAt: Date.now() };
   await S.setSecret(CFG, next);
   cache = next; cacheAt = Date.now();
   return next;
@@ -76,4 +84,16 @@ async function setAllDesign(design) {
   return save(c, { design: okDesign(design) || 'basic', designs: {} });
 }
 
-module.exports = { isOn, setOn, readCfg, defaultOn, listingSet, DESIGN_IDS, designOf, setDesign, setAllDesign };
+// msg: MSG_IDS 중 하나 = 이 가게만 그 문구, null = 전체 기본을 따름
+async function setMsg(shop, msg) {
+  const c = await readCfg(true);
+  const msgs = { ...(c.msgs || {}) };
+  if (msg === null) delete msgs[shop]; else msgs[shop] = okMsg(msg) || 'notice';
+  return save(c, { msgs });
+}
+async function setAllMsg(msg) {
+  const c = await readCfg(true);
+  return save(c, { msg: okMsg(msg) || 'notice', msgs: {} });
+}
+
+module.exports = { isOn, setOn, readCfg, defaultOn, listingSet, DESIGN_IDS, designOf, setDesign, setAllDesign, MSG_IDS, msgOf, setMsg, setAllMsg };
