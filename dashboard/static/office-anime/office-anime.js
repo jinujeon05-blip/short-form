@@ -4663,7 +4663,8 @@
 
     // 전체화면 상태창 가운데 캐릭터: 기본은 걷기 그림 정면 1장. 제미나이 영상을 넣으면 video: 'fullbody/<파일>.mp4'
     const FULLBODY = {
-      claude:     { bgVideo: 'status/claude-full.mp4?v=2', idleVideo: 'status/claude-idle.mp4?v=2', talkVideo: 'status/claude-talk.mp4?v=2' },
+      // 비서실장(2026-12-02 캡틴): '프로필 영상new'에서 전신 구간만 누끼 → 투명 webm(앞뒤 반복). 예전 claude-full/idle/talk.mp4는 지우지 않음
+      claude:     { video: 'status/claude-full.webm?v=1' },
       sorter:     { bgVideo: 'status/sorter-full.mp4?v=2' },
       staffing:   { bgVideo: 'status/staffing-full.mp4?v=2' },
       translator: { bgVideo: 'status/translator-full.mp4?v=2' },

@@ -284,6 +284,7 @@
 - 배경은 그림 1장 `assets/status-bg-pc.webp`(원본 png는 챗GPT로 만든 것, 판·버튼 없는 배경). 판·탭·버튼은 **코드로 그려서 직원마다 개수가 달라도 맞춘다**(`status-frame-pc.png`는 모양 참고용 원본, 화면에선 안 씀).
 - 왼쪽 탭: 업무(항상) · 결재(결재 대기 있을 때, 처음 열림) · 지시 기록(그 직원 지시가 있을 때, 최근 5건). 오른쪽: 이름판 + 빠른 지시 버튼 + 직원 상세. 아래: 지시 입력·지시 전달. 기존 대화창 기능은 모두 그대로 옮김.
 - 가운데 캐릭터 = `assets/walk/<직원>-front-1.webp`(숨쉬기 효과). 제미나이 영상이 생기면 `assets/fullbody/`에 넣고 `FULLBODY`(js)에 `claude: { video: 'fullbody/<파일>.mp4' }`처럼 한 줄 추가. 프롬프트는 `dashboard/office-map-work/secretary-fullscreen/제미나이_프롬프트.md`.
+  - **비서실장 상태창 영상 교체(2026-12-02 캡틴)**: `비서실장-프로필 영상new.mp4`(720×1280, 앞 약 2초만 전신·이후 얼굴 확대 연출)의 전신 구간(1~58프레임)만 `rembg isnet-anime`으로 누끼 → 앞뒤 반복(114프레임) 투명 webm `assets/status/claude-full.webm`(280×840). `FULLBODY.claude = { video: 'status/claude-full.webm?v=1' }`(배경은 기본 상태창 배경 그림), `office-anime.js?v=256`. 예전 `claude-full/idle/talk.mp4`는 그대로 둠. PC 폭 확인(재생·오류 0), **폰 폭 미확인**.
 - **상태창에 이모지·다른 글꼴 금지(캡틴 지시 2026-11-27)**: 상태창 글자는 `stripEmoji`가 이모지를 빼고(나중에 바뀌는 결과 글도 MutationObserver로), 글꼴은 정해둔 글꼴 변수(`--font`/`--f` = 맑은 고딕 계열)만 쓴다. 겹치는 '최근 지시' 칸·빨간 점은 뺐다. 가게 카드가 상태창 위에 비쳐 보인 캡처는 시험 중 전체화면 흉내를 잘못 낸 탓(실제 전체화면·폰 대체 전체화면에선 가려짐 확인).
 
 ## 게임창(서관 황금 팝업) 규칙 (2026-12-02 캡틴 지시)
