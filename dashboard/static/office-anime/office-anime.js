@@ -249,12 +249,14 @@
         imgs.walk[id].idle2 = [];
         for (let i = 1; i <= 24; i++) qHigh(imgs.walk[id].idle2, i - 1, `/static/office-anime/assets/walk/captain-idle2-${i}.webp?v=idle2`);
       }
-      // 유리 수행비서 대기 24프레임 x2(기존 + 스마트폰/머리 넘기기 신규) + 복싱짐 거울 앞 운동 벤치 착석 4컷
+      // 유리 수행비서 대기 24프레임 x2(기존 + 스마트폰/머리 넘기기 신규) + 요가·필라테스 48프레임 + 복싱짐 벤치 4컷
       if (id === 'yuri') {
         imgs.walk[id].wait = [];
         for (let i = 1; i <= 24; i++) qLow(imgs.walk[id].wait, i - 1, `/static/office-anime/assets/walk/yuri-wait-${i}.webp?v=yuri1`);
         imgs.walk[id].wait2 = [];
         for (let i = 1; i <= 24; i++) qHigh(imgs.walk[id].wait2, i - 1, `/static/office-anime/assets/walk/yuri-wait2-${i}.webp?v=yuri_w2`);
+        imgs.walk[id].yoga = [];
+        for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].yoga, i - 1, `/static/office-anime/assets/walk/yuri-yoga-${i}.webp?v=yoga1`);
         imgs.walk[id].bench = [];
         for (let i = 1; i <= 4; i++) qLow(imgs.walk[id].bench, i - 1, `/static/office-anime/assets/walk/yuri-bench-${i}.webp?v=yuri2`);
       }
@@ -360,7 +362,7 @@
             <button type="button" class="oa-snd-btn" data-bgm-btn title="사무실 BGM 켜기/끄기">🎵 BGM</button>
           </div>
           <div class="oa-dock" data-dock-bar aria-label="직원 빠른 호출">${dockHtml}</div>
-          <div class="oa-ctrl-hint">🎮 WASD·방향키 이동 · 바닥 클릭 · 1 인사 · 2 커피 · E 자리 복귀 · 3 발차기 · 4 주먹 · 5 칭찬 · 6 도장 · 7 화랑 · 8 백두산 · 9 필살(연속 30단)</div>
+          <div class="oa-ctrl-hint">🎮 WASD·방향키 이동 · 바닥 클릭 · 1 인사 · 2 유리 요가 · E 자리 복귀 · 3 발차기 · 4 주먹 · 5 칭찬 · 6 도장 · 7 화랑 · 8 백두산 · 9 필살(연속 30단)</div>
           <div class="oa-skills" aria-label="액션 스킬창">
             <button type="button" class="oa-sk sk-cof" data-brief-cof title="운영 감찰관 커피 서빙">
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg></i>
@@ -414,10 +416,10 @@
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v6l2 4H6l2-4V3Z"/><path d="M5 17h14v4H5z"/></svg></i>
               <span>도장</span>
             </button>
-            <button type="button" class="oa-sk sk-cafe" data-cap-coffee title="캡틴 커피 마시기(2)">
+            <button type="button" class="oa-sk sk-cafe sk-yoga" data-yuri-yoga title="수행비서 유리 요가·필라테스 시작/종료 토글(2)">
               <em class="oa-key">2</em>
-              <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8Z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M4 21h14"/></svg></i>
-              <span>커피</span>
+              <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 8.5v5.5"/><path d="M6.5 11.5 12 9.5l5.5 2"/><path d="M7 19c2-2 3.5-3 5-3s3 1 5 3"/><path d="M4 20.5h16"/></svg></i>
+              <span>요가</span>
             </button>
             <button type="button" class="oa-sk sk-sit" data-cap-sit title="캡틴 자리로 돌아가 앉기(E)">
               <em class="oa-key">E</em>
@@ -601,9 +603,10 @@
       relaxIdx++;
       goCaptainSpot(sp);
     });
+    let yuriYogaActive = false;
     const escortYuriTo = (tx, ty, speedMult = 2.0) => {
       const y = npcs.yuri;
-      if (!y || briefingActive || (activeTalkNpc && activeTalkNpc.id === 'yuri')) return;
+      if (!y || briefingActive || yuriYogaActive || (activeTalkNpc && activeTalkNpc.id === 'yuri')) return;
       if (y.customSeat) {
         const st = y.customSeat.stand;
         y.customSeat = null; y.mode = 'stand';
@@ -2285,7 +2288,9 @@
           }
         } else {
           const eLen = wset[n.emote]?.length || 12;
-          if (eLen <= 4) {
+          if (n.emote === 'yoga') {
+            fIdx = Math.floor(elapsed * 3.2) % eLen;
+          } else if (eLen <= 4) {
             fIdx = Math.floor(elapsed * 1.15) % eLen;
           } else {
             fIdx = n.emoteLoop ? (Math.floor(elapsed * 5.0) % eLen) : Math.min(eLen - 1, Math.floor(elapsed * 4.0));
@@ -2430,7 +2435,7 @@
 
       const cx = (n.x / 100) * W;
       const cy = (n.y / 100) * H;
-      const targetH = standPx(n.id) * ((kicking && (fightKey === 'combo' || fightKey === 'baek' || fightKey === 'combo3')) ? 1.28 : (n.id === 'sua' && dirKey === 'stretch') ? 1.126 : 1.0);
+      const targetH = standPx(n.id) * ((kicking && (fightKey === 'combo' || fightKey === 'baek' || fightKey === 'combo3')) ? 1.28 : (n.id === 'sua' && dirKey === 'stretch') ? 1.126 : (n.id === 'yuri' && dirKey === 'yoga') ? 0.74 : 1.0);
       const sizeK = targetH / 164; // 그림자 크기도 키에 맞춤
       const targetW = targetH * (im.naturalWidth / im.naturalHeight);
       const bob = walking ? Math.sin(n.walkDist * 1.1) * 1.8 : 0;
@@ -2447,7 +2452,11 @@
 
       ctx.save();
       ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
-      ctx.beginPath(); ctx.ellipse(cx, cy + 6, 26 * sizeK, 7.5 * sizeK, 0, 0, Math.PI * 2); ctx.fill();
+      if (n.id === 'yuri' && dirKey === 'yoga') {
+        ctx.beginPath(); ctx.ellipse(cx, cy + 4, targetW * 0.44, 9, 0, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.ellipse(cx, cy + 6, 26 * sizeK, 7.5 * sizeK, 0, 0, Math.PI * 2); ctx.fill();
+      }
       ctx.translate(cx, cy + bob);
       ctx.scale(flipX ? -1 : 1, 1);
       if (bowDip > 0.005) {
@@ -3090,7 +3099,7 @@
         playCaptainAction('greet');
       } else if (k === '2') {
         e.preventDefault();
-        playCaptainAction('coffee');
+        toggleYuriYoga();
       } else if (k === '3' || k === ' ') {
         e.preventDefault();
         playCaptainAction('kick');
@@ -5777,7 +5786,76 @@
     root.querySelector('[data-brief-dance]')?.addEventListener('click', () => danceParty());
     root.querySelector('[data-inspector-dance]')?.addEventListener('click', () => inspectorSoloDance());
     root.querySelector('[data-cap-greet]')?.addEventListener('click', () => playCaptainAction('greet'));
-    root.querySelector('[data-cap-coffee]')?.addEventListener('click', () => playCaptainAction('coffee'));
+    const yogaBtn = root.querySelector('[data-yuri-yoga]');
+    function toggleYuriYoga(forceState) {
+      const yr = npcs.yuri, cap = npcs.captain;
+      if (!yr || !cap || briefingActive) return;
+      const next = (typeof forceState === 'boolean') ? forceState : !yuriYogaActive;
+      yuriYogaActive = next;
+      yogaBtn?.classList.toggle('on', yuriYogaActive);
+      SFX.tap();
+      if (yuriYogaActive) {
+        if (yr.customSeat) {
+          const st = yr.customSeat.stand;
+          yr.customSeat = null; yr.mode = 'stand';
+          if (st) { yr.x = st[0]; yr.y = st[1]; }
+        }
+        const capDest = (cap.path && cap.path.length) ? cap.path[cap.path.length - 1] : [cap.x, cap.y];
+        const inGymBox = (px, py) => (px >= 102.0 && px <= 152.0 && py >= 49.0 && py <= 90.0);
+        const capInGym = inGymBox(cap.x, cap.y) || inGymBox(capDest[0], capDest[1]);
+        let tx = 135.0, ty = 76.5;
+        if (capInGym) {
+          const gymSpots = [[135.5, 76.5], [137.2, 74.0], [129.5, 76.5], [122.5, 76.0]];
+          const pick = gymSpots.find(([gx, gy]) => canWalk(gx, gy) && Math.hypot(gx - cap.x, gy - cap.y) >= 5.0) || gymSpots[0];
+          tx = pick[0]; ty = pick[1];
+        } else {
+          if (canWalk(yr.x, yr.y) && Math.hypot(yr.x - cap.x, yr.y - cap.y) >= 6.5) {
+            tx = yr.x; ty = yr.y;
+          } else if (canWalk(cap.x + 9.0, cap.y)) {
+            tx = cap.x + 9.0; ty = cap.y;
+          } else if (canWalk(cap.x - 9.0, cap.y)) {
+            tx = cap.x - 9.0; ty = cap.y;
+          } else {
+            tx = yr.x; ty = yr.y;
+          }
+        }
+        const startYoga = () => {
+          if (!yuriYogaActive || briefingActive) return;
+          yr.path = [];
+          yr.dir = 'front';
+          yr.mode = 'emote';
+          yr.emote = 'yoga';
+          yr.emoteLoop = true;
+          yr.emoteStart = performance.now() / 1000;
+          yr.bubble = '🧘‍♀️ 레깅스로 갈아입고 요가·필라테스 시작할게요!';
+          yr.bubbleType = 'ok';
+          voice('yuri', 'ok', 0.2);
+          log('🧘‍♀️ 수행비서 유리 — 레깅스 요가·필라테스 연속 루프 시작 (2번 다시 누르면 종료)');
+          setTimeout(() => { if (yr.bubble?.includes('요가·필라테스 시작')) yr.bubble = ''; }, 4500);
+        };
+        if (Math.hypot(yr.x - tx, yr.y - ty) < 1.8) {
+          startYoga();
+        } else {
+          walkNpcSafe('yuri', tx, ty, {
+            force: true,
+            speedMult: 3.0,
+            bubble: '🧘‍♀️ 요가 매트 펴러 이동할게요~',
+            onArrive: startYoga
+          });
+        }
+      } else {
+        yr.path = [];
+        yr.emote = null;
+        yr.emoteLoop = false;
+        yr.mode = 'stand';
+        yr.dir = 'front';
+        yr.bubble = '✨ 요가·필라테스 종료! 다시 정장으로 복귀할게요, 캡틴!';
+        yr.bubbleType = 'ok';
+        log('✨ 수행비서 유리 — 요가·필라테스 종료 및 수행 복귀');
+        setTimeout(() => { if (yr.bubble?.includes('요가·필라테스 종료')) yr.bubble = ''; }, 3800);
+      }
+    }
+    yogaBtn?.addEventListener('click', () => toggleYuriYoga());
     root.querySelector('[data-cap-praise]')?.addEventListener('click', () => playCaptainAction('praise'));
     root.querySelector('[data-cap-stamp]')?.addEventListener('click', () => playCaptainAction('stamp'));
     // 모바일 멀티터치(왼손 조이스틱 드래그 + 오른손 발차기 탭)에서 즉시 발동하도록 pointerdown 사용!
@@ -6696,7 +6774,7 @@
     let yuriLoungeRefreshAt = 0;
     setInterval(() => {
       const yr = npcs.yuri, cap = npcs.captain;
-      if (!yr || !cap || briefingActive || performance.now() < briefingEndingUntil || yr.mode === 'emote' || realBusySet.has('yuri')) return;
+      if (!yr || !cap || briefingActive || yuriYogaActive || performance.now() < briefingEndingUntil || yr.mode === 'emote' || realBusySet.has('yuri')) return;
       if (activeTalkNpc && activeTalkNpc.id === 'yuri') return;
       const standUpYuri = () => {
         if (yr.customSeat) {
