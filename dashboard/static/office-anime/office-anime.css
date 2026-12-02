@@ -541,6 +541,13 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 .oa-wm-pr-card { background: rgba(9, 20, 46, 0.78); border: 1px solid rgba(250, 204, 21, 0.3); border-radius: 9px; padding: 7px 10px; }
 .oa-wm-pr-card small { display: block; font-size: 10px; font-weight: 800; color: #fde047; margin-bottom: 3px; }
 .oa-wm-pr-card p { margin: 0; font-size: 11.5px; color: #e2e8f0; line-height: 1.45; word-break: keep-all; }
+.oa-wm-pr-builder { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 10px; background: rgba(9, 20, 46, 0.84); border: 1.2px solid rgba(250, 204, 21, 0.42); }
+.oa-wm-pr-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.oa-wm-pr-name { flex: 0 0 150px; min-width: 115px; }
+.oa-wm-pr-desc { flex: 1; min-width: 190px; }
+.oa-wm-pr-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.oa-wm-pr-chip { padding: 3px 9px; border-radius: 99px; border: 1px solid rgba(250, 204, 21, 0.42); background: rgba(15, 29, 60, 0.9); color: #fef08a; font: 700 10.5px/1.2 "Malgun Gothic", sans-serif; cursor: pointer; transition: transform .1s ease, background .12s ease; }
+.oa-wm-pr-chip:hover { background: rgba(245, 158, 11, 0.35); border-color: #fef08a; transform: scale(1.04); }
 .oa-wm-pr-pre { margin: 0; padding: 9px 11px; border-radius: 9px; background: rgba(4, 10, 26, 0.88); border: 1px solid rgba(250, 204, 21, 0.35); color: #f1f5f9; font: 500 11px/1.5 Consolas, "Malgun Gothic", monospace; white-space: pre-wrap; word-break: break-word; user-select: all; }
 
 /* 영업 창(서관 전용창 안, 2026-12-02): 대시보드 흰 화면을 그대로 쓰지 않고 게임용 남색+황금 에셋으로 덮어 그린다 */

@@ -1618,43 +1618,184 @@
       };
       westModalBack?.addEventListener('click', e => { if (e.target === westModalBack) closeWestModal(); });
       const wEsc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      function buildSmartYuriPrompt(pr, nameRaw, descRaw) {
+        const name = String(nameRaw || '').trim();
+        const desc = String(descRaw || '').trim();
+        const combined = `${name} ${desc}`.trim();
+        if (!combined) return pr.prompt;
+
+        // 1) 속성·색감 자동 분석 (한국어 키워드 → 정확한 영문 VFX 표현)
+        let elemEn = 'radiant cyan-blue and silver-gold';
+        let auraEn = 'luminous energy aura';
+        if (/백룡|하얀|백색|흰|은빛|설/.test(combined)) {
+          elemEn = 'luminous pure white and silver-ice';
+          auraEn = 'radiant white-silver dragon spirit aura';
+        } else if (/화염|불꽃|불|적룡|화룡|폭발|홍련/.test(combined)) {
+          elemEn = 'blazing crimson-orange and molten gold fire';
+          auraEn = 'roaring flame burst and glowing ember aura';
+        } else if (/번개|뇌격|뇌전|전기|천둥|벼락/.test(combined)) {
+          elemEn = 'crackling electric gold and neon-violet lightning';
+          auraEn = 'high-voltage lightning arcs and thunder sparks';
+        } else if (/얼음|빙결|서리|눈보라|빙룡|냉기/.test(combined)) {
+          elemEn = 'crystalline ice-blue and frosty white';
+          auraEn = 'sharp ice shards and freezing mist aura';
+        } else if (/어둠|암흑|흑룡|그림자|마기|보라/.test(combined)) {
+          elemEn = 'deep shadowy violet and dark crimson';
+          auraEn = 'swirling dark energy vortex and purple sparks';
+        } else if (/황금|성광|빛|태양|금룡/.test(combined)) {
+          elemEn = 'radiant golden-amber and bright white light';
+          auraEn = 'sacred golden light beams and shimmering particles';
+        } else if (/바람|질풍|청풍|녹색|자연/.test(combined)) {
+          elemEn = 'crisp emerald-white wind and silver gale';
+          auraEn = 'razor-sharp swirling wind blades and gusts';
+        } else if (/청룡|용|수룡|물/.test(combined)) {
+          elemEn = 'radiant cyan-blue and pearl-white';
+          auraEn = 'translucent glowing dragon energy aura';
+        }
+        const hasDragon = /용|드래곤|청룡|백룡|화룡|흑룡|금룡/.test(combined);
+        const spiritEn = hasDragon ? `translucent glowing ${elemEn} dragon coiling dynamically` : auraEn;
+
+        // 2) 동작 안무 자동 분석 (한국어 키워드 → 맞춤형 영문 시퀀스)
+        const isWhirl = /회오리|토네이도|회전|돌풍|소용돌이|선풍|빙글/.test(combined);
+        const isSlash = /베기|참격|검기|일섬|칼|도|언월도|가르기|횡베기/.test(combined);
+        const isSlam  = /내려찍|점프|낙하|분쇄|강타|찍기|도약|지진/.test(combined);
+        const isBeam  = /발사|소환|마법|빔|포|광선|화살|투사|날리/.test(combined);
+        const isFight = /격투|발차기|주먹|펀치|콤보|태권|무술|연타/.test(combined);
+        const isYoga  = /요가|필라테스|스트레칭|다리|체조|운동|바벨|덤벨/.test(combined);
+
+        const isSprite12 = pr.label.includes('[사진8]');
+        const isSkillVid = pr.label.includes('[영상8]');
+        const titleLine = name && desc ? `${name} — ${desc}` : combined;
+
+        // 3) 게임 스킬 12컷 시트([사진8]) 맞춤 자동 조립 (공통 크로마키·크기 고정 규칙 100% 유지)
+        if (isSprite12) {
+          let rowsEn = '';
+          if (isWhirl) {
+            rowsEn =
+              `Row 1: (1) low ready stance gripping weapon firmly, (2) gathering ${elemEn} wind rings around feet, (3) initiating rapid weapon spin with crisp circular motion arc, (4) accelerating into a 360-degree body spin.\n` +
+              `Row 2: (5) rising ${elemEn} whirlwind vortex forming around the character, (6) towering ${spiritEn} spiraling upward inside the cyclone, (7) peak 360-degree tornado rotation with surging wind blades, (8) explosive outward whirlwind burst (character still full-body at same scale!).\n` +
+              `Row 3: (9) follow-through spinning gale slash with ${elemEn} trails, (10) dispersing glowing wind petals and sparks, (11) graceful landing crouch with outfit/cape fluttering, (12) calm victorious finish stance.`;
+          } else if (isSlash) {
+            rowsEn =
+              `Row 1: (1) poised ready combat stance, (2) drawing weapon back while charging ${elemEn} energy along the blade, (3) coiled wind-up crouch with glowing trail, (4) swift forward dash into strike range.\n` +
+              `Row 2: (5) wide sweeping crescent slash releasing a ${elemEn} blade wave, (6) ${spiritEn} surging along the crescent arc, (7) cross-slash second strike with crisp glowing afterimages, (8) peak radiant impact flash bursting forward (character still full-body at same scale!).\n` +
+              `Row 3: (9) powerful follow-through horizontal cleave with sharp energy shards, (10) spinning weapon flourish clearing aura, (11) steady landing stance with cape billowing, (12) calm composed finish pose.`;
+          } else if (isSlam) {
+            rowsEn =
+              `Row 1: (1) ready combat stance, (2) bending knees gathering ${elemEn} power, (3) explosive upward leap raising weapon high overhead, (4) apex airborne pose surrounded by ${spiritEn}.\n` +
+              `Row 2: (5) fierce downward plunge with weapon blazing in ${elemEn} energy, (6) crashing impact slam onto the floor line, (7) massive ${elemEn} shockwave ring erupting outward from impact, (8) peak radiant burst pillars rising upward (character still full-body at same scale!).\n` +
+              `Row 3: (9) lingering energy sparks and cracking aura waves, (10) rising smoothly from crouched slam stance, (11) cape and hair settling calmly, (12) confident victorious finish pose.`;
+          } else if (isBeam) {
+            rowsEn =
+              `Row 1: (1) poised casting/ready stance, (2) raising hands/weapon to gather ${elemEn} light particles, (3) dense glowing energy orb condensing at tip, (4) ${spiritEn} manifesting around the caster.\n` +
+              `Row 2: (5) aiming forward with intense focus, (6) launching a blazing ${elemEn} energy beam/projectile forward, (7) sustained full-power surge with bright aura rings, (8) peak radiant burst flare at the launch point (character still full-body at same scale!).\n` +
+              `Row 3: (9) recoil follow-through as energy streams dissipate, (10) lowering weapon/hands gracefully, (11) soft glowing sparkles fading around body, (12) calm composed finish stance.`;
+          } else {
+            rowsEn =
+              `Row 1: (1) ready combat stance, (2) gathering glowing ${elemEn} energy onto weapon/hands, (3) fast wind-up spin with crisp motion arc, (4) low forward dash stance.\n` +
+              `Row 2: (5) swirling ${elemEn} aura erupting around body, (6) ${spiritEn} surging behind the attack, (7) powerful forward signature lunge thrust releasing ${elemEn} burst, (8) peak impact flash bursting forward (character still full-body at same scale!).\n` +
+              `Row 3: (9) piercing follow-through strike with sharp energy shards, (10) sweeping spin-slash finisher with sparkling aura, (11) graceful landing crouch with outfit/cape billowing, (12) calm victorious finish stance.`;
+          }
+          return `[수행비서 유리 · 맞춤 게임 스킬 12컷 스프라이트 시트]\n대상·스킬: ${titleLine}\n\n캐릭터 전신 단독 기준 이미지 1장을 첨부하고 아래 영문 프롬프트를 그대로 사용하세요:\n2D mobile game sprite sheet animation sequence using the attached character (${name || combined}) as 100% exact reference (keep identical face, hair, armor/outfit, weapon, and accessories across all 12 frames).\nArrange exactly 12 equal-sized animation frames in a strict invisible 4-column x 3-row grid (left-to-right, top-to-bottom) on a PURE FLAT SOLID BRIGHT CHROMA-KEY GREEN BACKGROUND (#00FF00).\nCRITICAL GAME SPRITE RULES:\n- ZERO panel borders, ZERO grid lines, ZERO boxes, ZERO text, ZERO numbers, ZERO labels, ZERO floor shadows, ZERO full-panel background fills.\n- IDENTICAL character scale, IDENTICAL camera distance, and IDENTICAL horizontal baseline (feet aligned on the same level) across ALL 12 frames. NO close-ups, NO zoom-in, NO cut-in frames.\n- Character faces RIGHT in all 12 frames with generous empty green margin around weapon tips and effects so nothing clips or overlaps adjacent frames.\n12-frame "${titleLine}" special skill sequence:\n${rowsEn}\nCrisp 2D Korean game cel-shaded art style, clean dark outlines, ultra-clean edges against #00FF00 green.`;
+        }
+
+        // 4) 게임 스킬 크로마키 영상([영상8]) 맞춤 자동 조립 (공통 #00FF00 · 카메라 완전 고정 규칙 100% 유지)
+        if (isSkillVid) {
+          let seqEn = '';
+          if (isWhirl) {
+            seqEn =
+              `(0s–1.5s) Starts in low ready combat stance, plants one foot firmly, and begins spinning rapidly with ${elemEn} wind rings whipping up around feet.\n` +
+              `(1.5s–4.0s) Accelerates into a dynamic 360-degree tornado spin as a towering ${elemEn} whirlwind vortex erupts upward around the character with ${spiritEn} spiraling inside the cyclone.\n` +
+              `(4.0s–6.0s) Unleashes the surging whirlwind outward with razor-sharp wind blades, glowing energy gusts, and sparkling petals bursting from the vortex.\n` +
+              `(6.0s–7.5s) The whirlwind smoothly disperses into soft glowing trails as the character drops gracefully back down and returns to the exact starting ready stance.`;
+          } else if (isSlash) {
+            seqEn =
+              `(0s–1.5s) Starts in poised ready stance, draws weapon back while charging crackling ${elemEn} energy along the blade.\n` +
+              `(1.5s–3.5s) Unleashes a wide sweeping crescent slash that sends a luminous ${elemEn} blade wave forward accompanied by ${spiritEn}.\n` +
+              `(3.5s–5.5s) Chains smoothly into a blazing reverse cross-slash finisher with sharp impact sparks and bright arc afterimages.\n` +
+              `(5.5s–7.5s) Flourishes the weapon cleanly as the aura fades and smoothly returns to the exact starting ready stance.`;
+          } else if (isSlam) {
+            seqEn =
+              `(0s–1.5s) Starts in crouched ready stance, gathers surging ${elemEn} energy, and leaps explosively upward raising weapon high overhead.\n` +
+              `(1.5s–3.8s) At the peak of the jump, ${spiritEn} flares brightly before the character plunges fiercely downward in a crushing slam strike.\n` +
+              `(3.8s–5.8s) Impact triggers a massive ${elemEn} shockwave ring and radiant energy pillars bursting upward cleanly within frame margins.\n` +
+              `(5.8s–7.5s) Shockwave settles into soft glowing sparks as the character rises smoothly back into the exact starting ready stance.`;
+          } else if (isBeam) {
+            seqEn =
+              `(0s–1.8s) Starts in poised focus stance, raises hands/weapon to gather swirling ${elemEn} energy particles into a brilliant condensed core.\n` +
+              `(1.8s–4.2s) ${spiritEn} manifests vividly as the character unleashes a blazing forward ${elemEn} energy beam/surge with crisp concentric rings.\n` +
+              `(4.2s–6.0s) Holds the peak radiant release briefly with shimmering sparks bursting cleanly forward within the frame.\n` +
+              `(6.0s–7.5s) Energy stream smoothly fades out as the character lowers their weapon/hands and returns to the exact starting stance.`;
+          } else if (isFight) {
+            seqEn =
+              `(0s–1.5s) Starts in tight martial-arts guard stance with subtle ${elemEn} energy sparks around fists and feet.\n` +
+              `(1.5s–4.0s) Executes a lightning-fast multi-hit strike combo: sharp punches, spinning kick, and rising uppercut leaving crisp ${elemEn} motion trails.\n` +
+              `(4.0s–6.0s) Finishes with an explosive airborne spinning kick unleashing ${spiritEn} burst forward.\n` +
+              `(6.0s–7.5s) Lands cleanly on the exact same floor spot and returns smoothly to the starting guard stance.`;
+          } else {
+            seqEn =
+              `(0s–1.5s) Starts in ready combat stance, gathers crackling ${elemEn} energy onto the weapon, and performs a crisp circular wind-up spin.\n` +
+              `(1.5s–3.5s) Swirling ${elemEn} aura erupts around the character as ${spiritEn} surges dynamically around the weapon.\n` +
+              `(3.5s–5.5s) Executes a blazing forward signature lunge thrust releasing a powerful ${elemEn} impact burst, followed by a sharp spin-slash finisher.\n` +
+              `(5.5s–7.5s) Lands gracefully with outfit/cape fluttering and smoothly returns to the exact starting ready stance.`;
+          }
+          return `[수행비서 유리 · 맞춤 게임 스킬 크로마키 영상 프롬프트]\n대상·스킬: ${titleLine}\n\n캐릭터 전신 단독 기준 이미지 1장을 첨부하고 아래 영문 프롬프트를 그대로 사용하세요 (Google Flow / Veo 3.1 / Kling):\nAnimate the attached 2D game character (${name || combined}) performing the "${titleLine}" special skill in crisp 2D Korean mobile RPG game animation style.\nPreserve the EXACT character face, hairstyle, armor/outfit, weapon, and accessories from the reference image without ANY alteration.\nAction sequence (smooth explosive 6-to-8-second game skill animation facing RIGHT, staying centered in-place with minimal horizontal drift):\n${seqEn}\n${desc ? `Additional user creative cue: ${desc} (visualize this action clearly with ${elemEn} effects).\n` : ''}CRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) EVERYWHERE. ZERO floor shadows, ZERO background scenery, ZERO full-screen color flashes, ZERO text, ZERO watermark. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO camera shake). Wide 16:9 full-body framing with generous empty green margin on all four sides so weapon tips and effects never clip. Clean crisp 2D game cel-shading, smooth 24fps.`;
+        }
+
+        // 5) 그 외 모든 17종 프롬프트: 이름 치환 + 사용자 간단 설명(desc)을 영문 제작 지시 끝에 자연스럽게 반영
+        let out = pr.prompt
+          .replaceAll('<캐릭터 또는 매장명>', name || combined)
+          .replaceAll('조운 - 용담창 스킬', titleLine)
+          .replaceAll('chibi/SD Zhao Yun with silver dragon spear', name || combined)
+          .replaceAll('수행비서 유리 (yuri-ref-front.png 첨부)', name || combined)
+          .replaceAll('캡틴 (네이비 정장 · 버건디 넥타이)', name || combined);
+        if (desc) {
+          out += `\n\n[Custom Action / Visual Note]: Reflect "${titleLine}" clearly (${elemEn}, ${isYoga ? 'graceful fitness/yoga posture' : auraEn}) while strictly keeping all camera-lock, pure background, and character-consistency rules above.`;
+        }
+        return out;
+      }
+
       function openYuriPromptModal(pr, copied, initialTopic = '') {
         if (!westModalBack || !westModal || !pr) return;
-        const applyTopicToPrompt = (raw, t) => {
-          const val = String(t || '').trim();
-          if (!val) return raw;
-          return raw
-            .replaceAll('<캐릭터 또는 매장명>', val)
-            .replaceAll('조운 - 용담창 스킬', val)
-            .replaceAll('chibi/SD Zhao Yun with silver dragon spear', val)
-            .replaceAll('수행비서 유리 (yuri-ref-front.png 첨부)', val)
-            .replaceAll('캡틴 (네이비 정장 · 버건디 넥타이)', val);
-        };
-        let curPrompt = applyTopicToPrompt(pr.prompt, initialTopic);
+        let curName = String(initialTopic || '').trim();
+        let curDesc = '';
+        let curPrompt = buildSmartYuriPrompt(pr, curName, curDesc);
         westModal.innerHTML = `
           <div class="oa-wm-head"><b>${wEsc(pr.label)}</b></div>
           <button type="button" class="oa-wm-x" data-wm-close aria-label="닫기">×</button>
           <div class="oa-wm-body" style="gap:8px;">
             <div class="oa-wm-pr-top${copied ? '' : ' warn'}" data-pr-top>
-              <span class="oa-wm-pr-stat" data-pr-stat>${copied ? '✅ 클립보드에 자동 복사 완료! AI 채팅창에 바로 Ctrl+V로 붙여넣으세요.' : '⚠️ 자동 복사가 막혀 있어요. 아래 [다시 복사]를 누르거나 원문을 선택해 복사하세요.'}</span>
-              <button type="button" class="oa-wm-btn" data-pr-copy>📋 프롬프트 다시 복사</button>
+              <span class="oa-wm-pr-stat" data-pr-stat>${copied ? '✅ 클립보드에 자동 복사 완료! 아래에서 이름·동작을 적으면 영문 안무까지 맞춤 생성돼요.' : '⚠️ 자동 복사가 막혀 있어요. 아래 [맞춤 생성 & 복사]를 눌러 주세요.'}</span>
+              <button type="button" class="oa-wm-btn" data-pr-copy>📋 다시 복사</button>
             </div>
-            <div class="oa-wm-toolbar">
-              <input type="text" class="oa-wm-inp" data-pr-topic value="${wEsc(initialTopic)}" placeholder="캐릭터·스킬명 직접 입력 (예: 조운 백룡회오리) 후 적용 클릭">
-              <button type="button" class="oa-wm-btn" data-pr-apply>✨ 적용 &amp; 복사</button>
+            <div class="oa-wm-pr-builder">
+              <div class="oa-wm-pr-row">
+                <input type="text" class="oa-wm-inp oa-wm-pr-name" data-pr-name value="${wEsc(curName)}" placeholder="캐릭터·대상 (예: 조운)">
+                <input type="text" class="oa-wm-inp oa-wm-pr-desc" data-pr-desc value="" placeholder="간단한 스킬·동작 설명 (예: 백룡회오리, 하얀 용이 회오리처럼 솟구침)">
+                <button type="button" class="oa-wm-btn" data-pr-apply>✨ 맞춤 생성 &amp; 복사</button>
+              </div>
+              <div class="oa-wm-pr-chips">
+                <button type="button" class="oa-wm-pr-chip" data-pr-chip="백룡 회오리 회전 토네이도">🌪️ 백룡 회오리</button>
+                <button type="button" class="oa-wm-pr-chip" data-pr-chip="화염 폭발 참격 베기">🔥 화염 참격</button>
+                <button type="button" class="oa-wm-pr-chip" data-pr-chip="번개 뇌격 고속 찌르기">⚡ 번개 찌르기</button>
+                <button type="button" class="oa-wm-pr-chip" data-pr-chip="얼음 빙결 점프 내려찍기">❄️ 빙결 내려찍기</button>
+                <button type="button" class="oa-wm-pr-chip" data-pr-chip="황금 빛 에너지 빔 발사">✨ 황금 빔</button>
+                <button type="button" class="oa-wm-pr-chip" data-pr-chip="청룡 창 돌진 찌르기">🐉 청룡 돌진</button>
+              </div>
             </div>
             <div class="oa-wm-pr-grid">
               <div class="oa-wm-pr-card"><small>📌 이 프롬프트 설명</small><p>${wEsc(pr.desc || '사무실 에셋 생성용 표준 프롬프트입니다.')}</p></div>
               <div class="oa-wm-pr-card"><small>🖼️ 첨부할 기준 이미지</small><p>${wEsc(pr.ref || '해당 캐릭터의 기존 정면 기준 PNG 1장')}</p></div>
               <div class="oa-wm-pr-card"><small>💾 저장 위치 · 팁</small><p>${wEsc(pr.save || 'dashboard/static/office-anime/assets/ 폴더에 저장 후 AI에게 "넣었어"라고 알려주세요.')}</p></div>
             </div>
-            <div class="oa-wm-sec-row"><b>📜 복사된 프롬프트 원문 (클릭하면 전체 선택)</b></div>
+            <div class="oa-wm-sec-row"><b>📜 생성된 맞춤 프롬프트 원문 (클릭하면 전체 선택)</b></div>
             <pre class="oa-wm-pr-pre" data-pr-pre>${wEsc(curPrompt)}</pre>
           </div>`;
         westModal.querySelector('[data-wm-close]')?.addEventListener('click', closeWestModal);
         const copyBtn = westModal.querySelector('[data-pr-copy]');
         const applyBtn = westModal.querySelector('[data-pr-apply]');
-        const topicInp = westModal.querySelector('[data-pr-topic]');
+        const nameInp = westModal.querySelector('[data-pr-name]');
+        const descInp = westModal.querySelector('[data-pr-desc]');
         const preEl = westModal.querySelector('[data-pr-pre]');
         const topEl = westModal.querySelector('[data-pr-top]');
         const statEl = westModal.querySelector('[data-pr-stat]');
@@ -1675,13 +1816,21 @@
         };
         copyBtn?.addEventListener('click', () => doCopyNow('✅ 다시 복사 완료! 원하는 AI 채팅창에 바로 Ctrl+V로 붙여넣으세요.'));
         const doApply = () => {
-          const v = (topicInp?.value || '').trim();
-          curPrompt = applyTopicToPrompt(pr.prompt, v);
+          curName = (nameInp?.value || '').trim();
+          curDesc = (descInp?.value || '').trim();
+          curPrompt = buildSmartYuriPrompt(pr, curName, curDesc);
           if (preEl) preEl.textContent = curPrompt;
-          doCopyNow(v ? `✅ "${v}" 반영 및 복사 완료! AI 채팅창에 Ctrl+V로 붙여넣으세요.` : '✅ 기본 프롬프트 복사 완료!');
+          const summary = [curName, curDesc].filter(Boolean).join(' · ');
+          doCopyNow(summary ? `✅ "${summary}" 맞춤 안무·이펙트 프롬프트 생성 및 복사 완료!` : '✅ 기본 프롬프트 복사 완료!');
         };
         applyBtn?.addEventListener('click', doApply);
-        topicInp?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doApply(); } });
+        [nameInp, descInp].forEach(el => el?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doApply(); } }));
+        westModal.querySelectorAll('[data-pr-chip]').forEach(ch => {
+          ch.addEventListener('click', () => {
+            if (descInp) descInp.value = ch.dataset.prChip || '';
+            doApply();
+          });
+        });
         westModalBack.hidden = false;
         pushModalHist();
       }
