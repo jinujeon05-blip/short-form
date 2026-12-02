@@ -327,6 +327,8 @@ window.DEMOS = [
     name: "대패랑 Dae Pae Lang", type: { ko: "한식 · 대패삼겹살", vi: "Nhà hàng Hàn Quốc · Ba chỉ nướng", en: "Korean BBQ · Pork Belly", zh: "韩式烤肉 · 五花肉", ja: "韓国焼肉 · サムギョプサル" } },
   { id: "namsansundaeguk", hidden: true, url: "https://namsansundaeguk.qrmenuasia.com", shot: "img/demo-namsansundaeguk.jpg", qr: "img/qr-namsansundaeguk.svg",
     name: "남산순대국 Namsan Sundae Guk", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国餐厅", ja: "韓国料理店" } },
+  { id: "mailgukbap", hidden: true, url: "https://mailgukbap.qrmenuasia.com", shot: "img/demo-mailgukbap.jpg", qr: "img/qr-mailgukbap.svg",
+    name: "마실콩나물국밥 Masil Bean Sprout Rice Soup", type: { ko: "한식당(콩나물국밥)", vi: "Nhà hàng Hàn Quốc (canh cơm giá đỗ)", en: "Korean restaurant (bean sprout rice soup)", zh: "韩餐厅（豆芽汤饭）", ja: "韓国料理店（豆もやしクッパ）" } },
 ];
 
 window.T = {

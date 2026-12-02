@@ -166,6 +166,7 @@ name() {
     chopstayho) echo "찹스 서호점" ;;
     daepaelang) echo "대패랑" ;;
     namsansundaeguk) echo "남산순대국" ;;
+    mailgukbap) echo "마실콩나물국밥" ;;
     *) echo "$1" ;;
   esac
 }

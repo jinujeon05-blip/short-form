@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mailgukbap.qrmenuasia.com/sitemap.xml

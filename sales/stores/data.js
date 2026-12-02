@@ -1188,6 +1188,12 @@ window.STORES = [
     type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩国餐厅", ja: "韓国料理店" },
     keywords: "남산순대국, 순대국, 하노이 한식당, Namsan Sundae Guk, Hanoi Korean restaurant, Từ Liêm"
   },
+  { id: "mailgukbap", name: "마실콩나물국밥 Masil Bean Sprout Rice Soup", sub: "Jeonju-style bean sprout rice soup · Đình Thôn", url: "https://mailgukbap.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["korean"], tags: ["photos"],
+    address: "Lo8, TT1, Đình Thôn, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/%EB%A7%88%EC%8B%A4+%EC%BD%A9%EB%82%98%EB%AC%BC%EA%B5%AD%EB%B0%A5+(%EB%94%A9%ED%86%A4+%EB%AF%B8%EB%94%A9)/@21.0176136,105.7758134,21z/data=!4m6!3m5!1s0x313455e21a767caf:0xa6ee801f086e4010!8m2!3d21.0175013!4d105.7757612!16s%2Fg%2F11rcy9nbjs?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당(콩나물국밥)", vi: "Nhà hàng Hàn Quốc (canh cơm giá đỗ)", en: "Korean restaurant (bean sprout rice soup)", zh: "韩餐厅（豆芽汤饭）", ja: "韓国料理店（豆もやしクッパ）" },
+    keywords: "마실콩나물국밥, 콩나물국밥, 하노이 한식, 딘통, Masil bean sprout rice soup, Korean restaurant Hanoi, Dinh Thon"
+  },
 ];
 window.SI = {
   ko: {

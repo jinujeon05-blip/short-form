@@ -1,0 +1,162 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs mailgukbap --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "마실콩나물국밥",
+    "en": "Masil Bean Sprout Rice Soup"
+  },
+  "phone": "0977 880 485",
+  "address": "Lo8, TT1, Đình Thôn, Từ Liêm, Hà Nội",
+  "hours": "07:00 – 23:00",
+  "source": "가게 찾기용 (마실 콩나물국밥 (딩톤 미딩), Hà Nội)",
+  "cats": [
+    [
+      "rice-soup",
+      "Rice Soup",
+      null,
+      "국밥류"
+    ],
+    [
+      "side-dishes",
+      "Side Dishes",
+      null,
+      "안주류"
+    ],
+    [
+      "seasonal-menu",
+      "Seasonal Menu",
+      null,
+      "계절메뉴"
+    ],
+    [
+      "drinks",
+      "Drinks",
+      null,
+      "주류"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "잔치국수": {
+      "zh": "喜面（热/冷）",
+      "ja": "チャンチククス（温・冷）",
+      "vi": "Mì Janchi (nóng/lạnh)"
+    },
+    "전주콩나물국밥": {
+      "zh": "全州豆芽汤饭",
+      "vi": "Canh cơm giá đỗ Jeonju"
+    },
+    "김치콩나물국밥": {
+      "zh": "泡菜豆芽汤饭",
+      "vi": "Canh cơm giá đỗ kim chi"
+    },
+    "황태콩나물국밥": {
+      "zh": "明太鱼干豆芽汤饭",
+      "ja": "干しスケトウダラ豆もやしクッパ",
+      "vi": "Canh cơm giá đỗ cá minh thái khô"
+    },
+    "굴콩나물국밥": {
+      "zh": "生蚝豆芽汤饭",
+      "vi": "Canh cơm giá đỗ hàu"
+    },
+    "샤브샤브 고기 추가": {
+      "en": "Add Meat (Shabu-Shabu)"
+    },
+    "대패두루치기": {
+      "zh": "辣炒薄切五花肉"
+    },
+    "고추장두부조림": {
+      "vi": "Đậu phụ kho tương ớt gochujang"
+    },
+    "생막걸리": {
+      "vi": "Makgeolli tươi (rượu gạo Hàn Quốc)"
+    },
+    "오징어 냉채 족발": {
+      "ja": "イカと豚足の冷菜"
+    },
+    "어묵탕": {
+      "ja": "おでん鍋"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "전주콩나물국밥": "dish1",
+    "김치콩나물국밥": "dish2",
+    "굴콩나물국밥": "dish3",
+    "잔치국수": "dish4",
+    "메밀전병 (小)": "dish5",
+    "닭볶음탕": "dish6",
+    "오징어부추전": "dish7"
+  },
+  "page": {
+    "ko": {
+      "tagline": "전주식 콩나물국밥과 한식 안주",
+      "chips": [
+        "콩나물국밥",
+        "한식 안주"
+      ],
+      "team": "마실 콩나물국밥 직원 일동"
+    },
+    "en": {
+      "tagline": "Jeonju-style bean sprout rice soup & Korean side dishes",
+      "chips": [
+        "Rice Soup",
+        "Korean Side Dishes"
+      ],
+      "team": "The Masil Bean Sprout Rice Soup Team"
+    },
+    "zh": {
+      "tagline": "全州风味豆芽汤饭与韩式下酒菜",
+      "chips": [
+        "豆芽汤饭",
+        "韩式下酒菜"
+      ],
+      "team": "玛实豆芽汤饭全体员工"
+    },
+    "ja": {
+      "tagline": "全州風豆もやしクッパと韓国おつまみ",
+      "chips": [
+        "豆もやしクッパ",
+        "韓国おつまみ"
+      ],
+      "team": "マシル豆もやしクッパ スタッフ一同"
+    },
+    "vi": {
+      "tagline": "Canh cơm giá đỗ kiểu Jeonju & món nhậu Hàn Quốc",
+      "chips": [
+        "Canh cơm giá đỗ",
+        "Món nhậu Hàn"
+      ],
+      "team": "Đội ngũ Masil Bean Sprout Rice Soup",
+      "desc": "Quán canh cơm giá đỗ kiểu Jeonju và các món nhậu Hàn Quốc tại Đình Thôn, Hà Nội. Mở cửa 07:00 – 23:00."
+    }
+  },
+  "register": {
+    "sub": "Jeonju-style bean sprout rice soup · Đình Thôn",
+    "region": "hanoi",
+    "cats": [
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식당(콩나물국밥)",
+      "en": "Korean restaurant (bean sprout rice soup)",
+      "zh": "韩餐厅（豆芽汤饭）",
+      "ja": "韓国料理店（豆もやしクッパ）",
+      "vi": "Nhà hàng Hàn Quốc (canh cơm giá đỗ)"
+    },
+    "keywords": "마실콩나물국밥, 콩나물국밥, 하노이 한식, 딘통, Masil bean sprout rice soup, Korean restaurant Hanoi, Dinh Thon",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Rice soup"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EB%A7%88%EC%8B%A4+%EC%BD%A9%EB%82%98%EB%AC%BC%EA%B5%AD%EB%B0%A5+(%EB%94%A9%ED%86%A4+%EB%AF%B8%EB%94%A9)/@21.0176136,105.7758134,21z/data=!4m6!3m5!1s0x313455e21a767caf:0xa6ee801f086e4010!8m2!3d21.0175013!4d105.7757612!16s%2Fg%2F11rcy9nbjs?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}
