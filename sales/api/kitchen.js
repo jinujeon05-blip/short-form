@@ -7,6 +7,11 @@
 //   GET  layout    ?shop=                 → { layout, layoutTs }  테이블 배치도(없으면 layout:null → 화면이 기본 배치를 그림)
 //   POST layout    {shop, layout}         배치도 저장(모든 주방 기기가 같이 봄)
 //   POST clear     {shop, table}          '자리 정리'(손님 나감) → 그 테이블 지난 주문을 배치도에서 빼고, 손님 폰의 '자리 표'를 끝낸다
+//   GET  push-key                         → { enabled, key }  휴대폰 알림을 쓸 수 있는지·공개 키(VAPID 환경변수가 없으면 enabled:false)
+//   POST push-on   {shop, sub, name, dev} 이 폰으로 접수 알림 받기 켜기(브라우저 구독 저장, 가게당 30대)
+//   POST push-off  {shop, endpoint}       끄기
+//   POST push-test {shop}                 알림이 켜진 모든 폰에 시험 알림
+//   (status 의 body.dev = 접수를 누른 기기 → 그 기기 폰에는 알림을 안 보냄)
 // 관리자 (헤더 x-admin-key):
 //   GET  k-get     ?shop=                 → 설정·PIN 여부·기기 목록·오늘 주문 수
 //   POST k-set     {shop, patch}          주문 받기 켜기/끄기, 테이블 QR 열쇠, 확인 간격, 기본 프린터
@@ -19,8 +24,15 @@ const L = require('./_lib');
 const S = require('./_store');
 const K = require('./_kitchen');
 
+const P = require('./_push');
+
 const str = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 const ID = /^[0-9]+-[a-f0-9]+$/;
+// 직원 호출(r-<id>.json)이면 true — 호출 [확인]은 'done' 이라 접수(cooking)와 겹치진 않지만, 안전하게 한 번 더 거른다
+const orderIsCall = async (shop, id) => {
+  const base = `${K.dir(shop)}/${K.dateOfId(id)}/`;
+  return (await S.listAll(`${base}r-${id}.json`)).some((b) => b.pathname === `${base}r-${id}.json`);
+};
 
 async function kitchenApi(req, res, action) {
   if (action === 'login') {
@@ -47,6 +59,7 @@ async function kitchenApi(req, res, action) {
     const st = await K.listState(shop);
     return res.json({ ts: ts || 1, cfg, orders: st.orders, calls: st.calls, clears: st.clears, layoutTs: bell.layoutTs || 0 });
   }
+  if (action === 'push-key') return res.json({ enabled: P.enabled(), key: P.enabled() ? P.PUBLIC() : '' }); // GET: 알림 켜기 버튼을 보일지·공개 키
   if (action === 'layout' && req.method === 'GET') return res.json({ layout: await K.readLayout(shop, bell), layoutTs: bell.layoutTs || 0 });
   if (req.method !== 'POST') return res.status(405).end();
   const body = L.readBody(req);
@@ -54,7 +67,32 @@ async function kitchenApi(req, res, action) {
     if (!ID.test(String(body.id)) || !K.STATUSES.includes(body.status)) return res.status(400).json({ error: 'bad_request' });
     await K.putFile(`${K.dir(shop)}/${K.dateOfId(body.id)}/s-${body.id}.${body.status}`, '1', 'text/plain');
     await K.bump(shop);
+    // 주문을 [접수]하면 알림을 켜 둔 주방 직원 폰으로 알림(2026-12-02). 직원 호출(r-)은 제외, 실패해도 접수는 성공으로 돌려준다.
+    let push;
+    if (body.status === 'cooking' && P.enabled() && body.id.length && !(await orderIsCall(shop, body.id))) {
+      try { push = await P.sendAll(shop, await P.acceptPayload(shop, body.id), str(body.dev, 16).replace(/[^a-z0-9]/gi, '')); } catch (e) { console.error('push 접수 알림 실패', e && e.message); }
+    }
+    return res.json({ ok: true, ...(push ? { push } : {}) });
+  }
+  // ── 휴대폰 알림 켜기·끄기·시험 ──
+  if (action === 'push-on') {
+    if (!P.enabled()) return res.status(503).json({ error: 'push_off' });
+    const sub = P.cleanSub(body.sub);
+    if (!sub) return res.status(400).json({ error: 'bad_sub' });
+    if ((await P.list(shop)).length >= 30) return res.status(409).json({ error: 'too_many' }); // 가게당 30대까지
+    await P.save(shop, sub, body.name, String(body.dev || '').replace(/[^a-z0-9]/gi, ''));
     return res.json({ ok: true });
+  }
+  if (action === 'push-off') {
+    const ep = String(body.endpoint || '');
+    if (!/^https:\/\//.test(ep)) return res.status(400).json({ error: 'bad_request' });
+    await P.remove(shop, ep);
+    return res.json({ ok: true });
+  }
+  if (action === 'push-test') {
+    if (!P.enabled()) return res.status(503).json({ error: 'push_off' });
+    const r = await P.sendAll(shop, { title: 'Thử thông báo / 알림 시험', body: 'Điện thoại này nhận được thông báo. / 이 폰으로 알림이 잘 와요.', tag: 'push-test', url: `/kitchen/?shop=${shop}` }, '');
+    return res.json({ ok: true, ...r });
   }
   if (action === 'layout') {
     const layout = K.cleanLayout(body.layout);
