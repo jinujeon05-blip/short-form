@@ -13,7 +13,11 @@ function listingSet() {
   if (listing) return listing;
   listing = new Set();
   try {
-    const txt = fs.readFileSync(path.join(process.cwd(), 'stores', 'data.js'), 'utf8');
+    // 실서버(Vercel)는 /var/task/sales/... 처럼 폴더가 달라 process.cwd() 만으로는 못 찾았다(2026-12-02 배포 ENOENT) → 이 파일 기준 경로부터 찾는다
+    const cand = [path.join(__dirname, '..', 'stores', 'data.js'), path.join(process.cwd(), 'stores', 'data.js'), path.join(process.cwd(), 'sales', 'stores', 'data.js')];
+    const file = cand.find((f) => fs.existsSync(f));
+    if (!file) throw new Error('data.js 없음: ' + cand.join(' | '));
+    const txt = fs.readFileSync(file, 'utf8');
     for (const line of txt.split('\n')) {
       const m = line.match(/\{\s*id:\s*"([a-z0-9]+)"/);
       if (m && /listing:\s*true/.test(line)) listing.add(m[1]);
