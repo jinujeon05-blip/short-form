@@ -4984,6 +4984,7 @@
           if (wasSeated && c.standPos) { n.x = c.standPos[0]; n.y = c.standPos[1]; }
           walkNpcSafe(hit, tx, ty, {
             force: true,
+            speedMult: 2.4, // 2026-12-02 캡틴 요청: 직원을 누르면 빠른 걸음으로 캡틴 앞으로
             bubble: '🏃 네 캡틴, 바로 가겠습니다!',
             bubbleType: 'meet',
             onArrive: () => {
@@ -6756,20 +6757,14 @@
         log('👍 비서실장 솔로 댄스 종료 — 자리로 복귀합니다.');
         return true;
       }
-      const soloStages = [
-        { name: '좌측 복도 라운지', pos: [37.2, 46.5] },
-        { name: '우측 복도 라운지', pos: [62.7, 46.5] },
-        { name: '우측 햇살 테라스', pos: [78.5, 19.8] },
-        { name: '좌측 커피바 앞',   pos: [27.5, 22.5] },
-        { name: '맨 아래 나무 바닥', pos: [50.0, 93.5] },
-      ];
-      lastSoloStage = (lastSoloStage + 1) % soloStages.length;
-      const st = soloStages[lastSoloStage];
+      // 2026-12-02 캡틴 요청: 솔로 댄스는 캡틴 바로 앞으로 와서 춘다
+      const st = { name: '캡틴 앞', pos: getSpotNearCaptain() };
       soloBtn?.classList.add('on');
       cl.emote = null; cl.emoteLoop = false;
       log(`👍 비서실장 — ${st.name} 솔로 아이돌 댄스 무대!`);
       walkNpcSafe('claude', st.pos[0], st.pos[1], {
-        bubble: `👍 ${st.name} 솔로 무대로 이동 중…`,
+        speedMult: 1.8,
+        bubble: `👍 캡틴 앞으로 이동 중…`,
         onArrive: () => {
           if (briefingActive) { soloBtn?.classList.remove('on'); return; }
           cl.dir = 'front';
@@ -6798,19 +6793,12 @@
     function danceParty() {
       if (briefingActive) return false;
       stopInspectorSolo(true);
-      const stages = [
-        { name: '우측 햇살 테라스', a: [75.5, 19.8], b: [81.5, 19.8], bx: 78.5, by: 18.2 },
-        { name: '좌측 복도 라운지', a: [34.5, 46.5], b: [40.0, 46.5], bx: 37.2, by: 44.5 },
-        { name: '우측 복도 라운지', a: [60.0, 46.5], b: [65.5, 46.5], bx: 62.7, by: 44.5 },
-        { name: '좌측 커피바 앞',   a: [25.0, 22.5], b: [30.0, 22.5], bx: 27.5, by: 20.9 },
-        { name: '맨 아래 나무 바닥', a: [46.0, 93.5], b: [54.0, 93.5], bx: 50.0, by: 91.5 },
-      ];
-      let sIdx = Math.floor(Math.random() * stages.length);
-      if (sIdx === lastDanceStage) sIdx = (sIdx + 1) % stages.length;
-      lastDanceStage = sIdx;
-      const st = stages[sIdx];
+      // 2026-12-02 캡틴 요청: 댄스도 캡틴 앞으로 와서 춘다(캡틴 앞 중심에서 좌우로 나란히)
+      const [cx0, cy0] = getSpotNearCaptain();
+      const side = (dx) => (canWalk(cx0 + dx, cy0) ? [cx0 + dx, cy0] : [cx0, cy0]);
+      const st = { name: '캡틴 앞', a: side(-3.0), b: side(3.0), bx: cx0, by: cy0 - 1.8 };
       const dancers = [
-        { id: 'inspector', tx: st.a[0], ty: st.a[1], go: `💃 ${st.name} 무대로 이동 중…`, msg: '💃✨ 신나는 아이돌 댄스 타임!' },
+        { id: 'inspector', tx: st.a[0], ty: st.a[1], go: `💃 캡틴 앞으로 이동 중…`, msg: '💃✨ 신나는 아이돌 댄스 타임!' },
         { id: 'reader', tx: st.b[0], ty: st.b[1], go: '🎶 같이 춤추러 가요!', msg: '🎶 같이 춤춰요 캡틴! ✨' },
       ];
       // 2명 모두 도착 → 먼저 인트로 멘트("자, 음악 주세요!" 등) 끝까지 말함 → 멘트 끝나자마자 음악 + 2인 칼군무 동시 시작 + 7.2초 뒤 동시 종료!
@@ -6863,6 +6851,7 @@
         const n = npcs[d.id];
         n.emote = null; n.emoteLoop = false;
         walkNpcSafe(d.id, d.tx, d.ty, {
+          speedMult: 1.8,
           bubble: d.go,
           onArrive: () => {
             if (briefingActive) return;
