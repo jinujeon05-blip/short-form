@@ -7,6 +7,7 @@
   - `node tools/check-standard.mjs <가게>` — 가마솥 표준 점검
   - `node tools/check-listing.mjs` — 가게 찾기용 전체 점검(하단 문구·다산·가게 더 보기·방문 기록)
 - `node tools/shot.mjs <가게> [ko,vi] [폴더]` — 휴대폰 화면 캡처, JS 오류·못 불러온 파일 확인. shot·demo·sns는 `pw.mjs`의 `serve()`(로컬 서버)로 연다 — 파일 주소(file://)로 열면 QR MENU 아이콘이 빠지는 헛경보가 난다(2026-10-30).
+- `node tools/site-check.mjs <가게id> [파일 ...]` — 실제 사이트(https://<가게id>.qrmenuasia.com) 응답 코드·속도·크기 + QR 카드 주소가 가게 주소인지(읽기만, 2026-12-03). 대시보드 AI는 curl 대신 이것만 쓴다. 경로는 `/` 없이(Git Bash가 `/`를 바꿈).
 - **QR**:
   - `node tools/qr.cjs <URL> <출력.svg> [L|M|Q|H]`로 만든다.
   - `python3 tools/qr-check.py <qr.json>`으로 해독해 확인한다. 버전 3만 되니 안 되면 `M`으로 다시 만든다. 확인 후 `.json`은 지운다.

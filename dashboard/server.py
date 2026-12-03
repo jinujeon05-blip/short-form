@@ -912,6 +912,36 @@ ORDER_ALLOW = ["Read", "Edit", "Write", "Glob", "Grep", "Agent", "TodoWrite",
 ORDER_DENY = ["Bash(sleep:*)", "Bash(git commit --no-verify:*)", "Bash(git commit -n:*)","Bash(git push:*)","Bash(git merge:*)", "Bash(git reset:*)", "Bash(git checkout:*)", "Bash(git switch:*)",
               "Bash(git rebase:*)", "Bash(git clean:*)", "Bash(rm -rf:*)", "Bash(rm -r:*)", "Bash(git branch -D:*)", "Bash(curl:*)", "Bash(npx vercel:*)", "Bash(vercel:*)",
               "WebFetch", "WebSearch"]
+# 막힌 명령은 캡틴에게 허락을 묻는다(2026-12-03 캡틴 가-1, 진미식당 QR 확인 56만 토큰 건: curl·node 인터넷 명령이 4번 막혀
+# 다른 방법으로 계속 다시 시도하느라 왕복만 늘고 사이트는 못 봤다). 막히면 대시보드가 결재를 띄우고, 캡틴이 [확정]하면
+# 다음 이어 하기 한 번만 아래 '허락할 수 있는' 것을 푼다. 그 밖(push·merge·reset·rm -r·vercel·sleep 등)은 확정해도 안 푼다.
+UNBLOCKABLE = {"Bash(curl:*)": "curl(인터넷 확인)", "WebFetch": "WebFetch(웹 페이지 읽기)", "WebSearch": "WebSearch(웹 검색)"}
+SITE_RULE = ("\n- 가게 사이트가 열리는지는 `node tools/site-check.mjs <가게id> [파일 ...]`로만 본다(https://<가게id>.qrmenuasia.com 고정, 읽기만). "
+             "curl·node -e fetch 등 다른 인터넷 명령은 쓰지 않는다. "
+             "명령이 막히면(⛔ 거절) 같은 일을 다른 명령·다른 방법으로 다시 시도하지 않는다 — 막힌 일만 빼고 할 수 있는 것을 마친 뒤, "
+             "맨 끝 줄을 '결재: 막힌 명령 허락 — <무엇을 왜 하려 했는지 한 줄>'로 써서 캡틴에게 허락을 묻는다(2026-12-03 캡틴 가-1).")
+
+
+
+def blocked_kind(ev):
+    """막힌 명령 한 건 → (확정으로 풀 수 있는 규칙 또는 None, 캡틴이 읽을 짧은 설명)."""
+    tool = str(ev.get("tool_name") or "도구")
+    msg = ev.get("message") if isinstance(ev.get("message"), str) else ""
+    if tool in ("WebFetch", "WebSearch"):
+        return tool, UNBLOCKABLE[tool]
+    cmd = re.sub(r"^Permission to use \w+ with command |has been denied\.?$", "", msg).strip()
+    if tool == "Bash" and re.search(r"(^|[\s;&|(])curl\s", cmd):
+        return "Bash(curl:*)", cmd[:80]
+    if "classifier" in msg:  # 자동 안전 판단은 명령 글을 안 준다
+        return None, f"{tool} 명령(안전 판단에 걸림)"
+    return None, f"{tool} {cmd[:80]} (금지 목록)"
+
+
+def blocked_approval(blocked):
+    kinds = sorted({k for k, _ in blocked if k})
+    if kinds:
+        return "막힌 명령 허락 — " + ", ".join(UNBLOCKABLE[k] for k in kinds) + "을(를) 이번 이어 하기 한 번만 허락할까요?"
+    return "막힌 명령 확인 — 금지된 명령이라 [확정]해도 풀리지 않아요. 보고를 읽고 [답하기]로 다른 방법을 정해 주세요."
 
 
 def claude_exe():
@@ -1311,11 +1341,17 @@ def order_args(o, prompt, exe):
     # 수아 초안 지시는 결재함에서 이어 해도(프롬프트에 '수아 초안'이 없어도) 같은 방식으로 돈다.
     muse = bool(o.get("muse")) or "수아 초안" in prompt
     o["muse"] = muse
-    rules = (MUSE_BASE + MUSE_RULE) if muse else (ORDER_RULES + (ARGON_RULE if o.get("argon") else ""))
+    rules = ((MUSE_BASE + MUSE_RULE) if muse else (ORDER_RULES + (ARGON_RULE if o.get("argon") else ""))) + SITE_RULE
+    # 캡틴이 '막힌 명령 허락' 결재를 [확정]한 이어 하기 한 번만 푼다(UNBLOCKABLE 안의 것만)
+    unblock = [k for k in (o.get("unblock") or []) if k in UNBLOCKABLE]
+    if unblock:
+        rules += "\n- 캡틴이 이번 이어 하기에서 " + ", ".join(UNBLOCKABLE[k] for k in unblock) + " 사용을 허락했다. 막혔던 일만 그것으로 한다."
+    allow = ORDER_ALLOW + unblock
+    deny = [d for d in ORDER_DENY if d not in unblock]
     args = [exe, "-p", "--model", ORDER_MODEL, "--output-format", "stream-json", "--verbose", "--permission-mode", "auto",
             "--strict-mcp-config", "--append-system-prompt", rules,
             "--add-dir", r"G:\내 드라이브\QR메뉴판",
-            "--allowedTools", *ORDER_ALLOW, "--disallowedTools", *ORDER_DENY]
+            "--allowedTools", *allow, "--disallowedTools", *deny]
     if muse:  # CLAUDE.md·기획서·스킬 목록을 안 읽는다(2026-12-01 가-1)
         args += ["--settings", str(muse_settings()), "--disable-slash-commands"]
     if o.get("sessionId"):
@@ -1337,6 +1373,7 @@ def run_order(o, prompt):
     env["PATH"] = os.pathsep.join([d for d in extra if Path(d).is_dir()] + [env.get("PATH", "")])
     log = ORDERS_DIR / f"{o['id']}.jsonl"
     result, report, err, used, t0 = None, "", None, 0, time.time()
+    blocked = []  # 이번 실행에서 막힌 명령 [(풀 수 있는 규칙 또는 None, 한 줄 설명)]
     owners = {}  # 도구 호출 id → 그 일을 하는 담당 (담당 안에서 부른 도구도 그 담당 몫)
     o["active"] = []
     with ORDER_LOCK:
@@ -1365,6 +1402,8 @@ def run_order(o, prompt):
                     continue
                 with ORDER_LOCK:
                     watch.feed(ev)
+                    if ev.get("type") == "system" and ev.get("subtype") == "permission_denied":
+                        blocked.append(blocked_kind(ev))
                     if ev.get("type") == "result":
                         result = ev
                         if str(ev.get("result") or "").strip():
@@ -1398,6 +1437,17 @@ def run_order(o, prompt):
         m = re.search(r"^\s*결재\s*[:：]\s*(.+)$", text, re.M)
         # '결재: 없음(…)'은 결재가 아니다 (2026-10-28 확정이 되풀이된 건)
         o["approval"] = m.group(1).strip() if (m and o["status"] == "done" and not re.match(r"(없음|없습니다|해당 없음)", m.group(1).strip())) else None
+        o["unblock"] = None  # 허락은 이어 하기 한 번만
+        o["blockedKinds"] = sorted({k for k, _ in blocked if k}) or None
+        if blocked and o["status"] == "done":
+            # 비서실장이 결재 줄을 안 써도 막힌 명령이 있으면 항상 캡틴에게 묻는다
+            if not o["approval"]:
+                o["approval"] = blocked_approval(blocked)
+            elif o["blockedKinds"] and "막힌" not in o["approval"]:
+                o["approval"] += " (확정하면 막혔던 " + ", ".join(UNBLOCKABLE[k] for k in o["blockedKinds"]) + "도 이번 한 번 허락)"
+            text += "\n\n⛔ 막힌 명령 " + str(len(blocked)) + "번: " + " / ".join(dict.fromkeys(d for _, d in blocked))[:300]
+            if not o["blockedKinds"]:
+                text += "\n(이 막힘은 [확정]해도 풀리지 않는 명령입니다 — 필요하면 클로드 코드 세션에서 따로 정해 주세요.)"
         o["decision"] = None
         o["seenAt"] = None  # 새 보고 → 캡틴이 결재함에서 다시 열어 볼 때까지 '작업 완료' 표시
         # 캡처: 보고의 '캡처: <파일>.png' 줄 → 결재함에 그림으로 보여 준다(dashboard/out 안 파일만)
@@ -1579,6 +1629,7 @@ def reply_order(oid, text, approve, when=None):
         elif not o.get("sessionId"):
             return None, "이어 갈 대화가 없어요. 새 지시로 보내 주세요."
         elif approve:
+            o["unblock"] = o.get("blockedKinds") or None  # '막힌 명령 허락' 결재를 확정 → 이번 이어 하기만 그 명령을 푼다
             # [확정] = 추천 보기로 진행(2026-12-01 캡틴: 번호를 묻는 결재에 [확정]만 누르면 '번호가 없다'며 같은 질문이 되풀이됐다)
             text = (f"확정했어({o.get('approval') or '보고한 내용'}). 보기가 있으면 추천 보기(없으면 1번)로 정하고 다음 단계 진행해. "
                     "같은 질문을 다시 결재로 올리지 마. 진행할 수 없으면 결재 줄 없이 못 한 이유만 한 줄로 끝내.") + (f" 덧붙임: {text}" if text else "")
