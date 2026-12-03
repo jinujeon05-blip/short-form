@@ -310,6 +310,40 @@ JS_CLICK_NEXT = """(done) => {
   return {state: sc.scrollTop === before ? 'end' : 'scrolled'};
 }"""
 
+# 가게 화면(왼쪽 목록)에서 아직 날짜를 못 읽은 사진을 하나 누른다. 누르면 오른쪽에 크게 보기가 뜨고 목록은 남는다.
+# 가게 화면 사진은 갤러리와 주소가 달라서(grass-cs) 갤러리에서 읽은 날짜와 짝이 안 맞기 때문(2026-12-03 도야지주막 35장 '날짜 모름').
+JS_PANEL_NEXT = """([keys, done, reset]) => {
+  const tl = document.querySelector('[role=tablist]');
+  const right = (tl && tl.getBoundingClientRect().right > 100) ? tl.getBoundingClientRect().right + 4 : 460;
+  const key = u => { if (u.startsWith('//')) u = 'https:' + u; const i = u.lastIndexOf('='); return i > u.lastIndexOf('/') ? u.slice(0, i) : u; };
+  const els = [];
+  document.querySelectorAll('img, [style*="background-image"]').forEach(el => {
+    const s = el.tagName === 'IMG' ? (el.currentSrc || el.src || '')
+      : (((el.getAttribute('style') || '').match(/url\\(["']?((?:https:)?\\/\\/[^"')]+)/) || [])[1] || '');
+    if (!/googleusercontent|ggpht/.test(s)) return;
+    const r = el.getBoundingClientRect();
+    if (r.width < 60 || r.height < 60 || r.left < 0 || r.right > right) return;
+    els.push([el, key(s), r]);
+  });
+  let sc = null;
+  for (const [el] of els) {
+    let p = el.parentElement;
+    while (p && !(p.scrollHeight > p.clientHeight + 10 && /(auto|scroll)/.test(getComputedStyle(p).overflowY))) p = p.parentElement;
+    if (p) { sc = p; break; }
+  }
+  if (reset && sc) { sc.scrollTop = 0; return {state: 'scrolled'}; }
+  const hit = els.find(([el, k, r]) => keys.includes(k) && !done.includes(k) && r.top >= 0 && r.bottom <= innerHeight);
+  if (hit) {
+    const t = hit[0].closest('button,a,[role=button],[jsaction]') || hit[0];
+    t.click();
+    return {state: 'clicked', k: hit[1]};
+  }
+  if (!sc) return {state: 'end'};
+  const before = sc.scrollTop;
+  sc.scrollBy(0, Math.max(300, sc.clientHeight * 0.7));
+  return {state: sc.scrollTop === before ? 'end' : 'scrolled'};
+}"""
+
 # 진단: 지금 화면의 구조 요약
 JS_DIAG = """() => {
   const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
@@ -351,10 +385,13 @@ def parse_age_days(text):
   return n * per
 
 
-def read_date(page):
+def read_date(page, strict=False):
   """크게 보기 화면의 지금 사진 올린 날짜 → (글, 대략 일수) 또는 (None, None)."""
   try:
-    for s in page.evaluate(JS_DATE):
+    found = page.evaluate(JS_DATE)
+    # 크게 보기 왼쪽 위 '사진 - 2026년 5월'(동영상 - …, Photo - …) 모양을 먼저 믿는다. 리뷰의 '6개월 전'을 잘못 읽지 않게.
+    head = [s for s in found if re.match(r"^\S{1,8}\s*[-·]\s*\S", s)]
+    for s in (head if strict else head or found):
       d = parse_age_days(s)
       if d is not None:
         return re.sub(r"^\D*?[-·:]\s*(?=\d)", "", s).strip(), d  # '사진 - 2026년 5월' → '2026년 5월'
@@ -618,6 +655,7 @@ def grab_tab(page, job, key, limit):
 MENU_WORDS = ["메뉴", "menu", "thực đơn"]
 FOOD_WORDS = ["하이라이트", "highlight", "nổi bật", "인기"]
 OVERVIEW_WORDS = ["개요", "overview", "tổng quan"]
+REVIEW_WORDS = ["리뷰", "review", "đánh giá"]
 
 
 def snap(page, job, name):
@@ -696,6 +734,50 @@ def viewer_walk(page, job, key, limit, dates=None):
   return urls
 
 
+def date_texts(page):
+  try:
+    return page.evaluate(JS_DATE)
+  except Exception:
+    return []
+
+
+def panel_dates(page, job, keys, dates, where):
+  """가게 화면 왼쪽 목록에서 keys 사진을 하나씩 눌러 크게 보기 왼쪽 위 '사진 - 2026년 5월'을 읽는다."""
+  keys = [k for k in keys if k and k not in dates]
+  if not keys:
+    return
+  done, n_read, ends = [], 0, 0
+  try:
+    page.evaluate(JS_PANEL_NEXT, [keys, done, True])
+    page.wait_for_timeout(600)
+    for _ in range(len(keys) * 3 + 30):
+      job.check()
+      if ends >= 2 or len(done) >= len(keys):
+        break
+      before = date_texts(page)
+      r = page.evaluate(JS_PANEL_NEXT, [keys, done, False])
+      if r["state"] != "clicked":
+        ends = ends + 1 if r["state"] == "end" else 0
+        page.wait_for_timeout(700)
+        continue
+      ends = 0
+      done.append(r["k"])
+      for _ in range(10):  # 날짜 글이 바뀔 때까지 최대 2.5초(같은 달이면 그대로 둠)
+        page.wait_for_timeout(250)
+        if date_texts(page) != before:
+          break
+      page.wait_for_timeout(250)
+      txt, days = read_date(page, strict=True)
+      if txt:
+        dates[r["k"]] = {"text": txt, "days": days}
+        n_read += 1
+  except StopJob:
+    raise
+  except Exception as exc:
+    job.log(f"  {where} 날짜 읽기 실패: {str(exc).splitlines()[0][:100]}")
+  job.log(f"  {where}: 사진 {len(done)}장 눌러 날짜 {n_read}장 읽음")
+
+
 def in_viewer(page):
   try:
     return page.evaluate(JS_BIG)["frac"] > 0.25
@@ -740,17 +822,23 @@ def collect(page, job):
   for _ in range(4):
     add_sections(page.evaluate(JS_SECTIONS))
     page.wait_for_timeout(700)
+  # 첫 화면에서는 사진을 누르지 않는다(맨 위 사진을 누르면 화면 전체가 바뀌어 메뉴 탭·갤러리를 못 연다, 2026-12-03 시험)
 
   # 2) 가게 화면의 '메뉴' 탭: 메뉴 칸 = 메뉴판, 하이라이트 칸 = 음식
   job.check()
   if click_tab(page, MENU_WORDS):
     job.step = "메뉴 탭 읽는 중"
     before = len(found)
+    menu_keys = []
     for _ in range(8):
-      add_sections(page.evaluate(JS_SECTIONS))
+      for it in page.evaluate(JS_SECTIONS):
+        menu_keys.append(photo_key(it["u"]))
+        add_sections([it])
       page.wait_for_timeout(800)
     snap(page, job, "menu_tab")
     job.log(f"메뉴 탭: 사진 {len(found) - before}장 더 찾음")
+    # 메뉴 탭 사진 먼저, 첫 화면에서 모은 사진도 이 목록에 보이면 같이 읽는다
+    panel_dates(page, job, list(dict.fromkeys(menu_keys + list(found))), dates, "메뉴 탭")
     # 메뉴 칸 첫 사진을 크게 열어 → 키로 메뉴판 사진을 모두 넘겨 본다
     if page.evaluate(JS_CLICK_SECTION, MENU_WORDS):
       page.wait_for_timeout(3000)
@@ -761,6 +849,14 @@ def collect(page, job):
     click_tab(page, OVERVIEW_WORDS)
   else:
     job.log("가게 화면에 '메뉴' 탭이 없어요.")
+
+  # 2-1) 첫 화면에서 모은 리뷰 사진은 '리뷰' 탭 목록에서 눌러 날짜를 읽는다
+  job.check()
+  if [k for k in found if k not in dates] and click_tab(page, REVIEW_WORDS):
+    job.step = "리뷰 탭 사진 날짜 읽는 중"
+    panel_dates(page, job, list(found), dates, "리뷰 탭")
+    back_to_place(page, job)
+    click_tab(page, OVERVIEW_WORDS)
 
   # 3) 사진 갤러리 (전체·최신·메뉴·음식·가게 제공 탭)
   job.check()
