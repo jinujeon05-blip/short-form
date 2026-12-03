@@ -76,6 +76,21 @@ check("브리핑(/api/brief)", S.build_brief)
 def muse_state():
     st = M.state()
     must(isinstance(st.get("pendingFolders"), list), "제작 전 목록이 목록 모양이 아님")
+    # 폴더↔가게 짝(tools/drive-map.json): 짝의 가게 폴더가 실제로 있고, 한 가게id 가 두 폴더(두 지점)에 걸리지 않는다(2026-12-03 족발신선생 서호점 건)
+    dm = M.drive_map()
+    must(dm, "tools/drive-map.json 을 못 읽음")
+    miss = [f"{f}→{i}" for f, i in dm.items() if not (S.ROOT / "restaurants" / i).is_dir()]
+    if miss:
+        warns.append(f"drive-map 짝의 가게 폴더가 없음: {miss[:5]}")
+    seen = {}
+    for f, i in dm.items():
+        seen.setdefault(i, []).append(f)
+    dup = {i: fs for i, fs in seen.items() if len(fs) > 1}
+    must(not dup, f"한 가게id 가 드라이브 폴더 여러 개와 짝(다른 지점을 같은 가게로 봄): {dup}")
+    # 이름이 비슷해도(체인 다른 지점) 짝이 없으면 제작 전으로 떠야 한다
+    fake = "족발신선생 시험지점(selftest)"
+    sim = M.similar_stores(fake)
+    must(any(i == "jokbal" for i, _ in sim), "비슷한 가게 찾기가 족발신선생 박닌점을 못 찾음")
     return st
 
 

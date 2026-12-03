@@ -5766,7 +5766,7 @@
         say(`제작 전 가게 ${pending.length}곳이에요. 누르면 지시문이 바로 복사돼요!`);
         if (listEl) {
           listEl.innerHTML = pending.map(f =>
-            `<button type="button" class="oa-f-choice" data-muse-shop="${escHtml(f)}">${escHtml(f)}</button>`
+            `<button type="button" class="oa-f-choice" data-muse-shop="${escHtml(f)}">${escHtml(f)}${(d.pendingSimilar || {})[f] ? ' · 다른 지점' : ''}</button>`
           ).join('');
           listEl.hidden = false;
           listEl.querySelectorAll('[data-muse-shop]').forEach(btn => {

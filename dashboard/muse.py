@@ -62,6 +62,16 @@ def prompt_template():
 def make_prompt(folder, kind):
     kind_ko = "정식" if kind == "full" else "가게 찾기용"
     t = prompt_template().replace("<가게 찾기용 | 정식>", kind_ko).replace("<가게>", folder or "<가게>")
+    # 이름이 비슷한 가게가 이미 있으면(체인 다른 지점일 수 있음) 수아에게 알려 준다(2026-12-03 캡틴 가-1 족발신선생 서호점 건)
+    try:
+        sim = [] if not folder or drive_map().get(folder) else similar_stores(folder)
+    except Exception:
+        sim = []
+    if sim:
+        names = ", ".join(n for _, n in sim[:3])
+        t = t.rstrip() + (f"\n\n[체인·지점 주의] 이름이 비슷한 가게({names})가 이미 메뉴판에 있어. 이 폴더는 다른 지점이야. "
+                          "그 가게 메뉴판을 베끼지 말고 이 폴더 사진·클로드_안내.md 만으로 만들어 줘. 가격·메뉴·주소·전화·영업시간이 지점마다 다를 수 있어. "
+                          "마지막 보고 첫 줄에 '지점: <이 가게 지점 이름>'을 써 줘.\n")
     return t
 
 
@@ -149,27 +159,44 @@ def _folder_cities(f):
     return out
 
 
-def pending_folders():
-    """드라이브 폴더 중 아직 메뉴판이 제작되지 않은 가게만 추려 최근 순으로 돌려준다.
-    이름이 비슷해도 지점 도시가 다르면(내고향 하노이 본점 ≠ 내고향 박닌점) 다른 가게로 본다(2026-11-30)."""
-    built_ids = set()
-    exact_names = set()
-    loose = []  # (이름들, 토큰들, 도시들) — 이름이 비슷한지로만 판단하는 규칙용
+MAP_PATH = ROOT / "tools" / "drive-map.json"
+
+
+def drive_map():
+    """드라이브 폴더 이름 → 가게id 짝 기록(tools/drive-map.json, 2026-12-03 캡틴 가-1).
+    이름이 비슷한지로 '만든 가게'를 짐작하지 않고 이 짝으로만 판단한다(족발신선생 서호점 건)."""
+    try:
+        return json.loads(MAP_PATH.read_text("utf-8"))
+    except Exception:
+        return {}
+
+
+def link_folder(folder, shop_id):
+    """폴더↔가게 짝을 기록한다(photos.py prep·muse-build·[초안 처리]가 부름)."""
+    folder, shop_id = (folder or "").strip(), (shop_id or "").strip()
+    if not folder or not shop_id:
+        return
+    m = drive_map()
+    if m.get(folder) == shop_id:
+        return
+    m[folder] = shop_id
+    MAP_PATH.write_text(json.dumps(dict(sorted(m.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def _store_index():
+    """이미 만든 가게들의 이름 정보(비슷한 가게 찾기용)."""
+    loose = []  # (가게id, 가게 이름, 이름들, 토큰들, 도시들)
     try:
         stores_data = SV.cached("stores", 30, SV.build_stores) if hasattr(SV, "cached") else SV.build_stores()
         stores = (stores_data or {}).get("stores") or []
     except Exception:
         stores = []
     for st in stores:
-        sid = _norm(st.get("id"))
-        if sid:
-            built_ids.add(sid)
         nm = st.get("name") or ""
         names = set()
         nn = _norm(nm)
         if nn:
             names.add(nn)
-            exact_names.add(nn)
         ko = re.sub(r"[A-Za-z0-9].*$", "", nm).strip()
         if len(_norm(ko)) >= 2:
             names.add(_norm(ko))
@@ -177,39 +204,63 @@ def pending_folders():
         if len(_norm(en)) >= 3:
             names.add(_norm(en))
         toks = {_norm(t) for t in re.split(r"[\s·\-_/()&]+", nm) if len(_norm(t)) >= 2}
-        loose.append((names, toks, _store_cities(st.get("id") or "")))
-    # 이미 restaurants/<id> 가 만들어진 로그 기록도 제외
-    log_folders = {_norm(r.get("folder")) for r in _log().values() if r.get("folder") and r.get("shopExists")}
+        loose.append((st.get("id") or "", nm, names, toks, _store_cities(st.get("id") or "")))
+    return loose
 
-    unbuilt = []
-    for f in _all_drive_dirs():
-        nf = _norm(f)
-        if not nf:
+
+def similar_stores(f, loose=None):
+    """이름이 비슷한 이미 만든 가게(가게id, 이름) 목록. '만든 가게'로 숨기는 데 쓰지 않고 ⚠ 안내에만 쓴다.
+    (예전 판단 규칙 그대로: 내고향 박닌점·Pizza 4P's·삼원 박닌점 건)"""
+    loose = _store_index() if loose is None else loose
+    built_ids = {_norm(x[0]) for x in loose}
+    nf = _norm(f)
+    if not nf:
+        return []
+    ftoks = [_norm(t) for t in re.split(r"[\s·\-_/()&.,]+", f) if len(_norm(t)) >= 2]
+    ftok_set = set(ftoks)
+    sig_toks = [t for t in ftoks if not _is_generic_tok(t)]
+    fcity = _folder_cities(f)
+    out = []
+    for sid, nm, names, toks, scity in loose:
+        if nf == _norm(sid) or nf in names:
+            out.insert(0, (sid, nm))
             continue
-        ftoks = [_norm(t) for t in re.split(r"[\s·\-_/()&.,]+", f) if len(_norm(t)) >= 2]
-        ftok_set = set(ftoks)
-        sig_toks = [t for t in ftoks if not _is_generic_tok(t)]
-        fcity = _folder_cities(f)
-        is_built = nf in built_ids or nf in exact_names or nf in log_folders
-        if not is_built:
-            for names, toks, scity in loose:
-                if fcity and scity and not (fcity & scity):
-                    continue  # 도시가 다르면 다른 지점
-                if (
-                    any(len(nf) >= 2 and (nf in bn or (len(bn) >= 2 and bn in nf)) for bn in names)
-                    or (len(ftok_set) >= 2 and ftok_set.issubset(toks))
-                    # 단어 하나가 가게id 와 같으면 만든 가게(oshima). 'pizza' 같은 흔한 단어 하나만 겹치면 안 된다 —
-                    # 앞 두 핵심 단어가 모두 그 가게 이름 단어에 들어 있어야 만든 가게(2026-12-01 Pizza 4P's ↔ 피자앤펍 PIZZA & PUB 건,
-                    # 드라이브 204폴더로 바꾸기 전후 비교: Pizza 4P's 하나만 새로 뜨고 빠지는 가게 0)
-                    or any(len(t) >= 3 and t in built_ids for t in sig_toks[:2])
-                    or (sig_toks[:2] and all(len(t) >= 2 and any(t == x or (len(t) >= 3 and t in x) for x in toks) for t in sig_toks[:2]))
-                    or (fcity and scity and sig_toks and set(sig_toks) <= toks)  # 같은 도시 + 핵심 단어 같음(삼원 박닌점)
-                ):
-                    is_built = True
-                    break
-        if not is_built:
-            unbuilt.append(f)
-    return unbuilt
+        if fcity and scity and not (fcity & scity):
+            continue
+        if (
+            any(len(nf) >= 2 and (nf in bn or (len(bn) >= 2 and bn in nf)) for bn in names)
+            or (len(ftok_set) >= 2 and ftok_set.issubset(toks))
+            or any(len(t) >= 3 and t == _norm(sid) for t in sig_toks[:2])
+            or (sig_toks[:2] and all(len(t) >= 2 and any(t == x or (len(t) >= 3 and t in x) for x in toks) for t in sig_toks[:2]))
+            or (fcity and scity and sig_toks and set(sig_toks) <= toks)
+        ):
+            out.append((sid, nm))
+    return out
+
+
+def pending_info():
+    """드라이브 폴더 중 아직 메뉴판이 없는 가게(최근 순)와 그중 이름이 비슷한 가게 안내.
+    만든 가게 = drive-map.json 에 짝이 있고 restaurants/<id> 가 있음(또는 폴더 이름 = 가게id, [초안 처리] 기록).
+    이름이 비슷해도 숨기지 않는다 — 체인 다른 지점일 수 있으니 ⚠ 만 붙인다(2026-12-03 캡틴 가-1)."""
+    m = drive_map()
+    rest = ROOT / "restaurants"
+    ids = {p.name for p in rest.iterdir() if p.is_dir()} if rest.is_dir() else set()
+    log_folders = {_norm(r.get("folder")) for sid, r in _log().items() if r.get("folder") and sid in ids}
+    loose = None
+    pend, sim = [], {}
+    for f in _all_drive_dirs():
+        if m.get(f) in ids or f in ids or _norm(f) in log_folders:
+            continue
+        pend.append(f)
+        loose = _store_index() if loose is None else loose
+        s = similar_stores(f, loose)
+        if s:
+            sim[f] = [{"id": a, "name": b} for a, b in s[:3]]
+    return pend, sim
+
+
+def pending_folders():
+    return pending_info()[0]
 
 
 def inbox():
@@ -251,7 +302,7 @@ def guess_id(name):
 def state():
     log = _log()
     items = inbox()
-    pend = pending_folders()
+    pend, sim = pending_info()
     pend_n = {_norm(f) for f in pend}
     for it in items:
         it["guessId"] = guess_id(it["name"])
@@ -263,7 +314,7 @@ def state():
         tpl_ok = bool(prompt_template())
     except Exception:
         tpl_ok = False
-    return {"folders": drive_folders(), "pendingFolders": pend, "inbox": items, "log": log, "templateOk": tpl_ok,
+    return {"folders": drive_folders(), "pendingFolders": pend, "pendingSimilar": sim, "inbox": items, "log": log, "templateOk": tpl_ok,
             "downloads": str(_downloads()), "drive": str(_drive())}
 
 
@@ -303,6 +354,8 @@ def process(shop_id, path, folder="", kind="listing"):
         log = _log()
         log[shop_id] = rec
         _save(log)
+        if folder and rec["shopExists"]:
+            link_folder(folder, shop_id)
         return {"id": shop_id, **rec}, None
     except subprocess.TimeoutExpired:
         return None, "2분 안에 끝나지 않았어요"

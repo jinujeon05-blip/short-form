@@ -73,6 +73,21 @@ def prep(shop, folder):
     if not src.is_dir():
         near = [p.name for p in DRIVE.iterdir() if p.is_dir() and (folder[:2] in p.name)][:10] if DRIVE.is_dir() else []
         sys.exit(f"드라이브 폴더가 없음: {src} · 비슷한 이름: {near}")
+    # 폴더↔가게 짝 기록(tools/drive-map.json, 2026-12-03 캡틴 가-1 족발신선생 서호점 건).
+    # 이 가게id 가 이미 다른 드라이브 폴더(= 다른 지점)와 짝이면 멈춘다 — 체인 지점은 id 에 지점을 붙인다(jokbal-seoho).
+    mp = root / "tools" / "drive-map.json"
+    dmap = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
+    other = [f for f, s in dmap.items() if s == shop and f != folder]
+    if other:
+        sys.exit(f"멈춤: 가게id '{shop}' 는 이미 드라이브 폴더 '{other[0]}' 의 가게예요. "
+                 f"같은 체인의 다른 지점이면 '{shop}-<지점 영어>'(예: jokbal-seoho)처럼 새 id 를 쓰세요. "
+                 f"같은 가게를 다시 만드는 거면 tools/drive-map.json 에서 그 줄을 고친 뒤 다시.")
+    if dmap.get(folder) not in (None, shop) and (root / "restaurants" / dmap[folder]).exists():
+        sys.exit(f"멈춤: 드라이브 폴더 '{folder}' 는 이미 가게 '{dmap[folder]}' 로 만들어졌어요. 새로 만들려면 tools/drive-map.json 의 그 줄을 먼저 고치세요.")
+    if dmap.get(folder) != shop:
+        dmap[folder] = shop
+        mp.write_text(json.dumps(dict(sorted(dmap.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+        print(f"■ 폴더 짝 기록: '{folder}' → {shop} (tools/drive-map.json, 커밋에 같이 넣는다)")
     if (root / "restaurants" / shop).exists():
         print(f"※ restaurants/{shop} 가 이미 있음 — 새로 만들지 말고 확인")
     work = root / ".scratch" / shop

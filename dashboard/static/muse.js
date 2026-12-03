@@ -63,7 +63,7 @@
     const pending = d.pendingFolders || d.folders || [];
     const opts = pending.map(f => `<option value="${esc(f)}">`).join('');
     const pendingBtns = pending.length
-      ? `<div class="mu-row" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">${pending.map(f => `<button type="button" class="btn mu-pick" data-pick="${esc(f)}">${esc(f)}</button>`).join('')}</div>`
+      ? `<div class="mu-row" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">${pending.map(f => { const sm = (d.pendingSimilar || {})[f]; return `<button type="button" class="btn mu-pick" data-pick="${esc(f)}"${sm ? ` title="이름이 비슷한 가게: ${esc(sm.map(x => x.name + ' (' + x.id + ')').join(', '))} — 같은 체인의 다른 지점이면 새 가게id(예: ${esc(sm[0].id)}-지점)로 만들어요"` : ''}>${esc(f)}${sm ? ` <small style="color:#fde68a;font-weight:700">· 다른 지점? (${esc(sm[0].name)} 있음)</small>` : ''}</button>`; }).join('')}</div>`
       : `<p class="muted">제작 대기 중인 새 가게가 없어요. 드라이브에 폴더를 올리면 자동으로 떠요.</p>`;
     const inbox = d.inbox.length ? d.inbox.map((it, i) => `
       <li class="mu-file${it.done ? ' done' : ''}">
