@@ -60,6 +60,8 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 .oa-sk.sk-ydance.on { border-color: #fde047; box-shadow: 0 0 18px rgba(244,63,94,0.92), 0 0 8px rgba(250,204,21,0.8); animation: oaPulse 1.4s infinite; }
 .oa-sk.sk-sdance { background: radial-gradient(circle at 32% 22%, rgba(245,158,11,0.95), rgba(217,119,6,0.96) 68%, rgba(146,64,14,0.99)); border-color: #fde68a; color: #fffbeb; box-shadow: 0 4px 12px rgba(0,0,0,0.55), 0 0 12px rgba(245,158,11,0.48); }
 .oa-sk.sk-sdance.on { border-color: #fef08a; box-shadow: 0 0 18px rgba(251,191,36,0.95), 0 0 8px rgba(244,63,94,0.75); animation: oaPulse 1.4s infinite; }
+/* PC·모바일 터치 시 즉시 눌림이 느껴지는 시각 피드백 */
+.oa-dock-btn:active, .oa-sk:active, .oa-f-choice:active, .oa-q-btn:active, .oa-yuri-tab:active, .oa-near-btn:active { transform: scale(0.92) !important; filter: brightness(1.16); transition: transform .06s ease, filter .06s ease; }
 /* 궁극기 10콤보 오브 (최상단 황금 불꽃 베젤!) */
 .oa-sk.sk-combo { width: clamp(40px, 4.7cqw, 52px); height: clamp(40px, 4.7cqw, 52px); right: clamp(5px, 0.6cqw, 7px); bottom: clamp(104px, 12.5cqw, 142px); background: radial-gradient(circle at 32% 22%, #fb923c, #dc2626 52%, #7c2d12 100%); border: 2.5px solid #fde047; color: #fef08a; box-shadow: 0 0 0 2px rgba(124,45,18,0.85), 0 0 18px rgba(249,115,22,0.75), 0 5px 14px rgba(0,0,0,0.6), inset 0 2px 5px rgba(255,255,255,0.45); }
 .oa-sk.sk-combo .oa-ico { width: clamp(16px, 1.9cqw, 22px); height: clamp(16px, 1.9cqw, 22px); color: #fef08a; }

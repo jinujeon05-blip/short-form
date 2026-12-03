@@ -1167,10 +1167,54 @@
     }, 1500);
     const clipOr = (name, vol, fallback) => { playClip(`sfx/${name}.mp3`, vol).then(src => { if (!src && sfxOn) fallback(); }); };
 
+    // 모바일 햅틱 진동 도우미 (안드로이드 크롬·삼성인터넷 등 Web Vibration API 지원 기기에서 즉시 진동, 미지원 기기는 무시)
+    const haptic = (pattern = 25) => {
+      try {
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(pattern);
+        }
+      } catch {}
+    };
+    let lastUiClickFxAt = 0;
+    const playUiFxOnce = (kind = 'btn') => {
+      const nowMs = performance.now();
+      if (nowMs - lastUiClickFxAt < 75) return;
+      lastUiClickFxAt = nowMs;
+      if (kind === 'dock') SFX.dockClick();
+      else if (kind === 'skill') SFX.skillClick();
+      else SFX.btnClick();
+    };
+
     const SFX = {
-      tap:       () => { tone(580, 0.08, 'triangle', 0.07); tone(820, 0.09, 'triangle', 0.06, 0.05); navigator.vibrate?.(12); },
-      close:     () => { tone(520, 0.07, 'sine', 0.055); tone(380, 0.08, 'sine', 0.045, 0.045); },
-      walkClick: () => { tone(660, 0.06, 'sine', 0.05); tone(990, 0.07, 'sine', 0.04, 0.035); },
+      // 일반 버튼 클릭: 배경 BGM 위에서도 선명하게 들리는 짧고 경쾌한 클릭음 + 25ms 진동
+      btnClick:  () => {
+        haptic(25);
+        tone(760, 0.045, 'triangle', 0.17);
+        tone(1180, 0.055, 'sine', 0.13, 0.022);
+      },
+      // 하단 직원 프로필 / 캔버스 직원 터치: 따뜻한 RPG 선택음 + 32ms 진동
+      dockClick: () => {
+        haptic(32);
+        tone(587.33, 0.055, 'triangle', 0.17);
+        tone(880.0, 0.065, 'triangle', 0.16, 0.032);
+        tone(1174.66, 0.075, 'sine', 0.13, 0.064);
+      },
+      // 스킬휠 버튼 클릭: 살짝 묵직하고 경쾌한 RPG 스킬 버튼음 + 38ms 진동
+      skillClick: () => {
+        haptic(38);
+        tone(440, 0.05, 'triangle', 0.19);
+        tone(880, 0.07, 'triangle', 0.16, 0.025);
+      },
+      tap:       () => {
+        const nowMs = performance.now();
+        if (nowMs - lastUiClickFxAt < 75) return;
+        lastUiClickFxAt = nowMs;
+        haptic(24);
+        tone(620, 0.065, 'triangle', 0.15);
+        tone(920, 0.075, 'triangle', 0.13, 0.035);
+      },
+      close:     () => { haptic(18); tone(520, 0.07, 'sine', 0.11); tone(380, 0.08, 'sine', 0.09, 0.045); },
+      walkClick: () => { haptic(14); tone(660, 0.055, 'sine', 0.09); tone(990, 0.065, 'sine', 0.075, 0.03); },
       send:      () => { navigator.vibrate?.([15, 25, 20]); clipOr('send', 0.8, () => { tone(523, 0.09, 'triangle', 0.08); tone(659, 0.09, 'triangle', 0.08, 0.07); tone(784, 0.14, 'triangle', 0.09, 0.14); }); },
       fanfare:   () => {
         [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i === 3 ? 0.42 : 0.12, 'triangle', 0.10, i * 0.09));
@@ -5888,6 +5932,7 @@
         const d = Math.hypot(px - n.x, py - (n.y - (standing ? standPct(n.id) * 0.45 : 4)));
         if (d < best) { best = d; hit = n.id; }
       }
+      if (hit) playUiFxOnce('dock');
       if (!hit) {
         touchCaptainInput();
         nearOpen = false;
@@ -6279,6 +6324,19 @@
     root.querySelector('[data-inspector-dance]')?.addEventListener('click', () => inspectorSoloDance());
     root.querySelector('[data-yuri-dance]')?.addEventListener('click', () => yuriSoloDance());
     root.querySelector('[data-staffing-dance]')?.addEventListener('click', () => staffingSoloDance());
+
+    // PC·모바일 공통: 모든 버튼 및 하단 직원 프로필 터치/클릭 시 즉시 클릭음 + 모바일 진동(햅틱) 제공
+    if (!window.__jinwooUiClickFxBound) {
+      window.__jinwooUiClickFxBound = true;
+      document.addEventListener('pointerdown', e => {
+        const el = e.target?.closest?.('button, [role="button"], .oa-dock-btn, .oa-sk, .oa-f-choice, .oa-q-btn, .oa-yuri-tab, .oa-near-btn, .nav-item, .sb-item');
+        if (!el || el.disabled) return;
+        ensureAudio();
+        if (el.classList.contains('oa-dock-btn')) playUiFxOnce('dock');
+        else if (el.classList.contains('oa-sk')) playUiFxOnce('skill');
+        else playUiFxOnce('btn');
+      }, { passive: true, capture: true });
+    }
     root.querySelector('[data-cap-greet]')?.addEventListener('click', () => playCaptainAction('greet'));
     const yogaBtn = root.querySelector('[data-yuri-yoga]');
     function toggleYuriYoga(forceState) {
