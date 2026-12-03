@@ -349,6 +349,8 @@ window.DEMOS = [
     name: "돼지집 육갑 Pork House Yukgap", type: { ko: "한식 돼지고기 구이", vi: "Thịt heo nướng Hàn Quốc", en: "Korean Pork BBQ", zh: "韩式猪肉烧烤", ja: "韓国式豚肉焼肉" } },
   { id: "onisushi", hidden: true, url: "https://onisushi.qrmenuasia.com", shot: "img/demo-onisushi.jpg", qr: "img/qr-onisushi.svg",
     name: "오니스시 초밥 Onisushi Sushi & Tuna", type: { ko: "일식당", vi: "Nhà hàng Nhật", en: "Japanese Restaurant", zh: "日本料理店", ja: "日本料理店" } },
+  { id: "mugunghwa", hidden: true, url: "https://mugunghwa.qrmenuasia.com", shot: "img/demo-mugunghwa.jpg", qr: "img/qr-mugunghwa.svg",
+    name: "무궁화식당 Mugunghwa Korean Restaurant", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" } },
 ];
 
 window.T = {

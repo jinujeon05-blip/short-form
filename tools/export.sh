@@ -177,6 +177,7 @@ name() {
     jobakshinseoho) echo "족발신선생 서호점(외교단지)" ;;
     yukgap) echo "돼지집 육갑" ;;
     onisushi) echo "오니스시 초밥" ;;
+    mugunghwa) echo "무궁화식당" ;;
     *) echo "$1" ;;
   esac
 }

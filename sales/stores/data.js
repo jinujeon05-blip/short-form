@@ -1254,6 +1254,12 @@ window.STORES = [
     type: { ko: "일식당", vi: "Nhà hàng Nhật", en: "Japanese Restaurant", zh: "日本料理店", ja: "日本料理店" },
     keywords: "오니스시, onisushi, 초밥, 참치, sushi, tuna, sashimi, Hà Nội"
   },
+  { id: "mugunghwa", name: "무궁화식당 Mugunghwa Korean Restaurant", sub: "한식당 · 삼겹살·찌개·볶음", url: "https://mugunghwa.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["korean","bbq"], tags: ["photos"],
+    address: "6 Ng. 39 Đ. Đình Thôn, Đình Thôn, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/Mugunghwa-+%EB%AC%B4%EA%B6%81%ED%99%94%EC%8B%9D%EB%8B%B9/@21.0200727,105.7781855,21z/data=!4m6!3m5!1s0x313455003f41b3ed:0xfda0a35a759b5e08!8m2!3d21.0200727!4d105.7781855!16s%2Fg%2F11ydbq00l3!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" },
+    keywords: "무궁화식당, Mugunghwa, 한식당 하노이, 딘톤, Korean restaurant Hanoi, Dinh Thon, Korean BBQ"
+  },
 ];
 window.SI = {
   ko: {

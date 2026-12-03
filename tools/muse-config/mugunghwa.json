@@ -1,0 +1,251 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs mugunghwa --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "무궁화식당",
+    "en": "Mugunghwa Korean Restaurant"
+  },
+  "phone": "0985 786 881",
+  "address": "6 Ng. 39 Đ. Đình Thôn, Đình Thôn, Từ Liêm, Hà Nội",
+  "hours": "09:30 – 23:30",
+  "source": "가게 찾기용 (Mugunghwa- 무궁화식당, Hà Nội)",
+  "cats": [
+    [
+      "set",
+      "Set",
+      null,
+      "세트"
+    ],
+    [
+      "grilled-meat",
+      "Grilled Meat",
+      null,
+      "고기"
+    ],
+    [
+      "stews",
+      "Stews",
+      null,
+      "찌개"
+    ],
+    [
+      "stir-fry",
+      "Stir-fry",
+      null,
+      "볶음"
+    ],
+    [
+      "side-dishes",
+      "Side Dishes",
+      null,
+      "사이드"
+    ],
+    [
+      "sioyaki-set",
+      "Shioyaki Set",
+      null,
+      "시오야끼 세트"
+    ],
+    [
+      "specialties",
+      "Specialties",
+      null,
+      "특선 요리"
+    ],
+    [
+      "summer-special",
+      "Summer Special",
+      null,
+      "여름 별미"
+    ],
+    [
+      "lunch-menu",
+      "Lunch Menu",
+      null,
+      "점심메뉴"
+    ],
+    [
+      "drinks-and-beverages",
+      "Drinks & Beverages",
+      null,
+      "주류 & 음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "한송이 세트": {
+      "zh": "一朵套餐"
+    },
+    "두송이 세트": {
+      "zh": "两朵套餐"
+    },
+    "세송이 세트": {
+      "zh": "三朵套餐"
+    },
+    "네송이 세트": {
+      "zh": "四朵套餐"
+    },
+    "무궁화 세트": {
+      "zh": "无穷花套餐"
+    },
+    "유자에이드": {
+      "vi": "Soda yuzu"
+    },
+    "아이스 카페 라떼": {
+      "vi": "Latte đá"
+    },
+    "아이스 바닐라 라떼": {
+      "vi": "Latte vani đá"
+    },
+    "아이스 말차 라떼": {
+      "vi": "Latte matcha đá"
+    },
+    "아이스 초코 라떼": {
+      "vi": "Latte sô-cô-la đá"
+    },
+    "아이스 / HOT 커피": {
+      "vi": "Cà phê đá / nóng"
+    },
+    "담백! 콩나물국밥": {
+      "vi": "Cơm canh giá đỗ thanh đạm"
+    },
+    "얼큰! 콩나물국밥": {
+      "vi": "Cơm canh giá đỗ cay"
+    },
+    "황태! 콩나물국밥": {
+      "vi": "Cơm canh giá đỗ cá hwangtae"
+    },
+    "라면사리": {
+      "ja": "ラーメン追加",
+      "vi": "Thêm mì tôm",
+      "zh": "加方便面"
+    },
+    "우렁이무침": {
+      "vi": "Gỏi ốc bươu"
+    },
+    "시오야끼 세트 (2~3인)": {
+      "en": "Shioyaki Set (2-3 people)",
+      "ja": "塩焼きセット（2〜3人）"
+    },
+    "새로, 진로, 참": {
+      "en": "Saero, Jinro, Chamisul Soju",
+      "ja": "セロ、ジンロ、チャミスル焼酎"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "대패삼겹살": "dish1",
+    "삼겹살": "dish2",
+    "빨간양념대패": "dish3",
+    "오삼불고기 (小)": "dish4",
+    "오삼불고기 (中)": "dish5",
+    "담백! 콩나물국밥": "dish6",
+    "된장술밥": "dish7",
+    "순살 간장/빨간닭볶음탕 (小)": "dish8",
+    "순살 간장/빨간닭볶음탕 (中)": "dish9",
+    "순살 간장/빨간닭볶음탕 (大)": "dish10"
+  },
+  "page": {
+    "ko": {
+      "tagline": "하노이 딘톤의 한식당 · 삼겹살·찌개·볶음",
+      "chips": [
+        "삼겹살·대패 구이",
+        "찌개·볶음 푸짐하게"
+      ],
+      "team": "무궁화식당 직원 일동"
+    },
+    "en": {
+      "tagline": "Korean restaurant in Dinh Thon, Hanoi · BBQ, stews & stir-fries",
+      "chips": [
+        "Pork belly BBQ",
+        "Hearty stews & stir-fries"
+      ],
+      "team": "The Mugunghwa Team"
+    },
+    "zh": {
+      "tagline": "河内丁村韩餐厅 · 烤肉、炖锅、炒菜",
+      "chips": [
+        "五花肉烤肉",
+        "丰盛炖锅与炒菜"
+      ],
+      "team": "无穷花食堂全体员工"
+    },
+    "ja": {
+      "tagline": "ハノイ・ディントンの韓国料理店 · 焼肉・チゲ・炒め物",
+      "chips": [
+        "サムギョプサル焼き",
+        "ボリュームのあるチゲ・炒め"
+      ],
+      "team": "ムグンファ食堂スタッフ一同"
+    },
+    "vi": {
+      "tagline": "Nhà hàng Hàn Quốc tại Đình Thôn, Hà Nội · Nướng, lẩu, xào",
+      "chips": [
+        "Thịt ba chỉ nướng",
+        "Lẩu & món xào đậm đà"
+      ],
+      "team": "Đội ngũ nhà hàng Mugunghwa",
+      "desc": "Thực đơn nhà hàng Hàn Quốc Mugunghwa (무궁화식당) tại Đình Thôn, Từ Liêm, Hà Nội: thịt nướng, lẩu, món xào, set. Hỗ trợ 5 ngôn ngữ."
+    }
+  },
+  "register": {
+    "sub": "한식당 · 삼겹살·찌개·볶음",
+    "region": "hanoi",
+    "cats": [
+      "korean",
+      "bbq"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식당",
+      "en": "Korean restaurant",
+      "zh": "韩餐厅",
+      "ja": "韓国料理店",
+      "vi": "Nhà hàng Hàn Quốc"
+    },
+    "keywords": "무궁화식당, Mugunghwa, 한식당 하노이, 딘톤, Korean restaurant Hanoi, Dinh Thon, Korean BBQ",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/Mugunghwa-+%EB%AC%B4%EA%B6%81%ED%99%94%EC%8B%9D%EB%8B%B9/@21.0200727,105.7781855,21z/data=!4m6!3m5!1s0x313455003f41b3ed:0xfda0a35a759b5e08!8m2!3d21.0200727!4d105.7781855!16s%2Fg%2F11ydbq00l3!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}
