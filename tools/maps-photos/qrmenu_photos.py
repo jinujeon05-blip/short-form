@@ -270,6 +270,21 @@ JS_BIG = """() => {
   return {u: best, frac: area / (innerWidth * innerHeight)};
 }"""
 
+# 크게 보기 화면에서 '올린 날짜'로 보이는 짧은 글(예: 2년 전, 3 months ago, 2024년 3월)
+JS_DATE = """() => {
+  const re = /(\\d+|한|a|an|một)\\s*(일|주|개월|달|년|시간|분|days?|weeks?|months?|years?|hours?|minutes?|ngày|tuần|tháng|năm|giờ|phút)\\s*(전|ago|trước)|(\\d{4})\\s*년\\s*\\d{1,2}\\s*월|(\\d{1,2})\\s*월\\s*\\d{1,2}\\s*일|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\.?\\s+(\\d{1,2},\\s*)?\\d{4}|tháng\\s*\\d{1,2}\\s*,?\\s*\\d{4}/i;
+  const out = [];
+  for (const el of document.querySelectorAll('body *')) {
+    const r = el.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) continue;
+    for (const t of [el.getAttribute('aria-label') || '', el.children.length ? '' : (el.innerText || '')]) {
+      const s = t.trim();
+      if (s && s.length <= 60 && re.test(s)) out.push(s);
+    }
+  }
+  return out;
+}"""
+
 # 진단: 지금 화면의 구조 요약
 JS_DIAG = """() => {
   const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
@@ -283,6 +298,44 @@ JS_DIAG = """() => {
     photo_imgs: [...document.querySelectorAll('img')].filter(i => /googleusercontent|ggpht/.test(i.currentSrc || i.src || '')).length,
   };
 }"""
+
+
+def parse_age_days(text):
+  """'2년 전'·'3 months ago'·'2024년 3월' 같은 글 → 대략 몇 일 전인지(모르면 None)."""
+  t = (text or "").lower()
+  m = re.search(r"(\d{4})\s*년\s*(\d{1,2})\s*월", t)
+  if m:
+    try:
+      return max(0, (datetime.now() - datetime(int(m.group(1)), int(m.group(2)), 15)).days)
+    except ValueError:
+      return None
+  m = re.search(r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(?:\d{1,2},\s*)?(\d{4})", t)
+  if m:
+    mon = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].index(m.group(1)) + 1
+    return max(0, (datetime.now() - datetime(int(m.group(2)), mon, 15)).days)
+  m = re.search(r"tháng\s*(\d{1,2})\s*,?\s*(\d{4})", t)
+  if m and 1 <= int(m.group(1)) <= 12:
+    return max(0, (datetime.now() - datetime(int(m.group(2)), int(m.group(1)), 15)).days)
+  m = re.search(r"(\d+|한|an?|một)\s*(일|주|개월|달|년|시간|분|day|week|month|year|hour|minute|ngày|tuần|tháng|năm|giờ|phút)", t)
+  if not m:
+    return None
+  n = 1 if not m.group(1).isdigit() else int(m.group(1))
+  u = m.group(2)
+  per = (365 if u in ("년", "year", "năm") else 30 if u in ("개월", "달", "month", "tháng") else
+         7 if u in ("주", "week", "tuần") else 1 if u in ("일", "day", "ngày") else 0)
+  return n * per
+
+
+def read_date(page):
+  """크게 보기 화면의 지금 사진 올린 날짜 → (글, 대략 일수) 또는 (None, None)."""
+  try:
+    for s in page.evaluate(JS_DATE):
+      d = parse_age_days(s)
+      if d is not None:
+        return s, d
+  except Exception:
+    pass
+  return None, None
 
 
 def maps_search_url(q):
@@ -593,7 +646,7 @@ def back_to_place(page, job):
     page.wait_for_timeout(2500)
 
 
-def viewer_walk(page, job, key, limit):
+def viewer_walk(page, job, key, limit, dates=None):
   """크게 보기 화면에서 → 키로 넘기며 큰 사진 주소를 모은다(화면 구조에 덜 의존)."""
   urls, seen, same = [], set(), 0
   for _ in range(limit * 2 + 6):
@@ -604,6 +657,10 @@ def viewer_walk(page, job, key, limit):
       seen.add(k)
       urls.append(r["u"])
       same = 0
+      if dates is not None and k not in dates:
+        txt, days = read_date(page)
+        if txt:
+          dates[k] = {"text": txt, "days": days}
     else:
       same += 1
     if same >= 4 or len(urls) >= limit:
@@ -624,6 +681,7 @@ def in_viewer(page):
 def collect(page, job):
   limit = int(job.params.get("max_per_tab") or 80)
   found = {}  # key(원본 주소) → {"url", "tabs": [], "latest_rank", "order"}
+  dates = {}  # key → {"text": "2년 전", "days": 730}  (크게 보기에서 읽은 올린 날짜)
 
   def add(urls, tab):
     for n, raw in enumerate(urls, 1):
@@ -673,7 +731,7 @@ def collect(page, job):
       page.wait_for_timeout(3000)
       snap(page, job, "menu_viewer")
       if in_viewer(page):
-        add(viewer_walk(page, job, "menu", limit), "menu")
+        add(viewer_walk(page, job, "menu", limit, dates), "menu")
       back_to_place(page, job)
     click_tab(page, OVERVIEW_WORDS)
   else:
@@ -684,7 +742,7 @@ def collect(page, job):
   mode = open_gallery(page, job)
   if mode == "viewer":
     snap(page, job, "hero_viewer")
-    add(viewer_walk(page, job, "all", limit), "all")
+    add(viewer_walk(page, job, "all", limit, dates), "all")
   elif mode == "grid":
     page.wait_for_timeout(2000)
     snap(page, job, "gallery")
@@ -714,9 +772,36 @@ def collect(page, job):
         raise
       except Exception as exc:
         job.log(f"  {TAB_KO[key]} 탭 실패: {str(exc).splitlines()[0][:100]}")
+    # 올린 날짜 읽기: 탭마다 첫 사진을 크게 열어 → 로 넘기며 날짜를 읽는다(실패해도 사진은 그대로)
+    for key, idx in plan:
+      job.check()
+      want = [k for k, r in found.items() if key in r["tabs"] and k not in dates]
+      if not want:
+        continue
+      job.step = f"올린 날짜 읽는 중: {TAB_KO[key]} 탭"
+      try:
+        page.locator("[role=tab]").nth(idx).click(timeout=5000)
+        page.wait_for_timeout(2000)
+        page.locator("a[data-photo-index]").first.click(timeout=5000)
+        page.wait_for_timeout(2500)
+        if in_viewer(page):
+          before = len(dates)
+          viewer_walk(page, job, key, min(limit, len(want) + 10), dates)
+          job.log(f"  {TAB_KO[key]} 탭 날짜 {len(dates) - before}장 읽음")
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(1500)
+      except StopJob:
+        raise
+      except Exception as exc:
+        job.log(f"  {TAB_KO[key]} 탭 날짜 읽기 실패: {str(exc).splitlines()[0][:100]}")
+        break
   else:
     job.log("사진 갤러리를 못 열었어요 → 가게 화면에 보이는 사진만 모읍니다.")
   job.log(f"모은 사진 주소(중복 뺌): {len(found)}개")
+  for k, r in found.items():
+    d = dates.get(k)
+    r["date_text"], r["age_days"] = (d["text"], d["days"]) if d else (None, None)
+  job.log(f"올린 날짜를 읽은 사진: {sum(1 for r in found.values() if r['age_days'] is not None)}장")
   return list(found.values())
 
 
@@ -818,6 +903,7 @@ def download_all(job, recs):
       seen.add(res["sha"])
       photos.append({"id": n, "file": res["file"], "tabs": rec["tabs"],
                      "latest_rank": rec["latest_rank"], "order": rec["order"],
+                     "date_text": rec.get("date_text"), "age_days": rec.get("age_days"),
                      "url": rec["url"], "bytes": res["bytes"], "w": res["w"], "h": res["h"],
                      "cls": default_class(rec["tabs"])})
   job.check()
@@ -905,6 +991,7 @@ def save_job(job, body):
     items.append({"file": fname, "class": p["cls"], "class_ko": CLASS_KO[p["cls"]],
                   "tabs": [TAB_KO.get(t, t) for t in p["tabs"]],
                   "owner": "owner" in p["tabs"], "latest_rank": p["latest_rank"],
+                  "uploaded": p.get("date_text"), "age_days": p.get("age_days"),
                   "width": p["w"], "height": p["h"], "bytes": p["bytes"], "source": p["url"]})
   if not items:
     raise ValueError("저장할 사진이 없어요(모두 '제외').")
@@ -931,7 +1018,7 @@ def save_job(job, body):
       "photos": items,
       "debug": job.debug,
       "notes": ("tabs=구글 지도 갤러리에서 그 사진이 보인 탭. owner=가게(소유자)가 올린 사진. "
-                "latest_rank=최신 탭 순서(1이 가장 최근). 올린 날짜·올린 사람 이름은 수집하지 않음."),
+                "latest_rank=최신 탭 순서(1이 가장 최근). uploaded=크게 보기에서 읽은 올린 날짜 글(없으면 null), age_days=대략 며칠 전. 올린 사람 이름은 수집하지 않음."),
   }
   mjson = json.dumps(manifest, ensure_ascii=False, indent=2)
   (dest / "store_info.json").write_text(mjson, "utf-8")
@@ -1470,6 +1557,7 @@ pre.log{max-height:180px;overflow:auto;background:var(--bg);border-radius:8px;pa
 .ph .meta{padding:5px 7px;font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px}
 .tag{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 5px}
 .tag.owner{border-color:var(--accent);color:var(--accent)}
+.tag.date{font-weight:700}.tag.old{background:#c92a2a;border-color:#c92a2a;color:#fff}.tag.mid{background:#fcc419;border-color:#fcc419;color:#3b2f00}.tag.nodate{opacity:.6}
 .ph .cls{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
 .ph .cls button{border:0;border-radius:0;padding:5px 0;font-size:11px;background:transparent}
 .ph .cls button.on{color:#fff;font-weight:700}
@@ -1610,25 +1698,27 @@ function first_fill() {
 }
 
 function visible() {
-  return S.photos.filter(p => filter === 'all' ? true : filter === 'owner' ? p.tabs.includes('owner') : filter === 'latest' ? p.latest_rank : p.cls === filter);
+  return S.photos.filter(p => filter === 'all' ? true : filter === 'owner' ? p.tabs.includes('owner') : filter === 'latest' ? p.latest_rank : filter === 'old' ? p.age_days >= 365 : filter === 'bydate' ? true : p.cls === filter);
 }
 function renderPhotos() {
   const n = c => S.photos.filter(p => p.cls === c).length;
   const f = [['all', '전체 ' + S.photos.length], ...CLASSES.map(([k, ko]) => [k, ko + ' ' + n(k)]),
-    ['owner', '가게 제공 ' + S.photos.filter(p => p.tabs.includes('owner')).length], ['latest', '최신 탭']];
+    ['owner', '가게 제공 ' + S.photos.filter(p => p.tabs.includes('owner')).length], ['latest', '최신 탭'], ['old', '1년 넘음 ' + S.photos.filter(p => p.age_days >= 365).length], ['bydate', '오래된 순']];
   $('filters').innerHTML = f.map(([k, l]) => `<button class="chip ${filter === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('');
   $('bulk').innerHTML = CLASSES.map(([k, ko]) => `<button data-bulk="${k}">${ko}</button>`).join('');
   let list = visible();
   if (filter === 'latest') list = list.slice().sort((a, b) => a.latest_rank - b.latest_rank);
+  if (filter === 'bydate' || filter === 'old') list = list.slice().sort((a, b) => (b.age_days ?? -1) - (a.age_days ?? -1));
   $('photos').innerHTML = list.map(p => card(p)).join('') || '<p class="muted">사진 없음</p>';
   const keep = S.photos.filter(p => p.cls !== 'skip').length;
   $('counts').textContent = `저장할 사진 ${keep}장 · ` + CLASSES.filter(c => c[0] !== 'skip').map(([k, ko]) => `${ko} ${n(k)}`).join(' · ');
 }
 function card(p) {
   const tags = p.tabs.filter(t => t !== 'all').map(t => `<span class="tag ${t === 'owner' ? 'owner' : ''}">${TAB_KO[t] || t}${t === 'latest' ? ' ' + p.latest_rank : ''}</span>`).join('');
+  const dt = p.date_text ? `<span class="tag date ${p.age_days >= 365 ? 'old' : p.age_days >= 180 ? 'mid' : ''}">${p.date_text}</span>` : `<span class="tag nodate">날짜 모름</span>`;
   return `<div class="ph c-${p.cls} ${p.cls === 'skip' ? 'skip' : ''}" data-id="${p.id}">
     <img loading="lazy" src="/photo/${S.id}/${p.file}" data-zoom="${p.id}" alt="">
-    <div class="meta">${tags}<span>${p.w ? p.w + '×' + p.h : ''} · ${Math.round(p.bytes / 1024)}KB</span></div>
+    <div class="meta">${dt}${tags}<span>${p.w ? p.w + '×' + p.h : ''} · ${Math.round(p.bytes / 1024)}KB</span></div>
     <div class="cls">${CLASSES.map(([k, ko]) => `<button data-c="${k}" data-set="${p.id}" class="${p.cls === k ? 'on' : ''}">${ko}</button>`).join('')}</div></div>`;
 }
 async function setCls(ids, cls) {
@@ -1644,7 +1734,7 @@ function showLb() {
   const p = lbList[lbIndex]; if (!p) return closeLb();
   $('lb').classList.add('open'); $('lbImg').src = `/photo/${S.id}/${p.file}`;
   $('lbBar').innerHTML = `<button data-lb="-1">←</button>` + CLASSES.map(([k, ko], i) => `<button data-lbc="${k}" class="${p.cls === k ? 'on' : ''}">${i + 1} ${ko}</button>`).join('') +
-    `<button data-lb="1">→</button><span>${lbIndex + 1}/${lbList.length} ${p.tabs.includes('owner') ? '· 가게 제공' : ''} ${p.latest_rank ? '· 최신 ' + p.latest_rank : ''}</span><button data-lb="0">닫기 (Esc)</button>`;
+    `<button data-lb="1">→</button><span>${lbIndex + 1}/${lbList.length} ${p.tabs.includes('owner') ? '· 가게 제공' : ''} ${p.latest_rank ? '· 최신 ' + p.latest_rank : ''} ${p.date_text ? '· 올린 날짜 ' + p.date_text : ''}</span><button data-lb="0">닫기 (Esc)</button>`;
 }
 function closeLb() { $('lb').classList.remove('open'); lbIndex = -1; }
 let touchX = null;
