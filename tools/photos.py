@@ -73,14 +73,16 @@ def prep(shop, folder):
     if not src.is_dir():
         near = [p.name for p in DRIVE.iterdir() if p.is_dir() and (folder[:2] in p.name)][:10] if DRIVE.is_dir() else []
         sys.exit(f"드라이브 폴더가 없음: {src} · 비슷한 이름: {near}")
+    if not re.fullmatch(r"[a-z0-9]{2,40}", shop):
+        sys.exit(f"멈춤: 가게id '{shop}' — 영문 소문자·숫자만 써요(하이픈 - 금지, 예: jokbalseoho). 다른 도구·서버가 하이픈 id 를 받지 않아요.")
     # 폴더↔가게 짝 기록(tools/drive-map.json, 2026-12-03 캡틴 가-1 족발신선생 서호점 건).
-    # 이 가게id 가 이미 다른 드라이브 폴더(= 다른 지점)와 짝이면 멈춘다 — 체인 지점은 id 에 지점을 붙인다(jokbal-seoho).
+    # 이 가게id 가 이미 다른 드라이브 폴더(= 다른 지점)와 짝이면 멈춘다 — 체인 지점은 id 에 지점을 붙인다(jokbalseoho, 하이픈 금지).
     mp = root / "tools" / "drive-map.json"
     dmap = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
     other = [f for f, s in dmap.items() if s == shop and f != folder]
     if other:
         sys.exit(f"멈춤: 가게id '{shop}' 는 이미 드라이브 폴더 '{other[0]}' 의 가게예요. "
-                 f"같은 체인의 다른 지점이면 '{shop}-<지점 영어>'(예: jokbal-seoho)처럼 새 id 를 쓰세요. "
+                 f"같은 체인의 다른 지점이면 '{shop}<지점 영어>'(하이픈 없이, 예: jokbalseoho)처럼 새 id 를 쓰세요. "
                  f"같은 가게를 다시 만드는 거면 tools/drive-map.json 에서 그 줄을 고친 뒤 다시.")
     if dmap.get(folder) not in (None, shop) and (root / "restaurants" / dmap[folder]).exists():
         sys.exit(f"멈춤: 드라이브 폴더 '{folder}' 는 이미 가게 '{dmap[folder]}' 로 만들어졌어요. 새로 만들려면 tools/drive-map.json 의 그 줄을 먼저 고치세요.")
