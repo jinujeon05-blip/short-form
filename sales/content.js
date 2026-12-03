@@ -341,6 +341,8 @@ window.DEMOS = [
     name: "도야지주막 Doyaji Jumak", type: { ko: "한식당(족발·보쌈)", vi: "Nhà hàng Hàn (chân giò & bossam)", en: "Korean restaurant (jokbal & bossam)", zh: "韩餐厅(猪蹄·菜包肉)", ja: "韓国料理店(チョッパル・ポッサム)" } },
   { id: "nhangnuong", hidden: true, url: "https://nhangnuong.qrmenuasia.com", shot: "img/demo-nhangnuong.jpg", qr: "img/qr-nhangnuong.svg",
     name: "마이무라 Nhang Nuong", type: { ko: "구이·전골집", vi: "Quán nướng & lẩu", en: "BBQ & hotpot restaurant", zh: "烤肉火锅店", ja: "焼肉・鍋料理店" } },
+  { id: "meatplusbn", hidden: true, url: "https://meatplusbn.qrmenuasia.com", shot: "img/demo-meatplusbn.jpg", qr: "img/qr-meatplusbn.svg",
+    name: "미트플러스 Meat Plus", type: { ko: "한식 고기집", vi: "Quán thịt nướng Hàn Quốc", en: "Korean BBQ", zh: "韩式烤肉", ja: "韓国焼肉" } },
 ];
 
 window.T = {

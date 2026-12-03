@@ -228,6 +228,7 @@ const SHOPS = {
   histeak: { type: 'Restaurant', cuisine: ['Steakhouse', 'Western'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   doyajijumak: { type: 'Restaurant', cuisine: ['Korean', 'Jokbal'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   nhangnuong: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
+  meatplusbn: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
 };
 
 const today = new Date().toISOString().slice(0, 10);

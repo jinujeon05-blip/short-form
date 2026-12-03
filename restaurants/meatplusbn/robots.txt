@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://meatplusbn.qrmenuasia.com/sitemap.xml

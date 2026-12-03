@@ -1,0 +1,259 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs meatplusbn --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "미트플러스",
+    "en": "Meat Plus"
+  },
+  "phone": "02223906883",
+  "address": "20 Nguyễn Du, Kinh Bắc, Bắc Ninh",
+  "hours": "11:00 – 14:00",
+  "source": "가게 찾기용 (미트플러스 박닌, Bắc Ninh)",
+  "cats": [
+    [
+      "soups-and-hotpots",
+      "Soups & Hotpots",
+      null,
+      "탕·전골"
+    ],
+    [
+      "brisket-special",
+      "Brisket Special",
+      null,
+      "차돌 특집"
+    ],
+    [
+      "set-2-2",
+      "Set 2+2 (2-3 people)",
+      null,
+      "세트 2+2 (2~3인)"
+    ],
+    [
+      "set-4-4",
+      "Set 4+4 (4-6 people)",
+      null,
+      "세트 4+4 (4~6인)"
+    ],
+    [
+      "set-2-2-2",
+      "Set 2+2 · Skirt Steak & Chuck",
+      null,
+      "세트 2+2 · 치마살·어깨심"
+    ],
+    [
+      "chuck-set-4",
+      "Chuck Set 4+4",
+      null,
+      "어깨심 세트 4+4"
+    ],
+    [
+      "chuck-set-2",
+      "Chuck Set 2+2",
+      null,
+      "어깨심 세트 2+2"
+    ],
+    [
+      "extra-portion-150g",
+      "Extra Portion (150g)",
+      null,
+      "1인분 추가 (150g)"
+    ],
+    [
+      "sides",
+      "Sides",
+      null,
+      "사이드"
+    ],
+    [
+      "fresh-juice",
+      "Fresh Juice",
+      null,
+      "생과일주스"
+    ],
+    [
+      "healthy-teas",
+      "Healthy Teas",
+      null,
+      "건강 차"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "황제갈비탕": {
+      "zh": "皇帝牛排骨汤"
+    },
+    "장어탕": {
+      "vi": "Canh Lươn"
+    },
+    "소족탕": {
+      "vi": "Canh Chân Bò"
+    },
+    "차돌 콤보": {
+      "zh": "特级牛胸腹肉套餐"
+    },
+    "차돌 (160g)": {
+      "zh": "特级牛胸腹肉（160g）"
+    },
+    "차돌된장찌개": {
+      "zh": "牛胸腹肉大酱汤"
+    },
+    "차돌 매운 라면": {
+      "zh": "辣牛胸腹肉拉面"
+    },
+    "양념 안심 + 치마살": {
+      "ja": "味付けヒレ + サガリ"
+    },
+    "치마살 + 갈비살": {
+      "ja": "サガリ + カルビ"
+    },
+    "치마살 + 어깨심 양념": {
+      "ja": "サガリ + 味付け肩ロース"
+    },
+    "치마살 + 치마살": {
+      "ja": "サガリ + サガリ"
+    },
+    "치마살 + 양념 치마살": {
+      "ja": "サガリ + 味付けサガリ"
+    },
+    "치마살 + 안심": {
+      "ja": "サガリ + ヒレ",
+      "vi": "Ji Ma Sal + Thăn Nội Bò Mỹ"
+    },
+    "치마살 + LA갈비": {
+      "ja": "サガリ + LAカルビ"
+    },
+    "치마살 + 황제 갈비살": {
+      "ja": "サガリ + 皇帝カルビ"
+    },
+    "양념 치마살 + 갈비살": {
+      "ja": "味付けサガリ + カルビ"
+    },
+    "양념 치마살 + 안심": {
+      "ja": "味付けサガリ + ヒレ",
+      "vi": "Ji Ma Sal Ướp + Thăn Nội Bò Mỹ"
+    },
+    "양념 치마살 + 어깨심 양념": {
+      "ja": "味付けサガリ + 味付け肩ロース"
+    },
+    "양념 치마살 + 양념 안심": {
+      "ja": "味付けサガリ + 味付けヒレ",
+      "vi": "Ji Ma Sal Ướp + Thăn Nội Bò Mỹ Ướp"
+    },
+    "양념 치마살 + 양념 치마살": {
+      "ja": "味付けサガリ + 味付けサガリ"
+    },
+    "양념 치마살 + 황제 갈비살": {
+      "ja": "味付けサガリ + 皇帝カルビ"
+    },
+    "양념 치마살 + LA갈비": {
+      "ja": "味付けサガリ + LAカルビ"
+    },
+    "어깨심 양념 + 안심": {
+      "vi": "Lõi Vai Bò Ướp + Thăn Nội Bò Mỹ"
+    },
+    "어깨심 양념 + 양념 안심": {
+      "vi": "Lõi Vai Bò Ướp + Thăn Nội Bò Mỹ Ướp"
+    },
+    "어깨심 양념 + 황후 꽃등심": {
+      "ja": "味付け肩ロース + 皇后霜降りリブロース",
+      "vi": "Lõi Vai Bò Ướp + Thăn Ngoại Hoa Bò Hoàng Hậu",
+      "zh": "腌制牛肩肉 + 皇后雪花肋眼"
+    },
+    "프리미엄 치마살": {
+      "ja": "プレミアムサガリ",
+      "vi": "Ji Ma Sal Hảo Hạng"
+    },
+    "양념 치마살": {
+      "ja": "味付けサガリ",
+      "vi": "Ji Ma Sal Hảo Hạng (Ướp)"
+    },
+    "녹두전": {
+      "vi": "Bánh Kếp Đậu Xanh (Nokdujeon)"
+    },
+    "우롱차 리치 치아씨": {
+      "vi": "Trà Ô Long Trái Vải Hạt Chia"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "계란찜": "dish1",
+    "물냉면": "dish2",
+    "차돌된장찌개": "dish3",
+    "갈비살": "dish4",
+    "안심 + 갈비살": "dish5",
+    "양념 안심 + 갈비살": "dish6",
+    "LA갈비 + 갈비살": "dish7"
+  },
+  "page": {
+    "ko": {
+      "tagline": "숯불에 구운 한우급 고기와 정성 가득 한식 한 상",
+      "chips": [
+        "고기 세트",
+        "탕·전골"
+      ],
+      "team": "미트플러스 박닌 팀이 정성껏 모십니다"
+    },
+    "en": {
+      "tagline": "Korean BBQ sets and hearty stews in Bắc Ninh",
+      "chips": [
+        "BBQ sets",
+        "Stews & hotpots"
+      ],
+      "team": "The Meat Plus Bắc Ninh team welcomes you"
+    },
+    "zh": {
+      "tagline": "北宁韩式烤肉套餐与热腾腾的汤锅",
+      "chips": [
+        "烤肉套餐",
+        "汤锅"
+      ],
+      "team": "Meat Plus 北宁团队竭诚为您服务"
+    },
+    "ja": {
+      "tagline": "バクニンで味わう韓国焼肉セットと温かい鍋料理",
+      "chips": [
+        "焼肉セット",
+        "鍋・スープ"
+      ],
+      "team": "ミートプラス バクニンのスタッフがおもてなしします"
+    },
+    "vi": {
+      "tagline": "Set thịt nướng Hàn Quốc và các món lẩu, canh nóng hổi tại Bắc Ninh",
+      "chips": [
+        "Set thịt nướng",
+        "Lẩu & canh"
+      ],
+      "team": "Đội ngũ Meat Plus Bắc Ninh hân hạnh phục vụ quý khách",
+      "desc": "Thực đơn Meat Plus Bắc Ninh: set thịt nướng Hàn Quốc, lẩu, canh, mì lạnh, nước ép và trà."
+    }
+  },
+  "register": {
+    "sub": "Thịt nướng Hàn Quốc · Bắc Ninh",
+    "region": "bacninh",
+    "cats": [
+      "bbq",
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식 고기집",
+      "en": "Korean BBQ",
+      "zh": "韩式烤肉",
+      "ja": "韓国焼肉",
+      "vi": "Quán thịt nướng Hàn Quốc"
+    },
+    "keywords": "Meat Plus Bắc Ninh, 미트플러스 박닌, thịt nướng Hàn Quốc Bắc Ninh, Korean BBQ Bac Ninh, 박닌 한식당",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EB%AF%B8%ED%8A%B8%ED%94%8C%EB%9F%AC%EC%8A%A4+%EB%B0%95%EB%8B%8C/@21.1784565,106.0582631,19z/data=!4m6!3m5!1s0x31350de8f232c9cb:0x19dea25a0f3320c1!8m2!3d21.1784565!4d106.0582631!16s%2Fg%2F11h8b6d00b?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

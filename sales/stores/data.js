@@ -1230,6 +1230,12 @@ window.STORES = [
     type: { ko: "구이·전골집", vi: "Quán nướng & lẩu", en: "BBQ & hotpot restaurant", zh: "烤肉火锅店", ja: "焼肉・鍋料理店" },
     keywords: "박닌 한식, 박닌 구이, 박닌 전골, 마이무라, Nhang Nuong, Bắc Ninh Korean BBQ, quán nướng Bắc Ninh"
   },
+  { id: "meatplusbn", name: "미트플러스 Meat Plus", sub: "Thịt nướng Hàn Quốc · Bắc Ninh", url: "https://meatplusbn.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["bbq","korean"], tags: ["photos"],
+    address: "20 Nguyễn Du, Kinh Bắc, Bắc Ninh", map: "https://www.google.com/maps/place/%EB%AF%B8%ED%8A%B8%ED%94%8C%EB%9F%AC%EC%8A%A4+%EB%B0%95%EB%8B%8C/@21.1784565,106.0582631,19z/data=!4m6!3m5!1s0x31350de8f232c9cb:0x19dea25a0f3320c1!8m2!3d21.1784565!4d106.0582631!16s%2Fg%2F11h8b6d00b?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식 고기집", vi: "Quán thịt nướng Hàn Quốc", en: "Korean BBQ", zh: "韩式烤肉", ja: "韓国焼肉" },
+    keywords: "Meat Plus Bắc Ninh, 미트플러스 박닌, thịt nướng Hàn Quốc Bắc Ninh, Korean BBQ Bac Ninh, 박닌 한식당"
+  },
 ];
 window.SI = {
   ko: {
