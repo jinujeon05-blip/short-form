@@ -538,6 +538,18 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 }
 /* 모바일 세로/좁은 화면(<=720px): 하단 직원 프로필 바(수아 포함)는 바닥 전체 너비로 펼치고, 스킬 휠과 효과음 바는 그 위로 올려 절대 겹치지 않게 배치 */
 @media (max-width: 720px) {
+  /* 상단 툴바 2줄 정리: 1줄 = [메뉴 · Lv캡틴] + 우측 [5아이콘 · 전체화면], 2줄 = [전체 보기 · 서관 · 신관 · 휴식 · 새로 받기] */
+  .oa-rpg-hud { left: 6px; right: 6px; top: 6px; row-gap: 6px; column-gap: 4px; }
+  .oa-rpg-pill {
+    font-size: 7.5px;
+    padding: 2px 5px;
+    max-width: calc(100% - 238px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-right: 184px;
+  }
+  .oa-fs-btn { right: 6px; top: 6px; }
   .oa-dock,
   .oa-stage.oa-menu-open .oa-dock {
     left: 8px;

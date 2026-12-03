@@ -475,8 +475,8 @@ body.v2[data-page="home"] .pages { padding-top: 20px; padding-bottom: 20px; }
   .stats.compact .stat b { font-size: 19px; }
 }
 @media (max-width: 700px) {
-  .v2 .office-acts.og-float { top: 3px; right: 62px; gap: 3px; }
-  .v2 .office-acts.og-float button, .v2 .office-acts.og-float a { width: 22px; height: 22px; border-radius: 7px; opacity: .6; }
+  .v2 .office-acts.og-float { top: 5px; right: 62px; gap: 3px; }
+  .v2 .office-acts.og-float button, .v2 .office-acts.og-float a { width: 22px; height: 22px; border-radius: 7px; opacity: .72; }
   .v2 .office-acts.og-float svg { width: 12px; height: 12px; }
 }
 
