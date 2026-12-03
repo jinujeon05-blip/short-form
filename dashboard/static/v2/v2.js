@@ -20,6 +20,7 @@
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     chev: '<path d="M9 6l6 6-6 6"/>',
     back: '<path d="M15 6l-6 6 6 6"/>',
+    power: '<path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/>',
     clip: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 11h6M9 15h4"/>',
     cup: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v3M11 3v3"/>',
     music: '<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/>',
@@ -435,5 +436,10 @@
   });
   ['.main', '#panel', '#toast'].map(q => $(q)).filter(Boolean).forEach(r => { clean(r); mo.observe(r, { childList: true, subtree: true, characterData: true }); });
 
+  $('#btn-shutdown')?.addEventListener('click', async () => {
+    if (!confirm('대시보드를 끌까요?\n(진행 중인 지시와 휴대폰 접속도 같이 꺼집니다. 다시 켜려면 바탕화면 아이콘을 누르세요)')) return;
+    try { await fetch('/api/shutdown', { method: 'POST', headers: { 'X-Dashboard': '1', 'Content-Type': 'application/json' }, body: '{}' }); } catch (e) {}
+    document.body.innerHTML = '<div style="font:18px sans-serif;text-align:center;margin-top:30vh">대시보드를 껐어요. 이 탭은 닫아도 됩니다.</div>';
+  });
   show('home');
 })();

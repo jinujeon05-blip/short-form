@@ -2120,7 +2120,10 @@ def read_usage(f):
                         agent_of[b["id"]] = b["input"].get("subagent_type") or "general-purpose"
                     if top and b.get("name") == "Read" and str(b["input"].get("file_path", "")).lower().endswith(IMG_EXT):
                         images += 1
-                    if b.get("name") == "Bash" and re.search(r"(^|[\s;&|(])agy\s", str(b["input"].get("command", ""))):
+                    # agy 직접 명령 + 수아 흐름(muse-build 가 뒤에서 켠 감찰관, muse-inspect 로 결과 기다림)도 agy 일로 센다
+                    # (2026-12-02 남산순대국 건: 보고에 agy 가 빠졌음 — 직접 `agy` 명령이 없어 0으로 셌다)
+                    if b.get("name") == "Bash" and re.search(r"(^|[\s;&|/(])agy(\.exe)?\s|muse-(build|inspect)\.mjs",
+                                                             str(b["input"].get("command", ""))):
                         agy += 1
     if not has_delta:
         models = {}
@@ -2148,7 +2151,8 @@ def usage_table(u):
     return (nl * 2 + "**실측 사용량(대시보드 계산, 다시 읽은 양 포함)**: 합계 " + man(total)
             + " (" + " · ".join(f"{k} {man(v)}" for k, v in (u.get("models") or {}).items()) + ")"
             + nl * 2 + "| 누구 | 토큰 |" + nl + "|---|---|" + nl + nl.join(rows)
-            + (nl * 2 + "운영 감찰관(agy)은 무료라 위 숫자에 없습니다." if u.get("agy") else ""))
+            + (nl * 2 + "운영 감찰관·메뉴 검사관(agy)도 일했습니다(" + str(u.get("agy")) + "회 실행). 안티그래비티 안에서 돌아 Claude 기록에 토큰이 남지 않아 "
+               "사용량은 '측정 불가'이며 위 숫자에 없습니다(Claude 한도 0, 구글 쪽 사용량은 세션에서 안 보임)." if u.get("agy") else ""))
 
 
 def build_usage():
@@ -2439,6 +2443,13 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(length) or b"{}")
         except Exception:
             body = {}
+        if urlparse(self.path).path == "/api/shutdown":
+            # 끄기 버튼(2026-12-03 캡틴): 이 PC 입구(8899)에서만. 휴대폰 입구(RemoteHandler)로는 못 끈다
+            if type(self) is not Handler:
+                return self.send_error(403)
+            self.json({"ok": True})
+            threading.Timer(0.5, lambda: os._exit(0)).start()
+            return
         if urlparse(self.path).path == "/api/rpg-exp":
             ef = OUT / "rpg_exp.json"
             try:

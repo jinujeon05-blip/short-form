@@ -1495,6 +1495,12 @@ class Handler(BaseHTTPRequestHandler):
       return self._send(403, {"error": "forbidden"})
     if self._gate():
       return
+    if urlparse(self.path).path == "/api/shutdown":  # 끄기 버튼(2026-12-03): 이 PC 입구에서만, 휴대폰 입구는 막는다
+      if self.remote:
+        return self._send(403, {"error": "forbidden"})
+      self._send(200, {"ok": True})
+      threading.Timer(0.5, lambda: os._exit(0)).start()
+      return
     try:
       body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
     except Exception:
@@ -1707,7 +1713,8 @@ table.hist{width:100%;border-collapse:collapse;font-size:13px}table.hist td{padd
 .qr{background:#fff;padding:8px;border-radius:8px;display:inline-block}.urls{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
 </style></head><body>
 __SPLASH__
-<header><img src="/icon-192.png" alt="" width="30" height="30" style="border-radius:8px;flex:none"><b>QR메뉴 사진 수집기</b><span class="v" id="ver"></span><span class="muted" style="margin-left:auto">구글 지도 → 고르기 → 드라이브 → Claude</span></header>
+<header><img src="/icon-192.png" alt="" width="30" height="30" style="border-radius:8px;flex:none"><b>QR메뉴 사진 수집기</b><span class="v" id="ver"></span><span class="muted" style="margin-left:auto">구글 지도 → 고르기 → 드라이브 → Claude</span><button type="button" id="btn-off" style="margin-left:12px;cursor:pointer;font:inherit;padding:4px 10px;border-radius:8px;border:1px solid #c9ccd4;background:#fff" onclick="if(confirm('사진 수집기를 끌까요?
+(진행 중인 수집도 멈춥니다. 다시 켜려면 바탕화면 아이콘을 누르세요)')){fetch('/api/shutdown',{method:'POST',headers:{'Content-Type':'application/json','X-QR':'1'},body:'{}'}).catch(()=>{});document.body.innerHTML='<div style=&quot;font:18px sans-serif;text-align:center;margin-top:30vh&quot;>사진 수집기를 껐어요. 이 탭은 닫아도 됩니다.</div>'}">끄기</button></header>
 <main>
 <div class="notice" id="notice" hidden></div>
 <div class="card remote-only muted">휴대폰으로 PC의 수집기를 쓰는 중이에요. 수집은 PC에서 돌아가고, 저장도 PC의 드라이브 폴더로 가요. 구글 로봇 확인이 뜨면 PC 앞에서만 체크할 수 있어요.</div>
