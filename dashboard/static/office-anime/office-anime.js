@@ -1637,6 +1637,19 @@
       const wEsc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       function getYuriPresetMeta(pr) {
         const lb = pr?.label || '';
+        if (lb.includes('[영상11]')) {
+          return {
+            cat: 'dance',
+            namePh: '직원·캐릭터명 (예: 인력공급팀 팀장, 유리, 수아)',
+            descPh: '댄스 분위기·동작 (예: 밝은 K-POP 아이돌 댄스, 손하트·골반 리듬)',
+            chips: [
+              ['💃 K-POP 아이돌', '밝게 웃으며 팔 교차·리듬 스텝을 추는 K-POP 아이돌 댄스'],
+              ['💖 귀엽게 손하트', '양손 하트와 윙크를 섞어 통통 튀는 귀여운 댄스'],
+              ['🕺 힙합 그루브', '경쾌한 리듬에 맞춰 어깨 바운스와 웨이브를 타는 그루브 댄스'],
+              ['✨ 우아한 리듬', '부드러운 손동작과 회전으로 우아하게 추는 오피스 리듬 댄스'],
+            ]
+          };
+        }
         if (lb.includes('[사진8]') || lb.includes('[영상7]') || lb.includes('[영상8]')) {
           return {
             cat: 'skill',
@@ -1816,6 +1829,27 @@
               `Row 3: (9) piercing follow-through with sharp sparks, (10) sweeping spin-slash, (11) graceful landing crouch, (12) calm finish stance.`;
           }
           return `2D mobile game sprite sheet animation using ${styleSubjectEn} as 100% exact reference across all 12 frames.\nArrange 12 equal-sized full-body frames in an invisible 4-column x 3-row grid (left-to-right, top-to-bottom) on a PURE FLAT SOLID #00FF00 CHROMA-KEY GREEN BACKGROUND.\nCRITICAL RULES: ZERO borders, ZERO grid lines, ZERO text, ZERO numbers, ZERO floor shadows, ZERO background fills. IDENTICAL character scale, camera distance, and foot baseline across ALL 12 frames (NO close-ups, NO zoom-in). Facing RIGHT in all 12 frames with generous green margin so weapon and effects never clip.\n${rowsEn}\nCrisp 2D cel-shaded game art style, clean dark outlines, ultra-clean edges against #00FF00 green.`;
+        }
+
+        // [카테고리 B-0] 캐릭터 2D 댄스 크로마키 영상 ([영상11]) — 실사화 절대 금지 + 2D 웹툰 고정 + 100% 순수 영문
+        if (pr.label.includes('[영상11]')) {
+          const isHeart = /하트|귀엽|윙크|큐트|발랄|cute|heart/i.test(combined);
+          const isHiphop = /힙합|그루브|바운스|웨이브|스트릿|hiphop|groove/i.test(combined);
+          const isGrace = /우아|부드|발레|살랑|회전|elegant|grace/i.test(combined);
+          const danceCore = isHeart
+            ? `2) Core Action: Performs a cheerful upbeat 2D anime dance in-place with playful hip sways, bouncy rhythm steps, cute alternating finger-hearts, and a bright winking smile.`
+            : isHiphop
+            ? `2) Core Action: Performs a crisp upbeat groove dance in-place with snappy shoulder bounces, rhythmic arm waves, clean footwork shifts, and a confident anime smile.`
+            : isGrace
+            ? `2) Core Action: Performs a graceful rhythmic dance in-place with flowing arm arcs, gentle waist sways, poised hand gestures, and a warm radiant anime smile.`
+            : `2) Core Action: Performs a lively K-POP idol dance in-place with crisp crossed-arm choreography, rhythmic hip sways, lifted hand poses, and a bright joyful anime smile.`;
+          return `Animate ${styleSubjectEn} performing a smooth 10-second full-body dance facing FRONT in-place.\n` +
+            `STRICT 2D ART STYLE LOCK: Pure flat 2D Korean webtoon cel-shaded anime illustration ONLY with crisp dark ink outlines. Preserve 100% IDENTICAL 2D anime face, anime eyes, hairstyle, outfit, and proportions from the attached reference image. ZERO photorealism, ZERO real human face or skin texture, ZERO live-action look, ZERO 3D rendering.\n` +
+            `Focused 3-beat continuous 10-second loop:\n` +
+            `1) Preparation: Starts in a clean front-facing standing pose with feet planted neatly, nodding lightly to the beat and lifting hands into the opening dance position.\n` +
+            `${danceCore}\n` +
+            `3) Clean Return: Finishes with a poised hands-on-hips smile pose and settles smoothly back into the exact starting front-facing standing stance.\n` +
+            `STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO studio floor, ZERO props, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake). Character stays centered in the middle 70% of the frame with generous empty green margin on all four sides (head to shoes 100% visible, never clipped). NO extra limbs, NO outfit morphing, crisp 2D cel-shaded 24fps.`;
         }
 
         // [카테고리 B] 게임 스킬·격투 크로마키 영상 ([영상7], [영상8]) — 집중 3단계 구조 + 100% 순수 영문
@@ -5588,8 +5622,16 @@
               save: 'assets/ 폴더에 "<이름>-필라테스-2편.mp4"로 저장 → 1편+2편을 48프레임 무한 루프로 연결합니다.',
               prompt: `Animate smoothly from this exact 16:9 first frame in crisp Korean 2D webtoon anime style. Preserve the EXACT character face, eyes, long dark brown wavy hair, white athletic crop top, black high-waisted yoga leggings, bare feet, and slate-blue yoga mat from frame 1 without ANY alteration.\nFocused 3-beat 8-second loop on the fixed yoga mat:\n1) Preparation: Starting from the exact kneeling prayer pose of frame 1, places hands lightly on the mat, shifts gracefully onto her seat, and extends both legs wide into a sleek seated Pilates straddle leg-split stretch.\n2) Core Action: Holding the wide leg-split gracefully, reaches smoothly toward the right foot, then left foot, then leans forward gently in a poised straddle stretch with a calm smile.\n3) Clean Return: Lifts torso smoothly back up and draws both legs back together into the exact starting kneeling prayer pose of frame 1.\nThe slate-blue yoga mat stays 100% locked in the exact same screen position throughout the clip.\nSTRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO gym walls, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO shake). Generous green margin around extended legs and raised arms. NO morphing, crisp 2D cel-shaded 24fps.`
             },
+            {
+              group: 'action', sample: 'walk/staffing-dance-24.webp?v=sd1',
+              label: '[영상11] 캐릭터 2D 댄스 영상 (실사화 방지 · 크로마키)',
+              desc: '캐릭터 얼굴이 실사(진짜 사람)로 바뀌는 현상을 막고, 기존 2D 한국 웹툰 선화·얼굴 그대로 10초 댄스 영상을 뽑는 공용 영문 프롬프트입니다.',
+              ref: '춤출 직원의 2D 전신 정면 기준 이미지 1장 (예: 인력 공급팀 팀장.png, 유리.png)',
+              save: 'assets/ 폴더에 "<이름>-댄스.mp4"로 저장 → AI가 48프레임 투명 누끼 + 영상 속 배경음(-11 LUFS)까지 한 번에 추출해 사무실 댄스 버튼으로 연결합니다.',
+              prompt: `Animate the attached 2D Korean webtoon anime character performing a smooth 10-second full-body dance facing FRONT in-place.\nSTRICT 2D ART STYLE LOCK: Pure flat 2D Korean webtoon cel-shaded anime illustration ONLY with crisp dark ink outlines. Preserve 100% IDENTICAL 2D anime face, anime eyes, hairstyle, outfit, and proportions from the attached reference image. ZERO photorealism, ZERO real human face or skin texture, ZERO live-action look, ZERO 3D rendering.\nFocused 3-beat continuous 10-second loop:\n1) Preparation: Starts in a clean front-facing standing pose with feet planted neatly, nodding lightly to the beat and lifting hands into the opening dance position.\n2) Core Action: Performs a lively K-POP idol dance in-place with crisp crossed-arm choreography, rhythmic hip sways, lifted hand poses, and a bright joyful anime smile.\n3) Clean Return: Finishes with a poised hands-on-hips smile pose and settles smoothly back into the exact starting front-facing standing stance.\nSTRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO studio floor, ZERO props, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake). Character stays centered in the middle 70% of the frame with generous empty green margin on all four sides (head to shoes 100% visible, never clipped). NO extra limbs, NO outfit morphing, crisp 2D cel-shaded 24fps.`
+            },
           ];
-          say('카테고리별로 정리된 19종 프롬프트예요! 누르면 순수 영문만 자동 복사되고 견본 사진 창이 열려요.');
+          say(`카테고리별로 정리된 ${presets.length}종 프롬프트예요! 누르면 순수 영문만 자동 복사되고 견본 사진 창이 열려요.`);
           if (listEl) {
             const GROUPS = [
               ['all', `전체(${presets.length})`],
@@ -6940,9 +6982,30 @@
 
     let staffingDanceActive = false;
     let staffingDanceTimer = null;
+    let staffingReturnTimer = null;
     const staffingDanceBtn = root.querySelector('[data-staffing-dance]');
+    function returnStaffingToDesk() {
+      const st = npcs.staffing;
+      const cfg = CHARS.staffing;
+      if (!st || !cfg || briefingActive || staffingDanceActive || (activeTalkNpc && activeTalkNpc.id === 'staffing')) return;
+      const sp = cfg.standPos || cfg.home;
+      walkNpcSafe('staffing', sp[0], sp[1], {
+        force: true,
+        speedMult: 1.5,
+        bubble: '↩ 인력 공급팀 자리로 복귀합니다!',
+        onArrive: () => {
+          if (briefingActive || staffingDanceActive || (activeTalkNpc && activeTalkNpc.id === 'staffing')) return;
+          st.x = cfg.home[0];
+          st.y = cfg.home[1];
+          st.mode = 'idle';
+          st.dir = 'front';
+          st.bubble = '';
+        }
+      });
+    }
     function stopStaffingDance() {
       if (staffingDanceTimer) { clearTimeout(staffingDanceTimer); staffingDanceTimer = null; }
+      if (staffingReturnTimer) { clearTimeout(staffingReturnTimer); staffingReturnTimer = null; }
       staffingDanceActive = false;
       staffingDanceBtn?.classList.remove('on');
       const st = npcs.staffing;
@@ -6958,16 +7021,18 @@
       if (!st) return false;
       if (staffingDanceActive || staffingDanceTimer || (st.mode === 'emote' && st.emote === 'dance')) {
         stopStaffingDance();
-        log('💃 인력 공급팀 팀장 댄스 종료!');
+        log('💃 인력 공급팀 팀장 댄스 종료 — 자리로 복귀합니다.');
+        staffingReturnTimer = setTimeout(() => { staffingReturnTimer = null; returnStaffingToDesk(); }, 600);
         return true;
       }
+      if (staffingReturnTimer) { clearTimeout(staffingReturnTimer); staffingReturnTimer = null; }
       stopYuriDance();
       stopInspectorSolo(true);
       if (st.customSeat) {
         const sp = st.customSeat.stand;
         st.customSeat = null; st.mode = 'stand';
         if (sp) { st.x = sp[0]; st.y = sp[1]; }
-      } else if (st.mode === 'seat') {
+      } else if (st.mode === 'seat' || st.mode === 'idle') {
         const sp = CHARS.staffing?.standPos;
         st.mode = 'stand';
         if (sp) { st.x = sp[0]; st.y = sp[1]; }
@@ -6995,7 +7060,10 @@
           st.emote = null; st.emoteLoop = false; st.mode = 'stand'; st.dir = 'front';
           st.bubble = '✨ 댄스 끝! 오늘도 인력 배치 파이팅!';
           st.bubbleType = 'ok';
-          setTimeout(() => { if (st.bubble?.includes('댄스 끝')) st.bubble = ''; }, 3200);
+          staffingReturnTimer = setTimeout(() => {
+            staffingReturnTimer = null;
+            returnStaffingToDesk();
+          }, 2200);
         }, 10030);
       };
       if (Math.hypot(st.x - pos[0], st.y - pos[1]) < 2.2) {
