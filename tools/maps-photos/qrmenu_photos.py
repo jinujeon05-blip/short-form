@@ -285,21 +285,29 @@ JS_DATE = """() => {
   return out;
 }"""
 
-# 사진 목록을 맨 위로 올리고, 화면에 보이는 가장 앞 사진을 누른다(목록이 아래로 내려가 있으면 .first가 화면 밖이라 클릭이 시간 초과됨)
-JS_OPEN_FIRST = """() => {
+# 목록에서 아직 안 누른 가장 앞 사진을 누른다(크게 보기가 목록과 같이 떠 있어서 Escape·닫기가 필요 없다).
+JS_CLICK_NEXT = """(done) => {
   const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
-  let a0 = document.querySelector('a[data-photo-index]');
-  let sc = a0 && a0.parentElement;
+  const anchors = [...document.querySelectorAll('a[data-photo-index]')].filter(vis)
+    .sort((x, y) => +x.dataset.photoIndex - +y.dataset.photoIndex);
+  const a = anchors.find(x => !done.includes(+x.dataset.photoIndex));
+  if (a) {
+    let u = '';
+    for (const el of [a, ...a.querySelectorAll('*')]) {
+      const bg = el.style && el.style.backgroundImage;
+      const m = bg && bg.match(/url\\(["']?(.*?)["']?\\)/);
+      if (m) { u = m[1]; break; }
+    }
+    if (!u) { const img = a.querySelector('img'); if (img) u = img.currentSrc || img.src || ''; }
+    a.click();
+    return {state: 'clicked', i: +a.dataset.photoIndex, u};
+  }
+  let sc = anchors[0] && anchors[0].parentElement;
   while (sc && !(sc.scrollHeight > sc.clientHeight + 10 && /(auto|scroll)/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
-  if (sc) sc.scrollTop = 0;
-  return new Promise(res => setTimeout(() => {
-    const list = [...document.querySelectorAll('a[data-photo-index]')].filter(vis)
-      .sort((x, y) => +x.dataset.photoIndex - +y.dataset.photoIndex);
-    if (!list.length) return res(false);
-    list[0].scrollIntoView({block: 'center'});
-    list[0].click();
-    res(true);
-  }, 900));
+  if (!sc) return {state: 'end'};
+  const before = sc.scrollTop;
+  sc.scrollBy(0, Math.max(300, sc.clientHeight * 0.8));
+  return {state: sc.scrollTop === before ? 'end' : 'scrolled'};
 }"""
 
 # 진단: 지금 화면의 구조 요약
@@ -349,7 +357,7 @@ def read_date(page):
     for s in page.evaluate(JS_DATE):
       d = parse_age_days(s)
       if d is not None:
-        return s, d
+        return re.sub(r"^\D*?[-·:]\s*(?=\d)", "", s).strip(), d  # '사진 - 2026년 5월' → '2026년 5월'
   except Exception:
     pass
   return None, None
@@ -789,34 +797,38 @@ def collect(page, job):
         raise
       except Exception as exc:
         job.log(f"  {TAB_KO[key]} 탭 실패: {str(exc).splitlines()[0][:100]}")
-    # 올린 날짜 읽기: 탭마다 첫 사진을 크게 열어 → 로 넘기며 날짜를 읽는다(실패해도 사진은 그대로)
-    for key, idx in plan:
+    # 올린 날짜 읽기: 탭마다 목록 사진을 하나씩 눌러, 크게 보기 위쪽의 '사진 - 2026년 5월' 글을 읽는다(실패해도 사진은 그대로)
+    for key, idx in (plan or [("all", None)]):
       job.check()
-      want = [k for k, r in found.items() if key in r["tabs"] and k not in dates]
-      if not want:
+      if not [k for k, r in found.items() if key in r["tabs"] and k not in dates]:
         continue
       job.step = f"올린 날짜 읽는 중: {TAB_KO[key]} 탭"
       try:
-        page.locator("[role=tab]").nth(idx).click(timeout=5000)
-        page.wait_for_timeout(2000)
-        if not page.evaluate(JS_OPEN_FIRST):
-          job.log(f"  {TAB_KO[key]} 탭: 첫 사진을 못 찾음")
-          continue
-        page.wait_for_timeout(2500)
-        if in_viewer(page):
-          before = len(dates)
-          viewer_walk(page, job, key, min(limit, len(want) + 10), dates)
-          job.log(f"  {TAB_KO[key]} 탭 날짜 {len(dates) - before}장 읽음")
-        page.keyboard.press("Escape")
-        page.wait_for_timeout(1500)
+        if idx is not None:
+          page.locator("[role=tab]").nth(idx).click(timeout=5000)
+          page.wait_for_timeout(2000)
+        done, ends, n_read, guard = [], 0, 0, 0
+        while guard < limit * 3 + 30 and ends < 2:
+          job.check()
+          guard += 1
+          r = page.evaluate(JS_CLICK_NEXT, done)
+          if r["state"] == "clicked":
+            ends = 0
+            done.append(r["i"])
+            page.wait_for_timeout(650)
+            k = photo_key(r.get("u") or "")
+            txt, days = read_date(page)
+            if k and txt and k not in dates:
+              dates[k] = {"text": txt, "days": days}
+              n_read += 1
+          else:
+            ends = ends + 1 if r["state"] == "end" else 0
+            page.wait_for_timeout(900)
+        job.log(f"  {TAB_KO[key]} 탭: 사진 {len(done)}장 눌러 날짜 {n_read}장 읽음")
       except StopJob:
         raise
       except Exception as exc:
         job.log(f"  {TAB_KO[key]} 탭 날짜 읽기 실패: {str(exc).splitlines()[0][:100]}")
-        try:
-          page.keyboard.press("Escape")
-        except Exception:
-          pass
         continue
   else:
     job.log("사진 갤러리를 못 열었어요 → 가게 화면에 보이는 사진만 모읍니다.")
