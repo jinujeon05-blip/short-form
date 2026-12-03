@@ -162,6 +162,11 @@ if (!APPLY) {
     page.vi.desc = TODO; // 검색 설명용 한 줄(베트남어, 예: Nhà hàng thịt nướng Hàn Quốc)
     writeJSON(CFG, {
       _안내: 'muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs ' + ID + ' --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).',
+      // 칸 쓰는 법 예시(읽기만, --apply 는 이 칸을 쓰지 않음) — 다른 가게 설정을 열어 형식을 찾지 않게(2026-12-03 캡틴 가-1)
+      _칸예시: {
+        fix: { '생 뒷겹살': { en: 'Fresh Pork Back Belly', zh: '新鲜后花肉', ja: '生豚バラ', vi: 'Ba Chỉ Heo Tươi' }, '보드카 소': { vi: 'Vodka Chai Nhỏ' }, '떡볶이 (2인)': { ko: '떡볶이 (2인분)', price: 150000 } },
+        add: { '<분류 id>': [{ price: 50000, name: { ko: '공기밥', en: 'Steamed Rice', zh: '米饭', ja: 'ライス', vi: 'Cơm Trắng' } }] },
+      },
       brand: { ko: folder, en: [folder, info.name].find(latin) || TODO }, phone: fmtPhone(info.phone), address: addr, hours: fmtHours(info.hours),
       source: `가게 찾기용 (${info.name || folder}${addr ? ', ' + addr.split(',').pop().trim() : ''})`,
       cats, notes: {}, fix: {}, skip, sizePairs: [], setDesc: null, photo: {},
@@ -205,7 +210,14 @@ if (!APPLY) {
     spawn('node', ['tools/muse-inspect.mjs', ID, '--run'], { cwd: ROOT, detached: true, stdio: 'ignore', windowsHide: true }).unref();
     out.push(`■ 운영 감찰관(agy 가격 대조): 뒤에서 시작함 → 결과는 node tools/muse-inspect.mjs ${ID} --wait (담당 맡길 필요 없음)`);
   } else out.push('■ 운영 감찰관: 이미 끝남 → node tools/muse-inspect.mjs ' + ID + ' --wait');
-  out.push('■ 칸 형식: page.<언어> = {tagline:"한 줄", chips:["칩1","칩2"], team:"팀 소개"} · register.cats = 가게 종류 키(메뉴 분류 id 아님, 이 중에서: ' + storeCats().join(' ') + ') · register.type.<언어> = "한식당" 같은 종류 · fix = {"메뉴 한국어 이름": {"en":"..",...}} · add = {"분류id":[{price, name:{ko,en,zh,ja,vi}}]} · photo 는 직접 쓰지 말고 photos.py pick 으로');
+  // 칸 형식은 짧은 줄 여러 개로(2026-12-03 캡틴 가-1): 한 줄로 쓰면 AI 가 cut -c1-300 으로 잘라 fix·add 형식을 못 보고
+  // 도구를 다시 돌리거나 다른 가게 설정을 뒤졌다(분보남보·미트플러스·족발신선생·육갑 4곳, 가게당 왕복 2~4번 더).
+  out.push('■ 칸 형식(예시는 설정 파일 _칸예시 에도 있음 — 다른 가게 설정을 열어 보지 않는다):');
+  out.push('  page.<언어> = {tagline:"한 줄", chips:["칩1","칩2"], team:"팀 소개"} · page.vi.desc = 검색 설명 한 줄');
+  out.push('  register.type.<언어> = "한식당" 같은 종류 · photo 는 직접 쓰지 말고 photos.py pick 으로');
+  out.push('  register.cats = 가게 종류 키(메뉴 분류 id 아님), 이 중에서: ' + storeCats().join(' '));
+  out.push('  fix = {"메뉴 한국어 이름(수아 초안 그대로)": {"en":"..","zh":"..","ja":"..","vi":"..", "ko":"바꿀 때만", "price":숫자}} — 바꿀 언어만');
+  out.push('  add = {"분류id": [{"price":숫자, "name":{"ko":"..","en":"..","zh":"..","ja":"..","vi":".."}}]} — 초안에 없는 메뉴');
   // 맨 위 그림을 수아가 넣었으면 간판은 고르지 않는다(sg = '"번호=sign"' 칸을 빼고, 할 일이 없으면 finder 도 안 맡김)
   const sg = TOP ? '' : ' "번호=sign"', sgW = TOP ? '' : '·간판';
   const finderJob = nGal >= 4
