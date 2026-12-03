@@ -8,6 +8,7 @@
   - `node tools/check-listing.mjs` — 가게 찾기용 전체 점검(하단 문구·다산·가게 더 보기·방문 기록)
 - `node tools/shot.mjs <가게> [ko,vi] [폴더]` — 휴대폰 화면 캡처, JS 오류·못 불러온 파일 확인. shot·demo·sns는 `pw.mjs`의 `serve()`(로컬 서버)로 연다 — 파일 주소(file://)로 열면 QR MENU 아이콘이 빠지는 헛경보가 난다(2026-10-30).
 - `node tools/site-check.mjs <가게id> [파일 ...]` — 실제 사이트(https://<가게id>.qrmenuasia.com) 응답 코드·속도·크기 + QR 카드 주소가 가게 주소인지(읽기만, 2026-12-03). 대시보드 AI는 curl 대신 이것만 쓴다. 경로는 `/` 없이(Git Bash가 `/`를 바꿈).
+- `node tools/site-check-all.mjs` — **모든 가게 서버 점검(AI·토큰 0, 약 30초, 2026-12-03 캡틴 가-1)**: `sales/stores/data.js` STORES의 url 전부 + qrmenuasia.com 첫 화면을 열어 본다(안 되면 한 번 더). 그래서 `register-shop`으로 등록한 **새 가게는 자동 포함**. 결과 `dashboard/out/site-health.json`·`.log`(하루 한 줄). 안 열린 곳이 있으면 `dashboard/orders/site-<날짜>.json` 결재 카드 → 대시보드 결재함(확인 후 [닫기], 토큰 0). `--test`는 없는 주소로 카드 시험(`site-test`). 윈도우 작업 스케줄러 **'QR메뉴 서버 점검'**이 평일 07:30에 돌림(PC가 꺼져 있었으면 켤 때, 로그인 상태에서만 — 관리자 권한이 없어 '로그인 안 해도 실행'은 못 씀). 끄기: 작업 스케줄러에서 그 작업 '사용 안 함'.
 - **QR**:
   - `node tools/qr.cjs <URL> <출력.svg> [L|M|Q|H]`로 만든다.
   - `python3 tools/qr-check.py <qr.json>`으로 해독해 확인한다. 버전 3만 되니 안 되면 `M`으로 다시 만든다. 확인 후 `.json`은 지운다.
