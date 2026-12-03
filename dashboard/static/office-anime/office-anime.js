@@ -1753,151 +1753,152 @@
         const hasDragon = /용|드래곤|청룡|백룡|화룡|흑룡|금룡/.test(combined);
         const spiritEn = hasDragon ? `translucent glowing ${elemEn} dragon coiling dynamically` : auraEn;
 
-        // 2) 동작·연출 키워드 자동 분석
+        // 2) 동작·연출 키워드 자동 분석 (100% 순수 영문으로만 조립 — 한글 머릿말·한글 변수 절대 섞지 않음!)
         const isWhirl = /회오리|토네이도|회전|돌풍|소용돌이|선풍|빙글/.test(combined);
         const isSlash = /베기|참격|검기|일섬|칼|도|언월도|가르기|횡베기/.test(combined);
         const isSlam  = /내려찍|점프|낙하|분쇄|강타|찍기|도약|지진/.test(combined);
         const isBeam  = /발사|소환|마법|빔|포|광선|화살|투사|날리/.test(combined);
         const isFight = /격투|발차기|주먹|펀치|콤보|태권|무술|연타/.test(combined);
-        const titleLine = name && desc ? `${name} — ${desc}` : combined;
-        const subjectEn = name || combined;
+        const isChibi = /조운|관우|장비|삼국지|치비|SD|sd|장수|갑옷|창/.test(combined);
+        const styleSubjectEn = isChibi
+          ? 'the attached 2D chibi/SD game character (preserve exact face, hair, armor, weapon, and accessories)'
+          : 'the attached Korean 2D webtoon anime character (preserve exact face, hair, outfit, and shoes)';
+        const videoLockEn =
+          'STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO background scenery, ZERO full-screen color flashes, ZERO text, ZERO watermarks. ' +
+          '100% STATIC LOCKED TRIPOD CAMERA: ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake, ZERO cutaways. ' +
+          'Character stays centered in the middle 60% of the 16:9 frame with generous empty green margin on all four sides and feet anchored on the exact same horizontal ground line. ' +
+          'Strict anatomy and identity lock: NO extra limbs, NO weapon morphing, NO face or outfit distortion. Clean crisp 2D cel-shaded animation, smooth 24fps.';
 
-        // [카테고리 A] 게임 스킬 12컷 시트 ([사진8])
+        // [카테고리 A] 게임 스킬 12컷 시트 ([사진8]) — 100% 순수 영문
         if (pr.label.includes('[사진8]')) {
           let rowsEn = '';
           if (isWhirl) {
             rowsEn =
-              `Row 1: (1) low ready stance gripping weapon firmly, (2) gathering ${elemEn} wind rings around feet, (3) initiating rapid weapon spin with crisp circular motion arc, (4) accelerating into a 360-degree body spin.\n` +
-              `Row 2: (5) rising ${elemEn} whirlwind vortex forming around the character, (6) towering ${spiritEn} spiraling upward inside the cyclone, (7) peak 360-degree tornado rotation with surging wind blades, (8) explosive outward whirlwind burst (character still full-body at same scale!).\n` +
-              `Row 3: (9) follow-through spinning gale slash with ${elemEn} trails, (10) dispersing glowing wind petals and sparks, (11) graceful landing crouch with outfit/cape fluttering, (12) calm victorious finish stance.`;
+              `Row 1: (1) low ready stance, (2) gathering ${elemEn} wind rings at feet, (3) rapid weapon spin with clean circular arc, (4) accelerating into 360-degree spin.\n` +
+              `Row 2: (5) rising ${elemEn} whirlwind vortex around character, (6) ${spiritEn} spiraling upward inside the cyclone, (7) peak 360-degree tornado rotation with wind blades, (8) outward whirlwind release (full-body same scale).\n` +
+              `Row 3: (9) spinning follow-through strike with ${elemEn} trails, (10) dispersing glowing wind sparks, (11) graceful landing crouch, (12) calm finish stance.`;
           } else if (isSlash) {
             rowsEn =
-              `Row 1: (1) poised ready combat stance, (2) drawing weapon back while charging ${elemEn} energy along the blade, (3) coiled wind-up crouch with glowing trail, (4) swift forward dash into strike range.\n` +
-              `Row 2: (5) wide sweeping crescent slash releasing a ${elemEn} blade wave, (6) ${spiritEn} surging along the crescent arc, (7) cross-slash second strike with crisp glowing afterimages, (8) peak radiant impact flash bursting forward (character still full-body at same scale!).\n` +
-              `Row 3: (9) powerful follow-through horizontal cleave with sharp energy shards, (10) spinning weapon flourish clearing aura, (11) steady landing stance with cape billowing, (12) calm composed finish pose.`;
+              `Row 1: (1) ready combat stance, (2) drawing weapon back charging ${elemEn} blade energy, (3) coiled wind-up crouch, (4) swift forward step.\n` +
+              `Row 2: (5) wide crescent slash releasing ${elemEn} wave, (6) ${spiritEn} surging along the arc, (7) crisp cross-slash second strike, (8) bright forward impact flash (full-body same scale).\n` +
+              `Row 3: (9) follow-through cleave with sharp sparks, (10) weapon flourish clearing aura, (11) steady landing stance, (12) calm finish pose.`;
           } else if (isSlam) {
             rowsEn =
-              `Row 1: (1) ready combat stance, (2) bending knees gathering ${elemEn} power, (3) explosive upward leap raising weapon high overhead, (4) apex airborne pose surrounded by ${spiritEn}.\n` +
-              `Row 2: (5) fierce downward plunge with weapon blazing in ${elemEn} energy, (6) crashing impact slam onto the floor line, (7) massive ${elemEn} shockwave ring erupting outward from impact, (8) peak radiant burst pillars rising upward (character still full-body at same scale!).\n` +
-              `Row 3: (9) lingering energy sparks and cracking aura waves, (10) rising smoothly from crouched slam stance, (11) cape and hair settling calmly, (12) confident victorious finish pose.`;
+              `Row 1: (1) ready stance, (2) crouching to gather ${elemEn} power, (3) upward leap raising weapon overhead, (4) apex airborne pose with ${spiritEn}.\n` +
+              `Row 2: (5) fierce downward plunge blazing with ${elemEn}, (6) impact slam onto ground line, (7) ${elemEn} shockwave ring erupting outward, (8) rising energy pillars (full-body same scale).\n` +
+              `Row 3: (9) lingering sparks and aura waves, (10) rising from crouched slam, (11) cape and hair settling, (12) confident finish stance.`;
           } else if (isBeam) {
             rowsEn =
-              `Row 1: (1) poised casting/ready stance, (2) raising hands/weapon to gather ${elemEn} light particles, (3) dense glowing energy orb condensing at tip, (4) ${spiritEn} manifesting around the caster.\n` +
-              `Row 2: (5) aiming forward with intense focus, (6) launching a blazing ${elemEn} energy beam/projectile forward, (7) sustained full-power surge with bright aura rings, (8) peak radiant burst flare at the launch point (character still full-body at same scale!).\n` +
-              `Row 3: (9) recoil follow-through as energy streams dissipate, (10) lowering weapon/hands gracefully, (11) soft glowing sparkles fading around body, (12) calm composed finish stance.`;
+              `Row 1: (1) poised focus stance, (2) raising weapon/hands to gather ${elemEn} particles, (3) bright condensed energy orb at tip, (4) ${spiritEn} manifesting.\n` +
+              `Row 2: (5) aiming forward, (6) launching a focused ${elemEn} energy beam forward, (7) sustained surge with bright rings, (8) peak burst flare (full-body same scale).\n` +
+              `Row 3: (9) gentle recoil as beam fades, (10) lowering weapon gracefully, (11) soft fading sparkles, (12) calm finish stance.`;
           } else {
             rowsEn =
-              `Row 1: (1) ready combat stance, (2) gathering glowing ${elemEn} energy onto weapon/hands, (3) fast wind-up spin with crisp motion arc, (4) low forward dash stance.\n` +
-              `Row 2: (5) swirling ${elemEn} aura erupting around body, (6) ${spiritEn} surging behind the attack, (7) powerful forward signature lunge thrust releasing ${elemEn} burst, (8) peak impact flash bursting forward (character still full-body at same scale!).\n` +
-              `Row 3: (9) piercing follow-through strike with sharp energy shards, (10) sweeping spin-slash finisher with sparkling aura, (11) graceful landing crouch with outfit/cape billowing, (12) calm victorious finish stance.`;
+              `Row 1: (1) ready combat stance, (2) charging ${elemEn} energy on weapon, (3) fast wind-up spin, (4) low forward dash stance.\n` +
+              `Row 2: (5) swirling ${elemEn} aura around body, (6) ${spiritEn} coiling behind weapon, (7) powerful forward lunge thrust with ${elemEn} burst, (8) peak impact flash (full-body same scale).\n` +
+              `Row 3: (9) piercing follow-through with sharp sparks, (10) sweeping spin-slash, (11) graceful landing crouch, (12) calm finish stance.`;
           }
-          return `[수행비서 유리 · 맞춤 게임 스킬 12컷 스프라이트 시트]\n대상·스킬: ${titleLine}\n\n캐릭터 전신 단독 기준 이미지 1장을 첨부하고 아래 영문 프롬프트를 그대로 사용하세요:\n2D mobile game sprite sheet animation sequence using the attached character (${subjectEn}) as 100% exact reference (keep identical face, hair, armor/outfit, weapon, and accessories across all 12 frames).\nArrange exactly 12 equal-sized animation frames in a strict invisible 4-column x 3-row grid (left-to-right, top-to-bottom) on a PURE FLAT SOLID BRIGHT CHROMA-KEY GREEN BACKGROUND (#00FF00).\nCRITICAL GAME SPRITE RULES:\n- ZERO panel borders, ZERO grid lines, ZERO boxes, ZERO text, ZERO numbers, ZERO labels, ZERO floor shadows, ZERO full-panel background fills.\n- IDENTICAL character scale, IDENTICAL camera distance, and IDENTICAL horizontal baseline (feet aligned on the same level) across ALL 12 frames. NO close-ups, NO zoom-in, NO cut-in frames.\n- Character faces RIGHT in all 12 frames with generous empty green margin around weapon tips and effects so nothing clips or overlaps adjacent frames.\n12-frame "${titleLine}" special skill sequence:\n${rowsEn}\nCrisp 2D Korean game cel-shaded art style, clean dark outlines, ultra-clean edges against #00FF00 green.`;
+          return `2D mobile game sprite sheet animation using ${styleSubjectEn} as 100% exact reference across all 12 frames.\nArrange 12 equal-sized full-body frames in an invisible 4-column x 3-row grid (left-to-right, top-to-bottom) on a PURE FLAT SOLID #00FF00 CHROMA-KEY GREEN BACKGROUND.\nCRITICAL RULES: ZERO borders, ZERO grid lines, ZERO text, ZERO numbers, ZERO floor shadows, ZERO background fills. IDENTICAL character scale, camera distance, and foot baseline across ALL 12 frames (NO close-ups, NO zoom-in). Facing RIGHT in all 12 frames with generous green margin so weapon and effects never clip.\n${rowsEn}\nCrisp 2D cel-shaded game art style, clean dark outlines, ultra-clean edges against #00FF00 green.`;
         }
 
-        // [카테고리 B] 게임 스킬·격투 크로마키 영상 ([영상7], [영상8])
+        // [카테고리 B] 게임 스킬·격투 크로마키 영상 ([영상7], [영상8]) — 집중 3단계 구조 + 100% 순수 영문
         if (pr.label.includes('[영상8]') || pr.label.includes('[영상7]')) {
           let seqEn = '';
           if (isWhirl) {
             seqEn =
-              `(0s–1.5s) Starts in low ready combat stance, plants one foot firmly, and begins spinning rapidly with ${elemEn} wind rings whipping up around feet.\n` +
-              `(1.5s–4.0s) Accelerates into a dynamic 360-degree tornado spin as a towering ${elemEn} whirlwind vortex erupts upward around the character with ${spiritEn} spiraling inside the cyclone.\n` +
-              `(4.0s–6.0s) Unleashes the surging whirlwind outward with razor-sharp wind blades, glowing energy gusts, and sparkling petals bursting from the vortex.\n` +
-              `(6.0s–7.5s) The whirlwind smoothly disperses into soft glowing trails as the character drops gracefully back down and returns to the exact starting ready stance.`;
+              `Focused 3-beat continuous 6-second animation facing RIGHT in-place:\n` +
+              `1) Preparation: Starts in a low ready stance, plants feet firmly, and begins spinning weapon rapidly as crisp ${elemEn} wind rings form around the feet.\n` +
+              `2) Core Action: Executes one smooth, explosive 360-degree whirlwind tornado spin in-place as a towering ${elemEn} cyclone and ${spiritEn} surge upward around the character.\n` +
+              `3) Clean Return: The cyclone cleanly disperses into glowing wind trails as the character settles smoothly back into the exact starting ready stance.`;
           } else if (isSlash) {
             seqEn =
-              `(0s–1.5s) Starts in poised ready stance, draws weapon back while charging crackling ${elemEn} energy along the blade.\n` +
-              `(1.5s–3.5s) Unleashes a wide sweeping crescent slash that sends a luminous ${elemEn} blade wave forward accompanied by ${spiritEn}.\n` +
-              `(3.5s–5.5s) Chains smoothly into a blazing reverse cross-slash finisher with sharp impact sparks and bright arc afterimages.\n` +
-              `(5.5s–7.5s) Flourishes the weapon cleanly as the aura fades and smoothly returns to the exact starting ready stance.`;
+              `Focused 3-beat continuous 6-second animation facing RIGHT in-place:\n` +
+              `1) Preparation: Starts in ready combat stance and draws weapon smoothly back while charging bright ${elemEn} energy along the blade.\n` +
+              `2) Core Action: Unleashes one decisive wide sweeping crescent slash forward, projecting a crisp ${elemEn} blade wave accompanied by ${spiritEn}.\n` +
+              `3) Clean Return: Completes a smooth weapon recovery flourish as the energy fades and returns cleanly to the exact starting stance.`;
           } else if (isSlam) {
             seqEn =
-              `(0s–1.5s) Starts in crouched ready stance, gathers surging ${elemEn} energy, and leaps explosively upward raising weapon high overhead.\n` +
-              `(1.5s–3.8s) At the peak of the jump, ${spiritEn} flares brightly before the character plunges fiercely downward in a crushing slam strike.\n` +
-              `(3.8s–5.8s) Impact triggers a massive ${elemEn} shockwave ring and radiant energy pillars bursting upward cleanly within frame margins.\n` +
-              `(5.8s–7.5s) Shockwave settles into soft glowing sparks as the character rises smoothly back into the exact starting ready stance.`;
+              `Focused 3-beat continuous 6-second animation facing RIGHT in-place:\n` +
+              `1) Preparation: Starts in ready stance, bends knees deeply gathering ${elemEn} energy, and leaps upward raising weapon overhead.\n` +
+              `2) Core Action: Plunges straight downward into one powerful ground-slam strike on the exact floor spot, unleashing a crisp ${elemEn} shockwave ring and ${spiritEn}.\n` +
+              `3) Clean Return: Shockwave settles cleanly as the character rises smoothly back to the exact starting ready stance.`;
           } else if (isBeam) {
             seqEn =
-              `(0s–1.8s) Starts in poised focus stance, raises hands/weapon to gather swirling ${elemEn} energy particles into a brilliant condensed core.\n` +
-              `(1.8s–4.2s) ${spiritEn} manifests vividly as the character unleashes a blazing forward ${elemEn} energy beam/surge with crisp concentric rings.\n` +
-              `(4.2s–6.0s) Holds the peak radiant release briefly with shimmering sparks bursting cleanly forward within the frame.\n` +
-              `(6.0s–7.5s) Energy stream smoothly fades out as the character lowers their weapon/hands and returns to the exact starting stance.`;
+              `Focused 3-beat continuous 6-second animation facing RIGHT in-place:\n` +
+              `1) Preparation: Starts in focused stance and gathers swirling ${elemEn} particles into a bright condensed core at the weapon tip.\n` +
+              `2) Core Action: Fires one clean, intense forward ${elemEn} energy beam surge accompanied by ${spiritEn} with crisp concentric rings inside the frame.\n` +
+              `3) Clean Return: Beam smoothly dissipates as the character lowers weapon cleanly back to the exact starting stance.`;
           } else if (isFight || pr.label.includes('[영상7]')) {
             seqEn =
-              `(0s–1.5s) Starts in tight martial-arts guard stance with crisp posture.\n` +
-              `(1.5s–4.2s) Executes a lightning-fast multi-hit martial arts combo: sharp low kick, left-right body hooks, rising uppercut, knee strike, and spinning back-fist.\n` +
-              `(4.2s–6.2s) Chains into a blazing side thrust kick, spinning back kick, airborne 360-degree tornado roundhouse kick, and dramatic axe-kick finisher.\n` +
-              `(6.2s–8.0s) Lands cleanly on the exact same floor spot and returns smoothly to the starting guard stance.`;
+              `Focused 3-beat continuous 6-second martial-arts animation facing RIGHT in-place:\n` +
+              `1) Preparation: Starts in tight martial-arts guard stance with feet planted cleanly.\n` +
+              `2) Core Action: Executes a crisp, snappy 4-hit martial-arts sequence in-place: fast jab, cross punch, spinning mid-kick, and high roundhouse kick with clean silhouette and zero limb blur.\n` +
+              `3) Clean Return: Lands cleanly on the exact same floor spot and settles smoothly back into the exact starting guard stance.`;
           } else {
             seqEn =
-              `(0s–1.5s) Starts in ready combat stance, gathers crackling ${elemEn} energy onto the weapon, and performs a crisp circular wind-up spin.\n` +
-              `(1.5s–3.5s) Swirling ${elemEn} aura erupts around the character as ${spiritEn} surges dynamically around the weapon.\n` +
-              `(3.5s–5.5s) Executes a blazing forward signature lunge thrust releasing a powerful ${elemEn} impact burst, followed by a sharp spin-slash finisher.\n` +
-              `(5.5s–7.5s) Lands gracefully with outfit/cape fluttering and smoothly returns to the exact starting ready stance.`;
+              `Focused 3-beat continuous 6-second animation facing RIGHT in-place:\n` +
+              `1) Preparation: Starts in ready combat stance and gathers crackling ${elemEn} energy along the weapon with a crisp wind-up.\n` +
+              `2) Core Action: Executes one explosive forward signature lunge thrust in-place, unleashing a focused ${elemEn} burst and ${spiritEn} from the weapon tip.\n` +
+              `3) Clean Return: Recovers balance smoothly as the aura fades and returns cleanly to the exact starting ready stance.`;
           }
-          return `[수행비서 유리 · 맞춤 게임 스킬 크로마키 영상 프롬프트]\n대상·스킬: ${titleLine}\n\n캐릭터 전신 단독 기준 이미지 1장을 첨부하고 아래 영문 프롬프트를 그대로 사용하세요 (Google Flow / Veo 3.1 / Kling):\nAnimate the attached 2D game character (${subjectEn}) performing the "${titleLine}" special skill in crisp 2D Korean mobile RPG game animation style.\nPreserve the EXACT character face, hairstyle, armor/outfit, weapon, and accessories from the reference image without ANY alteration.\nAction sequence (smooth explosive 6-to-8-second game skill animation facing RIGHT, staying centered in-place with minimal horizontal drift):\n${seqEn}\n${desc ? `Custom visual cue: ${desc} (render clearly with ${elemEn} styling).\n` : ''}CRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) EVERYWHERE. ZERO floor shadows, ZERO background scenery, ZERO full-screen color flashes, ZERO text, ZERO watermark. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO camera shake). Wide 16:9 full-body framing with generous empty green margin on all four sides so weapon tips and effects never clip. Clean crisp 2D game cel-shading, smooth 24fps.`;
+          return `Animate ${styleSubjectEn} performing a clean 2D mobile RPG special skill.\n${seqEn}\n${videoLockEn}`;
         }
 
-        // [카테고리 C] 걷기·인사·대기·상태창 영상 ([영상1]~[영상5])
+        // [카테고리 C] 걷기·인사·대기·상태창 영상 ([영상1]~[영상5]) — 100% 순수 영문
         if (meta.cat === 'motion') {
           const isStatus169 = pr.label.includes('[영상2]');
-          let actEn = 'performs a smooth, natural standing idle loop with subtle breathing, gentle eye blinks, and warm composed expression before returning cleanly to the starting pose';
+          let actEn = 'Starts in a relaxed upright standing pose, breathes gently with natural eye blinks and subtle hair motion, offers a warm composed smile, and returns cleanly to the exact starting pose';
           if (/걷기|보행|걸어/.test(combined)) {
-            actEn = 'performs a smooth, confident in-place treadmill walk cycle with natural arm swing, clean footwork, and steady head height looping seamlessly';
+            actEn = 'Performs a smooth, steady in-place treadmill walk cycle with natural arm swing, clean alternating footwork, and constant head height looping seamlessly back to frame 1';
           } else if (/인사|숙여|45도/.test(combined)) {
-            actEn = 'starts upright, bows politely forward at a graceful 45-degree angle with a respectful smile, holds briefly, and smoothly rises back to the exact starting standing pose';
+            actEn = 'Starts upright facing front, bows politely forward at a graceful 45-degree waist angle with a respectful smile, holds briefly, and rises smoothly back to the exact starting upright pose';
           } else if (/시계|넥타이|소매|정돈/.test(combined)) {
-            actEn = 'raises left wrist briefly to check a sleek wristwatch, smoothly adjusts right suit cuff and tie with calm CEO confidence, folds arms lightly with a subtle nod, and returns smoothly to the exact starting pose';
+            actEn = 'Starts in a poised standing pose, raises left wrist briefly to check a wristwatch, smoothly lowers arm to adjust suit cuff and tie with calm confidence, and returns smoothly to the exact starting pose';
           } else if (/스마트폰|머리|넘기|메모/.test(combined)) {
-            actEn = 'glances briefly at a slim smartphone with a gentle attentive smile, lowers the phone and gracefully tucks a strand of wavy hair behind the ear, smooths jacket hem, and returns cleanly to the exact starting pose';
+            actEn = 'Starts in a poised standing pose holding a slim smartphone, glances briefly at the screen with a gentle smile, gracefully tucks wavy hair behind one ear, and returns smoothly to the exact starting pose';
           } else if (/손인사|안내|상태창/.test(combined)) {
-            actEn = '(0s-4s) gentle breathing, natural eye blinks, subtle hair sway, warm confident smile; (4s-8s) gracefully raises one hand in a polite welcoming gesture with a gentle nod, then smoothly lowers hand back to the exact starting pose of frame 1';
+            actEn = 'Standing calmly on the center of the golden oval rug, breathes gently, blinks naturally with a warm smile, gracefully raises one hand in a polite welcoming gesture with a gentle nod, and lowers the hand smoothly back to the exact starting pose of frame 1';
           } else if (/스트레칭|기지개|휴식/.test(combined)) {
-            actEn = 'gently raises both arms for a light refreshing stretch, rolls shoulders back with a relaxed bright smile, and smoothly returns to the exact starting standing pose';
+            actEn = 'Starts standing upright, gently raises both arms overhead for a light refreshing stretch, rolls shoulders back with a bright smile, and lowers arms smoothly back to the exact starting pose';
           }
           if (isStatus169) {
-            return `[수행비서 유리 · 맞춤 상태창 16:9 프로필 영상 프롬프트]\n대상·동작: ${titleLine}\n\nUI 없는 황금 러그 16:9 단일 기준 이미지 1장만 첨부하고 아래 영문 프롬프트를 그대로 사용하세요:\nAnimate from this exact 16:9 first frame (${subjectEn}) in ultra-sharp Korean 2D webtoon anime illustration quality (crisp line art, clear facial details, zero blur).\n100% STATIC LOCKED TRIPOD CAMERA. ZERO zoom, ZERO pan, ZERO tilt, ZERO camera movement.\nThe entire office background, panoramic windows, city skyline, wooden executive desk, plants, polished floor, and golden oval floor rug must remain 100% frozen and unchanged.\nPreserve the EXACT character face, eyes, hair, outfit, accessories, and shoes from frame 1 without ANY alteration. Both feet stay planted cleanly on the center of the golden oval rug.\nSmooth 8-second seamless loop: ${actEn}.${desc ? ` Custom cue: ${desc}.` : ''}\nNo text, no UI boxes, no watermark, clean 24fps.`;
+            return `Animate from this exact 16:9 first frame in ultra-sharp Korean 2D webtoon anime illustration quality (crisp line art, clear facial details, zero blur).\n100% STATIC LOCKED TRIPOD CAMERA: ZERO zoom, ZERO pan, ZERO tilt, ZERO camera movement.\nThe entire office background, panoramic windows, city skyline, wooden desk, plants, polished floor, and golden oval floor rug must remain 100% frozen and unchanged.\nPreserve the EXACT character face, eyes, hair, outfit, accessories, and shoes from frame 1 without ANY alteration. Both feet stay planted cleanly on the center of the golden oval rug.\nSmooth 6-second seamless loop: ${actEn}.\nZERO text, ZERO UI boxes, ZERO watermark, NO morphing, smooth 24fps.`;
           }
-          return `[수행비서 유리 · 맞춤 캐릭터 동작 영상 프롬프트]\n대상·동작: ${titleLine}\n\n해당 캐릭터의 전신 기준 이미지 1장을 첨부하고 아래 영문 프롬프트를 그대로 사용하세요 (Google Flow / Veo 3.1 / Kling):\nKorean 2D webtoon manhwa anime illustration style, full-body view of the attached character (${subjectEn}). Keep 100% identical face, hairstyle, outfit, and shoes from the reference image without ANY alteration.\nAction sequence (smooth 5-to-8-second seamless loop): ${actEn}.${desc ? ` Custom cue: ${desc}.` : ''}\nCRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only, ZERO floor shadows, ZERO background objects, ZERO gradients. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO shake). Keep full body from head to shoes completely inside the frame with generous empty green margin on all sides. Feet stay planted on the exact same spot. Clean crisp anime line art, smooth 24fps, no text, no watermark.`;
+          return `Animate ${styleSubjectEn} in a smooth 5-to-6-second seamless loop.\nAction: ${actEn}.\n${videoLockEn}`;
         }
 
-        // [카테고리 D] 요가·필라테스·운동 영상 ([영상9], [영상10])
+        // [카테고리 D] 요가·필라테스·운동 영상 ([영상9], [영상10]) — 100% 순수 영문
         if (meta.cat === 'fitness') {
           let fitEn = '';
           if (/다리|찢기|필라테스|스트래들/.test(combined)) {
-            fitEn = 'Starting from the kneeling pose of frame 1, shifts gracefully onto the mat, extends both legs wide into a sleek seated Pilates straddle leg-split stretch, reaches gracefully toward the right foot, then left foot, leans forward in a poised straddle stretch, and smoothly draws both legs back into the exact starting kneeling pose of frame 1.';
+            fitEn = 'Focused 3-beat 8-second loop on the fixed yoga mat: (1) Starting from the exact kneeling pose of frame 1, shifts smoothly onto her seat and extends both legs wide into a graceful seated straddle leg-split stretch; (2) Gently stretches smoothly toward the right leg, then left leg, then forward with calm focus; (3) Smoothly draws both legs back together into the exact starting kneeling pose of frame 1.';
           } else if (/덤벨|바벨|근력|웨이트/.test(combined)) {
-            fitEn = 'Standing firmly in athletic gym posture, performs crisp controlled dumbbell/barbell curl and overhead shoulder press repetitions with strong confident posture and smooth breathing, returning cleanly to the exact starting stance.';
+            fitEn = 'Focused 3-beat 6-second gym loop: (1) Standing firmly in athletic stance holding dumbbells/barbell cleanly; (2) Performs two smooth, controlled bicep curls and overhead presses with strong posture and zero weapon/equipment morphing; (3) Lowers weights smoothly back to the exact starting stance of frame 1.';
           } else {
-            fitEn = 'Starts kneeling gracefully in prayer pose on the yoga mat, raises both arms overhead in an upward stretch, flows smoothly into gentle right and left side-body yoga stretches, rolls shoulders back with a calm deep breath, and smoothly returns to the exact starting prayer pose of frame 1.';
+            fitEn = 'Focused 3-beat 8-second loop on the fixed yoga mat: (1) Starts kneeling gracefully in prayer pose on the mat and slowly raises both arms overhead in an upward stretch; (2) Gently tilts right and left in smooth side-body yoga stretches with a calm smile; (3) Brings both hands smoothly back to chest prayer pose matching frame 1 exactly.';
           }
-          return `[수행비서 유리 · 맞춤 요가/운동 크로마키 영상 프롬프트]\n대상·운동: ${titleLine}\n\n16:9 크로마키 기준 이미지 1장을 첨부하고 아래 영문 프롬프트를 그대로 사용하세요:\nAnimate smoothly from this exact 16:9 first frame (${subjectEn}) in crisp Korean 2D webtoon manhwa anime illustration style. Preserve the EXACT character face, hair, athletic outfit, and yoga mat/equipment from frame 1 without ANY alteration.\nAction sequence (smooth 8-to-10-second seamless loop): ${fitEn}${desc ? ` Custom cue: ${desc}.` : ''}\nCRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only everywhere. ZERO floor shadows, ZERO gym walls, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO shake). The mat/floor position stays 100% fixed throughout the clip. Generous green margin on all sides so extended arms/legs never clip. Clean crisp anime line art, smooth 24fps.`;
+          return `Animate smoothly from this exact 16:9 first frame in crisp Korean 2D webtoon anime style. Preserve the EXACT character face, hair, athletic outfit, and yoga mat/equipment from frame 1 without ANY alteration.\n${fitEn}\nThe yoga mat stays 100% locked in the exact same screen position throughout the clip.\n${videoLockEn}`;
         }
 
         // [카테고리 E] 매장·음식 SNS 숏폼 ([영상6])
         if (meta.cat === 'sns') {
-          return `[수행비서 유리 · 맞춤 매장·음식 SNS 숏폼 영상 프롬프트]\n매장·주제: ${titleLine}\n\n아래 영문 영상 프롬프트(9:16 릴스·틱톡·쇼츠 8초)와 한글 자막 카피 요청을 그대로 사용하세요:\nCinematic mouth-watering 9:16 vertical short-form food commercial video (8 seconds) for "${subjectEn}"${desc ? ` featuring: ${desc}` : ''}. Ultra-sharp macro food cinematography, warm appetizing restaurant lighting, rising steam, glistening textures, smooth slow-motion camera glide, vibrant natural colors, zero text overlays, zero watermarks, 24fps high clarity.\n\n[함께 작성 요청할 SNS 카피]:\n1) 시선을 끄는 3초 후킹 자막 + 본문 한글 자막 3줄\n2) 마지막 다국어 QR메뉴판 안내 CTA 문구\n3) 베트남·한국 손님 검색용 해시태그 10개`;
+          const shopEn = name || 'featured restaurant';
+          return `Cinematic mouth-watering 9:16 vertical short-form food commercial video (8 seconds) for "${shopEn}"${desc ? ` (${desc})` : ''}. Ultra-sharp macro food cinematography, warm appetizing restaurant lighting, rising steam, glistening textures, smooth slow-motion camera glide, vibrant natural colors, ZERO text overlays, ZERO watermarks, 24fps high clarity.\n\n[SNS 한글 자막·카피 추가 요청]\n1) 시선을 끄는 3초 후킹 자막 + 본문 한글 자막 3줄\n2) 마지막 다국어 QR메뉴판 안내 CTA 문구\n3) 베트남·한국 손님 검색용 해시태그 10개`;
         }
 
-        // [카테고리 F] 배경·지도·게임 UI ([사진5], [사진6], [사진7])
+        // [카테고리 F] 배경·지도·게임 UI ([사진5], [사진6], [사진7]) — 100% 순수 영문
         if (meta.cat === 'env_ui') {
           if (pr.label.includes('[사진7]') || /버튼|창|UI|스킨|아이콘|프레임/i.test(combined)) {
-            return `[수행비서 유리 · 맞춤 RPG 게임 UI 스킨 프롬프트]\n제작할 UI: ${titleLine}\n\n내용창.png를 스타일 참고 이미지로 첨부하고 아래 영문 프롬프트를 사용하세요:\n2D mobile RPG / anime game UI asset for "${titleLine}", matching the exact deep glossy navy-blue and brushed metallic gold beveled trim style of the reference image. Pure flat solid bright chroma-key green background (#00FF00) only, ZERO drop shadows outside the frame, ZERO text, ZERO letters, ZERO numbers, ZERO Korean or English words anywhere. Clean chamfered metallic gold corners, subtle inner blue-gold glow, completely blank dark-navy interior space for in-game text. Crisp vector-like anime game UI edges, 16:9 high resolution.`;
+            return `2D mobile RPG anime game UI asset matching the exact deep glossy navy-blue and brushed metallic gold beveled trim style of the attached reference image. Pure flat solid bright #00FF00 chroma-key green background ONLY, ZERO drop shadows outside the frame, ZERO text, ZERO letters, ZERO numbers anywhere. Clean chamfered metallic gold corners, subtle inner blue-gold glow, completely blank dark-navy interior space for in-game text. Crisp vector-like game UI edges, 16:9 high resolution.`;
           }
           if (pr.label.includes('[사진6]') || /지도|맵|베트남|한국/i.test(combined)) {
-            return `[수행비서 유리 · 맞춤 전술 지도 스크린 프롬프트]\n지도 주제: ${titleLine}\n\n아래 영문 프롬프트로 16:9 전술 지도 이미지를 생성하세요:\nFuturistic high-tech 2D anime command-center tactical map display (16:9) for "${titleLine}", showing geographically accurate East and Southeast Asia in glowing deep cobalt-blue holographic grid style. Highlight Vietnam in radiant luminous gold-amber glow and South Korea in bright neon cyan-blue glow, connected by sleek glowing golden light arcs. ZERO text, ZERO city names, ZERO pins, ZERO UI clutter, crisp ultra-clean digital screen look.`;
+            return `Futuristic high-tech 2D anime command-center tactical map display (16:9), showing geographically accurate East and Southeast Asia in glowing deep cobalt-blue holographic grid style. Highlight exact real Vietnam in radiant luminous gold-amber glow and South Korea in bright neon cyan-blue glow, connected by sleek glowing golden light arcs. ZERO text, ZERO city names, ZERO pins, ZERO UI clutter, ultra-clean vector-like digital display.`;
           }
-          return `[수행비서 유리 · 맞춤 오피스 확장 배경 16:9 쇼룸 프롬프트]\n공간 주제: ${titleLine}\n\n기존 본관 배경(bg-office.webp)을 비율 참고 이미지로 첨부하고 아래 영문 프롬프트를 사용하세요:\nHigh-angle isometric cutaway 2D Korean webtoon anime illustration of "${titleLine}", matching the EXACT warm honey-oak wood floor tone, compact miniature furniture scale, lighting, and clean anime line art of the attached main office background. Generous open walkable wood-floor corridors connecting smoothly to adjacent rooms with no dividing wall. Clean architectural layout with compact furniture, glowing displays, indoor green plants, and warm sunlight through panoramic windows. ZERO characters, ZERO people, ZERO text, ZERO watermarks. Ultra-crisp 16:9 resolution.`;
+          return `High-angle isometric cutaway 2D Korean webtoon anime illustration of a bright sunlit modern futuristic office extension wing, matching the EXACT warm honey-oak wood floor tone, compact miniature furniture scale, lighting, and clean anime line art of the attached main office background. Generous open walkable wood-floor corridors connecting smoothly with no dividing wall. Compact desks, glowing wall displays, indoor green plants, warm sunlight. ZERO characters, ZERO people, ZERO text, ZERO watermarks. Ultra-crisp 16:9 resolution.`;
         }
 
-        // [카테고리 G] 캐릭터 턴어라운드·레깅스 기준 & 앉기/12컷 시트 ([사진1]~[사진4], [사진9])
-        let out = pr.prompt
-          .replaceAll('<캐릭터 또는 매장명>', subjectEn)
-          .replaceAll('수행비서 유리 (yuri-ref-front.png 첨부)', subjectEn)
-          .replaceAll('조운 - 용담창 스킬', titleLine);
-        if (desc) {
-          out += `\n\n[Custom Character / Pose Detail]: Emphasize "${titleLine}" clearly in outfit, expression, and pose details while strictly maintaining the exact grid layout, pure solid background, identical character scale, and zero-text rules above.`;
-        }
-        return out;
+        // [카테고리 G] 캐릭터 턴어라운드·레깅스 기준 & 앉기/12컷 시트 ([사진1]~[사진4], [사진9]) — 100% 순수 영문
+        return pr.prompt;
       }
 
       function openYuriPromptModal(pr, copied, initialTopic = '') {
@@ -1905,16 +1906,17 @@
         const meta = getYuriPresetMeta(pr);
         let curName = String(initialTopic || '').trim();
         let curDesc = '';
-        let curPrompt = buildSmartYuriPrompt(pr, curName, curDesc);
+        let curPrompt = curName ? buildSmartYuriPrompt(pr, curName, curDesc) : pr.prompt;
         const chipsHtml = (meta.chips || []).map(([lbl, val]) =>
           `<button type="button" class="oa-wm-pr-chip" data-pr-chip="${wEsc(val)}">${wEsc(lbl)}</button>`
         ).join('');
+        const sampleSrc = pr.sample ? `/static/office-anime/assets/${pr.sample}` : '';
         westModal.innerHTML = `
           <div class="oa-wm-head"><b>${wEsc(pr.label)}</b></div>
           <button type="button" class="oa-wm-x" data-wm-close aria-label="닫기">×</button>
           <div class="oa-wm-body" style="gap:8px;">
             <div class="oa-wm-pr-top${copied ? '' : ' warn'}" data-pr-top>
-              <span class="oa-wm-pr-stat" data-pr-stat>${copied ? '✅ 클립보드에 자동 복사 완료! 아래에서 이름·간단 설명만 넣으면 영문 본문까지 맞춤 조립돼요.' : '⚠️ 자동 복사가 막혀 있어요. 아래 [맞춤 생성 & 복사]를 눌러 주세요.'}</span>
+              <span class="oa-wm-pr-stat" data-pr-stat>${copied ? '✅ 순수 영문 프롬프트 자동 복사 완료! 영상/이미지 AI에 바로 Ctrl+V로 붙여넣으세요.' : '⚠️ 자동 복사가 막혀 있어요. 아래 [맞춤 생성 & 복사]를 눌러 주세요.'}</span>
               <button type="button" class="oa-wm-btn" data-pr-copy>📋 다시 복사</button>
             </div>
             <div class="oa-wm-pr-builder">
@@ -1925,15 +1927,23 @@
               </div>
               <div class="oa-wm-pr-chips">${chipsHtml}</div>
             </div>
-            <div class="oa-wm-pr-grid">
-              <div class="oa-wm-pr-card"><small>📌 이 프롬프트 설명</small><p>${wEsc(pr.desc || '사무실 에셋 생성용 표준 프롬프트입니다.')}</p></div>
-              <div class="oa-wm-pr-card"><small>🖼️ 첨부할 기준 이미지</small><p>${wEsc(pr.ref || '해당 캐릭터의 기존 정면 기준 PNG 1장')}</p></div>
-              <div class="oa-wm-pr-card"><small>💾 저장 위치 · 팁</small><p>${wEsc(pr.save || 'dashboard/static/office-anime/assets/ 폴더에 저장 후 AI에게 "넣었어"라고 알려주세요.')}</p></div>
+            <div class="oa-wm-pr-mid">
+              ${sampleSrc ? `<div class="oa-wm-pr-sample" data-pr-sample title="클릭하면 견본 이미지를 크게 봅니다"><img src="${wEsc(sampleSrc)}" alt="실제 제작 견본"><span>🖼️ 실제 제작 견본 (클릭 확대)</span></div>` : ''}
+              <div class="oa-wm-pr-grid">
+                <div class="oa-wm-pr-card"><small>📌 이 프롬프트 설명</small><p>${wEsc(pr.desc || '사무실 에셋 생성용 표준 프롬프트입니다.')}</p></div>
+                <div class="oa-wm-pr-card"><small>🖼️ 첨부할 기준 이미지</small><p>${wEsc(pr.ref || '해당 캐릭터의 기존 정면 기준 PNG 1장')}</p></div>
+                <div class="oa-wm-pr-card"><small>💾 저장 위치 · 팁</small><p>${wEsc(pr.save || 'dashboard/static/office-anime/assets/ 폴더에 저장 후 AI에게 "넣었어"라고 알려주세요.')}</p></div>
+              </div>
             </div>
-            <div class="oa-wm-sec-row"><b>📜 생성된 맞춤 프롬프트 원문 (클릭하면 전체 선택)</b></div>
+            <div class="oa-wm-sec-row"><b>📜 복사되는 순수 영문 프롬프트 원문 (한글 안내문 제외 · 클릭 시 전체 선택)</b></div>
             <pre class="oa-wm-pr-pre" data-pr-pre>${wEsc(curPrompt)}</pre>
-          </div>`;
+          </div>
+          ${sampleSrc ? `<div class="oa-wm-pr-zoom" data-pr-zoom hidden><img src="${wEsc(sampleSrc)}" alt="견본 크게 보기"><small>${wEsc(pr.label)} · 실제 제작 견본 (화면을 클릭하면 닫힘)</small></div>` : ''}`;
         westModal.querySelector('[data-wm-close]')?.addEventListener('click', closeWestModal);
+        const sampleBox = westModal.querySelector('[data-pr-sample]');
+        const zoomBox = westModal.querySelector('[data-pr-zoom]');
+        sampleBox?.addEventListener('click', () => { if (zoomBox) { zoomBox.hidden = false; SFX.tap(); } });
+        zoomBox?.addEventListener('click', () => { zoomBox.hidden = true; SFX.tap(); });
         const copyBtn = westModal.querySelector('[data-pr-copy]');
         const applyBtn = westModal.querySelector('[data-pr-apply]');
         const nameInp = westModal.querySelector('[data-pr-name]');
@@ -1956,14 +1966,14 @@
             ? msgOk
             : '⚠️ 자동 복사가 막혀 있어요. 아래 원문을 직접 클릭해 복사해 주세요.';
         };
-        copyBtn?.addEventListener('click', () => doCopyNow('✅ 다시 복사 완료! 원하는 AI 채팅창에 바로 Ctrl+V로 붙여넣으세요.'));
+        copyBtn?.addEventListener('click', () => doCopyNow('✅ 순수 영문 프롬프트 다시 복사 완료! AI에 바로 Ctrl+V로 붙여넣으세요.'));
         const doApply = () => {
           curName = (nameInp?.value || '').trim();
           curDesc = (descInp?.value || '').trim();
           curPrompt = buildSmartYuriPrompt(pr, curName, curDesc);
           if (preEl) preEl.textContent = curPrompt;
           const summary = [curName, curDesc].filter(Boolean).join(' · ');
-          doCopyNow(summary ? `✅ "${summary}" 맞춤 프롬프트 생성 및 복사 완료!` : '✅ 기본 프롬프트 복사 완료!');
+          doCopyNow(summary ? `✅ "${summary}" 맞춤 영문 프롬프트 생성 및 복사 완료!` : '✅ 기본 순수 영문 프롬프트 복사 완료!');
         };
         applyBtn?.addEventListener('click', doApply);
         [nameInp, descInp].forEach(el => el?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doApply(); } }));
@@ -5393,170 +5403,206 @@
           return;
         }
         if (text === '유리 에셋 프롬프트' || /프롬프트|영상|에셋/i.test(text)) {
-          const topic = (text === '유리 에셋 프롬프트' ? typed : text) || '<캐릭터 또는 매장명>';
+          const topic = (text === '유리 에셋 프롬프트' ? typed : text) || '';
           const presets = [
             {
+              group: 'char', sample: 'walk/claude-seat-1.webp',
               label: '[사진1] 책상 앞모습 앉기 4컷 시트',
               desc: '본관·서관 책상에 앞을 보고 앉아 일하는 직원의 상반신 4가지 동작(타이핑·통화·메모·응원)을 한 번에 뽑는 16:9 가로 4컷 시트입니다.',
               ref: '해당 직원의 정면 전신 기준 PNG 1장 (예: 비서실장-원본.png, 자료 해석 비서.png)',
               save: 'assets/ 폴더에 저장 → AI가 4장으로 자동 분할해 <직원>-seat-1~4.webp로 적용합니다.',
-              prompt: `[수행비서 유리 · 책상 앞모습 앉기 4컷 이미지 프롬프트]\n대상 캐릭터: ${topic}\n\n아래 영문 프롬프트를 그대로 사용해 16:9 가로 4컷(1행 4열) 스프라이트 시트를 생성하세요:\nUsing the attached Korean webtoon 2D anime character as exact reference (keep identical face, hairstyle, outfit, ID lanyard). Clean flat solid light-gray background (#E8ECF2), zero desk, zero chair, zero text. 4x1 horizontal sprite sheet of 4 equal-sized upper-body front-facing seated desk poses cleanly cropped straight at desk-top waist level: (1) typing focused with both hands resting at bottom edge, (2) smiling brightly talking on smartphone held to ear, (3) looking down writing notes with a pen, (4) cheerful encouraging smile raising one fist lightly. Crisp Korean webtoon cel-shaded illustration style, consistent proportions across all 4 panels.`
+              prompt: `Using the attached Korean webtoon 2D anime character as 100% exact reference (keep identical face, hairstyle, outfit, ID lanyard). Pure flat solid light-gray background (#E8ECF2), ZERO desk, ZERO chair, ZERO shadows, ZERO text, ZERO borders. 4x1 horizontal sprite sheet of 4 equal-sized upper-body front-facing seated desk poses cleanly cropped straight at desk-top waist level: (1) typing focused with both hands resting at bottom edge, (2) smiling brightly talking on smartphone held to ear, (3) looking down writing notes with a pen, (4) cheerful encouraging smile raising one fist lightly. Crisp Korean webtoon cel-shaded illustration style, identical scale across all 4 panels.`
             },
             {
+              group: 'char', sample: 'walk/sua-seat-1.webp',
               label: '[사진2] 책상 뒷모습 앉기 4컷 시트 (수아·감찰관 등)',
               desc: '모니터를 바라보며 등을 보이고 앉아 일하는 직원의 뒷모습 4컷 시트입니다. 서관 수아 책상이나 본관 북향 책상에 쓰입니다.',
               ref: '해당 직원의 뒷모습 기준 PNG 1장 (예: sua-ref-back.png)',
               save: 'assets/ 폴더에 저장 → AI가 의자 등받이 마스크와 각도를 맞춰 착석 적용합니다.',
-              prompt: `[수행비서 유리 · 책상 뒷모습 앉기 4컷 이미지 프롬프트]\n대상 캐릭터: ${topic}\n\n아래 영문 프롬프트를 그대로 사용해 16:9 가로 4컷(1행 4열) 뒷모습 시트를 생성하세요:\nUsing the attached Korean webtoon 2D anime character as exact reference (keep identical back hairstyle, jacket, skirt, posture). Clean flat solid light-gray background (#E8ECF2), zero desk, zero chair, zero text. 4x1 horizontal sprite sheet of 4 equal-sized rear-view seated desk poses facing directly away from camera, cleanly cropped at hip/seat level: (1) hands up typing/working at desk, (2) left hand raised adjusting glasses or hair, (3) poised upright working posture, (4) right hand holding a pen lightly raised while reviewing. Crisp Korean webtoon cel-shaded illustration style, consistent scale across all 4 panels.`
+              prompt: `Using the attached Korean webtoon 2D anime character as 100% exact reference (keep identical back hairstyle, jacket, skirt, posture). Pure flat solid light-gray background (#E8ECF2), ZERO desk, ZERO chair, ZERO shadows, ZERO text, ZERO borders. 4x1 horizontal sprite sheet of 4 equal-sized rear-view seated desk poses facing directly away from camera, cleanly cropped at hip/seat level: (1) hands up typing/working at desk, (2) left hand raised adjusting hair or glasses, (3) poised upright working posture, (4) right hand holding a pen lightly raised while reviewing. Crisp Korean webtoon cel-shaded illustration style, identical scale across all 4 panels.`
             },
             {
+              group: 'char', sample: 'walk/yuri-sofa_front-1.webp',
               label: '[사진3] 신관 12컷 휴식 시트 (소파8·음료2·스낵2)',
               desc: '신관 라운지 소파에 앉아 쉬거나 냉장고 음료·스낵바 커피와 크루아상을 즐기는 전신 12가지 동작 시트(세로 2:3)입니다.',
               ref: '해당 직원의 정면 전신 기준 PNG 1장 (예: yuri-ref-front.png, sua-ref-front.png)',
               save: 'assets/ 폴더에 "<이름>-12컷.png"로 저장 → AI가 소파·음료·스낵 동작으로 분할 적용합니다.',
-              prompt: `[수행비서 유리 · 신관 12컷 휴식 시트 이미지 프롬프트]\n대상 캐릭터: ${topic}\n\n아래 영문 프롬프트를 그대로 사용해 세로 2:3 비율 4열×3행(총 12컷) 시트를 생성하세요:\nUsing the attached Korean webtoon 2D anime character as exact reference (keep 100% identical face, hair, outfit, shoes across all 12 poses). Pure solid flat white background (#FFFFFF), ZERO sofa, ZERO chair, ZERO white cube/box, ZERO floor shadow, ZERO text. Clean 4-column x 3-row grid (12 separate full-body poses with generous white spacing):\n- Row 1 (4 front-facing seated poses, legs together/crossed, floating cleanly with no chair): (1) hands folded politely, (2) holding clipboard, (3) friendly presenting gesture, (4) relaxed hands resting at sides.\n- Row 2 (4 side-facing LEFT seated poses, legs crossed, no chair): (1) poised glancing front, (2) reading clipboard, (3) graceful open-hand gesture, (4) thoughtful chin rest.\n- Row 3 (4 front-facing standing full-body poses): (1) holding beverage cup/can, (2) sipping beverage happily, (3) holding coffee mug and small croissant plate, (4) winking smile holding coffee mug and croissant plate.\nCrisp Korean webtoon 2D anime style, identical character height and clean edges.`
+              prompt: `Using the attached Korean webtoon 2D anime character as 100% exact reference (keep identical face, hair, outfit, shoes across all 12 poses). Pure solid flat white background (#FFFFFF), ZERO sofa, ZERO chair, ZERO box, ZERO floor shadow, ZERO text, ZERO grid lines. Clean invisible 4-column x 3-row grid (12 separate full-body poses with generous white spacing):\n- Row 1 (4 front-facing seated poses, legs together/crossed, no chair): (1) hands folded politely, (2) holding clipboard, (3) friendly presenting gesture, (4) relaxed hands resting at sides.\n- Row 2 (4 side-facing LEFT seated poses, legs crossed, no chair): (1) poised glancing front, (2) reading clipboard, (3) graceful open-hand gesture, (4) thoughtful chin rest.\n- Row 3 (4 front-facing standing full-body poses): (1) holding beverage cup/can, (2) sipping beverage happily, (3) holding coffee mug and small croissant plate, (4) winking smile holding coffee mug and croissant plate.\nCrisp Korean webtoon 2D anime style, identical character height and clean edges.`
             },
             {
+              group: 'char', sample: 'walk/captain-front-1.webp',
               label: '[사진4] 새 캐릭터 4방향 전신 턴어라운드 시트',
               desc: '새로운 직원이나 VIP 손님을 사무실에 추가할 때 가장 먼저 만드는 정면·뒷면·좌측·우측 4방향 전신 기준 이미지입니다.',
               ref: '새로 만들 캐릭터 참고 사진(선택) 또는 텍스트 설명만 입력',
               save: 'assets/ 폴더에 "<이름>-턴어라운드.png"로 저장 → 이후 걷기·앉기·상태창의 원본이 됩니다.',
-              prompt: `[수행비서 유리 · 새 캐릭터 4방향 전신 턴어라운드 프롬프트]\n대상 캐릭터: ${topic}\n\n아래 영문 프롬프트를 사용해 16:9 가로 4방향 전신 캐릭터 시트를 생성하세요:\nKorean 2D webtoon manhwa anime character turnaround sheet of ${topic}, full-body standing poses arranged cleanly side by side in 4 views: (1) Front view, (2) Right side profile view, (3) Back view, (4) Left side profile view. Pure flat solid bright chroma-key green background (#00FF00), zero floor shadows, zero props, zero text, zero labels. Keep 100% identical face, hairstyle, outfit details, proportions, and shoe height aligned on the exact same horizontal floor line across all 4 views. Crisp clean anime cel-shaded line art, high resolution.`
+              prompt: `Korean 2D webtoon manhwa anime character turnaround sheet of the attached reference character, full-body standing poses arranged cleanly side by side in 4 equal views: (1) Front view, (2) Right side profile view, (3) Back view, (4) Left side profile view. Pure flat solid bright chroma-key green background (#00FF00), ZERO floor shadows, ZERO props, ZERO text, ZERO labels, ZERO grid lines. Keep 100% identical face, hairstyle, outfit details, proportions, and shoe height aligned on the exact same horizontal floor line across all 4 views. Crisp clean anime cel-shaded line art, 16:9 high resolution.`
             },
             {
+              group: 'env', sample: 'bg-office-left.webp',
               label: '[사진5] 오피스 배경·신관/서관 확장 16:9 쇼룸',
               desc: '본관 사무실과 바닥 나무결·가구 크기가 1:1로 자연스럽게 이어지는 서관·신관 확장 배경 이미지를 생성하는 프롬프트입니다.',
               ref: '기존 본관 배경(bg-office.webp)을 스타일·가구 비율 참고 이미지로 첨부',
               save: 'assets/ 폴더에 저장 → AI가 경량 WebP로 변환해 본관 옆 확장 맵으로 연결합니다.',
-              prompt: `[수행비서 유리 · 오피스 확장 배경 16:9 쇼룸 프롬프트]\n공간 주제: ${topic}\n\n기존 본관 배경(bg-office.webp)을 참고 이미지로 첨부한 뒤 아래 영문 프롬프트로 16:9 배경을 생성하세요:\nHigh-angle isometric cutaway 2D Korean webtoon anime illustration of a bright sunlit modern futuristic office extension wing (${topic}), matching the EXACT warm honey-oak wood floor tone, compact miniature furniture scale, lighting, and clean anime line art of the attached main office background. Generous open walkable wood-floor corridors connecting smoothly to the right edge with no dividing wall. Clean architectural layout with compact desks, glowing wall displays, indoor green plants, and warm sunlight through panoramic windows. ZERO characters, ZERO people, ZERO text, ZERO watermarks. Ultra-crisp 16:9 resolution.`
+              prompt: `High-angle isometric cutaway 2D Korean webtoon anime illustration of a bright sunlit modern futuristic office extension wing, matching the EXACT warm honey-oak wood floor tone, compact miniature furniture scale, lighting, and clean anime line art of the attached main office background. Generous open walkable wood-floor corridors connecting smoothly to the right edge with no dividing wall. Clean architectural layout with compact desks, glowing wall displays, indoor green plants, and warm sunlight through panoramic windows. ZERO characters, ZERO people, ZERO text, ZERO watermarks. Ultra-crisp 16:9 resolution.`
             },
             {
+              group: 'env', sample: 'west-map-vn-kr.webp',
               label: '[사진6] 베트남·한국 전술 지도 (서관 대형 스크린용)',
               desc: '서관 대형 벽면 스크린에 들어가는 실제 지리 비율의 베트남·한국 빛의 궤적 전술 지도 이미지 생성 프롬프트입니다.',
               ref: '첨부 이미지 없음 (텍스트 프롬프트만 입력)',
               save: 'assets/ 폴더에 저장 → AI가 west-map-vn-kr.webp로 교체하고 6개 거점 레이더를 띄웁니다.',
-              prompt: `[수행비서 유리 · 베트남·한국 전술 지도 이미지 프롬프트]\n\n첨부 이미지 없이 아래 영문 프롬프트로 16:9 전술 지도 이미지를 생성하세요:\nFuturistic high-tech 2D anime command-center tactical map display (16:9), showing geographically accurate East and Southeast Asia in glowing deep cobalt-blue holographic grid style. Highlight the exact real geographic silhouette of Vietnam (S-shaped country) in radiant luminous gold-amber glow, and highlight South Korea in bright neon cyan-blue glow. Connect northern Vietnam and South Korea with a sleek glowing golden arc of light. Subtle futuristic HUD grid lines and thin glowing cyan corner border frame. ZERO text, ZERO city names, ZERO pins, ZERO UI clutter, crisp ultra-clean vector-like digital screen look.`
+              prompt: `Futuristic high-tech 2D anime command-center tactical map display (16:9), showing geographically accurate East and Southeast Asia in glowing deep cobalt-blue holographic grid style. Highlight the exact real geographic silhouette of Vietnam (S-shaped country) in radiant luminous gold-amber glow, and highlight South Korea in bright neon cyan-blue glow. Connect northern Vietnam and South Korea with a sleek glowing golden arc of light. Subtle futuristic HUD grid lines and thin glowing cyan corner border frame. ZERO text, ZERO city names, ZERO pins, ZERO UI clutter, crisp ultra-clean vector-like digital display.`
             },
             {
+              group: 'env', sample: 'ui-interact-main.webp',
               label: '[사진7] RPG 게임 UI 창·버튼 스킨 (크로마키 #00FF00)',
               desc: '웹창 느낌을 없애고 사무실 황금 게임창(내용창·[F] 상호작용 버튼 등)과 통일된 딥네이비+황금 테두리 게임 UI 파츠를 만드는 프롬프트입니다.',
               ref: '내용창.png (스타일·황금 광택 통일용 참고 이미지로 첨부)',
               save: 'assets/ 폴더에 저장 → AI가 초록 배경(#00FF00)을 깔끔하게 제거해 게임 UI에 입힙니다.',
-              prompt: `[수행비서 유리 · RPG 게임 UI 창/버튼 스킨 프롬프트]\n제작할 UI 종류: ${topic}\n\n내용창.png를 스타일 참고 이미지로 첨부하고 아래 영문 프롬프트로 16:9 UI 에셋을 생성하세요:\n2D mobile RPG / anime game UI asset matching the exact deep glossy navy-blue and brushed metallic gold beveled trim style of the reference image (${topic}). Pure flat solid bright chroma-key green background (#00FF00) only, ZERO drop shadows outside the frame, ZERO text, ZERO letters, ZERO numbers, ZERO Korean or English words anywhere. Clean chamfered metallic gold corners, subtle inner blue-gold glow, completely blank dark-navy interior space for in-game text. Crisp vector-like anime game UI edges, 16:9 high resolution.`
+              prompt: `2D mobile RPG anime game UI asset matching the exact deep glossy navy-blue and brushed metallic gold beveled trim style of the attached reference image. Pure flat solid bright chroma-key green background (#00FF00) ONLY, ZERO drop shadows outside the frame, ZERO text, ZERO letters, ZERO numbers anywhere. Clean chamfered metallic gold corners, subtle inner blue-gold glow, completely blank dark-navy interior space for in-game text. Crisp vector-like game UI edges, 16:9 high resolution.`
             },
             {
+              group: 'action', sample: 'walk/captain-combo-6.webp',
               label: '[사진8] 게임 스킬 12컷 스프라이트 시트 (4×3 크로마키)',
               desc: '조운 용담창 같은 캐릭터 스킬을 게임 동작으로 바로 넣기 위한 4열×3행 12컷 스프라이트 시트입니다. 모든 컷의 캐릭터 크기·발바닥 선을 100% 통일하고 테두리·글자·배경을 제거해 뽑습니다.',
               ref: '스킬을 쓸 캐릭터의 전신 단독 기준 이미지 1장 (예: 조운 SD 전신 이미지)',
               save: 'assets/ 폴더에 저장 → AI가 초록 배경(#00FF00) 제거 후 12등분 투명 프레임으로 자동 분할합니다.',
-              prompt: `[수행비서 유리 · 게임 스킬 12컷 스프라이트 시트 프롬프트]\n대상 캐릭터·스킬: ${topic === '<캐릭터 또는 매장명>' ? '조운 - 용담창 스킬' : topic}\n\n캐릭터 전신 단독 기준 이미지 1장을 첨부하고 아래 영문 프롬프트로 4열×3행(12컷) 스프라이트 시트를 생성하세요:\n2D mobile game sprite sheet animation sequence using the attached character (${topic === '<캐릭터 또는 매장명>' ? 'chibi/SD Zhao Yun with silver dragon spear' : topic}) as 100% exact reference (keep identical face, hair, armor/outfit, weapon, and accessories across all 12 frames).\nArrange exactly 12 equal-sized animation frames in a strict invisible 4-column x 3-row grid (left-to-right, top-to-bottom) on a PURE FLAT SOLID BRIGHT CHROMA-KEY GREEN BACKGROUND (#00FF00).\nCRITICAL GAME SPRITE RULES:\n- ZERO panel borders, ZERO grid lines, ZERO boxes, ZERO text, ZERO numbers, ZERO Korean or English labels, ZERO floor shadows, ZERO full-panel background fills.\n- IDENTICAL character scale, IDENTICAL camera distance, and IDENTICAL horizontal baseline (feet aligned on the same level) across ALL 12 frames. NO close-ups, NO zoom-in, NO cut-in frames.\n- Character faces RIGHT in all 12 frames with generous empty green margin around weapon tips and energy effects so nothing clips or overlaps adjacent frames.\n12-frame special skill animation sequence:\nRow 1: (1) ready combat stance, (2) gathering glowing energy along weapon/hands, (3) fast wind-up spin with crisp motion arc, (4) low forward dash stance.\nRow 2: (5) swirling elemental/dragon aura around body, (6) translucent glowing energy dragon/spirit coiling behind weapon, (7) powerful forward signature lunge thrust releasing energy burst, (8) peak impact flash bursting from weapon tip (character still full-body at same scale!).\nRow 3: (9) piercing follow-through strike with sharp energy shards, (10) sweeping spin-slash finisher with sparkling aura, (11) graceful landing crouch with cape/outfit billowing, (12) calm victorious finish stance.\nCrisp 2D Korean game cel-shaded art style, clean dark outlines, ultra-clean edges against #00FF00 green.`
+              prompt: `2D mobile game sprite sheet animation using the attached character as 100% exact reference across all 12 frames (keep identical face, hair, armor/outfit, weapon, and accessories).\nArrange 12 equal-sized full-body frames in an invisible 4-column x 3-row grid (left-to-right, top-to-bottom) on a PURE FLAT SOLID #00FF00 CHROMA-KEY GREEN BACKGROUND.\nCRITICAL RULES: ZERO panel borders, ZERO grid lines, ZERO boxes, ZERO text, ZERO numbers, ZERO floor shadows, ZERO full-panel background fills. IDENTICAL character scale, camera distance, and foot baseline across ALL 12 frames (NO close-ups, NO zoom-in). Facing RIGHT in all 12 frames with generous empty green margin around weapon tips and energy effects.\nRow 1: (1) ready combat stance, (2) charging glowing cyan energy on weapon, (3) crisp wind-up spin, (4) low forward dash stance.\nRow 2: (5) swirling cyan energy aura around body, (6) translucent glowing blue dragon coiling behind weapon, (7) powerful forward lunge thrust with cyan burst, (8) peak impact flash (full-body same scale).\nRow 3: (9) piercing follow-through strike with sharp sparks, (10) sweeping spin-slash, (11) graceful landing crouch, (12) calm finish stance.\nCrisp 2D cel-shaded game art style, clean dark outlines, ultra-clean edges against #00FF00 green.`
             },
             {
+              group: 'char', sample: 'walk/yuri-yoga-1.webp',
               label: '[사진9] 캐릭터 레깅스·요가 기준 사진 (16:9 크로마키)',
               desc: '복싱짐 요가·필라테스 영상의 첫 프레임으로 쓸 레깅스 운동복 + 요가매트 기준 사진을 뽑는 프롬프트입니다. 기존 얼굴을 유지하면서 복장만 운동복으로 바꿉니다.',
               ref: '해당 캐릭터의 정면 전신 기준 PNG 1장 (예: yuri-ref-front.png)',
               save: 'assets/ 폴더에 "<이름>-요가-기준.png"로 저장 → 이후 요가 영상 1편의 기준 사진으로 사용합니다.',
-              prompt: `[수행비서 유리 · 캐릭터 레깅스/요가 기준 사진 프롬프트]\n대상 캐릭터: ${topic === '<캐릭터 또는 매장명>' ? '수행비서 유리 (yuri-ref-front.png 첨부)' : topic}\n\n해당 캐릭터의 정면 기준 이미지를 첨부하고 아래 영문 프롬프트로 16:9 레깅스·요가 기준 사진을 생성하세요:\nUsing the attached Korean webtoon 2D anime female character as exact face and hair reference (keep 100% identical face, eyes, warm smile, and long wavy hair). Change her outfit to chic athletic yoga wear: a fitted ivory/white athletic sports crop top and sleek charcoal-black high-waisted yoga leggings, barefoot, kneeling gracefully in a 3/4 front-facing yoga prayer pose on a sleek slate-blue yoga mat laid flat. Pure flat solid bright chroma-key green background (#00FF00) only, ZERO floor shadows, ZERO gym background, ZERO text, ZERO watermarks. Wide 16:9 full-body framing with generous empty green margin on all four sides. Crisp Korean webtoon cel-shaded illustration style.`
+              prompt: `Using the attached Korean webtoon 2D anime female character as 100% exact face and hair reference (keep identical face, eyes, warm smile, and long wavy hair). Change her outfit to chic athletic yoga wear: a fitted ivory/white athletic sports crop top and sleek charcoal-black high-waisted yoga leggings, barefoot, kneeling gracefully in a 3/4 front-facing yoga prayer pose on a sleek slate-blue yoga mat laid flat. Pure flat solid bright chroma-key green background (#00FF00) ONLY, ZERO floor shadows, ZERO gym background, ZERO text, ZERO watermarks. Wide 16:9 full-body framing with generous empty green margin on all four sides. Crisp Korean webtoon cel-shaded illustration style.`
             },
             {
+              group: 'motion', sample: 'walk/yuri-east-4.webp',
               label: '[영상1] 캐릭터 걷기·인사 영상 (9:16 크로마키)',
               desc: '사무실을 걸어 다니거나 45도 공손히 인사하는 캐릭터 12~24프레임 스프라이트 추출용 9:16 크로마키 영상 프롬프트입니다.',
               ref: '해당 캐릭터의 정면/측면/뒷면 전신 기준 PNG 1장',
               save: 'assets/ 폴더에 저장 → AI가 초록 배경을 제거해 12~24프레임 걷기/인사 WebP로 추출합니다.',
-              prompt: `[수행비서 유리 · 2D 애니 캐릭터 걷기/인사 영상 프롬프트]\n대상: ${topic}\n\n해당 캐릭터의 전신 기준 이미지를 첨부하고 아래 영문 프롬프트를 그대로 사용하세요 (Google Flow / Veo 3.1 / Kling):\nKorean 2D webtoon manhwa anime illustration style, full-body view of the attached character (${topic}). Keep 100% identical face, hairstyle, outfit, and shoes. Smooth seamless 5-second loop of a natural confident in-place treadmill walk cycle (or polite 45-degree bow greeting and smooth return to upright standing pose). CRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only, zero floor shadows, zero props, zero gradients. 100% static locked tripod camera (ZERO zoom, ZERO pan, ZERO shake). Keep full body from head to shoes completely inside the 9:16 frame with generous margins on all sides. Crisp clean anime line art, smooth 24fps, no text, no watermark.`
+              prompt: `Animate the attached Korean 2D webtoon anime character (preserve 100% identical face, hairstyle, outfit, and shoes) in a smooth 5-second seamless loop.\nAction: Performs a steady, natural in-place treadmill walk cycle with clean arm swing, alternating footwork, and constant head height returning cleanly to frame 1.\nSTRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO props, ZERO gradients, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO shake). Keep full body from head to shoes centered in the middle 60% of the frame with generous green margin on all sides. NO extra limbs, NO outfit morphing, crisp 2D cel-shaded 24fps.`
             },
             {
+              group: 'motion', sample: 'status-bg-pc.webp',
               label: '[영상2] 상태창 16:9 프로필 영상 (황금 러그 · 고정 카메라)',
               desc: '직원을 클릭했을 때 열리는 전체화면 상태창 배경 영상입니다. 반드시 UI 없는 황금 러그 단일 기준 이미지 1장만 첨부해야 합니다.',
               ref: '상태창-영상기준-<직원이름>.png 1장만 첨부 (예: 상태창-영상기준-수아.png · 2장 첨부 금지!)',
               save: 'assets/ 폴더에 "<이름>-상태창-영상.mp4"로 저장 → AI가 status/<id>-full.mp4로 고화질 적용합니다.',
-              prompt: `[수행비서 유리 · 상태창 16:9 고화질 프로필 영상 프롬프트]\n대상: ${topic}\n\n반드시 UI 없는 황금 러그 16:9 단일 기준 이미지 1장만 첨부하고 아래 영문 프롬프트를 그대로 사용하세요:\nAnimate from this exact 16:9 first frame in ultra-sharp, clean Korean 2D webtoon anime illustration quality (crisp line art, clear facial details, high clarity, zero blur). 100% STATIC LOCKED TRIPOD CAMERA. ZERO zoom, ZERO pan, ZERO tilt, ZERO camera movement. The entire office background, panoramic windows, city skyline, wooden executive desk, plants, polished floor, and golden oval floor rug must remain 100% frozen and unchanged. Preserve the EXACT character face, eyes, hair, outfit, accessories, and shoes from frame 1 without ANY alteration. Both feet stay planted cleanly on the center of the golden oval rug throughout the entire clip. Smooth 8-second seamless loop: (0s-4s) gentle breathing, natural eye blinks, subtle hair sway, warm confident smile; (4s-8s) gracefully raise one hand slightly in a polite welcoming gesture with a gentle nod, then smoothly return to the exact starting pose of frame 1. No text, no UI boxes, no watermark, clean 24fps.`
+              prompt: `Animate from this exact 16:9 first frame in ultra-sharp Korean 2D webtoon anime illustration quality (crisp line art, clear facial details, zero blur).\n100% STATIC LOCKED TRIPOD CAMERA: ZERO zoom, ZERO pan, ZERO tilt, ZERO camera movement.\nThe entire office background, panoramic windows, city skyline, wooden executive desk, plants, polished floor, and golden oval floor rug must remain 100% frozen and unchanged.\nPreserve the EXACT character face, eyes, hair, outfit, accessories, and shoes from frame 1 without ANY alteration. Both feet stay planted cleanly on the center of the golden oval rug.\nSmooth 6-second seamless loop: Standing poised on the golden oval rug, breathes gently, blinks naturally with a warm smile, gracefully raises one hand slightly in a polite welcoming gesture with a gentle nod, and smoothly lowers the hand back to the exact starting pose of frame 1.\nZERO text, ZERO UI boxes, ZERO watermark, NO morphing, smooth 24fps.`
             },
             {
+              group: 'motion', sample: 'walk/sua-stretch-10.webp',
               label: '[영상3] 신관 대기·스트레칭·휴식 동작 (9:16 크로마키)',
               desc: '직원이 제자리에 서서 가볍게 스트레칭하거나 메모·휴식을 취하는 24프레임 대기 동작 추출용 영상 프롬프트입니다.',
               ref: '해당 직원의 정면 전신 기준 PNG 1장',
               save: 'assets/ 폴더에 저장 → AI가 초록 배경을 제거해 24프레임 대기 WebP로 추출합니다.',
-              prompt: `[수행비서 유리 · 제자리 대기/스트레칭 동작 영상 프롬프트]\n대상: ${topic}\n\n해당 직원의 전신 기준 이미지를 첨부하고 아래 영문 프롬프트를 사용하세요:\nKorean 2D webtoon manhwa anime illustration style, full-body front-facing standing view of the attached character (${topic}). Smooth 5-second seamless loop: starts in a relaxed upright standing pose, gently stretches arms or glances at a memo/tablet with a warm relaxed smile, then smoothly returns to the exact starting pose. CRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only, zero floor shadows, zero props, zero gradients. 100% locked static camera, zero zoom, zero pan. Generous headroom above head so raised hands never clip the 9:16 frame. Feet stay planted on the exact same spot. Crisp anime line art, 24fps, no text.`
+              prompt: `Animate the attached Korean 2D webtoon anime character (preserve 100% identical face, hair, outfit, and shoes) in a smooth 5-second seamless loop.\nAction: Starts in a relaxed upright standing pose, gently raises both arms for a light refreshing stretch with a bright smile, rolls shoulders smoothly, and lowers arms back to the exact starting pose.\nSTRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO props, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO shake). Generous empty green margin above raised hands and below shoes. Feet stay anchored on the exact same floor spot. NO morphing, crisp 2D cel-shaded 24fps.`
             },
             {
+              group: 'motion', sample: 'walk/captain-idle2-6.webp',
               label: '[영상4] 캡틴 서서 대기 모션 (손목시계·넥타이 정돈)',
               desc: '캡틴이 바닥에 가만히 서 있을 때 손목시계를 확인하고 정장 소매·넥타이를 정돈한 뒤 팔짱을 끼는 CEO 대기 모션 프롬프트입니다.',
               ref: '캡틴-3D변환용-기준.png (네이비 정장 · 버건디 넥타이 전신 기준)',
               save: 'assets/캡틴-대기모션.mp4로 저장 → AI가 24프레임(captain-idle2-1~24.webp)으로 적용합니다.',
-              prompt: `[수행비서 유리 · 캡틴 서서 대기 모션 영상 프롬프트]\n기준 이미지: 캡틴-3D변환용-기준.png 첨부\n\nKorean 2D webtoon manhwa anime illustration style, full-body front-facing standing view of a tall handsome Korean male CEO in his 30s with neat short black hair, wearing a tailored dark navy suit, crisp white dress shirt, dark burgundy necktie, and polished black leather dress shoes. Action sequence (smooth 5-second seamless loop): Starts in a relaxed upright standing pose, raises his left wrist to briefly check a sleek wristwatch, smoothly lowers his arm and adjusts his right suit cuff and tie with calm confidence, then gently folds his arms across his chest with a subtle confident nod, and smoothly returns to the exact starting standing pose. CRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only, zero floor shadows, zero background objects, zero gradients. 100% locked static camera, no zoom, no pan, no shake. Keep full body from head to shoes completely inside the frame with generous margin. Feet stay planted on the exact same spot. Clean crisp anime line art, 24fps, no text, no watermark.`
+              prompt: `Animate the attached Korean 2D webtoon anime male CEO character (preserve 100% identical face, short black hair, tailored dark navy suit, white shirt, burgundy tie, and black dress shoes) in a smooth 5-second seamless loop.\nAction: Starts in a poised upright standing pose, raises left wrist briefly to check a wristwatch, smoothly lowers arm to adjust right suit cuff and tie with calm confidence, and returns smoothly to the exact starting standing pose.\nSTRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO background objects, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO shake). Character stays centered in the middle 60% of the frame with feet anchored on the exact same ground line. NO extra limbs, NO suit morphing, crisp 2D cel-shaded 24fps.`
             },
             {
+              group: 'motion', sample: 'walk/yuri-wait2-6.webp',
               label: '[영상5] 수행비서 유리 서서 대기 모션 (스마트폰·머리 넘기기)',
               desc: '수행비서 유리가 대기할 때 스마트폰 일정을 확인하고 긴 웨이브 머리를 귀 뒤로 넘기며 미소 짓는 대기 모션 프롬프트입니다.',
               ref: 'yuri-ref-front.png (베이지 투피스 정장 전신 기준)',
               save: 'assets/유리-대기모션.mp4로 저장 → AI가 24프레임(yuri-wait2-1~24.webp)으로 적용합니다.',
-              prompt: `[수행비서 유리 · 유리 서서 대기 모션 영상 프롬프트]\n기준 이미지: yuri-ref-front.png 첨부\n\nKorean 2D webtoon manhwa anime illustration style, full-body front-facing standing view of an elegant Korean female executive secretary in her 20s with long dark brown wavy hair, wearing a light beige cropped tailored jacket with gold buttons, white inner top, matching beige mini-skirt, and beige pointed-toe high heels. Action sequence (smooth 5-second seamless loop): Starts in a poised upright standing pose holding a slim smartphone lightly in one hand, glances briefly at the smartphone screen to check the schedule with a gentle attentive smile, lowers the phone and gracefully tucks a strand of wavy hair behind her ear with her other hand, lightly smooths her beige jacket hem, then looks forward warmly with a polite composed posture and smoothly returns to the exact starting standing pose. CRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only, zero floor shadows, zero background objects, zero gradients. 100% locked static camera, no zoom, no pan, no shake. Keep full body from head to heels completely inside the frame with generous margin. Feet stay planted on the exact same spot. Clean crisp anime line art, 24fps, no text, no watermark.`
+              prompt: `Animate the attached Korean 2D webtoon anime female secretary character (preserve 100% identical face, long dark brown wavy hair, light beige cropped jacket, white top, beige mini-skirt, and beige heels) in a smooth 5-second seamless loop.\nAction: Starts in a poised standing pose holding a slim smartphone, glances briefly at the screen with a gentle smile, lowers phone and gracefully tucks a strand of wavy hair behind one ear, and returns smoothly to the exact starting standing pose.\nSTRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO background objects, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO shake). Character stays centered in the middle 60% of the frame with feet anchored on the exact same ground line. NO morphing, crisp 2D cel-shaded 24fps.`
             },
             {
+              group: 'action', sample: 'tv/jinmi.webp',
               label: '[영상6] 매장·음식 SNS 홍보 숏폼 영상 (9:16 릴스·쇼츠)',
               desc: '인스타그램 릴스·틱톡·유튜브 쇼츠에 바로 올릴 수 있는 매장 음식 시네마틱 홍보 영상 프롬프트와 한글 자막 카피 3줄을 요청합니다.',
               ref: '홍보할 매장의 대표 음식 사진 1~2장 (선택)',
               save: '생성된 9:16 숏폼 영상은 인스타그램·틱톡·유튜브 쇼츠 및 서관 홍보 스크린에 활용합니다.',
-              prompt: `[수행비서 유리 · 매장/음식 SNS 숏폼 홍보 영상 프롬프트 작성]\n대상: ${topic}\n\n인스타그램 릴스·틱톡·유튜브 쇼츠(9:16, 8초)용 시네마틱 음식·매장 홍보 영상 프롬프트(영문 영상 프롬프트 + 한글 자막 카피 3줄 + QR메뉴판 안내 CTA)를 작성해 주세요.`
+              prompt: `Cinematic mouth-watering 9:16 vertical short-form restaurant food commercial video (8 seconds). Ultra-sharp macro food cinematography, warm appetizing restaurant lighting, rising steam, glistening textures, smooth slow-motion camera glide, vibrant natural colors, ZERO text overlays, ZERO watermarks, 24fps high clarity.\n\n[SNS 한글 자막·카피 추가 요청]\n1) 시선을 끄는 3초 후킹 자막 + 본문 한글 자막 3줄\n2) 마지막 다국어 QR메뉴판 안내 CTA 문구\n3) 베트남·한국 손님 검색용 해시태그 10개`
             },
             {
-              label: '[영상7] 캡틴 새로운 10단 콤보 (격투·태권도 Vol.2)',
-              desc: '캡틴의 9번 [필살] 연속 30단 콤보에 들어가는 고화질 격투·태권도 10단 콤보 영상 생성용 영문 프롬프트입니다.',
+              group: 'action', sample: 'walk/captain-combo3-12.webp',
+              label: '[영상7] 캡틴 격투·태권도 콤보 영상 (16:9 크로마키)',
+              desc: '캡틴의 9번 [필살] 연속 30단 콤보에 들어가는 고화질 격투·태권도 콤보 영상 생성용 순수 영문 프롬프트입니다.',
               ref: '캡틴-10단콤보-기준.png (또는 정장 차림의 격투 자세 남성.png)',
               save: 'assets/ 폴더에 저장 → AI가 48프레임 투명 WebP(captain-combo3)로 추출해 스킬에 연결합니다.',
-              prompt: `[수행비서 유리 · 캡틴 새로운 10단 콤보(Vol.2) 영상 생성 프롬프트]\n대상: ${topic === '<캐릭터 또는 매장명>' ? '캡틴 (네이비 정장 · 버건디 넥타이)' : topic}\n\n첨부한 캡틴 격투 자세 기준 이미지를 넣고 아래 영문 프롬프트를 그대로 사용해 16:9 격투 10단 콤보(Vol.2) 영상을 생성하세요 (Google Flow / Veo 3.1 / Kling / Gemini Video):\nUsing the attached Korean webtoon 2D anime male character as exact reference (keep 100% identical face, short black hair, tailored navy suit, white shirt, burgundy necktie, black dress shoes). Pure flat solid clean light-gray studio background (#E8ECF2), ZERO floor grid, ZERO shadows, ZERO props, ZERO text, ZERO hit-spark VFX. Strictly 100% static locked tripod side-view camera (ZERO zoom, ZERO pan, ZERO camera shake). Wide 16:9 full-body framing with generous empty margins around head and shoes so high kicks and jumps never clip. Facing right in martial-arts guard stance, the character stays centered in-place (minimal horizontal drift) and executes a brand-new, crisp, explosive 10-hit fighting-game martial arts combo in 8 seconds: (1) sharp lead low-kick sweep, (2) snappy left body hook, (3) right body hook, (4) rising explosive uppercut, (5) fast switch knee strike, (6) spinning back-fist, (7) crisp mid-level side thrust kick, (8) lightning spinning back kick, (9) high airborne 360-degree tornado roundhouse kick, (10) dramatic jumping downward axe-kick finisher, landing smoothly back into the exact starting right-facing guard stance. Crisp Korean webtoon cel-shaded 2D animation, clean silhouette edges, smooth fluid fighting-game keyframes.`
+              prompt: `Animate the attached Korean 2D webtoon anime male character (preserve 100% identical face, short black hair, tailored dark navy suit, white shirt, burgundy tie, black dress shoes) performing a crisp martial-arts combo facing RIGHT in-place.\nFocused 3-beat continuous 6-second animation:\n1) Preparation: Starts in tight martial-arts guard stance with feet anchored cleanly.\n2) Core Action: Executes a snappy 4-hit Taekwondo combo in-place: fast jab, cross punch, spinning mid-kick, and high roundhouse kick with sharp clean silhouettes.\n3) Clean Return: Lands cleanly on the exact same floor spot and returns smoothly to the starting guard stance.\nSTRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO props, ZERO hit-spark VFX, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO shake). Character stays centered in the middle 60% of the 16:9 frame with generous green margin. NO extra limbs, NO suit morphing, crisp 2D cel-shaded 24fps.`
             },
             {
+              group: 'action', sample: 'walk/captain-combo-6.webp',
               label: '[영상8] 게임 스킬 애니메이션 영상 (16:9 크로마키 · 추천)',
-              desc: '12컷 사진 시트보다 훨씬 부드럽고 얼굴·의상 깨짐 없이 게임 스킬(예: 조운 용담창)을 뽑는 6~8초 크로마키 영상 프롬프트입니다. 24~36프레임으로 자동 추출해 게임에 넣습니다.',
+              desc: '12컷 사진 시트보다 훨씬 부드럽고 얼굴·의상 깨짐 없이 게임 스킬(예: 조운 용담창/백룡회오리)을 뽑는 6초 집중 크로마키 영상 프롬프트입니다.',
               ref: '스킬을 쓸 캐릭터의 전신 단독 기준 이미지 1장 (예: 조운 SD 전신 이미지)',
               save: 'assets/ 폴더에 저장 → AI가 초록 배경(#00FF00)을 제거해 24~36프레임 투명 스킬 동작으로 추출합니다.',
-              prompt: `[수행비서 유리 · 게임 스킬 크로마키 애니메이션 영상 프롬프트]\n대상 캐릭터·스킬: ${topic === '<캐릭터 또는 매장명>' ? '조운 - 용담창 스킬' : topic}\n\n캐릭터 전신 단독 기준 이미지 1장을 첨부하고 아래 영문 프롬프트로 16:9 스킬 영상을 생성하세요 (Google Flow / Veo 3.1 / Kling):\nAnimate the attached 2D game character (${topic === '<캐릭터 또는 매장명>' ? 'chibi/SD Zhao Yun with silver dragon spear' : topic}) performing their signature special skill in crisp 2D Korean mobile RPG game animation style.\nPreserve the EXACT character face, hairstyle, armor/outfit, weapon, and accessories from the reference image without ANY alteration.\nAction sequence (smooth explosive 6-to-8-second game skill animation facing RIGHT, staying centered in-place with minimal horizontal drift):\n(0s–1.5s) Starts in ready combat stance, gathers crackling glowing energy onto the weapon, then executes a rapid circular wind-up spin.\n(1.5s–3.5s) Swirling elemental/dragon aura erupts around the character as a luminous translucent energy dragon/spirit coils around the weapon.\n(3.5s–5.5s) Executes a blazing forward signature thrust releasing the glowing energy burst forward with sharp impact sparks, followed by a spinning slash finisher.\n(5.5s–7.5s) Lands gracefully with cape/outfit fluttering and smoothly returns to the exact starting ready combat stance.\nCRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) EVERYWHERE. ZERO floor shadows, ZERO background scenery, ZERO full-screen color flashes, ZERO text, ZERO watermark. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO camera shake). Wide 16:9 full-body framing with generous empty green margin on all four sides so weapon tips and energy aura never clip. Clean crisp 2D game cel-shading, smooth 24fps.`
+              prompt: `Animate the attached 2D chibi/SD game character (preserve 100% identical face, hair, armor, weapon, and accessories) performing a clean 2D mobile RPG special skill facing RIGHT in-place.\nFocused 3-beat continuous 6-second animation:\n1) Preparation: Starts in ready combat stance and gathers crackling cyan-blue energy along the weapon tip with a crisp wind-up.\n2) Core Action: Executes one explosive forward signature lunge thrust in-place, unleashing a focused glowing cyan-blue energy burst and translucent dragon aura from the weapon tip.\n3) Clean Return: Recovers balance smoothly as the aura fades and returns cleanly to the exact starting ready stance.\nSTRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO background scenery, ZERO full-screen color flashes, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake, ZERO cutaways). Character stays centered in the middle 60% of the 16:9 frame with generous empty green margin on all four sides and feet anchored on the exact same horizontal ground line. Strict anatomy and weapon lock: NO extra limbs, NO weapon morphing, crisp 2D cel-shaded 24fps.`
             },
             {
+              group: 'action', sample: 'walk/yuri-yoga-12.webp',
               label: '[영상9] 요가 손동작·상체 스트레칭 (1편 · 16:9 크로마키)',
               desc: '요가 매트 위에서 합장 시작 → 팔 들기 스트레칭 → 좌/우 옆구리 스트레칭 → 호흡 후 합장 복귀까지 이어지는 1편 요가 루프 영상 프롬프트입니다.',
               ref: '유리-요가-기준.png (16:9 레깅스·요가매트 크로마키 기준 사진 1장)',
               save: 'assets/ 폴더에 "<이름>-요가-1편.mp4"로 저장 → 2편 필라테스 영상과 48프레임 연속 루프로 합칩니다.',
-              prompt: `[수행비서 유리 · 요가 손동작/상체 스트레칭(1편) 영상 프롬프트]\n기준 이미지: 유리-요가-기준.png 1장 첨부\n\nAnimate from this exact 16:9 first frame in crisp Korean 2D webtoon manhwa anime illustration style. Preserve the EXACT character face, long dark brown wavy hair, white/ivory athletic crop top, charcoal-black high-waisted yoga leggings, and slate-blue yoga mat from frame 1 without ANY alteration.\nAction sequence (smooth, graceful 8-second seamless yoga loop on the yoga mat):\n- (0s–2s) Starts kneeling gracefully in prayer pose on the yoga mat, inhales calmly, and slowly raises both arms overhead into a graceful upward stretch with a serene smile.\n- (2s–4.5s) Gently tilts her upper body to the right for a smooth side-body yoga stretch with one hand resting lightly on the mat, then smoothly arcs over to the left side stretch.\n- (4.5s–6.5s) Transitions smoothly to resting both hands lightly on her knees/thighs, gently rolling her shoulders back and opening her chest in a calm deep-breath yoga posture.\n- (6.5s–8s) Smoothly brings both hands back together in front of her chest into the exact starting kneeling prayer pose of frame 1.\nCRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only everywhere around the character and mat. ZERO floor shadows, ZERO gym equipment, ZERO walls, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake). The yoga mat stays 100% fixed in the exact same position throughout the entire clip. Generous green margin above raised hands so nothing clips. Clean crisp anime line art, smooth 24fps.`
+              prompt: `Animate smoothly from this exact 16:9 first frame in crisp Korean 2D webtoon anime style. Preserve the EXACT character face, long dark brown wavy hair, white athletic crop top, black high-waisted yoga leggings, and slate-blue yoga mat from frame 1 without ANY alteration.\nFocused 3-beat 8-second loop on the fixed yoga mat:\n1) Preparation: Starts kneeling gracefully in prayer pose on the mat and slowly raises both arms overhead in a serene upward stretch.\n2) Core Action: Gently tilts upper body right and then left in smooth side-body yoga stretches with a calm smile.\n3) Clean Return: Brings both hands smoothly back together in front of chest into the exact starting kneeling prayer pose of frame 1.\nThe yoga mat stays 100% locked in the exact same screen position throughout the clip.\nSTRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO gym walls, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO shake). Generous green margin above raised hands. NO morphing, crisp 2D cel-shaded 24fps.`
             },
             {
+              group: 'action', sample: 'walk/yuri-yoga-32.webp',
               label: '[영상10] 필라테스 다리 찢기 연결 영상 (2편 · 1편 끝장면 연결)',
               desc: '1편 요가 영상의 마지막 프레임을 그대로 첫 프레임으로 넣어, 무릎 합장 → 다리 찢기 스트레칭 → 상체 앞으로 숙이기 → 무릎 합장 복귀까지 1편과 끊김 없이 연결하는 2편 프롬프트입니다.',
               ref: '유리-필라테스-연결기준.png (1편 요가 영상의 마지막 프레임 PNG 1장)',
               save: 'assets/ 폴더에 "<이름>-필라테스-2편.mp4"로 저장 → 1편+2편을 48프레임 무한 루프로 연결합니다.',
-              prompt: `[수행비서 유리 · 필라테스 다리 찢기 연결 영상(2편) 프롬프트]\n기준 이미지: 유리-필라테스-연결기준.png 1장 첨부 (1편 마지막 장면)\n\nAnimate smoothly from this exact 16:9 first frame in crisp Korean 2D webtoon manhwa anime illustration style. Preserve the EXACT character face, eyes, long dark brown wavy hair, white athletic sports crop top, black high-waisted yoga leggings, bare feet, and slate-blue yoga mat from frame 1 without ANY alteration.\nAction sequence (smooth, graceful 8-to-10-second seamless Pilates leg-split flexibility loop on the yoga mat):\n- (0s–2s) Starting from the exact kneeling prayer pose of frame 1, she places her hands lightly on the mat, shifts gracefully onto her seat, and smoothly extends both legs out wide to the left and right into an elegant seated Pilates wide-legged straddle / full side-split stretch across the yoga mat with pointed toes and straight posture.\n- (2s–4.5s) Holding the wide leg-split stretch gracefully, she raises her left arm overhead and bends smoothly toward her right leg, reaching her fingertips toward her right foot in a graceful Pilates side stretch, then smoothly flows across to stretch toward her left foot.\n- (4.5s–7s) Returning upright in the wide split, she gently leans her torso forward with both hands sliding lightly forward along the center of the mat in a deep, poised Pilates straddle forward-fold stretch with a calm, focused smile.\n- (7s–10s) She smoothly lifts her torso back up, gracefully draws both legs back together, and returns smoothly into the exact starting kneeling prayer pose of frame 1 so the video loops seamlessly back into part 1.\nCRITICAL TECHNICAL RULES: Pure flat solid chroma-key bright green background (#00FF00) only everywhere around the character and mat. ZERO floor shadows, ZERO gym equipment, ZERO walls, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake). The slate-blue yoga mat stays 100% fixed in the exact same position on screen throughout the entire clip. Keep full extended legs, feet, and raised arms completely inside the 16:9 frame with generous green margin. Crisp clean anime line art, smooth 24fps.`
+              prompt: `Animate smoothly from this exact 16:9 first frame in crisp Korean 2D webtoon anime style. Preserve the EXACT character face, eyes, long dark brown wavy hair, white athletic crop top, black high-waisted yoga leggings, bare feet, and slate-blue yoga mat from frame 1 without ANY alteration.\nFocused 3-beat 8-second loop on the fixed yoga mat:\n1) Preparation: Starting from the exact kneeling prayer pose of frame 1, places hands lightly on the mat, shifts gracefully onto her seat, and extends both legs wide into a sleek seated Pilates straddle leg-split stretch.\n2) Core Action: Holding the wide leg-split gracefully, reaches smoothly toward the right foot, then left foot, then leans forward gently in a poised straddle stretch with a calm smile.\n3) Clean Return: Lifts torso smoothly back up and draws both legs back together into the exact starting kneeling prayer pose of frame 1.\nThe slate-blue yoga mat stays 100% locked in the exact same screen position throughout the clip.\nSTRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO gym walls, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO shake). Generous green margin around extended legs and raised arms. NO morphing, crisp 2D cel-shaded 24fps.`
             },
           ];
-          say('원하는 에셋 프롬프트를 누르세요! (총 19종 · 아래 입력창이나 새 게임창 안에서 캐릭터·스킬명을 바로 넣을 수 있어요)');
+          say('카테고리별로 정리된 19종 프롬프트예요! 누르면 순수 영문만 자동 복사되고 견본 사진 창이 열려요.');
           if (listEl) {
-            listEl.innerHTML = presets.map((pr, idx) =>
-              `<button type="button" class="oa-f-choice" data-yuri-preset="${idx}">${escHtml(pr.label)}</button>`
-            ).join('');
-            listEl.hidden = false;
-            listEl.querySelectorAll('[data-yuri-preset]').forEach(btn => {
-              btn.addEventListener('click', async () => {
-                const pr = presets[Number(btn.dataset.yuriPreset)];
-                const liveTopic = (inp?.value || '').trim() || (topic !== '<캐릭터 또는 매장명>' ? topic : '');
-                const finalPrompt = liveTopic
-                  ? pr.prompt
-                      .replaceAll('<캐릭터 또는 매장명>', liveTopic)
-                      .replaceAll('조운 - 용담창 스킬', liveTopic)
-                      .replaceAll('chibi/SD Zhao Yun with silver dragon spear', liveTopic)
-                      .replaceAll('수행비서 유리 (yuri-ref-front.png 첨부)', liveTopic)
-                      .replaceAll('캡틴 (네이비 정장 · 버건디 넥타이)', liveTopic)
-                  : pr.prompt;
-                const ok = await copyText(finalPrompt);
-                if (inp) inp.value = '';
-                SFX.send();
-                voice('yuri', 'ok', 0.15, { interrupt: true });
-                say(ok
-                  ? `"${pr.label}"${liveTopic ? ` (${liveTopic})` : ''} 복사 완료! 새 게임창에서 확인하거나 바로 수정할 수 있어요.`
-                  : `"${pr.label}" 설명 창을 열었어요. 창 안에서 [적용 & 복사]를 눌러 주세요.`);
-                openYuriPromptModal(pr, ok, liveTopic);
+            const GROUPS = [
+              ['all', `전체(${presets.length})`],
+              ['char', '🖼️ 캐릭터·앉기'],
+              ['env', '🏢 배경·UI'],
+              ['motion', '🎬 대기·상태창'],
+              ['action', '⚔️ 스킬·운동·SNS'],
+            ];
+            let activeGrp = 'all';
+            const renderPresetList = () => {
+              const tabsHtml = `<div class="oa-yuri-tabs">${GROUPS.map(([g, lbl]) =>
+                `<button type="button" class="oa-yuri-tab${g === activeGrp ? ' on' : ''}" data-yuri-grp="${g}">${lbl}</button>`
+              ).join('')}</div>`;
+              const btnsHtml = presets.map((pr, idx) => {
+                if (activeGrp !== 'all' && pr.group !== activeGrp) return '';
+                const th = pr.sample ? `<img class="oa-f-choice-th" src="/static/office-anime/assets/${wEsc(pr.sample)}" alt="">` : '';
+                return `<button type="button" class="oa-f-choice with-thumb" data-yuri-preset="${idx}">${th}<span>${escHtml(pr.label)}</span></button>`;
+              }).join('');
+              listEl.innerHTML = tabsHtml + btnsHtml;
+              listEl.hidden = false;
+              listEl.querySelectorAll('[data-yuri-grp]').forEach(tb => {
+                tb.addEventListener('click', () => {
+                  activeGrp = tb.dataset.yuriGrp || 'all';
+                  SFX.tap();
+                  renderPresetList();
+                });
               });
-            });
+              listEl.querySelectorAll('[data-yuri-preset]').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                  const pr = presets[Number(btn.dataset.yuriPreset)];
+                  const liveTopic = (inp?.value || '').trim() || topic;
+                  const finalPrompt = liveTopic ? buildSmartYuriPrompt(pr, liveTopic, '') : pr.prompt;
+                  const ok = await copyText(finalPrompt);
+                  if (inp) inp.value = '';
+                  SFX.send();
+                  voice('yuri', 'ok', 0.15, { interrupt: true });
+                  say(ok
+                    ? `"${pr.label}"${liveTopic ? ` (${liveTopic})` : ''} 순수 영문 복사 완료! 견본 창에서 바로 확인·수정하세요.`
+                    : `"${pr.label}" 견본 창을 열었어요. 창 안에서 [맞춤 생성 & 복사]를 눌러 주세요.`);
+                  openYuriPromptModal(pr, ok, liveTopic);
+                });
+              });
+            };
+            renderPresetList();
           }
           return;
         }

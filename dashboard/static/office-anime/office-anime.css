@@ -548,6 +548,21 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 .oa-wm-pr-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
 .oa-wm-pr-chip { padding: 3px 9px; border-radius: 99px; border: 1px solid rgba(250, 204, 21, 0.42); background: rgba(15, 29, 60, 0.9); color: #fef08a; font: 700 10.5px/1.2 "Malgun Gothic", sans-serif; cursor: pointer; transition: transform .1s ease, background .12s ease; }
 .oa-wm-pr-chip:hover { background: rgba(245, 158, 11, 0.35); border-color: #fef08a; transform: scale(1.04); }
+.oa-wm-pr-mid { display: grid; grid-template-columns: minmax(145px, 195px) 1fr; gap: 8px; align-items: stretch; }
+.oa-wm-pr-sample { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; border-radius: 9px; background: radial-gradient(circle at 50% 45%, rgba(30, 58, 138, 0.55), rgba(7, 16, 38, 0.92)); border: 1.5px solid rgba(250, 204, 21, 0.45); cursor: zoom-in; overflow: hidden; transition: border-color .14s ease, transform .12s ease; }
+.oa-wm-pr-sample:hover { border-color: #fef08a; transform: scale(1.02); }
+.oa-wm-pr-sample img { width: 100%; height: 102px; object-fit: contain; border-radius: 6px; }
+.oa-wm-pr-sample span { font-size: 10px; font-weight: 800; color: #fde047; text-align: center; }
+.oa-wm-pr-zoom { position: absolute; inset: 0; z-index: 9; background: rgba(2, 6, 23, 0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px; cursor: zoom-out; }
+.oa-wm-pr-zoom[hidden] { display: none !important; }
+.oa-wm-pr-zoom img { max-width: 92%; max-height: 78%; object-fit: contain; border-radius: 10px; border: 2px solid #fde047; background: rgba(15, 23, 42, 0.95); }
+.oa-wm-pr-zoom small { color: #fef08a; font-size: 12px; font-weight: 800; }
+.oa-yuri-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 5px; }
+.oa-yuri-tab { padding: 3px 8px; border-radius: 99px; border: 1px solid rgba(250, 204, 21, 0.35); background: rgba(15, 29, 60, 0.85); color: #cbd5e1; font: 800 10.5px/1.2 "Malgun Gothic", sans-serif; cursor: pointer; }
+.oa-yuri-tab.on, .oa-yuri-tab:hover { background: linear-gradient(180deg, #f59e0b, #b45309); border-color: #fef08a; color: #fff; }
+.oa-f-choice.with-thumb { display: flex; align-items: center; gap: 7px; text-align: left; }
+.oa-f-choice-th { width: 26px; height: 26px; border-radius: 5px; object-fit: contain; background: rgba(7, 16, 38, 0.9); border: 1px solid rgba(250, 204, 21, 0.35); flex: none; }
+@media (max-width: 720px) { .oa-wm-pr-mid { grid-template-columns: 1fr; } .oa-wm-pr-sample img { height: 84px; } }
 .oa-wm-pr-pre { margin: 0; padding: 9px 11px; border-radius: 9px; background: rgba(4, 10, 26, 0.88); border: 1px solid rgba(250, 204, 21, 0.35); color: #f1f5f9; font: 500 11px/1.5 Consolas, "Malgun Gothic", monospace; white-space: pre-wrap; word-break: break-word; user-select: all; }
 
 /* 영업 창(서관 전용창 안, 2026-12-02): 대시보드 흰 화면을 그대로 쓰지 않고 게임용 남색+황금 에셋으로 덮어 그린다 */
