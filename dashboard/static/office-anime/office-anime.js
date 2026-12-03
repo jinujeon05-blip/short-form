@@ -1344,9 +1344,10 @@
       const key = who === 'inspector' ? 'dance-inspector' : who === 'reader' ? 'dance-reader' : who === 'yuri' ? 'dance-yuri' : 'dance-claude';
       if (!danceBufs[key]) {
         const probe = document.createElement('audio');
+        const vTag = key === 'dance-yuri' ? '2' : '1';
         const urls = probe.canPlayType('audio/ogg; codecs="vorbis"')
-          ? [`/static/office-anime/assets/${key}.ogg?v=1`, `/static/office-anime/assets/${key}.m4a?v=1`]
-          : [`/static/office-anime/assets/${key}.m4a?v=1`, `/static/office-anime/assets/${key}.ogg?v=1`];
+          ? [`/static/office-anime/assets/${key}.ogg?v=${vTag}`, `/static/office-anime/assets/${key}.m4a?v=${vTag}`]
+          : [`/static/office-anime/assets/${key}.m4a?v=${vTag}`, `/static/office-anime/assets/${key}.ogg?v=${vTag}`];
         for (const u of urls) {
           try {
             const res = await fetch(u);
@@ -1365,7 +1366,7 @@
       const src = c.createBufferSource();
       src.buffer = buf;
       const g = c.createGain();
-      g.gain.setValueAtTime(0.55, c.currentTime);
+      g.gain.setValueAtTime(who === 'yuri' ? 1.05 : 0.85, c.currentTime);
       src.connect(g); g.connect(c.destination);
       src.onended = () => {
         if (danceSrc === src) danceSrc = null;
@@ -2780,7 +2781,7 @@
 
       const cx = (n.x / 100) * W;
       const cy = (n.y / 100) * H;
-      const targetH = standPx(n.id) * ((kicking && (fightKey === 'combo' || fightKey === 'baek' || fightKey === 'combo3')) ? 1.28 : (n.id === 'sua' && dirKey === 'stretch') ? 1.126 : (n.id === 'yuri' && dirKey === 'yoga') ? 0.74 : 1.0);
+      const targetH = standPx(n.id) * ((kicking && (fightKey === 'combo' || fightKey === 'baek' || fightKey === 'combo3')) ? 1.28 : (n.id === 'sua' && dirKey === 'stretch') ? 1.126 : (n.id === 'yuri' && dirKey === 'yoga') ? 0.74 : (n.id === 'yuri' && dirKey === 'dance') ? 1.17 : 1.0);
       const sizeK = targetH / 164; // 그림자 크기도 키에 맞춤
       const targetW = targetH * (im.naturalWidth / im.naturalHeight);
       const bob = walking ? Math.sin(n.walkDist * 1.1) * 1.8 : 0;
@@ -2820,7 +2821,8 @@
         // 이음매 1.5px 살짝 겹쳐 틈새 0%
         ctx.drawImage(im, 0, 0, iw, srcSplit + 2, -upW / 2, -dstLowerH - upH + 1.5, upW, upH + 1.5);
       } else {
-        ctx.drawImage(im, -targetW / 2, -targetH, targetW, targetH);
+        const footOffset = (n.id === 'yuri' && dirKey === 'dance') ? targetH * 0.04 : 0;
+        ctx.drawImage(im, -targetW / 2, -targetH + footOffset, targetW, targetH);
       }
       ctx.restore();
     }
