@@ -347,6 +347,8 @@ window.DEMOS = [
     name: "족발신선생 서호점(외교단지) Jokbal Sinseonsaeng Seoho (Diplomatic Complex)", type: { ko: "한식 족발·보쌈", vi: "Chân giò & Bossam Hàn Quốc", en: "Korean Jokbal & Bossam", zh: "韩式猪蹄·菜包肉", ja: "韓国式チョッパル・ポッサム" } },
   { id: "yukgap", hidden: true, url: "https://yukgap.qrmenuasia.com", shot: "img/demo-yukgap.jpg", qr: "img/qr-yukgap.svg",
     name: "돼지집 육갑 Pork House Yukgap", type: { ko: "한식 돼지고기 구이", vi: "Thịt heo nướng Hàn Quốc", en: "Korean Pork BBQ", zh: "韩式猪肉烧烤", ja: "韓国式豚肉焼肉" } },
+  { id: "onisushi", hidden: true, url: "https://onisushi.qrmenuasia.com", shot: "img/demo-onisushi.jpg", qr: "img/qr-onisushi.svg",
+    name: "오니스시 초밥 Onisushi Sushi & Tuna", type: { ko: "일식당", vi: "Nhà hàng Nhật", en: "Japanese Restaurant", zh: "日本料理店", ja: "日本料理店" } },
 ];
 
 window.T = {

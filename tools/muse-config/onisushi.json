@@ -1,0 +1,265 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs onisushi --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "오니스시 초밥",
+    "en": "Onisushi Sushi & Tuna"
+  },
+  "phone": "0364 682 281",
+  "address": "21 Ngõ 39 Đ. Đình Thôn, Từ Liêm, Hà Nội",
+  "hours": "10:00 – 23:50",
+  "source": "가게 찾기용 (오니스시 초밥&참치 (하노이점), Hà Nội)",
+  "cats": [
+    [
+      "single-sushi",
+      "Single Sushi",
+      null,
+      "단품 초밥"
+    ],
+    [
+      "king-inari-sushi",
+      "King Inari Sushi",
+      null,
+      "대왕 유부 초밥"
+    ],
+    [
+      "sushi-sets",
+      "Sushi Sets",
+      null,
+      "초밥 세트"
+    ],
+    [
+      "lunch",
+      "Lunch",
+      null,
+      "런치"
+    ],
+    [
+      "rice-bowls-and",
+      "Rice Bowls & Set Meals",
+      null,
+      "덮밥·정식"
+    ],
+    [
+      "udon-and-soba",
+      "Udon & Soba",
+      null,
+      "우동·모밀"
+    ],
+    [
+      "sashimi",
+      "Sashimi",
+      null,
+      "사시미"
+    ],
+    [
+      "tuna-sets",
+      "Tuna Sets",
+      null,
+      "참치 세트"
+    ],
+    [
+      "curry-and-tonkatsu",
+      "Curry & Tonkatsu",
+      null,
+      "카레·돈카츠"
+    ],
+    [
+      "side-dishes",
+      "Side Dishes",
+      null,
+      "사이드 메뉴"
+    ],
+    [
+      "drinks-and-alcohol",
+      "Drinks & Alcohol",
+      null,
+      "주류 & 음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "화요 17": {
+      "zh": "火曜 17",
+      "vi": "Hwayo 17"
+    },
+    "화요 25": {
+      "zh": "火曜 25",
+      "vi": "Hwayo 25"
+    },
+    "차돌우동": {
+      "vi": "Udon bò",
+      "ja": "牛バラうどん"
+    },
+    "문어스시 (2P)": {
+      "vi": "Sushi bạch tuộc (2 miếng)"
+    },
+    "스웹스 탄산수 레몬": {
+      "vi": "Schweppes soda chanh"
+    },
+    "슈웹스 탄산수": {
+      "vi": "Schweppes soda"
+    },
+    "모듬 참치 회덮밥": {
+      "vi": "Cơm sashimi cá ngừ tổng hợp"
+    },
+    "어린이 돈가스": {
+      "vi": "Tonkatsu cho bé"
+    },
+    "장어 반마리 덮밥": {
+      "vi": "Cơm lươn nửa con"
+    },
+    "모듬참치회무침": {
+      "vi": "Gỏi cá ngừ tổng hợp"
+    },
+    "막걸리": {
+      "vi": "Makgeolli"
+    },
+    "스프라이트": {
+      "vi": "Sprite"
+    },
+    "콜라": {
+      "vi": "Coca-Cola"
+    },
+    "청하": {
+      "vi": "Cheongha"
+    },
+    "타이거 병맥주": {
+      "vi": "Bia Tiger"
+    },
+    "사이공 병맥주": {
+      "vi": "Bia Saigon"
+    },
+    "방어 초밥": {
+      "ja": "ブリ寿司セット"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "모듬초밥": "dish1",
+    "참다랑어뱃살초밥": "dish2",
+    "참치 활어 모듬 사시미 (中)": "dish3",
+    "연어 사시미 (中)": "dish4",
+    "광어 사시미 (中)": "dish5",
+    "참다랑어 골드 (中)": "dish6",
+    "혼술세트(모듬초밥+사시미6p)": "dish7"
+  },
+  "priceLabel": "ask",
+  "page": {
+    "ko": {
+      "tagline": "신선한 초밥과 참치 사시미",
+      "chips": [
+        "초밥 세트",
+        "참치 사시미"
+      ],
+      "team": "오니스시 초밥&참치 하노이점 — 매일 신선한 재료로 만드는 초밥과 참치를 즐겨 보세요."
+    },
+    "en": {
+      "tagline": "Fresh sushi and tuna sashimi",
+      "chips": [
+        "Sushi Sets",
+        "Tuna Sashimi"
+      ],
+      "team": "Onisushi Sushi & Tuna Hanoi — enjoy sushi and tuna made from fresh ingredients every day."
+    },
+    "zh": {
+      "tagline": "新鲜寿司与金枪鱼刺身",
+      "chips": [
+        "寿司套餐",
+        "金枪鱼刺身"
+      ],
+      "team": "Onisushi 寿司&金枪鱼河内店 — 每天用新鲜食材制作的寿司和金枪鱼。"
+    },
+    "ja": {
+      "tagline": "新鮮な寿司とマグロ刺身",
+      "chips": [
+        "寿司セット",
+        "マグロ刺身"
+      ],
+      "team": "オニスシ 寿司＆マグロ ハノイ店 — 毎日新鮮な食材で作る寿司とマグロをどうぞ。"
+    },
+    "vi": {
+      "tagline": "Sushi tươi ngon và sashimi cá ngừ",
+      "chips": [
+        "Set Sushi",
+        "Sashimi Cá Ngừ"
+      ],
+      "team": "Onisushi Sushi & Cá Ngừ Hà Nội — thưởng thức sushi và cá ngừ làm từ nguyên liệu tươi mỗi ngày.",
+      "desc": "Thực đơn Onisushi Sushi & Cá Ngừ Hà Nội: sushi, sashimi, cá ngừ, udon, cơm lươn. Xem thực đơn 5 ngôn ngữ."
+    }
+  },
+  "register": {
+    "sub": "Sushi & Tuna",
+    "region": "hanoi",
+    "cats": [
+      "japanese",
+      "seafood"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "일식당",
+      "en": "Japanese Restaurant",
+      "zh": "日本料理店",
+      "ja": "日本料理店",
+      "vi": "Nhà hàng Nhật"
+    },
+    "keywords": "오니스시, onisushi, 초밥, 참치, sushi, tuna, sashimi, Hà Nội",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Japanese",
+      "Sushi"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EC%98%A4%EB%8B%88%EC%8A%A4%EC%8B%9C+%EC%B4%88%EB%B0%A5%26%EC%B0%B8%EC%B9%98+(%ED%95%98%EB%85%B8%EC%9D%B4%EC%A0%90)/@21.0192484,105.7785694,21z/data=!4m6!3m5!1s0x3134558acd8ad6ad:0x170b4171caaf661b!8m2!3d21.0192484!4d105.7787303!16s%2Fg%2F11pc05yq0m!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  },
+  "add": {
+    "single-sushi": [
+      {
+        "price": 50000,
+        "name": {
+          "ko": "연어스시 (2P)",
+          "en": "Salmon Sushi (2P)",
+          "zh": "三文鱼寿司 (2P)",
+          "ja": "サーモン寿司 (2P)",
+          "vi": "Sushi Cá Hồi (2P)"
+        }
+      }
+    ]
+  }
+}

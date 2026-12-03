@@ -1248,6 +1248,12 @@ window.STORES = [
     type: { ko: "한식 돼지고기 구이", vi: "Thịt heo nướng Hàn Quốc", en: "Korean Pork BBQ", zh: "韩式猪肉烧烤", ja: "韓国式豚肉焼肉" },
     keywords: "돼지집 육갑, 삼겹살, 갈비찜, 하노이, 딘톤, Korean pork BBQ, Hanoi"
   },
+  { id: "onisushi", name: "오니스시 초밥 Onisushi Sushi & Tuna", sub: "Sushi & Tuna", url: "https://onisushi.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["japanese","seafood"], tags: ["photos"],
+    address: "21 Ngõ 39 Đ. Đình Thôn, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/%EC%98%A4%EB%8B%88%EC%8A%A4%EC%8B%9C+%EC%B4%88%EB%B0%A5%26%EC%B0%B8%EC%B9%98+(%ED%95%98%EB%85%B8%EC%9D%B4%EC%A0%90)/@21.0192484,105.7785694,21z/data=!4m6!3m5!1s0x3134558acd8ad6ad:0x170b4171caaf661b!8m2!3d21.0192484!4d105.7787303!16s%2Fg%2F11pc05yq0m!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "일식당", vi: "Nhà hàng Nhật", en: "Japanese Restaurant", zh: "日本料理店", ja: "日本料理店" },
+    keywords: "오니스시, onisushi, 초밥, 참치, sushi, tuna, sashimi, Hà Nội"
+  },
 ];
 window.SI = {
   ko: {

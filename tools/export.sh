@@ -176,6 +176,7 @@ name() {
     meatplusbn) echo "미트플러스" ;;
     jobakshinseoho) echo "족발신선생 서호점(외교단지)" ;;
     yukgap) echo "돼지집 육갑" ;;
+    onisushi) echo "오니스시 초밥" ;;
     *) echo "$1" ;;
   esac
 }

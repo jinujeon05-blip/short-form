@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://onisushi.qrmenuasia.com/sitemap.xml
