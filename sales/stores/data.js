@@ -1212,6 +1212,12 @@ window.STORES = [
     type: { ko: "베트남 쌀국수·분보남보", vi: "Quán bún Việt Nam", en: "Vietnamese Noodles", zh: "越南米粉", ja: "ベトナム麺料理" },
     keywords: "분보남보, 하노이 맛집, 구시가지, Bun Bo Nam Bo, Hanoi Old Quarter"
   },
+  { id: "histeak", name: "하이 스테이크 HI STEAK- 196 Hoàng Hoa Thám", sub: "바크닌 스테이크·파스타·피자", url: "https://histeak.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["western"], tags: ["photos"],
+    address: "196 Đ. Hoàng Hoa Thám, Võ Cường, Bắc Ninh 16109 베트남", map: "https://www.google.com/maps/place/HI+STEAK-+196+Ho%C3%A0ng+Hoa+Th%C3%A1m/@21.1720542,106.0557163,20z/data=!4m6!3m5!1s0x31350d9b1b49c6bd:0x425ae3b1daf53054!8m2!3d21.1718573!4d106.0563852!16s%2Fg%2F11qqyb2737?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "스테이크·양식", vi: "Nhà hàng bít tết", en: "Steakhouse", zh: "牛排西餐", ja: "ステーキ・洋食" },
+    keywords: "하이 스테이크, 바크닌 맛집, 스테이크, HI STEAK, Bac Ninh steak, bít tết Bắc Ninh"
+  },
 ];
 window.SI = {
   ko: {

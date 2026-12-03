@@ -335,6 +335,8 @@ window.DEMOS = [
     name: "오꾸꼬치킨 Okuko Chicken", type: { ko: "치킨 전문점", vi: "Quán gà", en: "Chicken restaurant", zh: "炸鸡店", ja: "チキン専門店" } },
   { id: "bun", hidden: true, url: "https://bun.qrmenuasia.com", shot: "img/demo-bun.jpg", qr: "img/qr-bun.svg",
     name: "분보남보 박프엉 Bun Bo Nam Bo Bac Phuong", type: { ko: "베트남 쌀국수·분보남보", vi: "Quán bún Việt Nam", en: "Vietnamese Noodles", zh: "越南米粉", ja: "ベトナム麺料理" } },
+  { id: "histeak", hidden: true, url: "https://histeak.qrmenuasia.com", shot: "img/demo-histeak.jpg", qr: "img/qr-histeak.svg",
+    name: "하이 스테이크 HI STEAK- 196 Hoàng Hoa Thám", type: { ko: "스테이크·양식", vi: "Nhà hàng bít tết", en: "Steakhouse", zh: "牛排西餐", ja: "ステーキ・洋食" } },
 ];
 
 window.T = {

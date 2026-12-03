@@ -170,6 +170,7 @@ name() {
     kimbapcafe) echo "김밥까페" ;;
     okukochicken) echo "오꾸꼬치킨" ;;
     bun) echo "분보남보 박프엉" ;;
+    histeak) echo "하이 스테이크" ;;
     *) echo "$1" ;;
   esac
 }

@@ -1,0 +1,211 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs histeak --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "하이 스테이크",
+    "en": "HI STEAK"
+  },
+  "phone": "0339 579 665",
+  "address": "196 Đ. Hoàng Hoa Thám, Võ Cường, Bắc Ninh 16109 베트남",
+  "hours": "11:00 – 23:30",
+  "source": "가게 찾기용 (HI STEAK- 196 Hoàng Hoa Thám, Bắc Ninh 16109 베트남)",
+  "cats": [
+    [
+      "meat-fish-and",
+      "Meat, Fish & Chicken",
+      null,
+      "고기·생선·닭고기"
+    ],
+    [
+      "steak",
+      "Steak",
+      null,
+      "스테이크"
+    ],
+    [
+      "pasta",
+      "Pasta",
+      null,
+      "파스타"
+    ],
+    [
+      "pizza",
+      "Pizza",
+      null,
+      "피자"
+    ],
+    [
+      "starter",
+      "Starter",
+      null,
+      "스타터"
+    ],
+    [
+      "side-dishes",
+      "Side Dishes",
+      null,
+      "사이드"
+    ],
+    [
+      "hamburger",
+      "Hamburger",
+      null,
+      "햄버거"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "버섯 소스를 곁들인 스테이크 파스타": {
+      "price": 195000
+    },
+    "페스토 소스를 곁들인 파스타 구운 새우": {
+      "ko": "페스토 구운 새우 파스타",
+      "vi": "Mỳ ý tôm nướng sốt pesto"
+    },
+    "야채 샐러드": {
+      "vi": "Salad rau"
+    },
+    "참치 샐러드": {
+      "vi": "Salad cá ngừ"
+    },
+    "시저 샐러드": {
+      "vi": "Salad Caesar"
+    },
+    "케일 샐러드": {
+      "vi": "Salad cải xoăn"
+    },
+    "열대 과일 샐러드": {
+      "vi": "Salad trái cây nhiệt đới"
+    },
+    "쇠고기 샐러드": {
+      "vi": "Salad bò bít tết"
+    },
+    "멜론 & 파르마햄": {
+      "vi": "Dưa lưới và giăm bông Parma"
+    },
+    "하와이안 피자": {
+      "vi": "Pizza dứa, giăm bông"
+    },
+    "으깬 감자를 곁들인 스테이크 한 입": {
+      "ko": "스테이크 바이트와 매시드 포테이토",
+      "zh": "牛排块配土豆泥",
+      "vi": "Bò áp chảo cắt miếng kèm khoai tây nghiền"
+    },
+    "튀긴 중간 관절 날개": {
+      "ko": "윙 중간 마디 튀김",
+      "en": "Fried Mid-Joint Wings",
+      "zh": "炸鸡中翅"
+    },
+    "달콤하고 매운 미드 조인트 윙": {
+      "ko": "달콤매콤 윙 튀김",
+      "zh": "甜辣鸡中翅"
+    },
+    "튀긴 뼈 없는 닭고기": {
+      "ko": "순살 치킨 튀김"
+    },
+    "달콤하고 매운 소스를 곁들인 뼈 없는 닭고기": {
+      "ko": "달콤매콤 순살 치킨"
+    },
+    "리바이 스테이크": {
+      "ko": "립아이 스테이크"
+    },
+    "로제 새우 파스타": {
+      "zh": "玫瑰红酱虾仁意面"
+    },
+    "스파게티 볼로네제": {
+      "en": "Spaghetti Bolognese"
+    },
+    "매콤한 치킨 스파게티": {
+      "ko": "매콤 치킨 펜네",
+      "zh": "辣鸡肉笔管面"
+    },
+    "베이컨 크림소스 파스타": {
+      "vi": "Mỳ ý sốt kem thịt xông khói"
+    },
+    "구운 감자와 베이컨": {
+      "vi": "Khoai tây nướng và thịt xông khói"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "탑 블레이드 스테이크 (S)": "dish1",
+    "해산물 파스타": "dish2",
+    "버섯 소스를 곁들인 스테이크 파스타": "dish3",
+    "참치 샐러드": "dish4",
+    "치즈버거": "dish5",
+    "하프앤하프 피자": "dish6",
+    "그릴 연어": "dish7"
+  },
+  "priceLabel": "ask",
+  "page": {
+    "ko": {
+      "tagline": "박닌 황호아탐 거리 스테이크 전문점",
+      "chips": [
+        "스테이크·파스타",
+        "피자·햄버거"
+      ],
+      "team": "하이 스테이크 팀이 정성껏 준비합니다"
+    },
+    "en": {
+      "tagline": "Steakhouse on Hoang Hoa Tham Street, Bac Ninh",
+      "chips": [
+        "Steak & Pasta",
+        "Pizza & Burgers"
+      ],
+      "team": "The HI STEAK team prepares every dish with care"
+    },
+    "zh": {
+      "tagline": "北宁黄花探街牛排专门店",
+      "chips": [
+        "牛排·意面",
+        "披萨·汉堡"
+      ],
+      "team": "HI STEAK 团队用心准备每一道菜"
+    },
+    "ja": {
+      "tagline": "バクニン・ホアンホアタム通りのステーキ専門店",
+      "chips": [
+        "ステーキ・パスタ",
+        "ピザ・ハンバーガー"
+      ],
+      "team": "HI STEAKのスタッフが心を込めてご用意します"
+    },
+    "vi": {
+      "tagline": "Nhà hàng bít tết trên đường Hoàng Hoa Thám, Bắc Ninh",
+      "chips": [
+        "Bít tết & Mì Ý",
+        "Pizza & Hamburger"
+      ],
+      "team": "Đội ngũ HI STEAK chuẩn bị từng món ăn thật tận tâm",
+      "desc": "Thực đơn bít tết, mì Ý, pizza, hamburger và món khai vị tại HI STEAK, 196 Hoàng Hoa Thám, Võ Cường, Bắc Ninh. Mở cửa 11:00 – 23:30."
+    }
+  },
+  "register": {
+    "sub": "바크닌 스테이크·파스타·피자",
+    "region": "bacninh",
+    "cats": [
+      "western"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "스테이크·양식",
+      "en": "Steakhouse",
+      "zh": "牛排西餐",
+      "ja": "ステーキ・洋食",
+      "vi": "Nhà hàng bít tết"
+    },
+    "keywords": "하이 스테이크, 바크닌 맛집, 스테이크, HI STEAK, Bac Ninh steak, bít tết Bắc Ninh",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Steakhouse",
+      "Western"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/HI+STEAK-+196+Ho%C3%A0ng+Hoa+Th%C3%A1m/@21.1720542,106.0557163,20z/data=!4m6!3m5!1s0x31350d9b1b49c6bd:0x425ae3b1daf53054!8m2!3d21.1718573!4d106.0563852!16s%2Fg%2F11qqyb2737?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}
