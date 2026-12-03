@@ -279,10 +279,27 @@ JS_DATE = """() => {
     if (r.width <= 0 || r.height <= 0) continue;
     for (const t of [el.getAttribute('aria-label') || '', el.children.length ? '' : (el.innerText || '')]) {
       const s = t.trim();
-      if (s && s.length <= 60 && re.test(s)) out.push(s);
+      if (s && s.length <= 60 && re.test(s) && !/캡처|capture|imagery|chụp/i.test(s)) out.push(s);
     }
   }
   return out;
+}"""
+
+# 사진 목록을 맨 위로 올리고, 화면에 보이는 가장 앞 사진을 누른다(목록이 아래로 내려가 있으면 .first가 화면 밖이라 클릭이 시간 초과됨)
+JS_OPEN_FIRST = """() => {
+  const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  let a0 = document.querySelector('a[data-photo-index]');
+  let sc = a0 && a0.parentElement;
+  while (sc && !(sc.scrollHeight > sc.clientHeight + 10 && /(auto|scroll)/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+  if (sc) sc.scrollTop = 0;
+  return new Promise(res => setTimeout(() => {
+    const list = [...document.querySelectorAll('a[data-photo-index]')].filter(vis)
+      .sort((x, y) => +x.dataset.photoIndex - +y.dataset.photoIndex);
+    if (!list.length) return res(false);
+    list[0].scrollIntoView({block: 'center'});
+    list[0].click();
+    res(true);
+  }, 900));
 }"""
 
 # 진단: 지금 화면의 구조 요약
@@ -782,7 +799,9 @@ def collect(page, job):
       try:
         page.locator("[role=tab]").nth(idx).click(timeout=5000)
         page.wait_for_timeout(2000)
-        page.locator("a[data-photo-index]").first.click(timeout=5000)
+        if not page.evaluate(JS_OPEN_FIRST):
+          job.log(f"  {TAB_KO[key]} 탭: 첫 사진을 못 찾음")
+          continue
         page.wait_for_timeout(2500)
         if in_viewer(page):
           before = len(dates)
@@ -794,7 +813,11 @@ def collect(page, job):
         raise
       except Exception as exc:
         job.log(f"  {TAB_KO[key]} 탭 날짜 읽기 실패: {str(exc).splitlines()[0][:100]}")
-        break
+        try:
+          page.keyboard.press("Escape")
+        except Exception:
+          pass
+        continue
   else:
     job.log("사진 갤러리를 못 열었어요 → 가게 화면에 보이는 사진만 모읍니다.")
   job.log(f"모은 사진 주소(중복 뺌): {len(found)}개")
