@@ -1,0 +1,206 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs yukgap --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "돼지집 육갑",
+    "en": "Pork House Yukgap"
+  },
+  "phone": "0335 164 232",
+  "address": "32 Ng. 39 Đ. Đình Thôn, Đình Thôn, Từ Liêm, Hà Nội",
+  "hours": "11:30 – 14:00",
+  "source": "가게 찾기용 (돼지집 육갑 Nha Thit Lon, Hà Nội)",
+  "cats": [
+    [
+      "grilled-meat",
+      "Grilled Meat",
+      null,
+      "고기류"
+    ],
+    [
+      "hot-pot-and",
+      "Hot Pot & Stews",
+      null,
+      "요리류"
+    ],
+    [
+      "side-dishes",
+      "Side Dishes",
+      null,
+      "사이드메뉴"
+    ],
+    [
+      "add-ons",
+      "Add-ons",
+      null,
+      "추가메뉴"
+    ],
+    [
+      "rice-meals",
+      "Rice Meals",
+      null,
+      "식사류"
+    ],
+    [
+      "drinks-and-alcohol",
+      "Drinks & Alcohol",
+      null,
+      "술"
+    ],
+    [
+      "new-menu",
+      "New Menu",
+      null,
+      "신메뉴"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "생 뒷겹살": {
+      "en": "Fresh Pork Back Belly",
+      "zh": "新鲜后部五花肉",
+      "ja": "生後ろバラ肉",
+      "vi": "Ba Chỉ Sau"
+    },
+    "보드카 소": {
+      "vi": "Vodka Chai Nhỏ"
+    },
+    "음료수": {
+      "vi": "Nước Ngọt"
+    },
+    "쭈꾸미 삼겹살 (2인이상)": {
+      "vi": "Ba Chỉ Bạch Tuộc (từ 2 người)"
+    },
+    "쭈삼덮밥": {
+      "vi": "Cơm Thịt Lợn Bạch Tuộc Xào"
+    },
+    "제육정식": {
+      "vi": "Cơm Phần Thịt Lợn Xào"
+    },
+    "제육덮밥": {
+      "vi": "Cơm Trộn Thịt Lợn Xào"
+    },
+    "갈비김치찜": {
+      "en": "Braised Ribs with Kimchi",
+      "zh": "泡菜炖排骨",
+      "vi": "Sườn Hầm Kim Chi"
+    },
+    "김치전": {
+      "vi": "Bánh Kim Chi Kiểu Hàn"
+    },
+    "해물전": {
+      "vi": "Bánh Hải Sản Kiểu Hàn"
+    },
+    "물냉면": {
+      "zh": "水冷面",
+      "ja": "水冷麺",
+      "vi": "Mì Lạnh Nước"
+    },
+    "점심백반 1인": {
+      "vi": "Cơm Trưa Set (1 Người)"
+    },
+    "점심백반": {
+      "vi": "Cơm Trưa Set"
+    },
+    "메뉴절반추가": {
+      "vi": "Thêm Nửa Phần Món"
+    },
+    "두부추가": {
+      "vi": "Thêm Đậu Phụ"
+    },
+    "라면, 우동사리": {
+      "vi": "Thêm Mì Tôm / Udon"
+    },
+    "당면사리": {
+      "vi": "Thêm Miến"
+    },
+    "무생채 비빔밥": {
+      "vi": "Cơm Trộn Củ Cải"
+    },
+    "두부김치": {
+      "vi": "Đậu Phụ Xào Kim Chi"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "생 삼겹살": "dish1",
+    "돼지갈비찜": "dish2",
+    "김치찌개": "dish3",
+    "비빔밥&찌개": "dish4",
+    "볶음밥": "dish5",
+    "계란찜": "dish6",
+    "생고기 짜글이 (中)": "dish7"
+  },
+  "priceLabel": "ask",
+  "page": {
+    "ko": {
+      "tagline": "삼겹살·갈비찜·찌개 한국식 돼지고기집",
+      "chips": [
+        "삼겹살 · 갈비찜",
+        "찌개 · 식사류"
+      ],
+      "team": "하노이 딘톤 거리의 한국식 돼지고기 전문점. 삼겹살 구이와 갈비찜, 찌개를 냅니다."
+    },
+    "en": {
+      "tagline": "Korean pork house: BBQ, braised ribs & stews",
+      "chips": [
+        "Pork BBQ · Braised Ribs",
+        "Stews · Rice Meals"
+      ],
+      "team": "A Korean pork restaurant on Dinh Thon street, Hanoi, serving grilled pork belly, braised ribs and stews."
+    },
+    "zh": {
+      "tagline": "韩式猪肉店：烤肉、炖排骨与锅物",
+      "chips": [
+        "烤五花肉 · 炖排骨",
+        "炖锅 · 套餐饭"
+      ],
+      "team": "位于河内Dinh Thon街的韩式猪肉专门店，提供烤五花肉、炖排骨和各式炖锅。"
+    },
+    "ja": {
+      "tagline": "韓国式豚肉料理：焼肉・カルビチム・チゲ",
+      "chips": [
+        "サムギョプサル · カルビチム",
+        "チゲ · ご飯もの"
+      ],
+      "team": "ハノイ・ディントン通りの韓国式豚肉専門店。サムギョプサル、カルビチム、チゲを提供します。"
+    },
+    "vi": {
+      "tagline": "Quán thịt heo Hàn: nướng, sườn hầm & lẩu",
+      "chips": [
+        "Ba chỉ nướng · Sườn hầm",
+        "Canh hầm · Cơm"
+      ],
+      "team": "Nhà hàng thịt heo kiểu Hàn trên phố Đình Thôn, Hà Nội: ba chỉ nướng, sườn hầm và các món canh hầm.",
+      "desc": "Thực đơn QR của Nhà Thịt Lợn Yukgap (Đình Thôn, Hà Nội): thịt heo nướng, sườn hầm, canh hầm và cơm."
+    }
+  },
+  "register": {
+    "sub": "돼지고기 전문점 · 하노이 딘톤",
+    "region": "hanoi",
+    "cats": [
+      "bbq",
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식 돼지고기 구이",
+      "en": "Korean Pork BBQ",
+      "zh": "韩式猪肉烧烤",
+      "ja": "韓国式豚肉焼肉",
+      "vi": "Thịt heo nướng Hàn Quốc"
+    },
+    "keywords": "돼지집 육갑, 삼겹살, 갈비찜, 하노이, 딘톤, Korean pork BBQ, Hanoi",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Pork BBQ"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EB%8F%BC%EC%A7%80%EC%A7%91+%EC%9C%A1%EA%B0%91+Nha+Thit+Lon/@21.0197237,105.7782803,21z/data=!4m6!3m5!1s0x31345544ad0bd7e5:0x1afda68097ef10e2!8m2!3d21.0197237!4d105.7784412!16s%2Fg%2F11j1fx7l33!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

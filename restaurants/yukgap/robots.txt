@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yukgap.qrmenuasia.com/sitemap.xml

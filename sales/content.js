@@ -345,6 +345,8 @@ window.DEMOS = [
     name: "미트플러스 Meat Plus", type: { ko: "한식 고기집", vi: "Quán thịt nướng Hàn Quốc", en: "Korean BBQ", zh: "韩式烤肉", ja: "韓国焼肉" } },
   { id: "jobakshinseoho", hidden: true, url: "https://jobakshinseoho.qrmenuasia.com", shot: "img/demo-jobakshinseoho.jpg", qr: "img/qr-jobakshinseoho.svg",
     name: "족발신선생 서호점(외교단지) Jokbal Sinseonsaeng Seoho (Diplomatic Complex)", type: { ko: "한식 족발·보쌈", vi: "Chân giò & Bossam Hàn Quốc", en: "Korean Jokbal & Bossam", zh: "韩式猪蹄·菜包肉", ja: "韓国式チョッパル・ポッサム" } },
+  { id: "yukgap", hidden: true, url: "https://yukgap.qrmenuasia.com", shot: "img/demo-yukgap.jpg", qr: "img/qr-yukgap.svg",
+    name: "돼지집 육갑 Pork House Yukgap", type: { ko: "한식 돼지고기 구이", vi: "Thịt heo nướng Hàn Quốc", en: "Korean Pork BBQ", zh: "韩式猪肉烧烤", ja: "韓国式豚肉焼肉" } },
 ];
 
 window.T = {

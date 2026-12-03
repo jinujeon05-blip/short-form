@@ -230,6 +230,7 @@ const SHOPS = {
   nhangnuong: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   meatplusbn: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   jobakshinseoho: { type: 'Restaurant', cuisine: ['Korean', 'Pork Trotters'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
+  yukgap: { type: 'Restaurant', cuisine: ['Korean', 'Pork BBQ'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
 };
 
 const today = new Date().toISOString().slice(0, 10);

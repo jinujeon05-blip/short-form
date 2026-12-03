@@ -1242,6 +1242,12 @@ window.STORES = [
     type: { ko: "한식 족발·보쌈", vi: "Chân giò & Bossam Hàn Quốc", en: "Korean Jokbal & Bossam", zh: "韩式猪蹄·菜包肉", ja: "韓国式チョッパル・ポッサム" },
     keywords: "족발, 보쌈, 외교단지, 하노이, jokbal, bossam, Korean pork trotters, Hanoi"
   },
+  { id: "yukgap", name: "돼지집 육갑 Pork House Yukgap", sub: "돼지고기 전문점 · 하노이 딘톤", url: "https://yukgap.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bbq","korean"], tags: ["photos"],
+    address: "32 Ng. 39 Đ. Đình Thôn, Đình Thôn, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/%EB%8F%BC%EC%A7%80%EC%A7%91+%EC%9C%A1%EA%B0%91+Nha+Thit+Lon/@21.0197237,105.7782803,21z/data=!4m6!3m5!1s0x31345544ad0bd7e5:0x1afda68097ef10e2!8m2!3d21.0197237!4d105.7784412!16s%2Fg%2F11j1fx7l33!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식 돼지고기 구이", vi: "Thịt heo nướng Hàn Quốc", en: "Korean Pork BBQ", zh: "韩式猪肉烧烤", ja: "韓国式豚肉焼肉" },
+    keywords: "돼지집 육갑, 삼겹살, 갈비찜, 하노이, 딘톤, Korean pork BBQ, Hanoi"
+  },
 ];
 window.SI = {
   ko: {
