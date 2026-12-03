@@ -172,6 +172,7 @@ name() {
     bun) echo "분보남보 박프엉" ;;
     histeak) echo "하이 스테이크" ;;
     doyajijumak) echo "도야지주막" ;;
+    nhangnuong) echo "마이무라" ;;
     *) echo "$1" ;;
   esac
 }

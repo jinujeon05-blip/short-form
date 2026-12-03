@@ -1,0 +1,160 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs nhangnuong --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "마이무라",
+    "en": "Nhang Nuong"
+  },
+  "phone": "0967 721 225",
+  "address": "Võ Cường, Bắc Ninh",
+  "hours": "17:00 – 05:00",
+  "source": "가게 찾기용 (NHANG NUONG 마이무라, Bắc Ninh)",
+  "cats": [
+    [
+      "beef",
+      "Beef",
+      null,
+      "소고기"
+    ],
+    [
+      "pork",
+      "Pork",
+      null,
+      "돼지고기"
+    ],
+    [
+      "hotpot-and-grill",
+      "Hotpot & Grill",
+      null,
+      "전골·구이"
+    ],
+    [
+      "alcohol",
+      "Alcohol",
+      null,
+      "주류"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "야채 소고기볶음": {
+      "ko": "여주 소고기볶음"
+    },
+    "사과주": {
+      "ko": "따오메오주(산사과주)"
+    },
+    "소금고추 알 오징어 구이": {
+      "en": "Grilled Roe-filled Squid with Salt and Chili",
+      "zh": "椒盐烤带籽鱿鱼",
+      "ja": "塩唐辛子焼き卵入りイカ"
+    },
+    "고비 라장잎 전골": {
+      "ko": "짱뚱어 라장잎(신맛 나는 잎) 전골",
+      "en": "Goby Fish with Lá Giang (Sour Leaf) Hotpot"
+    },
+    "소금고추 고비 구이": {
+      "ko": "소금고추 짱뚱어 구이"
+    },
+    "브로콜리 소고기볶음": {
+      "vi": "Súp Lơ Xanh Xào Bò"
+    },
+    "소고기 양파말이": {
+      "ja": "牛肉玉ねぎ巻き"
+    },
+    "소고기 갈비살": {
+      "zh": "牛小排"
+    },
+    "막걸리": {
+      "vi": "Makgeolli (Rượu Gạo Hàn Quốc)"
+    },
+    "살구 술": {
+      "ko": "살구주"
+    },
+    "소고기볶음": {
+      "ko": "양파 소고기볶음"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "소고기 버섯말이": "dish2",
+    "파기름 가리비 구이": "dish3",
+    "제육 볶음": "dish4",
+    "해물 전골": "dish5",
+    "돼지 가슴살 부위": "dish6",
+    "삼겹살 버섯말이": "dish7",
+    "야채 소고기볶음": "dish1"
+  },
+  "priceLabel": "ask",
+  "page": {
+    "ko": {
+      "tagline": "소고기·돼지고기 구이와 전골, 밤늦게까지",
+      "chips": [
+        "구이·전골",
+        "새벽 5시까지"
+      ],
+      "team": "박닌 보 끄엉에 있는 한식 구이·전골집입니다. 오후 5시부터 새벽 5시까지 문을 엽니다."
+    },
+    "en": {
+      "tagline": "Korean BBQ and hotpot, open late into the night",
+      "chips": [
+        "BBQ & Hotpot",
+        "Open until 5 AM"
+      ],
+      "team": "A Korean grill and hotpot restaurant in Vo Cuong, Bac Ninh. Open from 5 PM to 5 AM."
+    },
+    "zh": {
+      "tagline": "韩式烤肉与火锅，营业至深夜",
+      "chips": [
+        "烤肉·火锅",
+        "营业至凌晨5点"
+      ],
+      "team": "位于北宁Võ Cường(武强)的韩式烤肉火锅店，营业时间为下午5点至凌晨5点。"
+    },
+    "ja": {
+      "tagline": "牛肉・豚肉の焼肉と鍋、深夜まで営業",
+      "chips": [
+        "焼肉・鍋",
+        "朝5時まで"
+      ],
+      "team": "バクニン省ヴォークオンにある韓国式の焼肉・鍋のお店です。17時から朝5時まで営業しています。"
+    },
+    "vi": {
+      "tagline": "Thịt bò, thịt heo nướng và lẩu, mở cửa đến khuya",
+      "chips": [
+        "Nướng & Lẩu",
+        "Mở đến 5 giờ sáng"
+      ],
+      "team": "Quán nướng và lẩu kiểu Hàn tại Võ Cường, Bắc Ninh. Mở cửa từ 17:00 đến 05:00.",
+      "desc": "Thực đơn Nhang Nuong ở Võ Cường, Bắc Ninh: thịt bò, thịt heo, lẩu, đồ nướng và đồ uống. Mở cửa 17:00 – 05:00."
+    }
+  },
+  "register": {
+    "sub": "박닌 보 끄엉 한식 구이·전골",
+    "region": "bacninh",
+    "cats": [
+      "bbq",
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "구이·전골집",
+      "en": "BBQ & hotpot restaurant",
+      "zh": "烤肉火锅店",
+      "ja": "焼肉・鍋料理店",
+      "vi": "Quán nướng & lẩu"
+    },
+    "keywords": "박닌 한식, 박닌 구이, 박닌 전골, 마이무라, Nhang Nuong, Bắc Ninh Korean BBQ, quán nướng Bắc Ninh",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/NHANG+NUONG+%EB%A7%88%EC%9D%B4%EB%AC%B4%EB%9D%BC/@21.1686248,106.0558372,17z/data=!3m1!4b1!4m6!3m5!1s0x3135098e597361b3:0x54ccf427495afd5a!8m2!3d21.1686248!4d106.0558372!16s%2Fg%2F11gyxjhp81?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

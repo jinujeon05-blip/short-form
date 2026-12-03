@@ -339,6 +339,8 @@ window.DEMOS = [
     name: "하이 스테이크 HI STEAK- 196 Hoàng Hoa Thám", type: { ko: "스테이크·양식", vi: "Nhà hàng bít tết", en: "Steakhouse", zh: "牛排西餐", ja: "ステーキ・洋食" } },
   { id: "doyajijumak", hidden: true, url: "https://doyajijumak.qrmenuasia.com", shot: "img/demo-doyajijumak.jpg", qr: "img/qr-doyajijumak.svg",
     name: "도야지주막 Doyaji Jumak", type: { ko: "한식당(족발·보쌈)", vi: "Nhà hàng Hàn (chân giò & bossam)", en: "Korean restaurant (jokbal & bossam)", zh: "韩餐厅(猪蹄·菜包肉)", ja: "韓国料理店(チョッパル・ポッサム)" } },
+  { id: "nhangnuong", hidden: true, url: "https://nhangnuong.qrmenuasia.com", shot: "img/demo-nhangnuong.jpg", qr: "img/qr-nhangnuong.svg",
+    name: "마이무라 Nhang Nuong", type: { ko: "구이·전골집", vi: "Quán nướng & lẩu", en: "BBQ & hotpot restaurant", zh: "烤肉火锅店", ja: "焼肉・鍋料理店" } },
 ];
 
 window.T = {

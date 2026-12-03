@@ -1224,6 +1224,12 @@ window.STORES = [
     type: { ko: "한식당(족발·보쌈)", vi: "Nhà hàng Hàn (chân giò & bossam)", en: "Korean restaurant (jokbal & bossam)", zh: "韩餐厅(猪蹄·菜包肉)", ja: "韓国料理店(チョッパル・ポッサム)" },
     keywords: "도야지주막, 박닌 족발, 박닌 보쌈, 막국수, Doyaji Jumak, Bac Ninh Korean restaurant, jokbal, bossam"
   },
+  { id: "nhangnuong", name: "마이무라 Nhang Nuong", sub: "박닌 보 끄엉 한식 구이·전골", url: "https://nhangnuong.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["bbq","korean"], tags: ["photos"],
+    address: "Võ Cường, Bắc Ninh", map: "https://www.google.com/maps/place/NHANG+NUONG+%EB%A7%88%EC%9D%B4%EB%AC%B4%EB%9D%BC/@21.1686248,106.0558372,17z/data=!3m1!4b1!4m6!3m5!1s0x3135098e597361b3:0x54ccf427495afd5a!8m2!3d21.1686248!4d106.0558372!16s%2Fg%2F11gyxjhp81?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "구이·전골집", vi: "Quán nướng & lẩu", en: "BBQ & hotpot restaurant", zh: "烤肉火锅店", ja: "焼肉・鍋料理店" },
+    keywords: "박닌 한식, 박닌 구이, 박닌 전골, 마이무라, Nhang Nuong, Bắc Ninh Korean BBQ, quán nướng Bắc Ninh"
+  },
 ];
 window.SI = {
   ko: {
