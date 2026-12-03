@@ -3,13 +3,18 @@
 // 필요한 환경변수(Vercel, 둘 다 없으면 이 기능은 통째로 꺼진 것으로 본다): VAPID_PUBLIC · VAPID_PRIVATE
 //   만드는 법: node tools/push-keys.mjs  (한 번만. 비공개 키는 사용자가 직접 Vercel 환경변수에 넣는다)
 // 저장: kq/<가게>/<열쇠>/push/<구독 해시>.json  {sub, name, dev, at}  (구독 1개 = 파일 1개, 동시에 켜도 안 덮어씀)
+// ★ 스위치(2026-12-03 캡틴 결정으로 보류): false 면 환경변수와 상관없이 이 기능 전체가 꺼진다.
+//   (push-key 가 enabled:false → 주방 화면 '휴대폰 알림' 줄 숨김, 접수 때 발송 없음, 알림 시험·켜기 503)
+//   이유: 알림을 켜려면 주방 PIN 로그인이 필요한데 로그인하면 주문 합계 금액·오늘 완료 주문이 보여 직원이 매출을 알 수 있음.
+//   다시 켜려면 true + '알림 전용 로그인(금액·주문 화면 없이 알림만)' 보완 후. 상세 docs/admin-system.md '휴대폰 알림'.
+const PUSH_ON = false;
 const crypto = require('crypto');
 const K = require('./_kitchen');
 const S = require('./_store');
 const L = require('./_lib');
 
 const PUBLIC = () => process.env.VAPID_PUBLIC || '';
-const enabled = () => !!(process.env.VAPID_PUBLIC && process.env.VAPID_PRIVATE);
+const enabled = () => PUSH_ON && !!(process.env.VAPID_PUBLIC && process.env.VAPID_PRIVATE);
 
 let wp = null;
 function lib() {
