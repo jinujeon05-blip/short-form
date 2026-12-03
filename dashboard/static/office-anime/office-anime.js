@@ -257,6 +257,8 @@
         for (let i = 1; i <= 24; i++) qHigh(imgs.walk[id].wait2, i - 1, `/static/office-anime/assets/walk/yuri-wait2-${i}.webp?v=yuri_w2`);
         imgs.walk[id].yoga = [];
         for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].yoga, i - 1, `/static/office-anime/assets/walk/yuri-yoga-${i}.webp?v=yoga2`);
+        imgs.walk[id].dance = [];
+        for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].dance, i - 1, `/static/office-anime/assets/walk/yuri-dance-${i}.webp?v=yd1`);
         imgs.walk[id].bench = [];
         for (let i = 1; i <= 4; i++) qLow(imgs.walk[id].bench, i - 1, `/static/office-anime/assets/walk/yuri-bench-${i}.webp?v=yuri2`);
       }
@@ -375,6 +377,10 @@
             <button type="button" class="oa-sk sk-solo" data-inspector-dance title="비서실장 솔로 댄스 (전용 BGM)">
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></i>
               <span>솔로</span>
+            </button>
+            <button type="button" class="oa-sk sk-ydance" data-yuri-dance title="수행비서 유리 댄스 (전용 BGM 박자 동기화)">
+              <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></i>
+              <span>유리춤</span>
             </button>
             <button type="button" class="oa-sk sk-combo3" data-cap-combo3 title="캡틴 신형 격투 10단 콤보(9) · 연속 클릭 시 30단 연계">
               <em class="oa-key">9</em>
@@ -604,9 +610,10 @@
       goCaptainSpot(sp);
     });
     let yuriYogaActive = false;
+    let yuriDanceActive = false;
     const escortYuriTo = (tx, ty, speedMult = 2.0) => {
       const y = npcs.yuri;
-      if (!y || briefingActive || yuriYogaActive || (activeTalkNpc && activeTalkNpc.id === 'yuri')) return;
+      if (!y || briefingActive || yuriYogaActive || yuriDanceActive || (activeTalkNpc && activeTalkNpc.id === 'yuri')) return;
       if (y.customSeat) {
         const st = y.customSeat.stand;
         y.customSeat = null; y.mode = 'stand';
@@ -1334,7 +1341,7 @@
       const c = ensureAudio();
       if (!c) return;
       stopDanceMusic();
-      const key = who === 'inspector' ? 'dance-inspector' : who === 'reader' ? 'dance-reader' : 'dance-claude';
+      const key = who === 'inspector' ? 'dance-inspector' : who === 'reader' ? 'dance-reader' : who === 'yuri' ? 'dance-yuri' : 'dance-claude';
       if (!danceBufs[key]) {
         const probe = document.createElement('audio');
         const urls = probe.canPlayType('audio/ogg; codecs="vorbis"')
@@ -2625,6 +2632,9 @@
           const eLen = wset[n.emote]?.length || 12;
           if (n.emote === 'yoga') {
             fIdx = Math.floor(elapsed * 3.2) % eLen;
+          } else if (n.id === 'yuri' && n.emote === 'dance') {
+            // 유리 댄스 48프레임 = 10.027초 배경음 박자에 1:1 정밀 동기화!
+            fIdx = Math.min(eLen - 1, Math.floor(elapsed * (eLen / 10.027)));
           } else if (eLen <= 4) {
             fIdx = Math.floor(elapsed * 1.15) % eLen;
           } else {
@@ -4667,7 +4677,7 @@
       auditor:    { greet: '배포 전 최종 점검할까요?', quick: [['최종 데이터 감사', '📊 전체 메뉴 데이터 최종 감사'], ['링크·사진 점검', '🔗 배포 링크·이미지 깨짐 점검'], ['감사 보고서 제출', '📋 감사 완료 보고서 제출']] },
       // 수아 업무 버튼(2026-11-29 캡틴 지시): 대시보드 '수아' 탭과 같은 일. 입력창에 폴더 이름·가게id를 적고 누른다(museAction)
       sua:        { greet: '캡틴, 메뉴판 초안 맡겨 주세요!', quick: [['지시문 만들기', '수아 지시문 만들기'], ['초안 처리', '수아 초안 처리'], ['비서실장에게 넘기기', '수아 초안 넘기기']] },
-      yuri:       { greet: '캡틴, 홍보글이나 프롬프트 바로 도와드릴까요?', quick: [['SNS·블로그 홍보글', '유리 SNS 홍보글'], ['에셋 프롬프트 작성', '유리 에셋 프롬프트'], ['이미지 보정 지시', '유리 이미지 보정']] },
+      yuri:       { greet: '캡틴, 홍보글이나 프롬프트 바로 도와드릴까요?', quick: [['SNS·블로그 홍보글', '유리 SNS 홍보글'], ['에셋 프롬프트 작성', '유리 에셋 프롬프트'], ['💃 유리 댄스', '유리 댄스'], ['이미지 보정 지시', '유리 이미지 보정']] },
       vip_jung:   { greet: '아우님! 커피 한잔 할까?', quick: [['커피 대접', '☕ 형님 커피 한 잔 대접하기'], ['사무실 안내', '🤝 직원들 둘러보시게 안내']] },
     };
 
@@ -5364,6 +5374,11 @@
           const kindKo = st.kind === 'full' ? '정식 계약 매장' : '가게 찾기용 매장';
           return `[수행비서 유리 · 가게 맞춤 SNS·블로그 홍보 작성 지시]\n가게명: ${st.name} (${kindKo})\n대표 메뉴: ${st.sub || '인기 메뉴'}\n등록 메뉴 수: ${st.menuItems || '?'}개\nQR메뉴판 주소: ${st.url || ''}\n\n1) 네이버 블로그용 매장 소개글 (제목 3안 + 본문 800자 + 위 QR메뉴판 링크 + 핵심 해시태그 10개)\n2) 인스타그램·스레드·페이스북용 짧은 홍보 문구 3종 (대표 메뉴 강조 + QR메뉴판 링크 CTA)\n3) 외국인·현지 손님도 5개국어(한·베·영·중·일) 사진 메뉴판으로 편하게 볼 수 있다는 장점을 자연스럽게 녹여서 작성해 주세요.`;
         };
+        if (text === '유리 댄스' || /유리\s*댄스|춤춰|댄스\s*해/.test(text)) {
+          closeTalkModal(false);
+          yuriSoloDance();
+          return;
+        }
         if (text === '유리 SNS 홍보글' || /홍보|블로그|sns/i.test(text)) {
           say('운영 중인 가게 목록을 불러오는 중…');
           const d = await fetch('/api/stores', { cache: 'no-store' }).then(r => r.json()).catch(() => ({ error: '가게 목록을 못 읽었어요' }));
@@ -6204,6 +6219,7 @@
     const briefCofBtn   = root.querySelector('[data-brief-cof]');
     root.querySelector('[data-brief-dance]')?.addEventListener('click', () => danceParty());
     root.querySelector('[data-inspector-dance]')?.addEventListener('click', () => inspectorSoloDance());
+    root.querySelector('[data-yuri-dance]')?.addEventListener('click', () => yuriSoloDance());
     root.querySelector('[data-cap-greet]')?.addEventListener('click', () => playCaptainAction('greet'));
     const yogaBtn = root.querySelector('[data-yuri-yoga]');
     function toggleYuriYoga(forceState) {
@@ -6836,6 +6852,74 @@
       return true;
     }
 
+    let yuriDanceTimer = null;
+    const yuriDanceBtn = root.querySelector('[data-yuri-dance]');
+    function stopYuriDance() {
+      if (yuriDanceTimer) { clearTimeout(yuriDanceTimer); yuriDanceTimer = null; }
+      yuriDanceActive = false;
+      yuriDanceBtn?.classList.remove('on');
+      const yr = npcs.yuri;
+      if (!yr) return;
+      if (yr.mode === 'emote' && yr.emote === 'dance') {
+        stopDanceMusic();
+        yr.emote = null; yr.emoteLoop = false; yr.mode = 'stand'; yr.dir = 'front'; yr.bubble = '';
+      }
+    }
+    function yuriSoloDance() {
+      if (briefingActive) return false;
+      const yr = npcs.yuri;
+      if (!yr) return false;
+      if (yuriDanceActive || yuriDanceTimer || (yr.mode === 'emote' && yr.emote === 'dance')) {
+        stopYuriDance();
+        log('💃 수행비서 유리 댄스 종료 — 다시 캡틴을 수행합니다.');
+        return true;
+      }
+      if (yuriYogaActive) toggleYuriYoga(false);
+      stopInspectorSolo(true);
+      if (yr.customSeat) {
+        const st = yr.customSeat.stand;
+        yr.customSeat = null; yr.mode = 'stand';
+        if (st) { yr.x = st[0]; yr.y = st[1]; }
+      }
+      const pos = getSpotNearCaptain();
+      yuriDanceActive = true;
+      yuriDanceBtn?.classList.add('on');
+      yr.emote = null; yr.emoteLoop = false;
+      log('💃 수행비서 유리 — 캡틴 앞 전용 댄스 무대! (10.03초 박자 동기화)');
+      const startDanceNow = () => {
+        if (!yuriDanceActive || briefingActive) { yuriDanceActive = false; yuriDanceBtn?.classList.remove('on'); return; }
+        yr.dir = 'front';
+        yr.mode = 'emote'; yr.emote = 'dance'; yr.emoteLoop = false;
+        yr.emoteStart = performance.now() / 1000;
+        yr.bubble = '💃✨ 캡틴을 위한 유리 전용 댄스 타임!';
+        yr.bubbleType = 'meet';
+        playDanceMusic('yuri');
+        spawnBurst(yr.x, yr.y - 1.8, '💃 유리 댄스! +25 EXP', 25);
+        yuriDanceTimer = setTimeout(() => {
+          yuriDanceTimer = null;
+          yuriDanceActive = false;
+          yuriDanceBtn?.classList.remove('on');
+          stopDanceMusic();
+          if (briefingActive || (activeTalkNpc && activeTalkNpc.id === 'yuri')) return;
+          yr.emote = null; yr.emoteLoop = false; yr.mode = 'stand'; yr.dir = 'front';
+          yr.bubble = '✨ 댄스 끝! 캡틴, 어땠어요?';
+          yr.bubbleType = 'ok';
+          setTimeout(() => { if (yr.bubble?.includes('댄스 끝')) yr.bubble = ''; }, 3200);
+        }, 10030);
+      };
+      if (Math.hypot(yr.x - pos[0], yr.y - pos[1]) < 2.2) {
+        startDanceNow();
+      } else {
+        walkNpcSafe('yuri', pos[0], pos[1], {
+          force: true,
+          speedMult: 2.2,
+          bubble: '💃 캡틴 앞으로 댄스하러 갈게요~',
+          onArrive: startDanceNow
+        });
+      }
+      return true;
+    }
+
     function danceParty() {
       if (briefingActive) return false;
       stopInspectorSolo(true);
@@ -7134,6 +7218,7 @@
         if (c) walkNpcSafe(m.id, c.home[0], c.home[1], { force: true, bubble: '↩ 자리 양보하고 돌아갈게요', onArrive: () => seatNpc(m.id) });
         return;
       }
+      if (m.id === 'yuri' && (yuriDanceActive || yuriYogaActive)) return;
       if (m.mode === 'emote') { m.emote = null; m.emoteLoop = false; m.mode = 'stand'; }
       const p = settledPos(m);
       const alt = freeSpotNear(m.id, p[0], p[1]);
@@ -7180,7 +7265,7 @@
     let yuriLoungeRefreshAt = 0;
     setInterval(() => {
       const yr = npcs.yuri, cap = npcs.captain;
-      if (!yr || !cap || briefingActive || yuriYogaActive || performance.now() < briefingEndingUntil || yr.mode === 'emote' || realBusySet.has('yuri')) return;
+      if (!yr || !cap || briefingActive || yuriYogaActive || yuriDanceActive || performance.now() < briefingEndingUntil || yr.mode === 'emote' || realBusySet.has('yuri')) return;
       if (activeTalkNpc && activeTalkNpc.id === 'yuri') return;
       const standUpYuri = () => {
         if (yr.customSeat) {
