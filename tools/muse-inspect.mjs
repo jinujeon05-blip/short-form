@@ -22,6 +22,8 @@ if (MODE === '--wait') {
   const lines = fs.readFileSync(OUT, 'utf8').split('\n').filter((l) => l.trim());
   const bad = lines.find((l) => l.startsWith('!! 감찰관 사용 불가'));
   console.log((bad ? bad + '\n' : '') + (done() ? '■ 감찰관 완료' : '■ 감찰관 아직 진행 중(9분 넘음) — 지금까지') + '\n' + lines.slice(0, 80).map((l) => l.slice(0, 220)).join('\n'));
+  // 2026-12-03 캡틴(무궁화식당 건): 가격 다름은 결재로 묻지 않는다 — 출력 끝에 규칙을 박아 둔다
+  console.log('■ 가격 규칙(캡틴 확정, 묻지 말 것): 다르면 높은 쪽. 사진이 높으면 설정 fix.price 로 올리고, 수아 쪽이 높으면 그대로. 결재 줄 만들지 않음 — 보고에 "가격: 다른 N건 → 높은 쪽" 한 줄.');
   process.exit(0);
 }
 
