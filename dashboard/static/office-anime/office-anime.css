@@ -58,6 +58,8 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 .oa-sk.sk-solo.on { border-color: #fde047; box-shadow: 0 0 18px rgba(56,189,248,0.9), 0 0 8px rgba(250,204,21,0.75); animation: oaPulse 1.4s infinite; }
 .oa-sk.sk-ydance { background: radial-gradient(circle at 32% 22%, rgba(244,63,94,0.95), rgba(190,24,93,0.96) 68%, rgba(131,24,67,0.99)); border-color: #fda4af; color: #fff1f2; box-shadow: 0 4px 12px rgba(0,0,0,0.55), 0 0 12px rgba(244,63,94,0.48); }
 .oa-sk.sk-ydance.on { border-color: #fde047; box-shadow: 0 0 18px rgba(244,63,94,0.92), 0 0 8px rgba(250,204,21,0.8); animation: oaPulse 1.4s infinite; }
+.oa-sk.sk-sdance { background: radial-gradient(circle at 32% 22%, rgba(245,158,11,0.95), rgba(217,119,6,0.96) 68%, rgba(146,64,14,0.99)); border-color: #fde68a; color: #fffbeb; box-shadow: 0 4px 12px rgba(0,0,0,0.55), 0 0 12px rgba(245,158,11,0.48); }
+.oa-sk.sk-sdance.on { border-color: #fef08a; box-shadow: 0 0 18px rgba(251,191,36,0.95), 0 0 8px rgba(244,63,94,0.75); animation: oaPulse 1.4s infinite; }
 /* 궁극기 10콤보 오브 (최상단 황금 불꽃 베젤!) */
 .oa-sk.sk-combo { width: clamp(40px, 4.7cqw, 52px); height: clamp(40px, 4.7cqw, 52px); right: clamp(5px, 0.6cqw, 7px); bottom: clamp(104px, 12.5cqw, 142px); background: radial-gradient(circle at 32% 22%, #fb923c, #dc2626 52%, #7c2d12 100%); border: 2.5px solid #fde047; color: #fef08a; box-shadow: 0 0 0 2px rgba(124,45,18,0.85), 0 0 18px rgba(249,115,22,0.75), 0 5px 14px rgba(0,0,0,0.6), inset 0 2px 5px rgba(255,255,255,0.45); }
 .oa-sk.sk-combo .oa-ico { width: clamp(16px, 1.9cqw, 22px); height: clamp(16px, 1.9cqw, 22px); color: #fef08a; }
@@ -516,11 +518,12 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 .oa-skills .sk-praise { --r: 3.5; --a: 45deg; }
 .oa-skills .sk-stamp  { --r: 3.5; --a: 65deg; }
 .oa-skills .sk-sit    { --r: 3.5; --a: 85deg; }
-.oa-skills .sk-dance  { --r: 4.9; --a: 2deg; }
-.oa-skills .sk-solo   { --r: 4.9; --a: 18deg; }
-.oa-skills .sk-ydance { --r: 4.9; --a: 34deg; }
-.oa-skills .sk-combo  { --r: 4.9; --a: 50deg; }
-.oa-skills .sk-baek   { --r: 4.9; --a: 67deg; }
+.oa-skills .sk-dance  { --r: 4.9; --a: 1deg; }
+.oa-skills .sk-solo   { --r: 4.9; --a: 14.5deg; }
+.oa-skills .sk-ydance { --r: 4.9; --a: 28deg; }
+.oa-skills .sk-sdance { --r: 4.9; --a: 41.5deg; }
+.oa-skills .sk-combo  { --r: 4.9; --a: 55.5deg; }
+.oa-skills .sk-baek   { --r: 4.9; --a: 70deg; }
 .oa-skills .sk-combo3 { --r: 4.9; --a: 85deg; }
 .oa-sk.sk-praise { background: radial-gradient(circle at 32% 22%, rgba(250,204,21,0.95), rgba(217,119,6,0.95) 68%, rgba(120,53,15,0.98)); border-color: #fde68a; color: #fffbeb; box-shadow: 0 4px 12px rgba(0,0,0,0.55), 0 0 10px rgba(250,204,21,0.45), inset 0 2px 4px rgba(255,255,255,0.3); }
 .oa-sk.sk-stamp  { background: radial-gradient(circle at 32% 22%, rgba(129,140,248,0.95), rgba(79,70,229,0.95) 68%, rgba(30,27,75,0.98)); border-color: #c7d2fe; color: #eef2ff; box-shadow: 0 4px 12px rgba(0,0,0,0.55), 0 0 10px rgba(99,102,241,0.45), inset 0 2px 4px rgba(255,255,255,0.3); }

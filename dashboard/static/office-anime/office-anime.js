@@ -262,6 +262,11 @@
         imgs.walk[id].bench = [];
         for (let i = 1; i <= 4; i++) qLow(imgs.walk[id].bench, i - 1, `/static/office-anime/assets/walk/yuri-bench-${i}.webp?v=yuri2`);
       }
+      // 인력 공급팀 팀장 전용 댄스 48프레임 (10.027초 배경음 박자 동기화)
+      if (id === 'staffing') {
+        imgs.walk[id].dance = [];
+        for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].dance, i - 1, `/static/office-anime/assets/walk/staffing-dance-${i}.webp?v=sd1`);
+      }
       // 전 직원 책상 맞춤 앉은 업무 동작(외부 손님·좌석 없는 신관 활동 직원 제외)
       if (!cfg.guest && cfg.seat) {
         imgs.walk[id].seat = [];
@@ -381,6 +386,10 @@
             <button type="button" class="oa-sk sk-ydance" data-yuri-dance title="수행비서 유리 댄스 (전용 BGM 박자 동기화)">
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></i>
               <span>유리춤</span>
+            </button>
+            <button type="button" class="oa-sk sk-sdance" data-staffing-dance title="인력 공급팀 팀장 댄스 (전용 BGM 박자 동기화)">
+              <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></i>
+              <span>인력춤</span>
             </button>
             <button type="button" class="oa-sk sk-combo3" data-cap-combo3 title="캡틴 신형 격투 10단 콤보(9) · 연속 클릭 시 30단 연계">
               <em class="oa-key">9</em>
@@ -1341,7 +1350,7 @@
       const c = ensureAudio();
       if (!c) return;
       stopDanceMusic();
-      const key = who === 'inspector' ? 'dance-inspector' : who === 'reader' ? 'dance-reader' : who === 'yuri' ? 'dance-yuri' : 'dance-claude';
+      const key = who === 'inspector' ? 'dance-inspector' : who === 'reader' ? 'dance-reader' : who === 'yuri' ? 'dance-yuri' : who === 'staffing' ? 'dance-staffing' : 'dance-claude';
       if (!danceBufs[key]) {
         const probe = document.createElement('audio');
         const vTag = key === 'dance-yuri' ? '2' : '1';
@@ -1366,7 +1375,7 @@
       const src = c.createBufferSource();
       src.buffer = buf;
       const g = c.createGain();
-      g.gain.setValueAtTime(who === 'yuri' ? 1.05 : 0.85, c.currentTime);
+      g.gain.setValueAtTime((who === 'yuri' || who === 'staffing') ? 1.05 : 0.85, c.currentTime);
       src.connect(g); g.connect(c.destination);
       src.onended = () => {
         if (danceSrc === src) danceSrc = null;
@@ -2633,8 +2642,8 @@
           const eLen = wset[n.emote]?.length || 12;
           if (n.emote === 'yoga') {
             fIdx = Math.floor(elapsed * 3.2) % eLen;
-          } else if (n.id === 'yuri' && n.emote === 'dance') {
-            // 유리 댄스 48프레임 = 10.027초 배경음 박자에 1:1 정밀 동기화!
+          } else if ((n.id === 'yuri' || n.id === 'staffing') && n.emote === 'dance') {
+            // 유리·인력공급팀 댄스 48프레임 = 10.027초 배경음 박자에 1:1 정밀 동기화!
             fIdx = Math.min(eLen - 1, Math.floor(elapsed * (eLen / 10.027)));
           } else if (eLen <= 4) {
             fIdx = Math.floor(elapsed * 1.15) % eLen;
@@ -2781,7 +2790,7 @@
 
       const cx = (n.x / 100) * W;
       const cy = (n.y / 100) * H;
-      const targetH = standPx(n.id) * ((kicking && (fightKey === 'combo' || fightKey === 'baek' || fightKey === 'combo3')) ? 1.28 : (n.id === 'sua' && dirKey === 'stretch') ? 1.126 : (n.id === 'yuri' && dirKey === 'yoga') ? 0.74 : (n.id === 'yuri' && dirKey === 'dance') ? 1.17 : 1.0);
+      const targetH = standPx(n.id) * ((kicking && (fightKey === 'combo' || fightKey === 'baek' || fightKey === 'combo3')) ? 1.28 : (n.id === 'sua' && dirKey === 'stretch') ? 1.126 : (n.id === 'yuri' && dirKey === 'yoga') ? 0.74 : (n.id === 'yuri' && dirKey === 'dance') ? 1.17 : (n.id === 'staffing' && dirKey === 'dance') ? 1.11 : 1.0);
       const sizeK = targetH / 164; // 그림자 크기도 키에 맞춤
       const targetW = targetH * (im.naturalWidth / im.naturalHeight);
       const bob = walking ? Math.sin(n.walkDist * 1.1) * 1.8 : 0;
@@ -2821,7 +2830,7 @@
         // 이음매 1.5px 살짝 겹쳐 틈새 0%
         ctx.drawImage(im, 0, 0, iw, srcSplit + 2, -upW / 2, -dstLowerH - upH + 1.5, upW, upH + 1.5);
       } else {
-        const footOffset = (n.id === 'yuri' && dirKey === 'dance') ? targetH * 0.04 : 0;
+        const footOffset = (n.id === 'yuri' && dirKey === 'dance') ? targetH * 0.04 : (n.id === 'staffing' && dirKey === 'dance') ? targetH * 0.013 : 0;
         ctx.drawImage(im, -targetW / 2, -targetH + footOffset, targetW, targetH);
       }
       ctx.restore();
@@ -4674,7 +4683,7 @@
       translator: { greet: '캡틴, 번역할 메뉴 있으세요?', quick: [['새 메뉴 번역', '🌐 새 메뉴 4개국어 번역 시작'], ['베트남어 다듬기', '✍️ 베트남어 현지 표현 자연스럽게 다듬기'], ['번역 현황 보고', '📋 번역 완료 현황 보고']] },
       sorter:     { greet: '방문 현황은 30분마다 보고해요.', quick: [['지금 보고해', '📊 지금 보고해'], ['상세 보기', '🔍 상세 보기'], ['어제와 비교', '📅 어제와 비교']] },
       inspector:  { greet: '2차 감찰할 가게 있으세요?', quick: [['2차 교차 감찰', '🛡️ 배포 예정 가게 2차 교차 감찰'], ['오타·링크 확인', '🔎 오타·링크 깨짐 최종 확인'], ['감찰 현황 보고', '📋 감찰 통과 현황 보고']] },
-      staffing:   { greet: '오늘 인력 현황 보실까요?', quick: [['인력 배치 보고', '📅 오늘 주·야간 인력 배치 보고'], ['거래처 실적', '📊 이번 달 거래처 실적 확인'], ['미보고 거래처', '📋 미보고 거래처 점검']] },
+      staffing:   { greet: '오늘 인력 현황 보실까요?', quick: [['인력 배치 보고', '📅 오늘 주·야간 인력 배치 보고'], ['거래처 실적', '📊 이번 달 거래처 실적 확인'], ['💃 팀장 댄스', '인력 댄스'], ['미보고 거래처', '📋 미보고 거래처 점검']] },
       reader:     { greet: '새 메뉴판 사진 읽을까요?', quick: [['메뉴판 해석', '📑 신규 메뉴판 원문 해석 시작'], ['가격 누락 대조', '💰 가격·옵션 누락 정밀 대조'], ['해석 현황 보고', '📋 해석 완료 리스트 보고']] },
       auditor:    { greet: '배포 전 최종 점검할까요?', quick: [['최종 데이터 감사', '📊 전체 메뉴 데이터 최종 감사'], ['링크·사진 점검', '🔗 배포 링크·이미지 깨짐 점검'], ['감사 보고서 제출', '📋 감사 완료 보고서 제출']] },
       // 수아 업무 버튼(2026-11-29 캡틴 지시): 대시보드 '수아' 탭과 같은 일. 입력창에 폴더 이름·가게id를 적고 누른다(museAction)
@@ -5325,6 +5334,11 @@
         }
         if (hit === 'sua' || text === '수아 초안 넘기기') { await museAction(text, resEl); return; }
         if (hit === 'yuri') { await yuriAction(text, resEl); return; }
+        if (hit === 'staffing' && (text === '인력 댄스' || /인력\s*댄스|팀장\s*댄스|춤춰|댄스\s*해/.test(text))) {
+          closeTalkModal(false);
+          staffingSoloDance();
+          return;
+        }
         if (hit === 'claude' && text.includes('커피')) {
           activeTalkNpc = null; n.pausedState = null; modalBack.hidden = true; serveCoffee(); return;
         }
@@ -6222,6 +6236,7 @@
     root.querySelector('[data-brief-dance]')?.addEventListener('click', () => danceParty());
     root.querySelector('[data-inspector-dance]')?.addEventListener('click', () => inspectorSoloDance());
     root.querySelector('[data-yuri-dance]')?.addEventListener('click', () => yuriSoloDance());
+    root.querySelector('[data-staffing-dance]')?.addEventListener('click', () => staffingSoloDance());
     root.querySelector('[data-cap-greet]')?.addEventListener('click', () => playCaptainAction('greet'));
     const yogaBtn = root.querySelector('[data-yuri-yoga]');
     function toggleYuriYoga(forceState) {
@@ -6878,6 +6893,7 @@
       }
       if (yuriYogaActive) toggleYuriYoga(false);
       stopInspectorSolo(true);
+      stopStaffingDance();
       if (yr.customSeat) {
         const st = yr.customSeat.stand;
         yr.customSeat = null; yr.mode = 'stand';
@@ -6922,9 +6938,84 @@
       return true;
     }
 
+    let staffingDanceActive = false;
+    let staffingDanceTimer = null;
+    const staffingDanceBtn = root.querySelector('[data-staffing-dance]');
+    function stopStaffingDance() {
+      if (staffingDanceTimer) { clearTimeout(staffingDanceTimer); staffingDanceTimer = null; }
+      staffingDanceActive = false;
+      staffingDanceBtn?.classList.remove('on');
+      const st = npcs.staffing;
+      if (!st) return;
+      if (st.mode === 'emote' && st.emote === 'dance') {
+        stopDanceMusic();
+        st.emote = null; st.emoteLoop = false; st.mode = 'stand'; st.dir = 'front'; st.bubble = '';
+      }
+    }
+    function staffingSoloDance() {
+      if (briefingActive) return false;
+      const st = npcs.staffing;
+      if (!st) return false;
+      if (staffingDanceActive || staffingDanceTimer || (st.mode === 'emote' && st.emote === 'dance')) {
+        stopStaffingDance();
+        log('💃 인력 공급팀 팀장 댄스 종료!');
+        return true;
+      }
+      stopYuriDance();
+      stopInspectorSolo(true);
+      if (st.customSeat) {
+        const sp = st.customSeat.stand;
+        st.customSeat = null; st.mode = 'stand';
+        if (sp) { st.x = sp[0]; st.y = sp[1]; }
+      } else if (st.mode === 'seat') {
+        const sp = CHARS.staffing?.standPos;
+        st.mode = 'stand';
+        if (sp) { st.x = sp[0]; st.y = sp[1]; }
+      }
+      const pos = getSpotNearCaptain();
+      staffingDanceActive = true;
+      staffingDanceBtn?.classList.add('on');
+      st.emote = null; st.emoteLoop = false;
+      log('💃 인력 공급팀 팀장 — 캡틴 앞 전용 댄스 무대! (10.03초 전용 BGM 동기화)');
+      const startDanceNow = () => {
+        if (!staffingDanceActive || briefingActive) { staffingDanceActive = false; staffingDanceBtn?.classList.remove('on'); return; }
+        st.dir = 'front';
+        st.mode = 'emote'; st.emote = 'dance'; st.emoteLoop = false;
+        st.emoteStart = performance.now() / 1000;
+        st.bubble = '💃✨ 캡틴, 인력팀 파이팅 댄스 봐주세요!';
+        st.bubbleType = 'meet';
+        playDanceMusic('staffing');
+        spawnBurst(st.x, st.y - 1.8, '💃 인력팀장 댄스! +25 EXP', 25);
+        staffingDanceTimer = setTimeout(() => {
+          staffingDanceTimer = null;
+          staffingDanceActive = false;
+          staffingDanceBtn?.classList.remove('on');
+          stopDanceMusic();
+          if (briefingActive || (activeTalkNpc && activeTalkNpc.id === 'staffing')) return;
+          st.emote = null; st.emoteLoop = false; st.mode = 'stand'; st.dir = 'front';
+          st.bubble = '✨ 댄스 끝! 오늘도 인력 배치 파이팅!';
+          st.bubbleType = 'ok';
+          setTimeout(() => { if (st.bubble?.includes('댄스 끝')) st.bubble = ''; }, 3200);
+        }, 10030);
+      };
+      if (Math.hypot(st.x - pos[0], st.y - pos[1]) < 2.2) {
+        startDanceNow();
+      } else {
+        walkNpcSafe('staffing', pos[0], pos[1], {
+          force: true,
+          speedMult: 2.2,
+          bubble: '💃 캡틴 앞으로 댄스하러 갈게요!',
+          onArrive: startDanceNow
+        });
+      }
+      return true;
+    }
+
     function danceParty() {
       if (briefingActive) return false;
       stopInspectorSolo(true);
+      stopYuriDance();
+      stopStaffingDance();
       // 2026-12-02 캡틴 요청: 댄스도 캡틴 앞으로 와서 춘다(캡틴 앞 중심에서 좌우로 나란히)
       const [cx0, cy0] = getSpotNearCaptain();
       const side = (dx) => (canWalk(cx0 + dx, cy0) ? [cx0 + dx, cy0] : [cx0, cy0]);
