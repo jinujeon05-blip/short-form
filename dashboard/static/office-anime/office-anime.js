@@ -2601,19 +2601,20 @@
     }
 
     function staffCheck() {
-      if (briefingActive) return;
+      if (briefingActive || staffingDanceActive) return;
       const st = npcs.staffing;
-      if (!st || st.mode === 'walk') return;
+      if (!st || st.mode === 'walk' || st.mode === 'emote') return;
       log('📅 인력 공급팀 팀장이 주·야간 인력 보고를 위해 복도로 이동');
       sendPath('staffing', safeRoute(ROUTES.staffToHall), {
         bubble: '📅 오늘 주·야간 출근 인력 현황 보고 중…',
         onArrive: () => {
+          if (briefingActive || staffingDanceActive) return;
           st.dir = 'back'; st.bubble = '✅ 거래처 14명 배치 완료! 이상 없습니다'; st.bubbleType = 'ok';
           setTimeout(() => {
-            if (briefingActive) return;
+            if (briefingActive || staffingDanceActive) return;
             sendPath('staffing', safeRoute(ROUTES.hallToStaff), {
               bubble: '↩ 인력 공급팀 복귀',
-              onArrive: () => { st.mode = 'idle'; st.dir = 'front'; st.bubble = ''; }
+              onArrive: () => { if (!staffingDanceActive) { st.mode = 'idle'; st.dir = 'front'; st.bubble = ''; } }
             });
           }, 2600);
         }
@@ -6141,6 +6142,8 @@
     function startBriefing() {
       if (briefingActive) return;
       stopInspectorSolo(false);
+      stopYuriDance();
+      stopStaffingDance();
       endConfMeeting(false);
       dismissVipForBriefing();
       briefingActive = true;
@@ -6676,7 +6679,10 @@
     // ---------------------------------------------------------------- 대기 중 자율 사무실 생활 엔진 (12종: 화분 물주기·청소·책상 닦기·커피·테라스 환기·부서 수다 등!)
     const isFree = id => {
       const n = npcs[id];
-      return n && n.mode === 'idle' && !n.vipReserved && !realBusySet.has(id) && (!activeTalkNpc || activeTalkNpc.id !== id);
+      if (!n) return false;
+      if (id === 'staffing' && staffingDanceActive) return false;
+      if (id === 'yuri' && (yuriDanceActive || yuriYogaActive)) return false;
+      return n.mode === 'idle' && !n.vipReserved && !realBusySet.has(id) && (!activeTalkNpc || activeTalkNpc.id !== id);
     };
 
     function doChore(id, tx, ty, workDir, goMsg, workMsg, workMs, returnMsg = '', emoteKey = null, exactPos = null) {
@@ -6713,6 +6719,8 @@
           }
           setTimeout(() => {
             if (briefingActive || (activeTalkNpc && activeTalkNpc.id === id)) return;
+            if (id === 'staffing' && staffingDanceActive) return;
+            if (id === 'yuri' && (yuriDanceActive || yuriYogaActive)) return;
             n.emote = null; n.emoteLoop = false;
             walkNpcSafe(id, CHARS[id].home[0], CHARS[id].home[1], {
               bubble: returnMsg,
@@ -7098,17 +7106,20 @@
       const pos = getSpotNearCaptain();
       staffingDanceActive = true;
       staffingDanceBtn?.classList.add('on');
+      st.path = []; st.onArrive = null;
       st.emote = null; st.emoteLoop = false;
       log('💃 인력 공급팀 팀장 — 캡틴 앞 전용 댄스 무대! (10.03초 전용 BGM 동기화)');
       const startDanceNow = () => {
         if (!staffingDanceActive || briefingActive) { staffingDanceActive = false; staffingDanceBtn?.classList.remove('on'); return; }
+        st.path = []; st.onArrive = null;
         st.dir = 'front';
         st.mode = 'emote'; st.emote = 'dance'; st.emoteLoop = false;
         st.emoteStart = performance.now() / 1000;
         st.bubble = '💃✨ 캡틴, 인력팀 파이팅 댄스 봐주세요!';
         st.bubbleType = 'meet';
-        playDanceMusic('staffing');
+        Promise.resolve(playDanceMusic('staffing')).catch(() => {});
         spawnBurst(st.x, st.y - 1.8, '💃 인력팀장 댄스! +25 EXP', 25);
+        if (staffingDanceTimer) clearTimeout(staffingDanceTimer);
         staffingDanceTimer = setTimeout(() => {
           staffingDanceTimer = null;
           staffingDanceActive = false;
@@ -7127,12 +7138,15 @@
       if (Math.hypot(st.x - pos[0], st.y - pos[1]) < 2.2) {
         startDanceNow();
       } else {
-        walkNpcSafe('staffing', pos[0], pos[1], {
+        const started = walkNpcSafe('staffing', pos[0], pos[1], {
           force: true,
           speedMult: 2.2,
           bubble: '💃 캡틴 앞으로 댄스하러 갈게요!',
           onArrive: startDanceNow
         });
+        if (!started && staffingDanceActive && st.mode !== 'emote') {
+          startDanceNow();
+        }
       }
       return true;
     }
@@ -7396,6 +7410,8 @@
       const inWay = (x, y) => ahead.some(p => tooClose(x, y, p[0], p[1]));
       for (const o of Object.values(npcs)) {
         if (o === cap || o.hidden || o.customSeat || overlapRank(o) > 0) continue;
+        if (o.mode === 'emote' && (o.emote === 'dance' || o.emote === 'yoga')) continue;
+        if ((o.id === 'staffing' && staffingDanceActive) || (o.id === 'yuri' && (yuriDanceActive || yuriYogaActive))) continue;
         if (o.path && o.path.length) continue; // 걷는 중인 사람은 그대로 지나감
         if (!inWay(o.x, o.y) || now - (capYieldAt[o.id] || 0) < 900) continue;
         let spot = null;
@@ -7437,7 +7453,9 @@
         if (c) walkNpcSafe(m.id, c.home[0], c.home[1], { force: true, bubble: '↩ 자리 양보하고 돌아갈게요', onArrive: () => seatNpc(m.id) });
         return;
       }
+      if (m.mode === 'emote' && (m.emote === 'dance' || m.emote === 'yoga')) return;
       if (m.id === 'yuri' && (yuriDanceActive || yuriYogaActive)) return;
+      if (m.id === 'staffing' && staffingDanceActive) return;
       if (m.mode === 'emote') { m.emote = null; m.emoteLoop = false; m.mode = 'stand'; }
       const p = settledPos(m);
       const alt = freeSpotNear(m.id, p[0], p[1]);

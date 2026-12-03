@@ -430,8 +430,8 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
   .oa-sk.sk-cafe   { right: 58px;  bottom: 154px; width: 36px; height: 36px; }
   .oa-sk.sk-sit    { right: 104px; bottom: 154px; width: 36px; height: 36px; }
   .oa-sk-fold      { right: 8px;   bottom: 198px; }
-  /* 메뉴가 열려 스킬 휠이 보일 때 직원 얼굴 줄 끝이 백두산 밑에 깔리지 않게(얼굴 줄은 옆으로 밀어 봄) */
-  .oa-stage.oa-menu-open .oa-dock { max-width: min(60%, calc(114% - 330px)); }
+  /* 메뉴가 열려 스킬 휠이 보일 때 PC/가로 화면에서 직원 얼굴 줄 끝(수아)이 댄스 버튼 밑에 깔리지 않게 왼쪽 여백 확보 */
+  .oa-stage.oa-menu-open .oa-dock { left: 41%; max-width: min(58%, calc(100% - 305px)); }
 }
 
 /* ===== 서관 5대 디스플레이 게임 내 RPG 황금 팝업창 (west-modal-frame.webp 적용!) ===== */
@@ -531,8 +531,25 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 .oa-sk.sk-stamp  { background: radial-gradient(circle at 32% 22%, rgba(129,140,248,0.95), rgba(79,70,229,0.95) 68%, rgba(30,27,75,0.98)); border-color: #c7d2fe; color: #eef2ff; box-shadow: 0 4px 12px rgba(0,0,0,0.55), 0 0 10px rgba(99,102,241,0.45), inset 0 2px 4px rgba(255,255,255,0.3); }
 .oa-skills .oa-sk-fold { right: calc(var(--m) / 2 - 8px); bottom: calc(var(--m) / 2 + var(--s) * 5.5 + 4px); }
 .oa-skills.folded > .oa-sk-fold { right: 0; bottom: 0; }
+/* PC/넓은 화면에서 메뉴(스킬 휠) 열렸을 때 하단 직원 프로필 바(수아)가 댄스 버튼과 겹치지 않게 왼쪽으로 여유 이동 */
+.oa-stage.oa-menu-open .oa-dock { left: 39%; max-width: min(56%, calc(100% - 340px)); }
 @media (pointer: coarse), (max-width: 720px), (max-height: 540px) {
-  .oa-skills { --s: 33px; --m: 48px; }
+  .oa-skills { --s: 31px; --m: 46px; }
+}
+/* 모바일 세로/좁은 화면(<=720px): 하단 직원 프로필 바(수아 포함)는 바닥 전체 너비로 펼치고, 스킬 휠과 효과음 바는 그 위로 올려 절대 겹치지 않게 배치 */
+@media (max-width: 720px) {
+  .oa-dock,
+  .oa-stage.oa-menu-open .oa-dock {
+    left: 8px;
+    right: 8px;
+    bottom: 6px;
+    transform: none;
+    max-width: none;
+    padding: 4px 10px;
+    gap: 6px;
+  }
+  .oa-snd-bar { left: 8px; bottom: 62px; }
+  .oa-skills { right: 8px; bottom: 64px; --s: 29px; --m: 44px; }
 }
 
 /* 게임창 안 가게 화면 보기(열기 버튼) */
