@@ -337,6 +337,8 @@ window.DEMOS = [
     name: "분보남보 박프엉 Bun Bo Nam Bo Bac Phuong", type: { ko: "베트남 쌀국수·분보남보", vi: "Quán bún Việt Nam", en: "Vietnamese Noodles", zh: "越南米粉", ja: "ベトナム麺料理" } },
   { id: "histeak", hidden: true, url: "https://histeak.qrmenuasia.com", shot: "img/demo-histeak.jpg", qr: "img/qr-histeak.svg",
     name: "하이 스테이크 HI STEAK- 196 Hoàng Hoa Thám", type: { ko: "스테이크·양식", vi: "Nhà hàng bít tết", en: "Steakhouse", zh: "牛排西餐", ja: "ステーキ・洋食" } },
+  { id: "doyajijumak", hidden: true, url: "https://doyajijumak.qrmenuasia.com", shot: "img/demo-doyajijumak.jpg", qr: "img/qr-doyajijumak.svg",
+    name: "도야지주막 Doyaji Jumak", type: { ko: "한식당(족발·보쌈)", vi: "Nhà hàng Hàn (chân giò & bossam)", en: "Korean restaurant (jokbal & bossam)", zh: "韩餐厅(猪蹄·菜包肉)", ja: "韓国料理店(チョッパル・ポッサム)" } },
 ];
 
 window.T = {

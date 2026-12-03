@@ -1218,6 +1218,12 @@ window.STORES = [
     type: { ko: "스테이크·양식", vi: "Nhà hàng bít tết", en: "Steakhouse", zh: "牛排西餐", ja: "ステーキ・洋食" },
     keywords: "하이 스테이크, 바크닌 맛집, 스테이크, HI STEAK, Bac Ninh steak, bít tết Bắc Ninh"
   },
+  { id: "doyajijumak", name: "도야지주막 Doyaji Jumak", sub: "족발·보쌈·막국수", url: "https://doyajijumak.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["korean"], tags: ["photos"],
+    address: "24 Đ Ng Tất Tố, Võ Cường, Bắc Ninh", map: "https://www.google.com/maps/place/%EB%8F%84%EC%95%BC%EC%A7%80%EC%A3%BC%EB%A7%89+DOYAJI/@21.1731571,106.0587064,21z/data=!4m6!3m5!1s0x31350fe1c59e39b3:0x4f2b00e49df2bb65!8m2!3d21.1731921!4d106.0588306!16s%2Fg%2F11fsn2w4h8?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당(족발·보쌈)", vi: "Nhà hàng Hàn (chân giò & bossam)", en: "Korean restaurant (jokbal & bossam)", zh: "韩餐厅(猪蹄·菜包肉)", ja: "韓国料理店(チョッパル・ポッサム)" },
+    keywords: "도야지주막, 박닌 족발, 박닌 보쌈, 막국수, Doyaji Jumak, Bac Ninh Korean restaurant, jokbal, bossam"
+  },
 ];
 window.SI = {
   ko: {

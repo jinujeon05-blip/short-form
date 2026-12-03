@@ -1,0 +1,187 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs doyajijumak --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "도야지주막",
+    "en": "Doyaji Jumak"
+  },
+  "phone": "0869 642 681",
+  "address": "24 Đ Ng Tất Tố, Võ Cường, Bắc Ninh",
+  "hours": "오후 4:00~11:45",
+  "source": "가게 찾기용 (도야지주막 DOYAJI, Bắc Ninh)",
+  "cats": [
+    [
+      "sets-and-noodles",
+      "Sets & Noodles",
+      null,
+      "세트·막국수"
+    ],
+    [
+      "braised-pig-s",
+      "Braised Pig's Trotters",
+      null,
+      "족발"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "도야지 모듬세트": {
+      "en": "Doyaji Assorted Set",
+      "ja": "ドヤジ盛り合わせセット",
+      "vi": "Set Doyaji Tổng Hợp"
+    },
+    "도야지 반반세트": {
+      "en": "Doyaji Half & Half Set",
+      "ja": "ドヤジハーフセット",
+      "vi": "Set Doyaji 2 Nửa"
+    },
+    "도야지 비빔막국수 (小)": {
+      "en": "Spicy Mixed Buckwheat Noodles (S)",
+      "vi": "Mì kiều mạch trộn cay (nhỏ)",
+      "zh": "辣拌荞麦面 (小)",
+      "ja": "ビビンマッククス (小)"
+    },
+    "도야지 비빔막국수 (中)": {
+      "en": "Spicy Mixed Buckwheat Noodles (M)",
+      "vi": "Mì kiều mạch trộn cay (vừa)",
+      "zh": "辣拌荞麦面 (中)",
+      "ja": "ビビンマッククス (中)"
+    },
+    "도야지 비빔막국수 (大)": {
+      "en": "Spicy Mixed Buckwheat Noodles (L)",
+      "vi": "Mì kiều mạch trộn cay (lớn)",
+      "zh": "辣拌荞麦面 (大)",
+      "ja": "ビビンマッククス (大)"
+    },
+    "왕족발 앞다리 (小)": {
+      "en": "Giant Jokbal, Front Leg (S)",
+      "vi": "Chân Giò Trước Cỡ Lớn (nhỏ)",
+      "zh": "王族发(前蹄) (小)"
+    },
+    "왕족발 앞다리 (中)": {
+      "en": "Giant Jokbal, Front Leg (M)",
+      "vi": "Chân Giò Trước Cỡ Lớn (vừa)",
+      "zh": "王族发(前蹄) (中)"
+    },
+    "왕족발 앞다리 (大)": {
+      "en": "Giant Jokbal, Front Leg (L)",
+      "vi": "Chân Giò Trước Cỡ Lớn (lớn)",
+      "zh": "王族发(前蹄) (大)"
+    },
+    "보쌈 삼겹살 (小)": {
+      "en": "Bossam (Pork Belly) (S)",
+      "vi": "Ba Chỉ Luộc Bossam (nhỏ)"
+    },
+    "보쌈 삼겹살 (中)": {
+      "en": "Bossam (Pork Belly) (M)",
+      "vi": "Ba Chỉ Luộc Bossam (vừa)"
+    },
+    "보쌈 삼겹살 (大)": {
+      "en": "Bossam (Pork Belly) (L)",
+      "vi": "Ba Chỉ Luộc Bossam (lớn)"
+    },
+    "냉채족발 앞다리 (小)": {
+      "en": "Jokbal Cold Platter, Front Leg (S)",
+      "vi": "Chân Giò Trộn Nộm (nhỏ)"
+    },
+    "냉채족발 앞다리 (大)": {
+      "en": "Jokbal Cold Platter, Front Leg (L)",
+      "vi": "Chân Giò Trộn Nộm (lớn)"
+    },
+    "미니족발 아기발 (小)": {
+      "en": "Mini Jokbal (Baby Feet) (S)",
+      "vi": "Móng Giò Mini (nhỏ)"
+    },
+    "미니족발 아기발 (大)": {
+      "en": "Mini Jokbal (Baby Feet) (L)",
+      "vi": "Móng Giò Mini (lớn)"
+    },
+    "매운 불족발 (小)": {
+      "en": "Spicy Fire Jokbal (S)"
+    },
+    "매운 불족발 (中)": {
+      "en": "Spicy Fire Jokbal (M)"
+    },
+    "매운 불족발 (大)": {
+      "en": "Spicy Fire Jokbal (L)"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "왕족발 앞다리 (小)": "dish1",
+    "보쌈 삼겹살 (小)": "dish2",
+    "도야지 비빔막국수 (小)": "dish3",
+    "미니족발 아기발 (小)": "dish4"
+  },
+  "page": {
+    "ko": {
+      "tagline": "정성껏 삶은 족발과 보쌈, 막국수",
+      "chips": [
+        "족발·보쌈",
+        "막국수·세트"
+      ],
+      "team": "도야지주막은 박닌에서 족발과 보쌈, 시원한 막국수를 한국식으로 내는 가게입니다."
+    },
+    "en": {
+      "tagline": "Slow-braised pig's trotters, bossam and cold noodles",
+      "chips": [
+        "Jokbal & Bossam",
+        "Noodles & Sets"
+      ],
+      "team": "Doyaji Jumak serves Korean-style braised pig's trotters, bossam and buckwheat noodles in Bac Ninh."
+    },
+    "zh": {
+      "tagline": "精心炖煮的猪蹄、菜包肉和冷面",
+      "chips": [
+        "猪蹄·菜包肉",
+        "冷面·套餐"
+      ],
+      "team": "Doyaji Jumak 在北宁提供韩式猪蹄、菜包肉和荞麦冷面。"
+    },
+    "ja": {
+      "tagline": "じっくり煮込んだチョッパルとポッサム、マッククス",
+      "chips": [
+        "チョッパル・ポッサム",
+        "マッククス・セット"
+      ],
+      "team": "Doyaji Jumak はバクニンで韓国式のチョッパル、ポッサム、マッククスを提供しています。"
+    },
+    "vi": {
+      "tagline": "Chân giò hầm, bossam và mì lạnh kiểu Hàn",
+      "chips": [
+        "Chân giò · Bossam",
+        "Mì lạnh · Set"
+      ],
+      "team": "Doyaji Jumak phục vụ chân giò hầm, bossam và mì kiều mạch kiểu Hàn tại Bắc Ninh.",
+      "desc": "Thực đơn Doyaji Jumak (Bắc Ninh): chân giò hầm, bossam, mì kiều mạch kiểu Hàn. Xem ảnh món và giá bằng 5 ngôn ngữ."
+    }
+  },
+  "register": {
+    "sub": "족발·보쌈·막국수",
+    "region": "bacninh",
+    "cats": [
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식당(족발·보쌈)",
+      "en": "Korean restaurant (jokbal & bossam)",
+      "zh": "韩餐厅(猪蹄·菜包肉)",
+      "ja": "韓国料理店(チョッパル・ポッサム)",
+      "vi": "Nhà hàng Hàn (chân giò & bossam)"
+    },
+    "keywords": "도야지주막, 박닌 족발, 박닌 보쌈, 막국수, Doyaji Jumak, Bac Ninh Korean restaurant, jokbal, bossam",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Jokbal"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EB%8F%84%EC%95%BC%EC%A7%80%EC%A3%BC%EB%A7%89+DOYAJI/@21.1731571,106.0587064,21z/data=!4m6!3m5!1s0x31350fe1c59e39b3:0x4f2b00e49df2bb65!8m2!3d21.1731921!4d106.0588306!16s%2Fg%2F11fsn2w4h8?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

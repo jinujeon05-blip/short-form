@@ -226,6 +226,7 @@ const SHOPS = {
   okukochicken: { type: 'Restaurant', cuisine: ['Korean', 'Chicken'], country: 'VN', currency: 'VND', og: 'img/logo.png' },
   bun: { type: 'Restaurant', cuisine: ['Vietnamese'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   histeak: { type: 'Restaurant', cuisine: ['Steakhouse', 'Western'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
+  doyajijumak: { type: 'Restaurant', cuisine: ['Korean', 'Jokbal'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
 };
 
 const today = new Date().toISOString().slice(0, 10);

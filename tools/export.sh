@@ -171,6 +171,7 @@ name() {
     okukochicken) echo "오꾸꼬치킨" ;;
     bun) echo "분보남보 박프엉" ;;
     histeak) echo "하이 스테이크" ;;
+    doyajijumak) echo "도야지주막" ;;
     *) echo "$1" ;;
   esac
 }
