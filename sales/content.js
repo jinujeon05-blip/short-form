@@ -343,6 +343,8 @@ window.DEMOS = [
     name: "마이무라 Nhang Nuong", type: { ko: "구이·전골집", vi: "Quán nướng & lẩu", en: "BBQ & hotpot restaurant", zh: "烤肉火锅店", ja: "焼肉・鍋料理店" } },
   { id: "meatplusbn", hidden: true, url: "https://meatplusbn.qrmenuasia.com", shot: "img/demo-meatplusbn.jpg", qr: "img/qr-meatplusbn.svg",
     name: "미트플러스 Meat Plus", type: { ko: "한식 고기집", vi: "Quán thịt nướng Hàn Quốc", en: "Korean BBQ", zh: "韩式烤肉", ja: "韓国焼肉" } },
+  { id: "jobakshinseoho", hidden: true, url: "https://jobakshinseoho.qrmenuasia.com", shot: "img/demo-jobakshinseoho.jpg", qr: "img/qr-jobakshinseoho.svg",
+    name: "족발신선생 서호점(외교단지) Jokbal Sinseonsaeng Seoho (Diplomatic Complex)", type: { ko: "한식 족발·보쌈", vi: "Chân giò & Bossam Hàn Quốc", en: "Korean Jokbal & Bossam", zh: "韩式猪蹄·菜包肉", ja: "韓国式チョッパル・ポッサム" } },
 ];
 
 window.T = {

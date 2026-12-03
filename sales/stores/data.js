@@ -1236,6 +1236,12 @@ window.STORES = [
     type: { ko: "한식 고기집", vi: "Quán thịt nướng Hàn Quốc", en: "Korean BBQ", zh: "韩式烤肉", ja: "韓国焼肉" },
     keywords: "Meat Plus Bắc Ninh, 미트플러스 박닌, thịt nướng Hàn Quốc Bắc Ninh, Korean BBQ Bac Ninh, 박닌 한식당"
   },
+  { id: "jobakshinseoho", name: "족발신선생 서호점(외교단지) Jokbal Sinseonsaeng Seoho (Diplomatic Complex)", sub: "족발·보쌈 전문점 · 하노이 외교단지", url: "https://jobakshinseoho.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["korean"], tags: ["photos"],
+    address: "베트남 11918 Hà Nội, Xuân Đỉnh, Đ. Hoàng Minh Thảo, lkc28", map: "https://www.google.com/maps/place/%EC%A1%B1%EB%B0%9C%EC%8B%A0%EC%84%A0%EC%83%9D+%EC%84%9C%ED%98%B8%5B%EC%99%B8%EA%B5%90%EB%8B%A8%EC%A7%80%5D/@21.0628209,105.799616,21z/data=!4m6!3m5!1s0x3135ab004e2028bf:0x7e7bf7dea1f12043!8m2!3d21.0628644!4d105.799536!16s%2Fg%2F11w39sltl3?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식 족발·보쌈", vi: "Chân giò & Bossam Hàn Quốc", en: "Korean Jokbal & Bossam", zh: "韩式猪蹄·菜包肉", ja: "韓国式チョッパル・ポッサム" },
+    keywords: "족발, 보쌈, 외교단지, 하노이, jokbal, bossam, Korean pork trotters, Hanoi"
+  },
 ];
 window.SI = {
   ko: {

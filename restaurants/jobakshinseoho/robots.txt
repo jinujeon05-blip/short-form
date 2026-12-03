@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jobakshinseoho.qrmenuasia.com/sitemap.xml

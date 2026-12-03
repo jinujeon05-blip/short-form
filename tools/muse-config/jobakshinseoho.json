@@ -1,0 +1,176 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs jobakshinseoho --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "족발신선생 서호점(외교단지)",
+    "en": "Jokbal Sinseonsaeng Seoho (Diplomatic Complex)"
+  },
+  "phone": "0972 772 890",
+  "address": "베트남 11918 Hà Nội, Xuân Đỉnh, Đ. Hoàng Minh Thảo, lkc28",
+  "hours": "11:00 – 01:00",
+  "source": "가게 찾기용 (족발신선생 서호[외교단지], lkc28)",
+  "cats": [
+    [
+      "main-dishes",
+      "Main Dishes",
+      null,
+      "메인메뉴"
+    ],
+    [
+      "half-and-half",
+      "Half & Half",
+      null,
+      "반반메뉴"
+    ],
+    [
+      "single-servings",
+      "Single Servings",
+      null,
+      "1인 메뉴"
+    ],
+    [
+      "new-dishes",
+      "New Dishes",
+      null,
+      "족발신선생 신메뉴"
+    ],
+    [
+      "sides",
+      "Sides",
+      null,
+      "사이드메뉴"
+    ],
+    [
+      "drinks",
+      "Drinks",
+      null,
+      "주류"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "복분자": {
+      "ja": "複盆子酒（ポクプンジャ）"
+    },
+    "뼈 해장국": {
+      "en": "Pork Bone Hangover Soup (Haejangguk)",
+      "ja": "骨ヘジャンクク"
+    },
+    "어리굴젓 (200g)": {
+      "en": "Spicy Salted Oysters (Eorigul-jeot) (200g)",
+      "zh": "香辣腌生蚝（200g）"
+    },
+    "쟁반국수": {
+      "ja": "チェンバンククス",
+      "vi": "Mì trộn khay (jaengban guksu)"
+    },
+    "짬뽕순두부": {
+      "vi": "Súp đậu hũ hải sản cay"
+    },
+    "매운보쌈 (大)": {
+      "vi": "Thịt ba chỉ cay (Lớn)"
+    },
+    "매운보쌈 (中)": {
+      "vi": "Thịt ba chỉ cay (Vừa)"
+    },
+    "매운보쌈 (小)": {
+      "vi": "Thịt ba chỉ cay (Nhỏ)"
+    },
+    "매운 보쌈": {
+      "vi": "Thịt ba chỉ cay"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "족발 (大)": "dish1",
+    "족발 (中)": "dish2",
+    "족발 (小)": "dish3",
+    "마늘족발 (大)": "dish4",
+    "마늘족발 (中)": "dish5",
+    "마늘족발 (小)": "dish6",
+    "보쌈 (大)": "dish7",
+    "보쌈 (中)": "dish8",
+    "보쌈 (小)": "dish9",
+    "화덕치즈불족 (大)": "dish10",
+    "화덕치즈불족 (中)": "dish11",
+    "화덕치즈불족 (小)": "dish12",
+    "냉채족발 (大)": "dish13",
+    "냉채족발 (中)": "dish14",
+    "냉채족발 (小)": "dish15",
+    "고르곤졸라피자": "dish16",
+    "화덕불족 (大)": "dish17",
+    "화덕불족 (中)": "dish18",
+    "화덕불족 (小)": "dish19"
+  },
+  "page": {
+    "ko": {
+      "tagline": "정통 한국식 족발·보쌈 전문점",
+      "chips": [
+        "족발·보쌈",
+        "화덕 불족"
+      ],
+      "team": "하노이 외교단지에서 정성껏 삶은 족발과 보쌈을 내놓는 한식당입니다."
+    },
+    "en": {
+      "tagline": "Authentic Korean pork trotters and bossam",
+      "chips": [
+        "Jokbal & Bossam",
+        "Fire-grilled Spicy Jokbal"
+      ],
+      "team": "A Korean restaurant in the Hanoi Diplomatic Complex serving slow-braised jokbal and bossam."
+    },
+    "zh": {
+      "tagline": "正宗韩式猪蹄与菜包肉",
+      "chips": [
+        "猪蹄·菜包肉",
+        "炭火辣猪蹄"
+      ],
+      "team": "位于河内外交团区的韩餐厅，精心提供炖煮猪蹄与菜包肉。"
+    },
+    "ja": {
+      "tagline": "本格韓国式チョッパル・ポッサム専門店",
+      "chips": [
+        "チョッパル・ポッサム",
+        "直火辛チョッパル"
+      ],
+      "team": "ハノイ外交団地で、じっくり煮込んだチョッパルとポッサムを提供する韓国料理店です。"
+    },
+    "vi": {
+      "tagline": "Chân giò và bossam kiểu Hàn chính gốc",
+      "chips": [
+        "Chân giò · Bossam",
+        "Chân giò cay nướng lửa"
+      ],
+      "team": "Nhà hàng Hàn Quốc tại khu Ngoại giao đoàn Hà Nội, phục vụ chân giò và bossam hầm kỹ.",
+      "desc": "Thực đơn QR của Jokbal Sinseonsaeng Seoho (khu Ngoại giao đoàn, Hà Nội): chân giò, bossam, món lửa than và đồ ăn kèm."
+    }
+  },
+  "register": {
+    "sub": "족발·보쌈 전문점 · 하노이 외교단지",
+    "region": "hanoi",
+    "cats": [
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식 족발·보쌈",
+      "en": "Korean Jokbal & Bossam",
+      "zh": "韩式猪蹄·菜包肉",
+      "ja": "韓国式チョッパル・ポッサム",
+      "vi": "Chân giò & Bossam Hàn Quốc"
+    },
+    "keywords": "족발, 보쌈, 외교단지, 하노이, jokbal, bossam, Korean pork trotters, Hanoi",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Pork Trotters"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EC%A1%B1%EB%B0%9C%EC%8B%A0%EC%84%A0%EC%83%9D+%EC%84%9C%ED%98%B8%5B%EC%99%B8%EA%B5%90%EB%8B%A8%EC%A7%80%5D/@21.0628209,105.799616,21z/data=!4m6!3m5!1s0x3135ab004e2028bf:0x7e7bf7dea1f12043!8m2!3d21.0628644!4d105.799536!16s%2Fg%2F11w39sltl3?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}
