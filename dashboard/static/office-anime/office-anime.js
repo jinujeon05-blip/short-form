@@ -8428,10 +8428,10 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       }
     }
     function startHighFive() {
-      if (briefingActive) return false;
+      if (briefingActive) { log('✋ 보고 중에는 하이파이브를 할 수 없어요.'); return false; }
       if (hfState || hfTimer) { stopHighFive(); return true; }
       const cap = npcs.captain, yr = npcs.yuri;
-      if (!cap || !yr || !imgs.walk.captain?.highfive?.[0]?.naturalWidth) { log('✋ 하이파이브 그림을 아직 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.'); return false; }
+      if (!cap || !yr || !imgs.walk.captain?.highfive?.[0]?.naturalWidth) { log('✋ 하이파이브 그림을 아직 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.'); if (cap) { cap.bubble = '✋ 그림 불러오는 중… 화면을 Ctrl+F5로 새로고침해 주세요'; cap.bubbleType = ''; } return false; }
       if (yuriYogaActive) toggleYuriYoga(false);
       stopInspectorSolo(true);
       stopStaffingDance();
@@ -8446,9 +8446,9 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       let sign = 0;
       for (const sg of [1, -1]) {
         const tx = cap.x + sg * gap;
-        if (tx > 2 && tx < 98 && canWalk(tx, cap.y) && canWalk(cap.x + sg * gap / 2, cap.y)) { sign = sg; break; }
+        if (tx > -97 && tx < 197 && canWalk(tx, cap.y) && canWalk(cap.x + sg * gap / 2, cap.y)) { sign = sg; break; }
       }
-      if (!sign) { log('✋ 여기는 좁아서 하이파이브를 할 수 없어요. 넓은 곳으로 이동해 다시 눌러 주세요.'); return false; }
+      if (!sign) { log('✋ 여기는 좁아서 하이파이브를 할 수 없어요. 넓은 곳으로 이동해 다시 눌러 주세요.'); cap.bubble = '✋ 여기는 좁아요. 넓은 곳에서 다시!'; cap.bubbleType = ''; return false; }
       hfBtn?.classList.add('on');
       hfTimer = setTimeout(() => { hfTimer = null; }, 60000); // 유리가 걸어오는 동안 중복 클릭 방지용 표식(시작되면 아래에서 교체)
       cap.dir = sign > 0 ? 'east' : 'west';
