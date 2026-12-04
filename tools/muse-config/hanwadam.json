@@ -1,0 +1,177 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs hanwadam --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "한와담",
+    "en": "Hanwadam"
+  },
+  "phone": "0974 112 424",
+  "address": "272 Đ. Võ Chí Công, Khu đô thị Ciputra, Tây Hồ, Hà Nội 100000 베트남",
+  "hours": "10:00 – 22:00",
+  "source": "가게 찾기용 (한와담 롯데몰 떠이호점, Hà Nội 100000 베트남)",
+  "cats": [
+    [
+      "beef",
+      "Beef",
+      null,
+      "소고기"
+    ],
+    [
+      "set-menu",
+      "Set Menu",
+      null,
+      "세트"
+    ],
+    [
+      "meals",
+      "Meals",
+      null,
+      "식사"
+    ],
+    [
+      "kids",
+      "Kids",
+      null,
+      "키즈"
+    ],
+    [
+      "drinks",
+      "Drinks",
+      null,
+      "음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "한와담특 육사시미": { "ko": "한와담 특 육사시미", "zh": "韩和潭特制韩牛牛肉刺身" },
+    "숙성 새우등심 (150g)": { "zh": "熟成肋眼盖（150克）" },
+    "한와담세트 (570g, 3~4인)": { "zh": "韩和潭套餐（570克，3~4人）" },
+    "한와담냉면 (물)": { "en": "Cold Noodle (Broth)", "zh": "韩和潭冷面（水）" },
+    "비빔냉면": { "en": "Spicy Mixed Cold Noodle" },
+    "한와담 특 돌솥비빔밥": { "zh": "韩和潭特制石锅拌饭" },
+    "만두찜 (2P)": { "en": "Steamed Dumplings (2 pcs)", "vi": "Há cảo hấp (2 cái)" },
+    "만두찜 (4P)": { "en": "Steamed Dumplings (4 pcs)", "vi": "Há cảo hấp (4 cái)" },
+    "만두찜 (6P)": { "en": "Steamed Dumplings (6 pcs)", "vi": "Há cảo hấp (6 cái)" },
+    "과일계절믹스 (Small)": { "en": "Seasonal Fruit Mix (Small)", "vi": "Trái Cây Tổng Hợp (Nhỏ)" },
+    "과일계절믹스 (Large)": { "en": "Seasonal Fruit Mix (Large)", "vi": "Trái Cây Tổng Hợp (Lớn)" },
+    "얼큰 차돌국밥": { "en": "Spicy Beef Brisket Soup" },
+    "주먹밥": { "en": "Jumeokbap (Seaweed Rice Balls)", "ja": "おにぎり（チュモクパプ）" },
+    "일식 장어 덮밥": { "ja": "日本式うなぎ丼" },
+    "고기만두 추가 (5개)": { "vi": "Há Cảo Thịt (5 cái)" },
+    "펩시 제로 (라임)": { "en": "Pepsi Zero Calories (Lime)", "vi": "Pepsi Không Calo (Vị Chanh)" },
+    "파인애플 주스": { "en": "Pineapple Juice", "vi": "Nước ép Dứa" },
+    "수박 주스": { "en": "Watermelon Juice", "vi": "Nước ép Dưa Hấu" },
+    "구아바 주스": { "en": "Guava Juice", "vi": "Nước ép Ổi" },
+    "패션프루트 주스": { "en": "Passion Fruit Juice", "vi": "Nước ép Chanh Leo" },
+    "오렌지 주스": { "en": "Orange Juice", "vi": "Nước ép Cam" },
+    "라임 주스": { "en": "Lime Juice", "vi": "Nước ép Chanh" }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "한와담세트 (570g, 3~4인)": "dish1",
+    "계란찜": "dish2",
+    "숙성 새우등심 (150g)": "dish3",
+    "와규 특 안심 (135g)": "dish4",
+    "일식 장어 덮밥": "dish5",
+    "생 황제갈비살 (150g)": "dish6",
+    "서울식 불고기": "dish7",
+    "큐브 스테이크 정식": "dish8",
+    "와규 꽃등심": "dish9",
+    "성게알 육회 (130g)": "dish10",
+    "한우 육회 (130g)": "dish11",
+    "떡볶이": "dish12",
+    "숙성 꽃등심 (150g)": "dish13",
+    "성게알 한판 (100g)": "dish14",
+    "갈비곰탕": "dish15",
+    "숙성 채끝등심 (150g)": "dish16",
+    "한우 잡채": "dish17",
+    "한우 소고기 돌솥비빔밥": "dish18"
+  },
+  "page": {
+    "ko": {
+      "tagline": "한우·와규 구이 전문 한식당",
+      "chips": ["한우·와규 구이", "롯데몰 떠이호"],
+      "team": "한와담 롯데몰 떠이호점 직원 일동"
+    },
+    "en": {
+      "tagline": "Korean Hanwoo & Wagyu BBQ Restaurant",
+      "chips": ["Hanwoo & Wagyu BBQ", "Lotte Mall Tay Ho"],
+      "team": "The Hanwadam Lotte Mall Tay Ho Team"
+    },
+    "zh": {
+      "tagline": "韩牛·和牛烤肉韩餐厅",
+      "chips": ["韩牛·和牛烧烤", "乐天商场西湖店"],
+      "team": "韩和潭乐天商场西湖店全体员工"
+    },
+    "ja": {
+      "tagline": "韓牛・和牛の焼肉韓国料理店",
+      "chips": ["韓牛・和牛焼肉", "ロッテモール西湖店"],
+      "team": "ハンワダム ロッテモール西湖店スタッフ一同"
+    },
+    "vi": {
+      "tagline": "Nhà hàng Hàn Quốc chuyên nướng bò Hanwoo & Wagyu",
+      "chips": ["Bò nướng Hanwoo & Wagyu", "Lotte Mall Tây Hồ"],
+      "team": "Đội ngũ Hanwadam Lotte Mall Tây Hồ",
+      "desc": "Thực đơn Hanwadam Lotte Mall Tây Hồ, Hà Nội: bò nướng Hanwoo, Wagyu, set menu, cơm trộn và đồ uống kiểu Hàn Quốc."
+    }
+  },
+  "register": {
+    "sub": "한우·와규 구이 · 롯데몰 떠이호",
+    "region": "hanoi",
+    "cats": [
+      "bbq"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한우·와규 구이 전문점",
+      "en": "Hanwoo & Wagyu BBQ",
+      "zh": "韩牛和牛烤肉店",
+      "ja": "韓牛・和牛焼肉店",
+      "vi": "Nhà hàng bò nướng Hàn Quốc"
+    },
+    "keywords": "한와담, Hanwadam, 롯데몰 떠이호, Lotte Mall Tay Ho, 한우, 와규, 하노이 한식당, Korean BBQ Hanoi",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%ED%95%9C%EC%99%80%EB%8B%B4+%EB%A1%AF%EB%8D%B0%EB%AA%B0+%EB%96%A0%EC%9D%B4%ED%98%B8%EC%A0%90/@21.0758796,105.8125843,21z/data=!4m6!3m5!1s0x3135ab53a4cc6e57:0xbb17b7f3ad9d968c!8m2!3d21.0757121!4d105.8127163!16s%2Fg%2F11vkl2hwvn!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

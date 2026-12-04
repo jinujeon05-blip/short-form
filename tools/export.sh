@@ -185,6 +185,7 @@ name() {
     banjiu) echo "반주식당" ;;
     seokjeong) echo "석정" ;;
     tablestar) echo "Table Star" ;;
+    hanwadam) echo "한와담" ;;
     *) echo "$1" ;;
   esac
 }

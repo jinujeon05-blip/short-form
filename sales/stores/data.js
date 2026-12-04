@@ -1303,6 +1303,12 @@ window.STORES = [
     type: { ko: "이탈리안 레스토랑", vi: "Nhà hàng Ý", en: "Italian restaurant", zh: "意式餐厅", ja: "イタリアン" },
     keywords: "Table Star, 타이 호, 서호, 롯데몰, 파스타, 피자, 스테이크, pasta, pizza, steak, Tây Hồ, Lotte Mall"
   },
+  { id: "hanwadam", name: "한와담 Hanwadam", sub: "한우·와규 숯불구이 · 롯데몰 떠이호", url: "https://hanwadam.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bbq"], tags: ["photos"],
+    address: "272 Đ. Võ Chí Công, Khu đô thị Ciputra, Tây Hồ, Hà Nội 100000 베트남", map: "https://www.google.com/maps/place/%ED%95%9C%EC%99%80%EB%8B%B4+%EB%A1%AF%EB%8D%B0%EB%AA%B0+%EB%96%A0%EC%9D%B4%ED%98%B8%EC%A0%90/@21.0758796,105.8125843,21z/data=!4m6!3m5!1s0x3135ab53a4cc6e57:0xbb17b7f3ad9d968c!8m2!3d21.0757121!4d105.8127163!16s%2Fg%2F11vkl2hwvn!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한우·와규 구이 전문점", vi: "Nhà hàng bò nướng Hàn Quốc", en: "Hanwoo & Wagyu BBQ", zh: "韩牛和牛烤肉店", ja: "韓牛・和牛焼肉店" },
+    keywords: "한와담, Hanwadam, 롯데몰 떠이호, Lotte Mall Tay Ho, 한우, 와규, 하노이 한식당, Korean BBQ Hanoi"
+  },
 ];
 window.SI = {
   ko: {

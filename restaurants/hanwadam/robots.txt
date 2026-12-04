@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hanwadam.qrmenuasia.com/sitemap.xml

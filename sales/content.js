@@ -365,6 +365,8 @@ window.DEMOS = [
     name: "석정 Seok Jeong", type: { ko: "한식당·고기구이", vi: "Nhà hàng Hàn Quốc", en: "Korean BBQ", zh: "韩国烤肉餐厅", ja: "韓国焼肉店" } },
   { id: "tablestar", hidden: true, url: "https://tablestar.qrmenuasia.com", shot: "img/demo-tablestar.jpg", qr: "img/qr-tablestar.svg",
     name: "Table Star Table Star", type: { ko: "이탈리안 레스토랑", vi: "Nhà hàng Ý", en: "Italian restaurant", zh: "意式餐厅", ja: "イタリアン" } },
+  { id: "hanwadam", hidden: true, url: "https://hanwadam.qrmenuasia.com", shot: "img/demo-hanwadam.jpg", qr: "img/qr-hanwadam.svg",
+    name: "한와담 Hanwadam", type: { ko: "한우·와규 구이 전문점", vi: "Nhà hàng bò nướng Hàn Quốc", en: "Hanwoo & Wagyu BBQ", zh: "韩牛和牛烤肉店", ja: "韓牛・和牛焼肉店" } },
 ];
 
 window.T = {
