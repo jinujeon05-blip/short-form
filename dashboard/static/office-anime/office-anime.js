@@ -1617,139 +1617,146 @@
       if (Math.random() < 0.65) triggerSurpriseHappening();
     }, 210000);
 
-    // 창문 유리 영역(실측 bg-office 창틀 하단 17.6% + bg-office-right 창틀 11.2~15.4%, 기둥 제외): 비·번개·별·달·노을 하늘은 오직 창밖 유리 안에만!
-    const WINDOW_PANES = [
-      // 본관 파노라마 창문 (x: 0~100%, 기둥 제외, 창틀 하단 17.6% 엄격 제한!)
-      [0.8, 0, 2.8, 17.5], [11.8, 0, 15.0, 17.5], [19.0, 0, 27.5, 17.6],
-      [28.3, 0, 35.9, 17.6], [36.7, 0, 43.6, 17.6], [44.3, 0, 48.2, 17.6],
-      [51.9, 0, 55.8, 17.6], [56.5, 0, 63.9, 17.6], [64.7, 0, 72.1, 17.6],
-      [72.9, 0, 81.0, 17.6], [81.8, 0, 88.1, 17.6], [89.5, 0, 95.6, 15.4], [96.6, 0, 100.0, 15.4],
-      // 오른쪽 신관 창문 (x: 100~200%, 기둥 제외)
-      [100.0, 0, 107.9, 15.4], [108.2, 0, 114.3, 15.4], [114.7, 0, 124.6, 12.8],
-      [124.9, 0, 134.6, 11.2], [136.2, 0, 158.2, 11.2], [162.9, 0, 166.0, 11.2],
-      [171.5, 0, 178.3, 11.2], [179.6, 0, 188.7, 11.2], [190.1, 0, 194.6, 18.8], [196.0, 0, 200.0, 18.8],
-    ];
-    const cityLights = Array.from({ length: 75 }, () => ({
-      x: (Math.random() * 200), y: 8.5 + Math.random() * 8.5,
-      w: 2.2 + Math.random() * 2.6, h: 2.0 + Math.random() * 2.6,
+    // 3개 관(서관·본관·신관) 픽셀 정밀 창문 유리 마스크 로드 (기둥·책상·단상·커피머신·모니터 100% 제외!)
+    const winMasks = {};
+    [['left', 'win-left.webp'], ['main', 'win-main.webp'], ['right', 'win-right.webp']].forEach(([k, f]) => {
+      const im = new Image();
+      im.src = `/static/office-anime/assets/masks/${f}?v=1`;
+      im.onload = () => { winMasks[k] = im; };
+    });
+    const winFxCv = document.createElement('canvas');
+    winFxCv.width = 1280; winFxCv.height = 720;
+    const winFxCtx = winFxCv.getContext('2d');
+    const cityLights = Array.from({ length: 65 }, () => ({
+      x: Math.random() * 1280, y: 75 + Math.random() * 175,
+      w: 2.2 + Math.random() * 2.6, h: 2.0 + Math.random() * 2.8,
       ph: Math.random() * 6.28, warm: Math.random() < 0.72
     }));
-    const winRainDrops = Array.from({ length: 110 }, () => ({
-      x: Math.random() * W * 2, y: Math.random() * H * 0.19,
-      len: 12 + Math.random() * 18, spd: 460 + Math.random() * 240
+    const winRainDrops = Array.from({ length: 120 }, () => ({
+      x: Math.random() * 1280, y: Math.random() * 340,
+      len: 14 + Math.random() * 20, spd: 460 + Math.random() * 240
     }));
-    const winGlassDrops = Array.from({ length: 22 }, () => ({
-      x: Math.random() * W * 2, y: Math.random() * H * 0.18,
-      r: 1.8 + Math.random() * 2.4, spd: 11 + Math.random() * 16
+    const winGlassDrops = Array.from({ length: 24 }, () => ({
+      x: Math.random() * 1280, y: Math.random() * 320,
+      r: 2.0 + Math.random() * 2.4, spd: 12 + Math.random() * 16
     }));
     let nextLightningAt = performance.now() + 9000;
     let lightningFlash = 0;
 
-    // [레이어 1] 창밖 전용 천재지변·하늘(비·번개·별·달·도시 야경 불빛·노을 하늘): 배경 바로 위, 캐릭터·책상·난간 뒤쪽에만 그림!
-    function drawWindowOutside(t, dt) {
+    // [레이어 1] 창밖 전용 천재지변·하늘(비·번개·별·달·도시 야경 불빛·노을 하늘): 픽셀 정밀 유리 마스크로 모든 3개 관(서관·본관·신관) 창밖 유리 안에만 정확히 그림!
+    function drawWindowOutside(t, dt, viewX0, viewX1) {
       const tod = getActiveTod();
       if (tod === 'day' && !rainOn) return;
-      ctx.save();
-      ctx.beginPath();
-      for (const [x0, y0, x1, y1] of WINDOW_PANES) {
-        ctx.rect((x0 / 100) * W, (y0 / 100) * H, ((x1 - x0) / 100) * W, ((y1 - y0) / 100) * H);
-      }
-      ctx.clip();
+      const cw = 1280, ch = 720, wh = 340;
 
-      const wh = H * 0.19;
-      if (tod === 'morning') {
-        const g = ctx.createLinearGradient(0, 0, 0, wh);
-        g.addColorStop(0, 'rgba(254, 240, 178, 0.34)');
-        g.addColorStop(0.6, 'rgba(253, 224, 150, 0.22)');
-        g.addColorStop(1, 'rgba(255, 251, 235, 0.08)');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, W * 2, wh);
-        // 창밖 아침 해 글로우
-        const sg = ctx.createRadialGradient(W * 0.78, H * 0.06, 6, W * 0.78, H * 0.06, 110);
-        sg.addColorStop(0, 'rgba(255, 251, 220, 0.78)');
-        sg.addColorStop(0.45, 'rgba(253, 224, 71, 0.28)');
-        sg.addColorStop(1, 'rgba(253, 224, 71, 0)');
-        ctx.fillStyle = sg;
-        ctx.beginPath(); ctx.arc(W * 0.78, H * 0.06, 110, 0, Math.PI * 2); ctx.fill();
-      } else if (tod === 'sunset') {
-        const g = ctx.createLinearGradient(0, 0, 0, wh);
-        g.addColorStop(0, 'rgba(124, 45, 114, 0.48)');
-        g.addColorStop(0.45, 'rgba(244, 63, 94, 0.44)');
-        g.addColorStop(0.82, 'rgba(251, 146, 60, 0.46)');
-        g.addColorStop(1, 'rgba(253, 224, 71, 0.28)');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, W * 2, wh);
-        // 창밖 지는 노을 태양
-        const sg = ctx.createRadialGradient(W * 0.24, H * 0.11, 8, W * 0.24, H * 0.11, 105);
-        sg.addColorStop(0, 'rgba(255, 244, 196, 0.85)');
-        sg.addColorStop(0.4, 'rgba(251, 146, 60, 0.45)');
-        sg.addColorStop(1, 'rgba(244, 63, 94, 0)');
-        ctx.fillStyle = sg;
-        ctx.beginPath(); ctx.arc(W * 0.24, H * 0.11, 105, 0, Math.PI * 2); ctx.fill();
-      } else if (tod === 'night') {
-        const g = ctx.createLinearGradient(0, 0, 0, wh);
-        g.addColorStop(0, 'rgba(4, 10, 32, 0.82)');
-        g.addColorStop(0.6, 'rgba(12, 22, 56, 0.72)');
-        g.addColorStop(1, 'rgba(20, 30, 68, 0.62)');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, W * 2, wh);
-        // 창밖 별빛
-        for (const s of nightStars) {
-          const a = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.9 + s.ph));
-          ctx.fillStyle = `rgba(254, 249, 195, ${a.toFixed(2)})`;
-          ctx.beginPath(); ctx.arc(s.x, s.y * 0.48, s.r, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(s.x + W, s.y * 0.48, s.r, 0, Math.PI * 2); ctx.fill();
-        }
-        // 창밖 초승달
-        ctx.save();
-        ctx.fillStyle = 'rgba(254, 249, 195, 0.92)';
-        ctx.beginPath(); ctx.arc(W * 0.77, H * 0.055, 16, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(8, 16, 44, 0.92)';
-        ctx.beginPath(); ctx.arc(W * 0.77 + 6, H * 0.055 - 2, 13.5, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-        // 창밖 빌딩 야경 불빛 반짝임
-        for (const cl of cityLights) {
-          const a = 0.45 + 0.50 * Math.abs(Math.sin(t * 0.9 + cl.ph));
-          ctx.fillStyle = cl.warm ? `rgba(253, 224, 71, ${a.toFixed(2)})` : `rgba(125, 211, 252, ${(a * 0.8).toFixed(2)})`;
-          ctx.fillRect((cl.x / 100) * W, (cl.y / 100) * H, cl.w, cl.h);
-        }
-      }
-
-      // 천재지변(비 + 원거리 번개)은 오직 창밖 유리 영역에만 표현!
+      // 빗방울·번개 위치 업데이트 (프레임당 1회)
       if (rainOn) {
-        ctx.fillStyle = 'rgba(15, 30, 54, 0.34)';
-        ctx.fillRect(0, 0, W * 2, wh);
-        // 가끔 창밖 하늘에서 번개 섬광
         const nowMs = performance.now();
         if (nowMs >= nextLightningAt) {
           lightningFlash = 0.55;
           nextLightningAt = nowMs + 9500 + Math.random() * 11000;
         }
-        if (lightningFlash > 0.01) {
-          ctx.fillStyle = `rgba(224, 242, 254, ${lightningFlash.toFixed(2)})`;
-          ctx.fillRect(0, 0, W * 2, wh);
-          lightningFlash = Math.max(0, lightningFlash - dt * 2.8);
-        }
-        ctx.strokeStyle = 'rgba(219, 234, 254, 0.72)';
-        ctx.lineWidth = 1.7;
-        ctx.beginPath();
+        if (lightningFlash > 0.01) lightningFlash = Math.max(0, lightningFlash - dt * 2.8);
         for (const d of winRainDrops) {
-          d.y += d.spd * dt;
-          d.x -= d.spd * 0.24 * dt;
-          if (d.y > wh || d.x < -20) { d.y = -14; d.x = Math.random() * (W * 2 + 80); }
-          ctx.moveTo(d.x, d.y);
-          ctx.lineTo(d.x - d.len * 0.24, d.y + d.len);
+          d.y += d.spd * dt; d.x -= d.spd * 0.24 * dt;
+          if (d.y > wh || d.x < -20) { d.y = -14; d.x = Math.random() * (cw + 80); }
         }
-        ctx.stroke();
-        // 유리창 표면에 맺혀 흐르는 빗방울
-        ctx.fillStyle = 'rgba(224, 242, 254, 0.55)';
         for (const gd of winGlassDrops) {
           gd.y += gd.spd * dt;
-          if (gd.y > wh) { gd.y = 4; gd.x = Math.random() * W * 2; }
-          ctx.beginPath(); ctx.ellipse(gd.x, gd.y, gd.r * 0.75, gd.r * 1.3, 0, 0, Math.PI * 2); ctx.fill();
+          if (gd.y > wh) { gd.y = 4; gd.x = Math.random() * cw; }
         }
       }
-      ctx.restore();
+
+      const wings = [
+        ['left',  -W, 0],
+        ['main',   0, W],
+        ['right',  W, W * 2],
+      ];
+      for (const [key, wx0, wx1] of wings) {
+        if (wx1 <= viewX0 || wx0 >= viewX1) continue;
+        const maskImg = winMasks[key];
+        if (!maskImg) continue;
+        const fx = winFxCtx;
+        fx.save();
+        fx.globalCompositeOperation = 'source-over';
+        fx.clearRect(0, 0, cw, ch);
+
+        if (tod === 'morning') {
+          const g = fx.createLinearGradient(0, 0, 0, wh);
+          g.addColorStop(0, 'rgba(254, 240, 178, 0.36)');
+          g.addColorStop(0.6, 'rgba(253, 224, 150, 0.22)');
+          g.addColorStop(1, 'rgba(255, 251, 235, 0.08)');
+          fx.fillStyle = g; fx.fillRect(0, 0, cw, wh);
+          const sg = fx.createRadialGradient(cw * 0.78, 48, 6, cw * 0.78, 48, 120);
+          sg.addColorStop(0, 'rgba(255, 251, 220, 0.80)');
+          sg.addColorStop(0.45, 'rgba(253, 224, 71, 0.30)');
+          sg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+          fx.fillStyle = sg; fx.beginPath(); fx.arc(cw * 0.78, 48, 120, 0, Math.PI * 2); fx.fill();
+        } else if (tod === 'sunset') {
+          const g = fx.createLinearGradient(0, 0, 0, wh);
+          g.addColorStop(0, 'rgba(124, 45, 114, 0.50)');
+          g.addColorStop(0.42, 'rgba(244, 63, 94, 0.46)');
+          g.addColorStop(0.78, 'rgba(251, 146, 60, 0.46)');
+          g.addColorStop(1, 'rgba(253, 224, 71, 0.28)');
+          fx.fillStyle = g; fx.fillRect(0, 0, cw, wh);
+          const sg = fx.createRadialGradient(cw * 0.26, 86, 8, cw * 0.26, 86, 115);
+          sg.addColorStop(0, 'rgba(255, 244, 196, 0.85)');
+          sg.addColorStop(0.42, 'rgba(251, 146, 60, 0.46)');
+          sg.addColorStop(1, 'rgba(244, 63, 94, 0)');
+          fx.fillStyle = sg; fx.beginPath(); fx.arc(cw * 0.26, 86, 115, 0, Math.PI * 2); fx.fill();
+        } else if (tod === 'night') {
+          const g = fx.createLinearGradient(0, 0, 0, wh);
+          g.addColorStop(0, 'rgba(4, 10, 32, 0.84)');
+          g.addColorStop(0.55, 'rgba(12, 22, 56, 0.74)');
+          g.addColorStop(1, 'rgba(20, 30, 68, 0.64)');
+          fx.fillStyle = g; fx.fillRect(0, 0, cw, wh);
+          // 별빛
+          for (const s of nightStars) {
+            const a = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.9 + s.ph));
+            fx.fillStyle = `rgba(254, 249, 195, ${a.toFixed(2)})`;
+            fx.beginPath(); fx.arc((s.x / W) * cw, (s.y / H) * 210, s.r, 0, Math.PI * 2); fx.fill();
+          }
+          // 초승달
+          fx.fillStyle = 'rgba(254, 249, 195, 0.92)';
+          fx.beginPath(); fx.arc(cw * 0.77, 42, 16, 0, Math.PI * 2); fx.fill();
+          fx.fillStyle = 'rgba(8, 16, 44, 0.92)';
+          fx.beginPath(); fx.arc(cw * 0.77 + 6, 40, 13.5, 0, Math.PI * 2); fx.fill();
+          // 빌딩 야경 불빛
+          for (const cl of cityLights) {
+            const a = 0.45 + 0.50 * Math.abs(Math.sin(t * 0.9 + cl.ph));
+            fx.fillStyle = cl.warm ? `rgba(253, 224, 71, ${a.toFixed(2)})` : `rgba(125, 211, 252, ${(a * 0.8).toFixed(2)})`;
+            fx.fillRect(cl.x, cl.y, cl.w, cl.h);
+          }
+        }
+
+        if (rainOn) {
+          fx.fillStyle = 'rgba(15, 30, 54, 0.34)';
+          fx.fillRect(0, 0, cw, wh);
+          if (lightningFlash > 0.01) {
+            fx.fillStyle = `rgba(224, 242, 254, ${lightningFlash.toFixed(2)})`;
+            fx.fillRect(0, 0, cw, wh);
+          }
+          fx.strokeStyle = 'rgba(219, 234, 254, 0.76)';
+          fx.lineWidth = 1.6;
+          fx.beginPath();
+          for (const d of winRainDrops) {
+            fx.moveTo(d.x, d.y);
+            fx.lineTo(d.x - d.len * 0.24, d.y + d.len);
+          }
+          fx.stroke();
+          fx.fillStyle = 'rgba(224, 242, 254, 0.55)';
+          for (const gd of winGlassDrops) {
+            fx.beginPath(); fx.ellipse(gd.x, gd.y, gd.r * 0.75, gd.r * 1.3, 0, 0, Math.PI * 2); fx.fill();
+          }
+        }
+
+        // 핵심: 픽셀 정밀 창문 유리 마스크로 정확히 창밖 유리 영역만 남김!
+        fx.globalCompositeOperation = 'destination-in';
+        fx.drawImage(maskImg, 0, 0, cw, ch);
+        fx.restore();
+
+        ctx.drawImage(winFxCv, 0, 0, cw, ch, wx0, 0, W, H);
+      }
     }
 
     // [레이어 2] 실내 밝기·분위기(창밖 날씨/시간에 맞춘 실내 채광만! 비·별은 실내에 절대 안 그림) + 실내 해프닝
@@ -5176,8 +5183,8 @@
         ctx.restore();
       };
 
-      // 🌧️🌇 창밖 전용 하늘·비·별·달·야경 불빛 (캐릭터·책상·난간 뒤쪽에만 그려짐!)
-      drawWindowOutside(t, dt);
+      // 🌧️🌇 창밖 전용 하늘·비·별·달·야경 불빛 (픽셀 정밀 창문 마스크, 캐릭터·책상·난간 뒤쪽에만 그려짐!)
+      drawWindowOutside(t, dt, viewX0, viewX1);
 
       // 통합 Y-깊이(앞/뒤 가림) 정렬: 모든 캐릭터와 모든 책상·의자 전경 마스크 + 신관 샌드백을 발 위치(y) 순으로 그림!
       const drawList = [
