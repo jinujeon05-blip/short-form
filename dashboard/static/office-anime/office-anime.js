@@ -367,6 +367,9 @@
           <div class="oa-snd-bar">
             <button type="button" class="oa-snd-btn on" data-sfx-btn title="게임 효과음 켜기/끄기">🔊 효과음</button>
             <button type="button" class="oa-snd-btn" data-bgm-btn title="사무실 BGM 켜기/끄기">🎵 BGM</button>
+            <button type="button" class="oa-snd-btn" data-tod-btn title="시간대 배경 전환 (자동 → 아침 → 낮 → 노을 → 야경)">🕒 자동</button>
+            <button type="button" class="oa-snd-btn" data-rain-btn title="비 오는 날 창문 빗방울 + 빗소리 ASMR 켜기/끄기">🌧️ 비</button>
+            <button type="button" class="oa-snd-btn" data-hap-btn title="깜짝 사무실 이벤트 바로 구경하기 (커피배달·파티·고양이·황금타임)">🎉 이벤트</button>
           </div>
           <div class="oa-dock" data-dock-bar aria-label="직원 빠른 호출">${dockHtml}</div>
           <div class="oa-ctrl-hint">🎮 WASD·방향키 이동 · 바닥 클릭 · 1 인사 · 2 유리 요가 · E 자리 복귀 · 3 발차기 · 4 주먹 · 5 칭찬 · 6 도장 · 7 화랑 · 8 백두산 · 9 필살(연속 30단)</div>
@@ -1438,9 +1441,351 @@
       try { localStorage.setItem('jinwoo_oa_sfx', sfxOn ? '1' : '0'); } catch {}
       sfxBtn.classList.toggle('on', sfxOn);
       sfxBtn.textContent = sfxOn ? '🔊 효과음' : '🔇 무음';
+      updateRainAsmr();
       if (sfxOn) SFX.tap();
     });
     bgmBtn?.addEventListener('click', toggleBgm);
+
+    // ---------------------------------------------------------------- 살아있는 오피스: 실시간 시간대(아침·낮·노을·야경) + 비·빗소리 ASMR + 깜짝 해프닝!
+    const todBtn = root.querySelector('[data-tod-btn]');
+    const rainBtn = root.querySelector('[data-rain-btn]');
+    const hapBtn = root.querySelector('[data-hap-btn]');
+    const TOD_ORDER = ['auto', 'morning', 'day', 'sunset', 'night'];
+    const TOD_LABEL = { auto: '🕒 자동', morning: '🌅 아침', day: '☀️ 낮', sunset: '🌇 노을', night: '🌃 야경' };
+    let todMode = 'auto';
+    let rainOn = false;
+    try {
+      const savedTod = localStorage.getItem('jinwoo_oa_tod');
+      if (savedTod && TOD_ORDER.includes(savedTod)) todMode = savedTod;
+      rainOn = localStorage.getItem('jinwoo_oa_rain') === '1';
+    } catch {}
+
+    function getActiveTod() {
+      if (todMode !== 'auto') return todMode;
+      const h = new Date().getHours();
+      if (h >= 6 && h < 11) return 'morning';
+      if (h >= 11 && h < 17) return 'day';
+      if (h >= 17 && h < 20) return 'sunset';
+      return 'night';
+    }
+    function syncWeatherBtns() {
+      if (todBtn) {
+        const cur = getActiveTod();
+        todBtn.textContent = todMode === 'auto' ? `🕒 자동(${TOD_LABEL[cur].split(' ')[1]})` : TOD_LABEL[todMode];
+        todBtn.classList.toggle('on', todMode !== 'auto');
+      }
+      if (rainBtn) {
+        rainBtn.classList.toggle('on', rainOn);
+        rainBtn.textContent = rainOn ? '🌧️ 비 ON' : '🌧️ 비';
+      }
+    }
+    // WebAudio 실시간 부드러운 빗소리 ASMR 합성기 (0KB, 끊김 없는 루프)
+    let rainSrc = null, rainGain = null, rainBuf = null;
+    function updateRainAsmr() {
+      const want = rainOn && sfxOn && !document.hidden;
+      if (!want) {
+        if (rainGain && actx) {
+          try { rainGain.gain.setTargetAtTime(0.0001, actx.currentTime, 0.25); } catch {}
+        }
+        return;
+      }
+      const c = ensureAudio();
+      if (!c) return;
+      if (!rainBuf) {
+        const len = Math.floor(c.sampleRate * 3.0);
+        rainBuf = c.createBuffer(1, len, c.sampleRate);
+        const data = rainBuf.getChannelData(0);
+        // 부드러운 핑크 노이즈 근사 (창문에 떨어지는 잔잔한 빗소리)
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + w * 0.029;
+          b1 = 0.985 * b1 + w * 0.032;
+          b2 = 0.950 * b2 + w * 0.048;
+          data[i] = (b0 + b1 + b2 + w * 0.06) * 0.55;
+        }
+      }
+      if (!rainSrc) {
+        const src = c.createBufferSource();
+        src.buffer = rainBuf;
+        src.loop = true;
+        const bp = c.createBiquadFilter();
+        bp.type = 'bandpass'; bp.frequency.value = 1150; bp.Q.value = 0.45;
+        const lp = c.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 2800;
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.0001, c.currentTime);
+        src.connect(bp); bp.connect(lp); lp.connect(g); g.connect(c.destination);
+        src.start(0);
+        rainSrc = src; rainGain = g;
+      }
+      try { rainGain.gain.setTargetAtTime(0.075, c.currentTime, 0.45); } catch {}
+    }
+    document.addEventListener('visibilitychange', () => updateRainAsmr());
+    todBtn?.addEventListener('click', () => {
+      todMode = TOD_ORDER[(TOD_ORDER.indexOf(todMode) + 1) % TOD_ORDER.length];
+      try { localStorage.setItem('jinwoo_oa_tod', todMode); } catch {}
+      syncWeatherBtns();
+      log(`🌤️ 사무실 시간대 변경: ${todBtn.textContent}`);
+    });
+    rainBtn?.addEventListener('click', () => {
+      rainOn = !rainOn;
+      try { localStorage.setItem('jinwoo_oa_rain', rainOn ? '1' : '0'); } catch {}
+      syncWeatherBtns();
+      updateRainAsmr();
+      log(rainOn ? '🌧️ 창밖 비 + 빗소리 ASMR 켜짐' : '☀️ 비 그침 (맑은 사무실)');
+    });
+    syncWeatherBtns();
+
+    // 빗방울·별빛·종이꽃가루·깜짝 고양이 상태
+    const rainDrops = Array.from({ length: 84 }, () => ({
+      x: Math.random() * W, y: Math.random() * H * 0.72,
+      len: 16 + Math.random() * 22, spd: 540 + Math.random() * 280, a: 0.22 + Math.random() * 0.35
+    }));
+    const glassDrops = Array.from({ length: 16 }, () => ({
+      x: W * (0.06 + Math.random() * 0.88), y: Math.random() * H * 0.36,
+      r: 2.2 + Math.random() * 2.8, spd: 14 + Math.random() * 22
+    }));
+    const nightStars = Array.from({ length: 42 }, () => ({
+      x: W * (0.04 + Math.random() * 0.92), y: H * (0.02 + Math.random() * 0.28),
+      r: 1.2 + Math.random() * 2.0, ph: Math.random() * Math.PI * 2
+    }));
+    const dustMotes = Array.from({ length: 24 }, () => ({
+      x: Math.random() * W, y: Math.random() * H * 0.85,
+      r: 1.5 + Math.random() * 2.5, vx: 8 + Math.random() * 14, vy: -6 - Math.random() * 10, ph: Math.random() * 6.28
+    }));
+    const confetti = [];
+    let goldBonusUntil = 0;
+    let visitorCat = null; // { x, y, vx, dir, until, pettedAt, bubble }
+
+    function triggerSurpriseHappening(forcedKind = null) {
+      if (briefingActive) return;
+      const kinds = ['coffee', 'party', 'cat', 'gold'];
+      const kind = forcedKind || kinds[Math.floor(Math.random() * kinds.length)];
+      if (kind === 'coffee') {
+        SFX.coffee();
+        const cap = npcs.captain;
+        if (cap) spawnBurst(cap.x, cap.y - 2, '☕ 전 직원 아이스커피 도착! +20 EXP', 20);
+        const picks = ['claude', 'yuri', 'staffing', 'finder', 'sorter'].filter(id => npcs[id]).slice(0, 3);
+        picks.forEach((id, i) => {
+          const n = npcs[id];
+          const msgs = ['☕ 아이스 아메리카노 감사합니다 캡틴!', '🧋 달콤한 커피 타임~ 힘나요!', '☕ 시원하다! 오늘도 파이팅!'];
+          n.bubble = msgs[i % msgs.length]; n.bubbleType = 'ok';
+          setTimeout(() => { if (n.bubble === msgs[i % msgs.length]) n.bubble = ''; }, 5200);
+        });
+        log('☕ [깜짝 해프닝] 전 직원 아이스커피 배달 도착! (+20 EXP)');
+      } else if (kind === 'party') {
+        SFX.fanfare();
+        const colors = ['#facc15', '#fb7185', '#38bdf8', '#4ade80', '#c084fc', '#fb923c'];
+        for (let i = 0; i < 68; i++) {
+          confetti.push({
+            x: Math.random() * W, y: -20 - Math.random() * 220,
+            vx: (Math.random() - 0.5) * 95, vy: 85 + Math.random() * 110,
+            rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 8,
+            w: 7 + Math.random() * 7, h: 4 + Math.random() * 5,
+            color: colors[i % colors.length], life: 0, max: 4.5 + Math.random() * 2.0
+          });
+        }
+        const cap = npcs.captain;
+        if (cap) spawnBurst(cap.x, cap.y - 2, '🎂 깜짝 간식 파티! +25 EXP', 25);
+        ['claude', 'yuri', 'inspector', 'reader'].forEach(id => {
+          const n = npcs[id]; if (!n) return;
+          n.bubble = '🎉 깜짝 간식 파티! 캡틴 최고예요!'; n.bubbleType = 'meet';
+          setTimeout(() => { if (n.bubble?.includes('간식 파티')) n.bubble = ''; }, 5000);
+        });
+        log('🎂 [깜짝 해프닝] 사무실 간식·축하 파티! 종이꽃가루 팡파르 (+25 EXP)');
+      } else if (kind === 'cat') {
+        SFX.greet();
+        visitorCat = {
+          x: 16, y: 69.5, vx: 3.4, dir: 1,
+          until: performance.now() + 22000,
+          pettedAt: 0, bubble: '야옹~ 🐾 (눌러서 쓰다듬기!)'
+        };
+        log('🐱 [깜짝 해프닝] 길고양이 치즈가 사무실에 놀러 왔어요! 클릭하면 쓰다듬을 수 있어요.');
+      } else {
+        SFX.praise();
+        goldBonusUntil = performance.now() + 6500;
+        const cap = npcs.captain;
+        if (cap) spawnBurst(cap.x, cap.y - 2, '✨ 행운의 황금 보너스 타임! +30 EXP', 30);
+        log('✨ [깜짝 해프닝] 사무실에 행운의 황금 빛이 가득합니다! (+30 EXP)');
+      }
+    }
+    hapBtn?.addEventListener('click', () => triggerSurpriseHappening());
+    // 3.5분마다 자연스럽게 깜짝 해프닝 발생
+    setInterval(() => {
+      if (document.hidden || briefingActive || activeTalkNpc || (westModalBack && !westModalBack.hidden)) return;
+      if (Math.random() < 0.65) triggerSurpriseHappening();
+    }, 210000);
+
+    function drawWorldAtmosphere(t, dt) {
+      const tod = getActiveTod();
+      // 1) 시간대별 창밖·실내 분위기 조명
+      if (tod === 'morning') {
+        ctx.save();
+        const g = ctx.createLinearGradient(0, 0, W * 0.7, H * 0.75);
+        g.addColorStop(0, 'rgba(255, 244, 200, 0.16)');
+        g.addColorStop(0.55, 'rgba(255, 224, 150, 0.06)');
+        g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(-W, 0, W * 3, H);
+        ctx.restore();
+      } else if (tod === 'sunset') {
+        ctx.save();
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, 'rgba(251, 113, 55, 0.28)');
+        g.addColorStop(0.42, 'rgba(244, 63, 94, 0.16)');
+        g.addColorStop(1, 'rgba(88, 28, 135, 0.18)');
+        ctx.fillStyle = g;
+        ctx.fillRect(-W, 0, W * 3, H);
+        // 노을빛 금색 먼지 입자
+        for (const m of dustMotes) {
+          m.x = (m.x + m.vx * dt + W) % W;
+          m.y = (m.y + m.vy * dt + H) % H;
+          const a = 0.25 + 0.35 * Math.sin(t * 2.2 + m.ph);
+          ctx.fillStyle = `rgba(254, 240, 138, ${a.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      } else if (tod === 'night') {
+        ctx.save();
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, 'rgba(8, 18, 48, 0.44)');
+        g.addColorStop(0.5, 'rgba(15, 23, 58, 0.34)');
+        g.addColorStop(1, 'rgba(10, 16, 38, 0.38)');
+        ctx.fillStyle = g;
+        ctx.fillRect(-W, 0, W * 3, H);
+        // 창밖 반짝이는 별빛
+        for (const s of nightStars) {
+          const a = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.8 + s.ph));
+          ctx.fillStyle = `rgba(254, 249, 195, ${a.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        }
+        // 실내 책상 스탠드 따뜻한 황금빛 조명 글로우 (캡틴 책상 + 비서실장 녹색 스탠드)
+        ctx.globalCompositeOperation = 'lighter';
+        const lamps = [[W * 0.50, H * 0.33, 210], [W * 0.59, H * 0.63, 165], [W * 0.24, H * 0.68, 140]];
+        for (const [lx, ly, lr] of lamps) {
+          const lg = ctx.createRadialGradient(lx, ly, 8, lx, ly, lr);
+          lg.addColorStop(0, 'rgba(253, 224, 71, 0.24)');
+          lg.addColorStop(0.55, 'rgba(251, 146, 60, 0.08)');
+          lg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = lg;
+          ctx.beginPath(); ctx.arc(lx, ly, lr, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 2) 비 오는 날 연출 (빗줄기 + 유리창 빗방울)
+      if (rainOn) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 32, 58, 0.14)';
+        ctx.fillRect(-W, 0, W * 3, H);
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.52)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (const d of rainDrops) {
+          d.y += d.spd * dt;
+          d.x -= d.spd * 0.22 * dt;
+          if (d.y > H * 0.72 || d.x < -30) { d.y = -20; d.x = Math.random() * (W + 120); }
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x - d.len * 0.22, d.y + d.len);
+        }
+        ctx.stroke();
+        // 창문에 맺혀 흐르는 빗방울
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.42)';
+        for (const gd of glassDrops) {
+          gd.y += gd.spd * dt;
+          if (gd.y > H * 0.38) { gd.y = 6; gd.x = W * (0.06 + Math.random() * 0.88); }
+          ctx.beginPath(); ctx.ellipse(gd.x, gd.y, gd.r * 0.75, gd.r * 1.25, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 3) 황금 보너스 타임 반짝이
+      if (performance.now() < goldBonusUntil) {
+        ctx.save();
+        for (const m of dustMotes) {
+          m.y = (m.y - 42 * dt + H) % H;
+          const a = 0.45 + 0.55 * Math.abs(Math.sin(t * 5 + m.ph));
+          ctx.fillStyle = `rgba(253, 224, 71, ${a.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 1.6, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 4) 종이꽃가루 (컨페티)
+      if (confetti.length) {
+        ctx.save();
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const cf = confetti[i];
+          cf.life += dt;
+          if (cf.life >= cf.max || cf.y > H + 30) { confetti.splice(i, 1); continue; }
+          cf.x += (cf.vx + Math.sin(t * 4 + i) * 28) * dt;
+          cf.y += cf.vy * dt;
+          cf.rot += cf.vr * dt;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, 1 - cf.life / cf.max);
+          ctx.translate(cf.x, cf.y);
+          ctx.rotate(cf.rot);
+          ctx.fillStyle = cf.color;
+          ctx.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      // 5) 깜짝 길고양이 '치즈' 렌더링
+      if (visitorCat) {
+        if (performance.now() > visitorCat.until) {
+          visitorCat = null;
+        } else {
+          visitorCat.x += visitorCat.vx * visitorCat.dir * dt;
+          if (visitorCat.x > 82) visitorCat.dir = -1;
+          if (visitorCat.x < 16) visitorCat.dir = 1;
+          const cx = (visitorCat.x / 100) * W;
+          const cy = (visitorCat.y / 100) * H;
+          const bob = Math.abs(Math.sin(t * 8)) * 3.5;
+          ctx.save();
+          // 바닥 그림자
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+          ctx.beginPath(); ctx.ellipse(cx, cy + 4, 24, 7, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.translate(cx, cy - bob);
+          ctx.scale(visitorCat.dir, 1);
+          // 꼬리
+          ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-18, -14); ctx.quadraticCurveTo(-30, -28 + Math.sin(t * 7) * 6, -24, -38); ctx.stroke();
+          // 몸통 (치즈 태비)
+          ctx.fillStyle = '#fb923c'; ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(0, -14, 21, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          // 다리 4개
+          ctx.fillStyle = '#fed7aa';
+          const legOff = Math.sin(t * 9) * 3;
+          ctx.fillRect(-13 + legOff, -4, 6, 8); ctx.fillRect(8 - legOff, -4, 6, 8);
+          // 머리 + 귀
+          ctx.fillStyle = '#fb923c';
+          ctx.beginPath(); ctx.arc(17, -25, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(9, -34); ctx.lineTo(12, -45); ctx.lineTo(18, -36); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(18, -36); ctx.lineTo(25, -45); ctx.lineTo(26, -33); ctx.closePath(); ctx.fill(); ctx.stroke();
+          // 얼굴 (눈·코·수염)
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath(); ctx.arc(21, -26, 2.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#f43f5e';
+          ctx.beginPath(); ctx.arc(27, -22, 1.8, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          // 말풍선
+          if (visitorCat.bubble) {
+            ctx.save();
+            ctx.font = '800 13px "Malgun Gothic", sans-serif';
+            const tw = ctx.measureText(visitorCat.bubble).width + 18;
+            ctx.fillStyle = 'rgba(255, 251, 235, 0.96)';
+            ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(cx - tw / 2, cy - 76, tw, 26, 10); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#78350f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(visitorCat.bubble, cx, cy - 63);
+            ctx.restore();
+          }
+        }
+      }
+    }
 
     // 황금 파티클 + 플로팅 +EXP 연출
     const bursts = []; // { x, y, vx, vy, life, max, color, size }
@@ -4767,6 +5112,9 @@
       drawList.sort((a, b) => a.y - b.y);
       for (const item of drawList) item.draw();
 
+      // 🌇 살아있는 오피스: 시간대 조명 · 비 · 별빛 · 컨페티 · 깜짝 고양이 렌더링
+      drawWorldAtmosphere(t, dt);
+
       // 🥊 샌드백 타격 충격파 링 렌더링
       for (let i = bagState.shockwaves.length - 1; i >= 0; i--) {
         const sw = bagState.shockwaves[i];
@@ -6153,6 +6501,15 @@
       // 화면 위치 → 사무실(확대 전) 좌표로 바꿈 (카메라 확대·이동은 그림판 안에서 하므로)
       px = (px - (cam.tx || 0)) / (cam.z || 1);
       py = (py - (cam.ty || 0)) / (cam.z || 1);
+      // 🐱 깜짝 길고양이 치즈 클릭 시 쓰다듬기 보너스!
+      if (visitorCat && Math.hypot(px - visitorCat.x, py - (visitorCat.y - 2.5)) < 6.5) {
+        SFX.praise();
+        haptic([18, 25, 32]);
+        visitorCat.bubble = '골골골~ 💖 최고다냥! +30 EXP';
+        visitorCat.until = Math.max(visitorCat.until, performance.now() + 8000);
+        spawnBurst(visitorCat.x, visitorCat.y - 3, '🐱 골골골~ 💖 +30 EXP', 30);
+        return;
+      }
       let hit = null, best = 6.8;
       for (const n of Object.values(npcs)) {
         const standing = (n.mode === 'walk' || n.mode === 'stand' || n.mode === 'emote');
