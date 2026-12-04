@@ -2287,6 +2287,14 @@
       const wEsc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       function getYuriPresetMeta(pr) {
         const lb = pr?.label || '';
+        if (lb.includes('[영상14]')) {
+          return {
+            cat: 'duo',
+            namePh: '입력 없이 위 [다시 복사]만 눌러도 됩니다 (고정 프롬프트)',
+            descPh: '두 캐릭터 함께 동작 — 기준 이미지(왼쪽·오른쪽 마주 보기)만 첨부',
+            chips: [],
+          };
+        }
         if (lb.includes('[영상13]')) {
           return {
             cat: 'prop',
@@ -2417,6 +2425,7 @@
       }
 
       function buildSmartYuriPrompt(pr, nameRaw, descRaw) {
+        if ((pr?.label || '').includes('[영상14]')) return pr.prompt; // 고정 프롬프트(두 캐릭터 공용)
         const name = String(nameRaw || '').trim();
         const desc = String(descRaw || '').trim();
         const combined = `${name} ${desc}`.trim();
@@ -6598,6 +6607,20 @@
               ref: '선별팀-컨베이어-기준.png (bg-office.webp 우하단 x90.0~100%, y52.0~83.5% 구역을 810×1440으로 자른 것). 다른 소품은 같은 방식으로 잘라 첨부',
               save: 'assets/ 폴더에 "선별팀-컨베이어.mp4"로 저장 → AI가 위 구역 좌표에 맞춰 배경 위에 반복 재생(루프)으로 얹습니다.',
               prompt: `Animate the attached 2D Korean webtoon anime illustration (a warehouse sorting-room corner with an L-shaped conveyor: a horizontal blue roller conveyor along the bottom and a vertical gray conveyor on the right going up to a steel shelf) into a SEAMLESS 6-second LOOPING video at 9:16.\nMOTION: The belt surfaces and roller stripes of BOTH conveyors scroll continuously and smoothly. On the bottom horizontal conveyor the two cardboard boxes ride steadily to the RIGHT, the right-hand box slides around the corner onto the vertical conveyor and travels UP toward the shelf while a new identical box appears softly at the left end of the horizontal belt. Constant gentle speed, no jerks. Subtle roller rotation on the blue conveyor's round wheel side panel.\nSEAMLESS LOOP: the last frame must match the first frame exactly (boxes advance by exactly one box-spacing so positions repeat; the box reaching the top fades behind the shelf edge while the new box fades in at the left).\nSTRICT RULES: 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO shake). Keep the framing, walls, floor, shelf, lighting, colors and line art 100% IDENTICAL to the attached image; only the belts and boxes move. ZERO characters, ZERO people, ZERO text, ZERO watermarks, ZERO new objects, ZERO photorealism, NO 3D. Crisp 2D cel-shaded Korean webtoon anime style, 24fps.`
+            },
+            {
+              group: 'action', sample: '캡틴유리-하이파이브-기준.png',
+              label: '[영상14] 두 캐릭터 하이파이브 영상 (4초 · 16:9 크로마키)',
+              desc: '마주 선 두 캐릭터(왼쪽·오른쪽)가 웃으며 하이파이브를 하고 처음 자세로 돌아오는 4초 영상용 공용 영문 프롬프트입니다. 캐릭터만 바꿔 기준 이미지를 새로 합성하면 누구에게나 씁니다.',
+              ref: '캡틴유리-하이파이브-기준.png (캡틴 왼쪽 오른쪽 보기 + 유리 오른쪽 왼쪽 보기, 1280×720 #00FF00). 다른 두 명은 각자의 옆모습 전신 이미지를 마주 보게 합성해 첨부',
+              save: 'assets/ 폴더에 "캡틴유리-하이파이브.mp4"로 저장 → AI가 초록 배경을 제거해 투명 프레임으로 추출하고 동작 버튼(두 사람 함께)에 연결합니다.',
+              prompt: `Animate the two attached 2D Korean webtoon anime characters (the LEFT one faces RIGHT, the RIGHT one faces LEFT, standing apart facing each other) performing a friendly in-place HIGH-FIVE in a smooth 4-second video at 16:9.
+STRICT 2D ART STYLE LOCK: Pure flat 2D Korean webtoon cel-shaded anime illustration ONLY with crisp dark ink outlines. Preserve 100% IDENTICAL faces, hairstyles, outfits, shoes, bags/accessories, body proportions and the height difference of BOTH characters from the attached reference image. ZERO photorealism, ZERO real human skin, ZERO 3D rendering.
+Focused 3-beat continuous 4-second animation (feet stay planted on the same ground line, no walking):
+1) 0.0-1.2s Preparation: Both start in the exact reference pose, glance at each other and smile brightly; each lifts the inner arm (the arm nearest the other character) from the elbow up to shoulder height with an open palm facing the partner. The outer hand keeps holding its prop or rests at the side.
+2) 1.2-2.6s Core Action: Both swing the open palms toward the empty gap between them and meet in a crisp, snappy high-five exactly at the horizontal center, hands at about head height, with a small happy bounce and slight lean toward each other; both laugh or grin with bright anime eyes. The hands touch only for a moment (no hand clasp).
+3) 2.6-4.0s Clean Return: Both lower their hands smoothly and settle back into the EXACT starting reference pose with a warm smile so the video can loop.
+STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO props other than what the characters already hold, ZERO impact flash or spark effects, ZERO motion-blur streaks, ZERO text, ZERO watermarks, ZERO audio. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake). Both characters stay inside the middle 70% of the frame with generous empty green margin on all four sides (head to shoes 100% visible, never clipped) and never overlap or swap sides. NO extra limbs, NO merged hands, NO outfit or hair morphing, crisp 2D cel-shaded 24fps.`
             },
           ];
           say(`카테고리별로 정리된 ${presets.length}종 프롬프트예요! 누르면 순수 영문만 자동 복사되고 견본 사진 창이 열려요.`);
