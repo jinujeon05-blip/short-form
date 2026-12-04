@@ -2280,6 +2280,14 @@
       const wEsc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       function getYuriPresetMeta(pr) {
         const lb = pr?.label || '';
+        if (lb.includes('[영상13]')) {
+          return {
+            cat: 'prop',
+            namePh: '입력 없이 위 [다시 복사]만 눌러도 됩니다 (고정 프롬프트)',
+            descPh: '소품·배경 루프는 바꿀 항목 없음 — 기준 이미지만 첨부',
+            chips: [],
+          };
+        }
         if (lb.includes('[영상12]') || lb.includes('[사진10]')) {
           return {
             cat: 'sparring',
@@ -2407,6 +2415,7 @@
         const combined = `${name} ${desc}`.trim();
         if (!combined) return pr.prompt;
         const meta = getYuriPresetMeta(pr);
+        if (meta.cat === 'prop') return pr.prompt; // 소품·배경 루프는 캐릭터용 조립 대신 고정 프롬프트 그대로 (2026-12-04)
 
         // 1) 속성·색감·분위기 자동 분석 (한국어 키워드 → 정확한 영문 표현)
         let elemEn = 'radiant cyan-blue and silver-gold';
@@ -6567,6 +6576,14 @@
               ref: '스파링-라이벌-기준.png (또는 스파링 상대로 쓸 2D 전신 좌측 가드 이미지 1장)',
               save: 'assets/ 폴더에 "스파링-공격.mp4 / 스파링-대기.mp4" 등으로 저장 → AI가 투명 프레임으로 추출해 복싱짐 보스 대전에 연결합니다.',
               prompt: `Animate the attached 2D Korean webtoon anime sparring rival performing a smooth 6-second fighting game animation facing LEFT in-place.\nSTRICT 2D ART STYLE LOCK: Pure flat 2D Korean webtoon cel-shaded anime illustration ONLY with crisp dark ink outlines. Preserve 100% IDENTICAL face, hairstyle, rashguard outfit, boxing gloves, and proportions from the attached reference image. ZERO photorealism, ZERO 3D, ZERO realistic human skin.\nFocused 3-beat continuous 6-second animation:\n1) Preparation: Starts in tight boxing guard stance facing LEFT and coils shoulders back.\n2) Core Action: Unleashes a crisp, snappy 3-hit boxing combination facing LEFT in-place: fast left jab, sharp right cross, and powerful stepping hook with clean silhouettes.\n3) Clean Return: Pulls fists smoothly back to chin and returns cleanly to the exact starting guard stance.\nSTRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO gym scenery, ZERO hit-spark VFX, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO shake). Character stays centered in the middle 65% of the 16:9 frame with generous empty green margin on all four sides. NO extra limbs, NO glove morphing, crisp 2D cel-shaded 24fps.`
+            },
+            {
+              group: 'env', sample: '선별팀-컨베이어-기준.png',
+              label: '[영상13] 사무실 소품 움직임 루프 영상 (컨베이어·기계 · 9:16 고정 카메라)',
+              desc: '배경 그림의 한 구역(컨베이어·기계·모니터 등)을 그대로 잘라 만든 기준 이미지를 첨부해, 그 자리에 덮어씌울 이음매 없는 6초 반복 영상(배경 포함, 크로마키 아님)을 뽑는 프롬프트입니다. 예: 선별팀 컨베이어 벨트 위 박스 이동.',
+              ref: '선별팀-컨베이어-기준.png (bg-office.webp 우하단 x90.0~100%, y52.0~83.5% 구역을 810×1440으로 자른 것). 다른 소품은 같은 방식으로 잘라 첨부',
+              save: 'assets/ 폴더에 "선별팀-컨베이어.mp4"로 저장 → AI가 위 구역 좌표에 맞춰 배경 위에 반복 재생(루프)으로 얹습니다.',
+              prompt: `Animate the attached 2D Korean webtoon anime illustration (a warehouse sorting-room corner with an L-shaped conveyor: a horizontal blue roller conveyor along the bottom and a vertical gray conveyor on the right going up to a steel shelf) into a SEAMLESS 6-second LOOPING video at 9:16.\nMOTION: The belt surfaces and roller stripes of BOTH conveyors scroll continuously and smoothly. On the bottom horizontal conveyor the two cardboard boxes ride steadily to the RIGHT, the right-hand box slides around the corner onto the vertical conveyor and travels UP toward the shelf while a new identical box appears softly at the left end of the horizontal belt. Constant gentle speed, no jerks. Subtle roller rotation on the blue conveyor's round wheel side panel.\nSEAMLESS LOOP: the last frame must match the first frame exactly (boxes advance by exactly one box-spacing so positions repeat; the box reaching the top fades behind the shelf edge while the new box fades in at the left).\nSTRICT RULES: 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO shake). Keep the framing, walls, floor, shelf, lighting, colors and line art 100% IDENTICAL to the attached image; only the belts and boxes move. ZERO characters, ZERO people, ZERO text, ZERO watermarks, ZERO new objects, ZERO photorealism, NO 3D. Crisp 2D cel-shaded Korean webtoon anime style, 24fps.`
             },
           ];
           say(`카테고리별로 정리된 ${presets.length}종 프롬프트예요! 누르면 순수 영문만 자동 복사되고 견본 사진 창이 열려요.`);
