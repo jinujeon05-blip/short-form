@@ -368,7 +368,7 @@
             <button type="button" class="oa-snd-btn on" data-sfx-btn title="게임 효과음 켜기/끄기">🔊 효과음</button>
             <button type="button" class="oa-snd-btn" data-bgm-btn title="사무실 BGM 켜기/끄기">🎵 BGM</button>
             <button type="button" class="oa-snd-btn" data-tod-btn title="시간대 배경 전환 (자동 → 아침 → 낮 → 노을 → 야경)">🕒 자동</button>
-            <button type="button" class="oa-snd-btn" data-rain-btn title="비 오는 날 창문 빗방울 + 빗소리 ASMR 켜기/끄기">🌧️ 비</button>
+            <button type="button" class="oa-snd-btn" data-rain-btn title="창밖 날씨 전환 (맑음 → 비 → 눈 → 폭풍·천둥)">🌧️ 맑음</button>
             <button type="button" class="oa-snd-btn" data-hap-btn title="깜짝 사무실 이벤트 바로 구경하기 (커피배달·파티·고양이·황금타임)">🎉 이벤트</button>
           </div>
           <div class="oa-dock" data-dock-bar aria-label="직원 빠른 호출">${dockHtml}</div>
@@ -1452,12 +1452,16 @@
     const hapBtn = root.querySelector('[data-hap-btn]');
     const TOD_ORDER = ['auto', 'morning', 'day', 'sunset', 'night'];
     const TOD_LABEL = { auto: '🕒 자동', morning: '🌅 아침', day: '☀️ 낮', sunset: '🌇 노을', night: '🌃 야경' };
+    const WEATHER_ORDER = ['clear', 'rain', 'snow', 'storm'];
+    const WEATHER_LABEL = { clear: '☀️ 맑음', rain: '🌧️ 비 ON', snow: '❄️ 눈 ON', storm: '⛈️ 폭풍 ON' };
     let todMode = 'auto';
-    let rainOn = false;
+    let weatherMode = 'clear';
     try {
       const savedTod = localStorage.getItem('jinwoo_oa_tod');
       if (savedTod && TOD_ORDER.includes(savedTod)) todMode = savedTod;
-      rainOn = localStorage.getItem('jinwoo_oa_rain') === '1';
+      const savedW = localStorage.getItem('jinwoo_oa_weather');
+      if (savedW && WEATHER_ORDER.includes(savedW)) weatherMode = savedW;
+      else if (localStorage.getItem('jinwoo_oa_rain') === '1') weatherMode = 'rain';
     } catch {}
 
     function getActiveTod() {
@@ -1475,14 +1479,43 @@
         todBtn.classList.toggle('on', todMode !== 'auto');
       }
       if (rainBtn) {
-        rainBtn.classList.toggle('on', rainOn);
-        rainBtn.textContent = rainOn ? '🌧️ 비 ON' : '🌧️ 비';
+        rainBtn.classList.toggle('on', weatherMode !== 'clear');
+        rainBtn.textContent = WEATHER_LABEL[weatherMode] || '☀️ 맑음';
       }
     }
-    // WebAudio 실시간 부드러운 빗소리 ASMR 합성기 (0KB, 끊김 없는 루프)
+    // WebAudio 실시간 부드러운 빗소리/폭풍 ASMR + 천둥 울림 합성기 (0KB, 끊김 없는 루프)
     let rainSrc = null, rainGain = null, rainBuf = null;
+    function playThunderRumble() {
+      if (!sfxOn || document.hidden) return;
+      const c = ensureAudio();
+      if (!c) return;
+      const dur = 2.6;
+      const len = Math.floor(c.sampleRate * dur);
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const d = buf.getChannelData(0);
+      let lp0 = 0;
+      for (let i = 0; i < len; i++) {
+        const tSec = i / c.sampleRate;
+        const w = Math.random() * 2 - 1;
+        lp0 = lp0 * 0.96 + w * 0.04;
+        // 멀리서 우르릉 두 번 울리는 천둥 포락선
+        const env = (Math.exp(-tSec * 1.45) * 0.85 + Math.exp(-Math.pow((tSec - 0.55) / 0.35, 2)) * 0.55) * Math.min(1, tSec / 0.08);
+        d[i] = lp0 * env * 1.8;
+      }
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      const lp = c.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(190, c.currentTime);
+      lp.frequency.exponentialRampToValueAtTime(48, c.currentTime + dur);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.32, c.currentTime);
+      src.connect(lp); lp.connect(g); g.connect(c.destination);
+      src.start(0);
+    }
     function updateRainAsmr() {
-      const want = rainOn && sfxOn && !document.hidden;
+      const isRainy = (weatherMode === 'rain' || weatherMode === 'storm');
+      const want = isRainy && sfxOn && !document.hidden;
       if (!want) {
         if (rainGain && actx) {
           try { rainGain.gain.setTargetAtTime(0.0001, actx.currentTime, 0.25); } catch {}
@@ -1495,7 +1528,6 @@
         const len = Math.floor(c.sampleRate * 3.0);
         rainBuf = c.createBuffer(1, len, c.sampleRate);
         const data = rainBuf.getChannelData(0);
-        // 부드러운 핑크 노이즈 근사 (창문에 떨어지는 잔잔한 빗소리)
         let b0 = 0, b1 = 0, b2 = 0;
         for (let i = 0; i < len; i++) {
           const w = Math.random() * 2 - 1;
@@ -1519,7 +1551,8 @@
         src.start(0);
         rainSrc = src; rainGain = g;
       }
-      try { rainGain.gain.setTargetAtTime(0.075, c.currentTime, 0.45); } catch {}
+      const targetVol = weatherMode === 'storm' ? 0.115 : 0.075;
+      try { rainGain.gain.setTargetAtTime(targetVol, c.currentTime, 0.45); } catch {}
     }
     document.addEventListener('visibilitychange', () => updateRainAsmr());
     todBtn?.addEventListener('click', () => {
@@ -1529,11 +1562,17 @@
       log(`🌤️ 사무실 시간대 변경: ${todBtn.textContent}`);
     });
     rainBtn?.addEventListener('click', () => {
-      rainOn = !rainOn;
-      try { localStorage.setItem('jinwoo_oa_rain', rainOn ? '1' : '0'); } catch {}
+      weatherMode = WEATHER_ORDER[(WEATHER_ORDER.indexOf(weatherMode) + 1) % WEATHER_ORDER.length];
+      try { localStorage.setItem('jinwoo_oa_weather', weatherMode); } catch {}
       syncWeatherBtns();
       updateRainAsmr();
-      log(rainOn ? '🌧️ 창밖 비 + 빗소리 ASMR 켜짐' : '☀️ 비 그침 (맑은 사무실)');
+      if (weatherMode === 'storm') {
+        lightningFlash = 0.65;
+        nextLightningAt = performance.now() + 5500 + Math.random() * 4500;
+        setTimeout(playThunderRumble, 260);
+      }
+      const wLog = { clear: '☀️ 맑은 사무실', rain: '🌧️ 창밖 비 + 빗소리 ASMR 켜짐', snow: '❄️ 창밖 함박눈 내리는 겨울 풍경', storm: '⛈️ 창밖 폭풍·번개 + 천둥소리 켜짐' };
+      log(wLog[weatherMode] || '☀️ 맑음');
     });
     syncWeatherBtns();
 
@@ -1632,7 +1671,7 @@
       w: 2.2 + Math.random() * 2.6, h: 2.0 + Math.random() * 2.8,
       ph: Math.random() * 6.28, warm: Math.random() < 0.72
     }));
-    // 창밖 원거리 가느다란 빗줄기 2겹 (멀리 도시 하늘에 가늘고 촘촘하게 내리는 빗줄기 — 두꺼운 막대기·안쪽 물방울 제거!)
+    // 창밖 원거리 가느다란 빗줄기 2겹 + 눈송이 2겹 (모두 창밖 유리 마스크 뒤쪽에만!)
     const winRainFar = Array.from({ length: 240 }, () => ({
       x: Math.random() * 1920, y: Math.random() * 500,
       len: 8 + Math.random() * 9, spd: 340 + Math.random() * 160
@@ -1641,31 +1680,59 @@
       x: Math.random() * 1920, y: Math.random() * 500,
       len: 12 + Math.random() * 11, spd: 480 + Math.random() * 210
     }));
-    let nextLightningAt = performance.now() + 9000;
+    const winSnowFar = Array.from({ length: 160 }, () => ({
+      x: Math.random() * 1920, y: Math.random() * 500,
+      r: 0.9 + Math.random() * 0.8, spd: 26 + Math.random() * 24, ph: Math.random() * 6.28
+    }));
+    const winSnowMid = Array.from({ length: 85 }, () => ({
+      x: Math.random() * 1920, y: Math.random() * 500,
+      r: 1.5 + Math.random() * 1.1, spd: 42 + Math.random() * 34, ph: Math.random() * 6.28
+    }));
+    let nextLightningAt = performance.now() + 7000;
     let lightningFlash = 0;
 
-    // [레이어 1] 창밖 전용 천재지변·하늘(비·번개·별·달·도시 야경 불빛·노을 하늘): 픽셀 정밀 유리 마스크로 모든 3개 관(서관·본관·신관) 창밖 유리 안에만 정확히 그림!
+    // [레이어 1] 창밖 전용 천재지변·하늘(비·눈·폭풍·번개·별·달·도시 야경 불빛·노을 하늘): 픽셀 정밀 유리 마스크로 모든 3개 관(서관·본관·신관) 창밖 유리 안에만 정확히 그림!
     function drawWindowOutside(t, dt, viewX0, viewX1) {
       const tod = getActiveTod();
-      if (tod === 'day' && !rainOn) return;
+      if (tod === 'day' && weatherMode === 'clear') return;
       const cw = 1920, ch = 1080, wh = 510;
+      const isRain = (weatherMode === 'rain' || weatherMode === 'storm');
+      const isStorm = (weatherMode === 'storm');
+      const isSnow = (weatherMode === 'snow');
 
-      // 빗줄기·번개 위치 업데이트 (프레임당 1회)
-      if (rainOn) {
-        const nowMs = performance.now();
-        if (nowMs >= nextLightningAt) {
-          lightningFlash = 0.42;
-          nextLightningAt = nowMs + 9500 + Math.random() * 11000;
+      // 빗줄기·눈송이·번개 위치 업데이트 (프레임당 1회)
+      if (isRain) {
+        const spdK = isStorm ? 1.45 : 1.0;
+        const slant = isStorm ? 0.34 : 0.22;
+        if (isStorm) {
+          const nowMs = performance.now();
+          if (nowMs >= nextLightningAt) {
+            lightningFlash = 0.68;
+            nextLightningAt = nowMs + 5500 + Math.random() * 6500;
+            setTimeout(playThunderRumble, 300);
+          }
         }
-        if (lightningFlash > 0.01) lightningFlash = Math.max(0, lightningFlash - dt * 2.8);
+        if (lightningFlash > 0.01) lightningFlash = Math.max(0, lightningFlash - dt * 2.6);
         for (const d of winRainFar) {
-          d.y += d.spd * dt; d.x -= d.spd * 0.22 * dt;
-          if (d.y > wh || d.x < -16) { d.y = -12; d.x = Math.random() * (cw + 80); }
+          d.y += d.spd * spdK * dt; d.x -= d.spd * spdK * slant * dt;
+          if (d.y > wh || d.x < -16) { d.y = -12; d.x = Math.random() * (cw + 120); }
         }
         for (const d of winRainMid) {
-          d.y += d.spd * dt; d.x -= d.spd * 0.24 * dt;
-          if (d.y > wh || d.x < -20) { d.y = -14; d.x = Math.random() * (cw + 100); }
+          d.y += d.spd * spdK * dt; d.x -= d.spd * spdK * (slant + 0.03) * dt;
+          if (d.y > wh || d.x < -20) { d.y = -14; d.x = Math.random() * (cw + 140); }
         }
+      } else if (isSnow) {
+        lightningFlash = 0;
+        for (const sf of winSnowFar) {
+          sf.y += sf.spd * dt; sf.x += Math.sin(t * 1.3 + sf.ph) * 14 * dt;
+          if (sf.y > wh) { sf.y = -6; sf.x = Math.random() * cw; }
+        }
+        for (const sm of winSnowMid) {
+          sm.y += sm.spd * dt; sm.x += Math.sin(t * 1.7 + sm.ph) * 22 * dt - 8 * dt;
+          if (sm.y > wh || sm.x < -10) { sm.y = -8; sm.x = Math.random() * (cw + 30); }
+        }
+      } else {
+        lightningFlash = 0;
       }
 
       const wings = [
@@ -1727,42 +1794,80 @@
           }
         }
 
-        if (rainOn) {
-          // 1) 창밖 비구름·안개 톤
+        if (isRain) {
+          // 1) 창밖 비구름·안개 톤 (폭풍 시 더 짙은 먹구름)
           const rg = fx.createLinearGradient(0, 0, 0, wh);
-          rg.addColorStop(0, 'rgba(18, 34, 58, 0.42)');
-          rg.addColorStop(0.7, 'rgba(30, 48, 74, 0.30)');
-          rg.addColorStop(1, 'rgba(148, 178, 210, 0.22)');
+          rg.addColorStop(0, isStorm ? 'rgba(10, 20, 42, 0.62)' : 'rgba(18, 34, 58, 0.42)');
+          rg.addColorStop(0.7, isStorm ? 'rgba(20, 34, 58, 0.44)' : 'rgba(30, 48, 74, 0.30)');
+          rg.addColorStop(1, isStorm ? 'rgba(100, 125, 160, 0.30)' : 'rgba(148, 178, 210, 0.22)');
           fx.fillStyle = rg;
           fx.fillRect(0, 0, cw, wh);
           if (lightningFlash > 0.01) {
             fx.fillStyle = `rgba(224, 242, 254, ${lightningFlash.toFixed(2)})`;
             fx.fillRect(0, 0, cw, wh);
+            // 폭풍 번개 가지 (멀리 창밖 하늘에서만 살짝 번쩍!)
+            if (isStorm && lightningFlash > 0.32) {
+              fx.strokeStyle = `rgba(240, 249, 255, ${(lightningFlash * 1.2).toFixed(2)})`;
+              fx.lineWidth = 2.0;
+              const bx = cw * 0.66;
+              fx.beginPath();
+              fx.moveTo(bx, 0); fx.lineTo(bx - 18, 85); fx.lineTo(bx + 12, 145); fx.lineTo(bx - 10, 240);
+              fx.stroke();
+            }
           }
+          const slant = isStorm ? 0.34 : 0.22;
           // 2) 멀리 도시 건물 사이로 내리는 아주 가는 원거리 빗줄기
-          fx.strokeStyle = 'rgba(210, 232, 250, 0.24)';
+          fx.strokeStyle = isStorm ? 'rgba(210, 232, 250, 0.32)' : 'rgba(210, 232, 250, 0.24)';
           fx.lineWidth = 0.65;
           fx.beginPath();
           for (const d of winRainFar) {
             fx.moveTo(d.x, d.y);
-            fx.lineTo(d.x - d.len * 0.22, d.y + d.len);
+            fx.lineTo(d.x - d.len * slant, d.y + d.len);
           }
           fx.stroke();
-          // 3) 중거리 가느다란 빗줄기 (얇고 투명하게, 절대 크지 않게!)
-          fx.strokeStyle = 'rgba(226, 242, 255, 0.36)';
-          fx.lineWidth = 0.9;
+          // 3) 중거리 가느다란 빗줄기
+          fx.strokeStyle = isStorm ? 'rgba(226, 242, 255, 0.48)' : 'rgba(226, 242, 255, 0.36)';
+          fx.lineWidth = isStorm ? 1.0 : 0.9;
           fx.beginPath();
           for (const d of winRainMid) {
             fx.moveTo(d.x, d.y);
-            fx.lineTo(d.x - d.len * 0.24, d.y + d.len);
+            fx.lineTo(d.x - d.len * (slant + 0.03), d.y + d.len);
           }
           fx.stroke();
-          // 4) 유리창 표면 반사광 베일을 빗줄기 위에 얹어 "유리 바깥쪽 멀리서 비가 내리는" 깊이감 연출!
+          // 4) 유리창 표면 반사광 베일
           const gl = fx.createLinearGradient(0, 0, cw * 0.6, wh);
           gl.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
           gl.addColorStop(0.45, 'rgba(255, 255, 255, 0.02)');
           gl.addColorStop(0.52, 'rgba(255, 255, 255, 0.09)');
           gl.addColorStop(1, 'rgba(255, 255, 255, 0.01)');
+          fx.fillStyle = gl;
+          fx.fillRect(0, 0, cw, wh);
+        } else if (isSnow) {
+          // 창밖 겨울 눈하늘 톤 + 2겹 살랑이는 원거리 눈송이 + 유리 반사광
+          const sg = fx.createLinearGradient(0, 0, 0, wh);
+          sg.addColorStop(0, 'rgba(186, 214, 242, 0.26)');
+          sg.addColorStop(0.7, 'rgba(214, 232, 248, 0.18)');
+          sg.addColorStop(1, 'rgba(241, 245, 249, 0.12)');
+          fx.fillStyle = sg;
+          fx.fillRect(0, 0, cw, wh);
+          fx.fillStyle = 'rgba(248, 250, 252, 0.45)';
+          fx.beginPath();
+          for (const sf of winSnowFar) {
+            fx.moveTo(sf.x + sf.r, sf.y);
+            fx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2);
+          }
+          fx.fill();
+          fx.fillStyle = 'rgba(255, 255, 255, 0.68)';
+          fx.beginPath();
+          for (const sm of winSnowMid) {
+            fx.moveTo(sm.x + sm.r, sm.y);
+            fx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2);
+          }
+          fx.fill();
+          const gl = fx.createLinearGradient(0, 0, cw * 0.6, wh);
+          gl.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
+          gl.addColorStop(0.5, 'rgba(255, 255, 255, 0.02)');
+          gl.addColorStop(1, 'rgba(255, 255, 255, 0.07)');
           fx.fillStyle = gl;
           fx.fillRect(0, 0, cw, wh);
         }
@@ -1823,10 +1928,24 @@
         ctx.restore();
       }
 
-      // 비 오는 날 실내 흐린 채광 조절 (빗방울은 창밖 레이어에만!)
-      if (rainOn) {
+      // 창밖 날씨에 맞춘 실내 채광 밝기 조절 (비·눈·폭풍 모두 실외에만 내리고 실내는 채광만 연동!)
+      if (weatherMode === 'rain') {
         ctx.save();
-        ctx.fillStyle = 'rgba(15, 28, 48, 0.12)';
+        ctx.fillStyle = 'rgba(15, 28, 48, 0.11)';
+        ctx.fillRect(-W, 0, W * 3, H);
+        ctx.restore();
+      } else if (weatherMode === 'storm') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(10, 20, 42, 0.20)';
+        ctx.fillRect(-W, 0, W * 3, H);
+        if (lightningFlash > 0.12) {
+          ctx.fillStyle = `rgba(224, 242, 254, ${(lightningFlash * 0.16).toFixed(2)})`;
+          ctx.fillRect(-W, 0, W * 3, H);
+        }
+        ctx.restore();
+      } else if (weatherMode === 'snow') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(219, 234, 254, 0.08)';
         ctx.fillRect(-W, 0, W * 3, H);
         ctx.restore();
       }
