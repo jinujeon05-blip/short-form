@@ -18,6 +18,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { isNum, isNullPrice, pickLabel, LABELS } from './muse-price.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(ROOT);
 const DRIVE = 'G:\\내 드라이브\\QR메뉴판';
@@ -150,13 +151,12 @@ if (!APPLY) {
       ids.add(id);
       return [id, cat.en, null, cat.ko];
     });
-    // 가격이 '?'·'가격 문의'·'시가' 면 빼지 않고 price: null('가격 문의' 표시)로 넣는다(2026-12-01 캡틴 나-1, Olive & Basil 피자 8개를 빼서 생긴 건).
-    // 그 밖에 숫자가 아닌 것('무료'·'서비스' 등)만 skip 에 미리 넣는다.
-    const NULLP = /^\s*(\?+|-+|—|가격\s*문의|문의|시가|market\s*price|ask( for price)?|liên hệ.*)?\s*$/i;
-    const all = D.MENU.flatMap((cat) => cat.items).filter((it) => !/^\s*[\d,]+/.test(String(it.price ?? '')));
-    const skip = all.filter((it) => !NULLP.test(String(it.price ?? ''))).map((it) => it.ko);
-    const nNull = all.length - skip.length;
-    const isMarket = all.some((it) => /시가|market/i.test(String(it.price)));
+    // 숫자가 아닌 가격은 빼지 않고 price: null 로 넣는다(가격 문의·시가·무료/포함, 규칙은 muse-price.mjs).
+    // 2026-12-01 Olive & Basil(가격 문의 8개 빠짐) → 2026-12-04 진로 뷔페(무료 34개 빠지고 사진이 갈 곳을 잃어 멈춤): 두 번째라 구조로 고침.
+    // 그 셋에도 안 걸리는 이상한 글자만 skip 에 미리 넣는다.
+    const all = D.MENU.flatMap((cat) => cat.items).filter((it) => !isNum(it.price));
+    const skip = all.filter((it) => !isNullPrice(it.price)).map((it) => it.ko);
+    const pl = pickLabel(all.map((it) => it.price));
     const addr = fmtAddr(info.address);
     const page = Object.fromEntries(L.map((l) => [l, { tagline: TODO, chips: [TODO, TODO], team: TODO }]));
     page.vi.desc = TODO; // 검색 설명용 한 줄(베트남어, 예: Nhà hàng thịt nướng Hàn Quốc)
@@ -170,7 +170,7 @@ if (!APPLY) {
       brand: { ko: folder, en: [folder, info.name].find(latin) || TODO }, phone: fmtPhone(info.phone), address: addr, hours: fmtHours(info.hours),
       source: `가게 찾기용 (${info.name || folder}${addr ? ', ' + addr.split(',').pop().trim() : ''})`,
       cats, notes: {}, fix: {}, skip, sizePairs: [], setDesc: null, photo: {},
-      ...(nNull ? { priceLabel: isMarket ? 'market' : 'ask' } : {}), // price: null 메뉴의 화면 문구: ask=가격 문의, market=시가
+      ...(pl ? { priceLabel: pl.label } : {}), // price: null 메뉴의 화면 문구: ask=가격 문의, market=시가, included=포함(무료·뷔페 메뉴)
       page,
       register: {
         sub: TODO, region: regionOf(addr), cats: [TODO], tags: ['photos'],
@@ -191,7 +191,10 @@ if (!APPLY) {
   out.push('■ 분류(id | 한국어 | 영어 | 메뉴 수): ' + cfg.cats.map((x, i) => `${x[0]}|${x[3]}|${x[1]}|${(D.MENU[i] || { items: [] }).items.length}`).join(' · '));
   if (cfg.skip.length) out.push('■ 가격이 숫자가 아니라 뺄 메뉴(skip): ' + cfg.skip.join(', '));
   { const nulls = D.MENU.flatMap((c) => c.items).filter((it) => !/^\s*[\d,]+/.test(String(it.price ?? '')) && !cfg.skip.includes(it.ko));
-    if (nulls.length) out.push(`■ 가격 없음 → price: null, 화면 '${cfg.priceLabel === 'market' ? '시가' : '가격 문의'}'(설정 priceLabel ask|market, 빼지 않음): ` + nulls.map((it) => it.ko).join(', ')); }
+    const LB = { ask: '가격 문의', market: '시가', included: '포함' };
+    if (nulls.length) out.push(`■ 가격 없음 → price: null, 화면 '${LB[cfg.priceLabel] || '시가'}'(설정 priceLabel ask|market|included, 빼지 않음): ` + nulls.map((it) => it.ko).join(', '));
+    const mx = pickLabel(nulls.map((it) => it.price))?.mixed;
+    if (mx) out.push(`■ 주의: 가격 없는 메뉴 종류가 섞임(${mx}) — 화면 문구는 가게에 하나뿐. 적은 쪽은 fix.price 로 숫자를 넣거나 그대로 두기를 캡틴에게 결재`); }
   // 수아 대표 사진(GALLERY)은 캡틴이 고른 것 — 그대로 요리 사진으로(2026-12-01 캡틴 가-1). finder 는 간판만(4장 미만이면 --add 로 더).
   let nGal = 0;
   if ((D.GALLERY || []).length) {
@@ -256,8 +259,7 @@ let h = fs.readFileSync(`${SHOP}/index.html`, 'utf8');
 const nl = h.includes('\r\n') ? '\r\n' : '\n';
 h = h.replace(/\r\n/g, '\n');
 const js = (s) => JSON.stringify(s);
-const ASK = { ko: '가격 문의', en: 'Ask for price', zh: '请询价', ja: '要問合せ', vi: 'Liên hệ' };
-if (cfg.priceLabel && !['ask', 'market'].includes(cfg.priceLabel)) die(`priceLabel 은 ask 또는 market: ${cfg.priceLabel}`);
+if (cfg.priceLabel && !['ask', 'market', 'included'].includes(cfg.priceLabel)) die(`priceLabel 은 ask·market·included 중 하나: ${cfg.priceLabel}`);
 const sub1 = (re, to, what, soft) => { if (!re.test(h)) { if (soft) { out.push(`■ 주의: index.html 에서 ${what} 자리를 못 찾아 건너뜀(디자이너가 바꾼 모양 — 손으로 확인)`); return; } die(`index.html 에서 ${what} 자리를 못 찾음`); } h = h.replace(re, to); };
 sub1(/<title>[^<]*<\/title>/, `<title>${B.ko} ${B.en} 메뉴</title>`, '<title>');
 sub1(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${B.ko} ${B.en} · ${P.vi.desc} — ${cfg.address}">`, 'description');
@@ -272,9 +274,10 @@ for (const l of L) {
   part = part.replace(/tagline: "[^"]*", chips: \[[^\]]*\]/, `tagline: ${js(P[l].tagline)}, chips: ${js(P[l].chips).replace(/","/g, '", "')}`)
              .replace(/<small>[^<]*<\/small>/, `<small>– ${P[l].team} –</small>`);
   // price: null 메뉴 문구(2026-12-01 캡틴 나-1): ask = 가격 문의(수아 PRICE_INQUIRY 와 같은 뜻, 폰 폭에 맞게 짧게), market = 표준 그대로 시가
-  if (cfg.priceLabel === 'ask') {
+  // included = 포함(무료·뷔페 메뉴, 2026-12-04 진로 뷔페 건). 문구는 muse-price.mjs LABELS
+  if (LABELS[cfg.priceLabel]) {
     if (!/market: "[^"]*"/.test(part)) die(`index.html ${l} 묶음에 market 문구 자리가 없음`);
-    part = part.replace(/market: "[^"]*"/, `market: ${js(ASK[l])}`);
+    part = part.replace(/market: "[^"]*"/, `market: ${js(LABELS[cfg.priceLabel][l])}`);
   }
   h = h.slice(0, a) + part + h.slice(b);
 }

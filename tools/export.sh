@@ -180,6 +180,7 @@ name() {
     mugunghwa) echo "무궁화식당" ;;
     yeunkyung) echo "연경감자탕" ;;
     cocoichibanya) echo "CURRY HOUSE CoCo Ichibanya" ;;
+    jinrobbqbn) echo "진로 비비큐 박닌점" ;;
     *) echo "$1" ;;
   esac
 }

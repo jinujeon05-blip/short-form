@@ -1,0 +1,613 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs jinrobbqbn --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "진로 비비큐 박닌점",
+    "en": "Jinro BBQ Bac Ninh"
+  },
+  "phone": "02222200088",
+  "address": "561 Đ. Hàn Thuyên, Võ Cường, Bắc Ninh 16000 베트남",
+  "hours": "11:00 – 14:00",
+  "source": "가게 찾기용 (진로 비비큐 박닌, Bắc Ninh 16000 베트남)",
+  "cats": [
+    [
+      "meat-buffet",
+      "Meat Buffet",
+      null,
+      "고기 뷔페"
+    ],
+    [
+      "buffet-beef",
+      "Buffet Beef",
+      null,
+      "뷔페 소고기"
+    ],
+    [
+      "buffet-pork",
+      "Buffet Pork",
+      null,
+      "뷔페 돼지고기"
+    ],
+    [
+      "buffet-seafood",
+      "Buffet Seafood",
+      null,
+      "뷔페 해산물"
+    ],
+    [
+      "buffet-sides-and",
+      "Buffet Sides & Dessert",
+      null,
+      "뷔페 반찬·후식"
+    ],
+    [
+      "a-la-carte",
+      "À la Carte Meat",
+      null,
+      "단품 고기"
+    ],
+    [
+      "combo-set",
+      "Combo Set",
+      null,
+      "콤보 세트"
+    ],
+    [
+      "combo-add-ons",
+      "Combo Add-ons",
+      null,
+      "콤보 추가 메뉴"
+    ],
+    [
+      "meal-menu",
+      "Meal Menu",
+      null,
+      "식사메뉴"
+    ],
+    [
+      "jinro-soju",
+      "Jinro Soju",
+      null,
+      "진로 소주"
+    ],
+    [
+      "special-alcohol",
+      "Special Alcohol",
+      null,
+      "스페셜 주류"
+    ],
+    [
+      "soju-cocktail-and",
+      "Soju Cocktail & Highball",
+      null,
+      "소주 칵테일·하이볼"
+    ],
+    [
+      "alcohol-and-beer",
+      "Alcohol & Beer",
+      null,
+      "주류·맥주"
+    ],
+    [
+      "drinks-and-juice",
+      "Drinks & Juice",
+      null,
+      "음료·주스"
+    ]
+  ],
+  "notes": {},
+  "fix": {},
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "물냉면": "dish1",
+    "치즈 김치볶음밥": "dish2",
+    "우삼겹 버섯야채 전골": "dish3",
+    "치즈볶음밥": "dish4",
+    "갈비살 150g": "dish5",
+    "양념 갈비살 150g": "dish6",
+    "우삼겹 150g": "dish7"
+  },
+  "page": {
+    "ko": {
+      "tagline": "무제한 한국식 고기 뷔페",
+      "chips": [
+        "고기 뷔페",
+        "진로 소주"
+      ],
+      "team": "진로 비비큐 박닌점 메뉴판 — 직원이 아닌 가게 찾기용 임시 메뉴판입니다."
+    },
+    "en": {
+      "tagline": "Unlimited Korean BBQ buffet",
+      "chips": [
+        "Meat Buffet",
+        "Jinro Soju"
+      ],
+      "team": "Jinro BBQ Bac Ninh menu — a temporary menu made to help you find the shop."
+    },
+    "zh": {
+      "tagline": "无限畅吃韩式烤肉自助",
+      "chips": [
+        "烤肉自助",
+        "真露烧酒"
+      ],
+      "team": "真露烤肉北宁店菜单——为方便找店制作的临时菜单。"
+    },
+    "ja": {
+      "tagline": "食べ放題の韓国焼肉ビュッフェ",
+      "chips": [
+        "焼肉ビュッフェ",
+        "ジンロ焼酎"
+      ],
+      "team": "ジンロBBQ バクニン店のメニュー — お店を探しやすくするための仮メニューです。"
+    },
+    "vi": {
+      "tagline": "Buffet nướng Hàn Quốc không giới hạn",
+      "chips": [
+        "Buffet thịt nướng",
+        "Soju Jinro"
+      ],
+      "team": "Thực đơn Jinro BBQ Bắc Ninh — thực đơn tạm để giúp bạn tìm quán.",
+      "desc": "Thực đơn Jinro BBQ Bắc Ninh: buffet thịt nướng Hàn Quốc, combo, soju Jinro, 561 Hàn Thuyên, Võ Cường, Bắc Ninh."
+    }
+  },
+  "register": {
+    "sub": "Korean BBQ buffet · Bắc Ninh",
+    "region": "bacninh",
+    "cats": [
+      "bbq",
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "고기 뷔페",
+      "en": "Korean BBQ Buffet",
+      "zh": "烤肉自助",
+      "ja": "焼肉ビュッフェ",
+      "vi": "Buffet nướng Hàn Quốc"
+    },
+    "keywords": "Jinro BBQ Bắc Ninh, buffet nướng Hàn Quốc, Korean BBQ Bac Ninh, 진로 비비큐 박닌",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/logo.png",
+    "map": "https://www.google.com/maps/place/%EC%A7%84%EB%A1%9C+%EB%B9%84%EB%B9%84%ED%81%90+%EB%B0%95%EB%8B%8C/@21.1775692,106.074968,17z/data=!3m1!4b1!4m6!3m5!1s0x31350da9e72abb73:0x669cc25d4f6cfe3c!8m2!3d21.1775692!4d106.074968!16s%2Fg%2F11qp0x8xlk!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  },
+  "add": {
+    "a-la-carte": [
+      {
+        "price": 220000,
+        "name": {
+          "ko": "갈비살 150g",
+          "en": "Boneless Short Rib",
+          "zh": "牛肋条 150g",
+          "ja": "カルビサル 150g",
+          "vi": "Dẻ sườn bò Mỹ 150g"
+        },
+        "photo": "dish5"
+      },
+      {
+        "price": 340000,
+        "name": {
+          "ko": "토시살 150g",
+          "en": "Hanging Tender",
+          "zh": "横膈膜肉 150g",
+          "ja": "ハンギングテンダー 150g",
+          "vi": "Dải thăn bò Mỹ 150g"
+        }
+      },
+      {
+        "price": 240000,
+        "name": {
+          "ko": "양념 갈비살 150g",
+          "en": "Marinated Boneless Short Rib",
+          "zh": "调味牛肋条 150g",
+          "ja": "ヤンニョムカルビサル 150g",
+          "vi": "Dẻ sườn bò Mỹ ướp sốt 150g"
+        },
+        "photo": "dish6"
+      },
+      {
+        "price": 180000,
+        "name": {
+          "ko": "우삼겹 150g",
+          "en": "Thinly Sliced Brisket",
+          "zh": "牛五花肉 150g",
+          "ja": "ウサムギョプ 150g",
+          "vi": "Ba chỉ bò Mỹ 150g"
+        },
+        "photo": "dish7"
+      },
+      {
+        "price": 220000,
+        "name": {
+          "ko": "부채살 150g",
+          "en": "Chuck Flap",
+          "zh": "牛肩肉 150g",
+          "ja": "プチェサル 150g",
+          "vi": "Vai bò Mỹ 150g"
+        }
+      },
+      {
+        "price": 240000,
+        "name": {
+          "ko": "양념 부채살 150g",
+          "en": "Marinated Chuck Flap",
+          "zh": "调味牛肩肉 150g",
+          "ja": "ヤンニョムプチェサル 150g",
+          "vi": "Vai bò Mỹ ướp sốt 150g"
+        }
+      },
+      {
+        "price": 180000,
+        "name": {
+          "ko": "삼겹살 150g",
+          "en": "Pork Belly",
+          "zh": "五花肉 150g",
+          "ja": "サムギョプサル 150g",
+          "vi": "Ba chỉ heo 150g"
+        }
+      },
+      {
+        "price": 180000,
+        "name": {
+          "ko": "돼지목살 150g",
+          "en": "Pork Neck",
+          "zh": "梅肉 150g",
+          "ja": "テジモクサル 150g",
+          "vi": "Nạc vai 150g"
+        }
+      },
+      {
+        "price": 190000,
+        "name": {
+          "ko": "고추장 삼겹살 150g",
+          "en": "Gochujang Pork Belly",
+          "zh": "辣酱五花肉 150g",
+          "ja": "コチュジャンサムギョプサル 150g",
+          "vi": "Ba chỉ heo sốt Cay 150g"
+        }
+      },
+      {
+        "price": 190000,
+        "name": {
+          "ko": "양념 돼지목살 150g",
+          "en": "Marinated Pork Neck",
+          "zh": "酱汁梅肉 150g",
+          "ja": "ヤンニョムモクサル 150g",
+          "vi": "Nạc vai ướp sốt 150g"
+        }
+      }
+    ],
+    "combo-set": [
+      {
+        "price": 1128000,
+        "name": {
+          "ko": "토시살 + 토시살",
+          "en": "Hanging Tender + Hanging Tender",
+          "zh": "横膈膜肉 300g + 横膈膜肉 300g",
+          "ja": "ハンギングテンダー+ハンギングテンダー",
+          "vi": "Dải thăn Bò Mỹ (300g) + Dải thăn Bò Mỹ (300g)"
+        }
+      },
+      {
+        "price": 1000000,
+        "name": {
+          "ko": "토시살 + 양념 갈비살",
+          "en": "Hanging Tender + Seasoned Rib Finger",
+          "zh": "横膈膜肉 300g + 调味牛肋条 300g",
+          "ja": "ハンギングテンダー+ヤンニョムカルビサル",
+          "vi": "Dải thăn Bò Mỹ (300g) + Dẻ Sườn Bò Mỹ (tẩm gia vị) (300g)"
+        }
+      },
+      {
+        "price": 910000,
+        "name": {
+          "ko": "토시살 + LA양념갈비",
+          "en": "Hanging Tender + LA Galbi",
+          "zh": "横膈膜肉 300g + LA牛排 300g",
+          "ja": "ハンギングテンダー+LAカルビ",
+          "vi": "Dải thăn Bò Mỹ (300g) + Sườn Bò LA Mỹ (300g)"
+        }
+      },
+      {
+        "price": 1000000,
+        "name": {
+          "ko": "토시살 + 양념 갈비살 + 부채살",
+          "en": "Hanging Tender + Seasoned Rib Finger + Top Blade",
+          "zh": "横膈膜肉 300g + 调味牛肋条 150g + 牛肩肉 150g",
+          "ja": "ハンギングテンダー+ヤンニョムカルビサル+プチェサル",
+          "vi": "Dải thăn Bò Mỹ (300g) + Dẻ Sườn Bò Mỹ (150g) + Lõi Vai Bò Mỹ (150g)"
+        }
+      },
+      {
+        "price": 800000,
+        "name": {
+          "ko": "갈비살 + 갈비살",
+          "en": "Rib Finger + Rib Finger",
+          "zh": "牛肋条 300g + 牛肋条 300g",
+          "ja": "カルビサル+カルビサル",
+          "vi": "Dẻ Sườn Bò Mỹ (300g) + Dẻ Sườn Bò Mỹ (300g)"
+        }
+      },
+      {
+        "price": 840000,
+        "name": {
+          "ko": "갈비살 + 양념 갈비살",
+          "en": "Rib Finger + Seasoned Rib Finger",
+          "zh": "牛肋条 300g + 调味牛肋条 300g",
+          "ja": "カルビサル+ヤンニョムカルビサル",
+          "vi": "Dẻ Sườn Bò Mỹ (300g) + Dẻ Sườn Bò Mỹ (tẩm gia vị) (300g)"
+        }
+      },
+      {
+        "price": 780000,
+        "name": {
+          "ko": "갈비살 + LA양념갈비",
+          "en": "Rib Finger + LA Galbi",
+          "zh": "牛肋条 300g + LA牛排 300g",
+          "ja": "カルビサル+LAカルビ",
+          "vi": "Dẻ Sườn Bò Mỹ (300g) + Sườn Bò LA Mỹ (300g)"
+        }
+      }
+    ],
+    "combo-add-ons": [
+      {
+        "price": 330000,
+        "name": {
+          "ko": "토시살 150g",
+          "en": "Hanging Tender",
+          "zh": "横膈膜肉 150g",
+          "ja": "ハンギングテンダー 150g",
+          "vi": "Dải thăn Bò Mỹ (150g)"
+        }
+      },
+      {
+        "price": 350000,
+        "name": {
+          "ko": "LA갈비 300g",
+          "en": "LA Galbi",
+          "zh": "LA牛排 300g",
+          "ja": "LAカルビ 300g",
+          "vi": "Sườn Bò LA Mỹ (300g)"
+        }
+      },
+      {
+        "price": 230000,
+        "name": {
+          "ko": "갈비살 150g",
+          "en": "Rib Finger",
+          "zh": "牛肋条 150g",
+          "ja": "カルビサル 150g",
+          "vi": "Dẻ Sườn Bò Mỹ (tẩm) (150g)"
+        }
+      },
+      {
+        "price": 230000,
+        "name": {
+          "ko": "부채살 150g",
+          "en": "Top Blade",
+          "zh": "牛肩肉 150g",
+          "ja": "プチェサル 150g",
+          "vi": "Lõi Vai Bò Mỹ (tẩm) (150g)"
+        }
+      },
+      {
+        "price": 120000,
+        "name": {
+          "ko": "우삼겹 150g",
+          "en": "Beef Samgyeop",
+          "zh": "牛五花肉 150g",
+          "ja": "ウサムギョプ 150g",
+          "vi": "Ba Chỉ Bò Mỹ (150g)"
+        }
+      },
+      {
+        "price": 120000,
+        "name": {
+          "ko": "삼겹살 150g",
+          "en": "Samgyeopsal",
+          "zh": "五花肉 150g",
+          "ja": "サムギョプサル 150g",
+          "vi": "Ba Chỉ Heo (150g)"
+        }
+      },
+      {
+        "price": 100000,
+        "name": {
+          "ko": "쭈꾸미 150g",
+          "en": "Webfoot Octopus",
+          "zh": "章鱼 150g",
+          "ja": "チュックミ 150g",
+          "vi": "Bạch Tuộc (150g)"
+        }
+      },
+      {
+        "price": 80000,
+        "name": {
+          "ko": "새우 (4마리)",
+          "en": "Shrimp (4 pcs)",
+          "zh": "虾（4只）",
+          "ja": "エビ（4匹）",
+          "vi": "Tôm (4con)"
+        }
+      },
+      {
+        "price": 100000,
+        "name": {
+          "ko": "굴 (4개)",
+          "en": "Oyster (4 pcs)",
+          "zh": "生蚝（4个）",
+          "ja": "カキ（4個）",
+          "vi": "Hàu (4con)"
+        }
+      },
+      {
+        "price": 100000,
+        "name": {
+          "ko": "오징어 150g",
+          "en": "Squid",
+          "zh": "鱿鱼 150g",
+          "ja": "イカ 150g",
+          "vi": "Mực Ống (150g)"
+        }
+      },
+      {
+        "price": 100000,
+        "name": {
+          "ko": "우삼겹 버섯야채 전골",
+          "en": "Beef Brisket Mushroom Hot Pot",
+          "zh": "牛五花蘑菇火锅",
+          "ja": "ウサムギョプキノコ野菜チョンゴル",
+          "vi": "Lẩu rau nấm ba chỉ bò"
+        },
+        "photo": "dish3"
+      }
+    ],
+    "meal-menu": [
+      {
+        "price": 100000,
+        "name": {
+          "ko": "김치 볶음밥",
+          "en": "Kimchi Fried Rice",
+          "zh": "泡菜炒饭",
+          "ja": "キムチチャーハン",
+          "vi": "Cơm rang kim chi"
+        }
+      },
+      {
+        "price": 120000,
+        "name": {
+          "ko": "우삼겹 김치덮밥",
+          "en": "Beef Brisket Kimchi Rice Bowl",
+          "zh": "牛五花泡菜盖饭",
+          "ja": "ウサムギョプキムチ丼",
+          "vi": "Cơm thịt ba chỉ bò xào kim chi"
+        }
+      },
+      {
+        "price": 120000,
+        "name": {
+          "ko": "쭈꾸미삼겹살덮밥",
+          "en": "Octopus & Pork Belly Rice Bowl",
+          "zh": "章鱼五花肉盖饭",
+          "ja": "チュックミサムギョプサル丼",
+          "vi": "Cơm thịt lợn xào bạch tuộc"
+        }
+      },
+      {
+        "price": 120000,
+        "name": {
+          "ko": "삼겹살 김치덮밥",
+          "en": "Pork Belly Kimchi Rice Bowl",
+          "zh": "五花肉泡菜盖饭",
+          "ja": "サムギョプサルキムチ丼",
+          "vi": "Cơm ba chỉ heo xào kim chi"
+        }
+      },
+      {
+        "price": 100000,
+        "name": {
+          "ko": "물냉면",
+          "en": "Cold Noodle Soup",
+          "zh": "水冷面",
+          "ja": "ムルネンミョン",
+          "vi": "Mì lạnh nước"
+        },
+        "photo": "dish1"
+      },
+      {
+        "price": 60000,
+        "name": {
+          "ko": "물냉면 (小)",
+          "en": "Cold Noodle Soup (Small)",
+          "zh": "水冷面（小）",
+          "ja": "ムルネンミョン（小）",
+          "vi": "Mì lạnh nước (nhỏ)"
+        }
+      },
+      {
+        "price": 100000,
+        "name": {
+          "ko": "비빔냉면",
+          "en": "Spicy Mixed Cold Noodles",
+          "zh": "拌冷面",
+          "ja": "ビビムネンミョン",
+          "vi": "Mì lạnh trộn"
+        }
+      },
+      {
+        "price": 60000,
+        "name": {
+          "ko": "비빔냉면 (小)",
+          "en": "Spicy Mixed Cold Noodles (Small)",
+          "zh": "拌冷面（小）",
+          "ja": "ビビムネンミョン（小）",
+          "vi": "Mì lạnh trộn (nhỏ)"
+        }
+      }
+    ],
+    "special-alcohol": [
+      {
+        "price": 200000,
+        "name": {
+          "ko": "수박주 (1000ml)",
+          "en": "Watermelon Soju (1000ml)",
+          "zh": "西瓜酒（1000ml）",
+          "ja": "スイカ酒（1000ml）",
+          "vi": "Rượu Dưa Hấu (1000ml)"
+        }
+      }
+    ],
+    "drinks-and-juice": [
+      {
+        "price": 45000,
+        "name": {
+          "ko": "수박주스",
+          "en": "Watermelon Juice",
+          "zh": "西瓜汁",
+          "ja": "スイカジュース",
+          "vi": "Nước ép dưa hấu"
+        }
+      }
+    ]
+  },
+  "priceLabel": "included"
+}

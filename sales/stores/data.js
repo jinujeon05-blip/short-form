@@ -1272,6 +1272,12 @@ window.STORES = [
     type: { ko: "일본식 카레 전문점", vi: "Quán cà ri Nhật", en: "Japanese curry house", zh: "日式咖喱专门店", ja: "日本式カレー専門店" },
     keywords: "CoCo Ichibanya, cà ri Nhật, Japanese curry, Lotte Mall Tây Hồ, 코코이치방야, 카레"
   },
+  { id: "jinrobbqbn", name: "진로 비비큐 박닌점 Jinro BBQ Bac Ninh", sub: "Korean BBQ buffet · Bắc Ninh", url: "https://jinrobbqbn.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["bbq","korean"], tags: ["photos"],
+    address: "561 Đ. Hàn Thuyên, Võ Cường, Bắc Ninh 16000 베트남", map: "https://www.google.com/maps/place/%EC%A7%84%EB%A1%9C+%EB%B9%84%EB%B9%84%ED%81%90+%EB%B0%95%EB%8B%8C/@21.1775692,106.074968,17z/data=!3m1!4b1!4m6!3m5!1s0x31350da9e72abb73:0x669cc25d4f6cfe3c!8m2!3d21.1775692!4d106.074968!16s%2Fg%2F11qp0x8xlk!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "고기 뷔페", vi: "Buffet nướng Hàn Quốc", en: "Korean BBQ Buffet", zh: "烤肉自助", ja: "焼肉ビュッフェ" },
+    keywords: "Jinro BBQ Bắc Ninh, buffet nướng Hàn Quốc, Korean BBQ Bac Ninh, 진로 비비큐 박닌"
+  },
 ];
 window.SI = {
   ko: {

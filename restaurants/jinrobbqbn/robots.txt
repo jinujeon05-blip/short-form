@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jinrobbqbn.qrmenuasia.com/sitemap.xml

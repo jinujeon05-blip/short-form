@@ -355,6 +355,8 @@ window.DEMOS = [
     name: "연경감자탕 Yeonkyung Gamjatang", type: { ko: "감자탕·한식당", vi: "Nhà hàng Gamjatang & món Hàn Hoa", en: "Gamjatang & Korean-Chinese Restaurant", zh: "土豆排骨汤·韩餐厅", ja: "カムジャタン・韓国料理店" } },
   { id: "cocoichibanya", hidden: true, url: "https://cocoichibanya.qrmenuasia.com", shot: "img/demo-cocoichibanya.jpg", qr: "img/qr-cocoichibanya.svg",
     name: "CURRY HOUSE CoCo Ichibanya CURRY HOUSE CoCo Ichibanya", type: { ko: "일본식 카레 전문점", vi: "Quán cà ri Nhật", en: "Japanese curry house", zh: "日式咖喱专门店", ja: "日本式カレー専門店" } },
+  { id: "jinrobbqbn", hidden: true, url: "https://jinrobbqbn.qrmenuasia.com", shot: "img/demo-jinrobbqbn.jpg", qr: "img/qr-jinrobbqbn.svg",
+    name: "진로 비비큐 박닌점 Jinro BBQ Bac Ninh", type: { ko: "고기 뷔페", vi: "Buffet nướng Hàn Quốc", en: "Korean BBQ Buffet", zh: "烤肉自助", ja: "焼肉ビュッフェ" } },
 ];
 
 window.T = {

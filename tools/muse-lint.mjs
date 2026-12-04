@@ -5,6 +5,7 @@
 // 못 잡는 것: 번역이 어색한 것, 메뉴 이름이 사진과 다른 것, 가격이 사진과 다른 것 → 그건 reviewer·감찰관이 사진으로 본다.
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { isNullPrice } from './muse-price.mjs';
 const ID = process.argv[2];
 const RAW = process.argv.includes('--raw');
 if (!ID) { console.error('사용법: node tools/muse-lint.mjs <가게id> [--raw]'); process.exit(1); }
@@ -60,7 +61,7 @@ cats.forEach((c) => {
     const en = (it.name.en || '').trim().toLowerCase();
     if (en) { if (enSeen.has(en) && enSeen.get(en) !== k) W(`${w}: 영어 이름이 다른 메뉴와 같음 "${it.name.en}" (${enSeen.get(en)})`); else enSeen.set(en, k); }
     const p = it.price;
-    if (p == null || p === '' || (RAW && /^\s*(\?+|-+|—|가격\s*문의|문의|시가|market\s*price|ask( for price)?|liên hệ.*)\s*$/i.test(String(p)))) { nullPrice++; /* '?'·가격 문의 = price: null(muse-to-menu 와 같은 규칙, 2026-12-01) */ if (!RAW && !it.priceNull) W(`${w}: 가격 없음(시가면 price: null 로 명시)`); }
+    if (p == null || p === '' || (RAW && isNullPrice(p))) { nullPrice++; /* '?'·가격 문의·시가·무료/포함 = price: null(muse-price.mjs, muse-to-menu 와 같은 규칙) */ if (!RAW && !it.priceNull) W(`${w}: 가격 없음(시가면 price: null 로 명시)`); }
     else {
       const n = typeof p === 'number' ? p : Number(String(p).replace(/[^\d]/g, ''));
       if (!n) E(`${w}: 가격을 읽을 수 없음 → ${p}`);

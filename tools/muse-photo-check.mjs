@@ -40,7 +40,9 @@ const miss = [];
 for (const g of G) {
   const want = new Set([norm(g.ko)]);
   for (const [k, v] of Object.entries(fix)) if (norm(k) === norm(g.ko) && v && v.ko) want.add(norm(v.ko)); // fix 로 이름을 바꾼 메뉴
-  const it = items.find((x) => want.has(norm(x.name.ko)));
+  // 같은 이름이 두 분류에 있으면(뷔페 무료 + 단품 유료 등) 사진이 붙은 쪽을 본다(2026-12-04 진로 뷔페 건 — 첫 줄만 보고 '사진 없음'으로 멈췄음)
+  const same = items.filter((x) => want.has(norm(x.name.ko)));
+  const it = same.find((x) => x.photo) || same[0];
   if (!it) miss.push(`${g.ko} — menu.js 에 이 메뉴가 없음`);
   else if (!it.photo) miss.push(`${g.ko} — 메뉴는 있는데 photo 가 없음(드라이브 사진으로 바뀌었거나 빠짐)`);
   else if (!fs.existsSync(`restaurants/${ID}/${it.photo}`)) miss.push(`${g.ko} — ${it.photo} 파일 없음`);

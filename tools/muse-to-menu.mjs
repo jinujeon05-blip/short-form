@@ -7,6 +7,7 @@
 // 주의: 다시 돌리면 menu.js 를 손으로 고친 부분이 사라진다 → 손 수정은 설정의 fix 에 넣는다.
 // fix: { "<수아 한국어 이름>": { ko?,en?,zh?,ja?,vi?, price? } } — 가격도 고칠 수 있다. 안 걸린 fix·skip·photo·notes 나 모르는 칸은 오류로 멈춘다(2026-12-01).
 import fs from 'node:fs';
+import { isNullPrice } from './muse-price.mjs';
 const ID = process.argv[2];
 const INIT = process.argv.includes('--init');
 if (!ID) { console.error('사용법: node tools/muse-to-menu.mjs <가게id> [--init]'); process.exit(1); }
@@ -32,13 +33,12 @@ const { cats = [], notes = {}, fix = {}, skip = [], sizePairs = [], setDesc = nu
 // menu.js 를 직접 고치면 다시 돌릴 때 사라진다(2026-11-29 서울곱창 오드레기 건) → 이름 바꾸기는 fix(ko 도 바꿀 수 있음), 추가는 add.
 const q = (s) => JSON.stringify(s);
 const T = (o) => '{ ' + L.map((l) => `${l}: ${q(o[l] ?? '')}`).join(', ') + ' }';
-// 수아 가격이 '?'·'가격 문의'·'시가' 등이면 price: null(화면은 index.html 의 market 문구 — muse-build 가 설정 priceLabel 로 '가격 문의'/'시가'를 넣음).
-// 숫자도 아니고 이것도 아니면('무료' 등) 죽지 않고 설정 오류로 멈춘다(2026-12-01 캡틴 나-1, Olive & Basil 피자 8개 건).
-const NULLP = /^\s*(\?+|-+|—|가격\s*문의|문의|시가|market\s*price|ask( for price)?|liên hệ.*)?\s*$/i;
+// 수아 가격이 '?'·'가격 문의'·'시가'·'무료'·'포함' 등이면 price: null(화면은 index.html 의 market 문구 — muse-build 가 설정 priceLabel 로 넣음).
+// 규칙은 muse-price.mjs 하나(2026-12-04 진로 뷔페 건). 거기에도 안 걸리는 글자만 설정 오류로 멈춘다(2026-12-01 Olive & Basil 건).
 const num = (p, who) => {
   const m = String(p ?? '').match(/^\s*([\d,]+)/);
   if (m) return Number(m[1].replace(/,/g, ''));
-  if (NULLP.test(String(p ?? ''))) return null;
+  if (isNullPrice(p)) return null;
   errs.push(`"${who}" 가격을 읽을 수 없음: ${p} — 빼려면 skip, 고치려면 fix.price`);
   return 0;
 };
