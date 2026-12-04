@@ -1467,7 +1467,7 @@ def run_order(o, prompt):
                 if u["total"]:
                     o["tokens"], o["tokensVersion"] = u["total"], 3
                     if o["status"] == "done":
-                        text = text + usage_table(u)  # 사용량 숫자는 AI 가 아니라 대시보드가 쓴다
+                        text = text + usage_table(u, warn=bool(o.get("muse") or o.get("folder")))  # 사용량 숫자는 AI 가 아니라 대시보드가 쓴다
             except Exception as e:
                 print("토큰 다시 계산 실패:", o["id"], repr(e)[:200])
         o["turns"].append({"by": "claude", "text": text, "at": time.time()})
@@ -2077,6 +2077,9 @@ def read_usage(f):
     peak, has_delta = {}, False  # peak: 대화 id → 모델별 가장 큰 누적값
     denied = images = agy = 0
     main = None
+    # 담당별 경고용(2026-12-04 캡틴 가-2): 움직인 횟수·본 그림 수·가장 크게 연 것(결과 글자 수)
+    acts, call_of = {}, {}  # acts: 누구 → {"turns","images","big":(글자 수, 이름)} · call_of: tool_use id → (누구, 이름)
+    act = lambda who: acts.setdefault(who, {"turns": 0, "images": 0, "big": (0, "")})
     total_of = lambda u: sum(int(u.get(k) or 0) for k in MODEL_KEYS) if isinstance(u, dict) else 0
 
     with open(f, "rb") as fh:
@@ -2106,18 +2109,41 @@ def read_usage(f):
                     agents[who] = agents.get(who, 0) + int(u.get("total_tokens") or 0)
             elif t == "system" and sub == "permission_denied":
                 denied += 1
+            elif t == "user" and isinstance(ev.get("message"), dict) and isinstance(ev["message"].get("content"), list):
+                for b in ev["message"]["content"]:
+                    if isinstance(b, dict) and b.get("type") == "tool_result" and b.get("tool_use_id") in call_of:
+                        who, lab = call_of.pop(b["tool_use_id"])
+                        c = b.get("content")
+                        n = len(c) if isinstance(c, str) else sum(len(str(x.get("text") or "")) for x in c if isinstance(x, dict)) if isinstance(c, list) else 0
+                        if n > act(who)["big"][0]:
+                            act(who)["big"] = (n, lab)
             elif t == "assistant" and isinstance(ev.get("message"), dict):
                 top = not ev.get("parent_tool_use_id")
                 mid, u = ev["message"].get("id"), ev["message"].get("usage")
+                who_now = "비서실장" if top else (agent_of.get(ev["parent_tool_use_id"]) or "담당")
+                if mid and ("t", mid) not in seen:
+                    seen.add(("t", mid))
+                    act(who_now)["turns"] += 1
                 if not top and isinstance(u, dict) and mid not in seen:  # 같은 메시지가 블록마다 여러 줄로 온다 → 한 번만
                     seen.add(mid)
-                    who = agent_of.get(ev["parent_tool_use_id"]) or "담당"
+                    who = who_now
                     full[who] = full.get(who, 0) + sum(int(u.get(k) or 0) for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
                 if top and ev["message"].get("model"):
                     main = ev["message"]["model"]
                 for b in ev["message"].get("content") or []:
                     if not (isinstance(b, dict) and b.get("type") == "tool_use" and isinstance(b.get("input"), dict)):
                         continue
+                    inp = b["input"]
+                    fp = str(inp.get("file_path") or "")
+                    if fp.lower().endswith(IMG_EXT):
+                        act(who_now)["images"] += 1
+                    elif b.get("id") and b.get("name") in ("Read", "Bash", "Grep"):
+                        if b.get("name") == "Read":
+                            short = fp.replace("\\", "/").split("/restaurants/")[-1].split("/qrmenu/")[-1]
+                            lab = "Read " + short
+                        else:
+                            lab = b.get("name") + " " + " ".join(str(inp.get("command") or inp.get("pattern") or "").split())[:60]
+                        call_of[b["id"]] = (who_now, lab)
                     if b.get("name") in ("Agent", "Task") and b.get("id"):
                         agent_of[b["id"]] = b["input"].get("subagent_type") or "general-purpose"
                     if top and b.get("name") == "Read" and str(b["input"].get("file_path", "")).lower().endswith(IMG_EXT):
@@ -2136,10 +2162,36 @@ def read_usage(f):
     for name, n in models.items():
         by[model_short(name)] = by.get(model_short(name), 0) + n
     return {"total": sum(models.values()), "models": by, "main": model_short(main) if main else None,
-            "agents": agents, "agentsFull": full, "denied": denied, "images": images, "agy": agy}
+            "agents": agents, "agentsFull": full, "denied": denied, "images": images, "agy": agy, "acts": acts}
 
 
-def usage_table(u):
+# 가게 만들기에서 한 사람 몫이 이보다 크면 보고에 경고 한 줄(2026-12-04 캡틴 가-2 — 하나씩 막다 보면 다른 담당에서 또 늘어서,
+# 캡틴이 사용량 화면에서 찾기 전에 대시보드가 먼저 알린다). 기준: 잘 된 가게(오니스시 50만 = 비서실장 35·designer 11·reviewer 4).
+WARN_LIMIT = {"비서실장": 400000}
+WARN_AGENT = 150000
+
+
+def usage_warnings(u):
+    total, full, acts = int(u.get("total") or 0), u.get("agentsFull") or {}, u.get("acts") or {}
+    who_n = {k: v for k, v in full.items() if v}
+    who_n["비서실장"] = max(total - sum(who_n.values()), 0)
+    out = []
+    for who, n in sorted(who_n.items(), key=lambda x: -x[1]):
+        if n <= WARN_LIMIT.get(who, WARN_AGENT):
+            continue
+        a = acts.get(who) or {}
+        big_n, big = a.get("big") or (0, "")
+        out.append(f"- ⚠ **{who} {n / 10000:,.1f}만**(기준 {WARN_LIMIT.get(who, WARN_AGENT) // 10000}만) — {a.get('turns', '?')}번 움직임"
+                   + (f" · 그림 {a['images']}장" if a.get("images") else "")
+                   + (f" · 가장 크게 연 것: {big}({big_n:,}자)" if big_n else ""))
+    if not out:
+        return ""
+    nl = "\n"
+    return (nl * 2 + "**사용량 경고(대시보드 자동)**: 평소보다 큰 사람이 있습니다. 움직일 때마다 앞 내용을 다시 읽으니 큰 파일을 연 뒤 여러 번 움직이면 커집니다."
+            + nl + nl.join(out) + nl + "→ 다음 가게 전에 그 사람 입구(도구·지시문)를 고칠지 새 세션에서 이 경고를 붙여 물어보세요.")
+
+
+def usage_table(u, warn=False):
     """끝 보고에 붙일 실측 사용량 표(대시보드가 실행 기록에서 계산, 추가 토큰 0). AI 가 짐작해 쓴 숫자는 믿지 않는다
     (2026-11-29 서울곱창: 보고 표 약 30만 ↔ 실제 504만, 다시 읽은 양을 뺀 숫자였음)."""
     total = int(u.get("total") or 0)
@@ -2154,7 +2206,8 @@ def usage_table(u):
             + " (" + " · ".join(f"{k} {man(v)}" for k, v in (u.get("models") or {}).items()) + ")"
             + nl * 2 + "| 누구 | 토큰 |" + nl + "|---|---|" + nl + nl.join(rows)
             + (nl * 2 + "운영 감찰관·메뉴 검사관(agy)도 일했습니다(" + str(u.get("agy")) + "회 실행). 안티그래비티 안에서 돌아 Claude 기록에 토큰이 남지 않아 "
-               "사용량은 '측정 불가'이며 위 숫자에 없습니다(Claude 한도 0, 구글 쪽 사용량은 세션에서 안 보임)." if u.get("agy") else ""))
+               "사용량은 '측정 불가'이며 위 숫자에 없습니다(Claude 한도 0, 구글 쪽 사용량은 세션에서 안 보임)." if u.get("agy") else "")
+            + (usage_warnings(u) if warn else ""))
 
 
 def build_usage():
