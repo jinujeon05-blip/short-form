@@ -64,6 +64,32 @@ const og = J.og || 'img/sign.jpg';
 if (!fs.existsSync(path.join(dir, og))) die(`og 사진 ${og} 가 restaurants/${id}/ 에 없음`);
 if (/TODO/.test(JSON.stringify(J))) die('정보.json 에 TODO 가 남아 있음');
 
+// 실패하면 되돌리기(2026-12-04 84koala 건): 중간에 멈추면 공통 목록 파일(content.js 등)에 쓴 줄이 남아
+// 다른 세션 커밋에 딸려 들어가고, 다음 실행의 muse-finish 가 '상관없는 수정'으로 멈췄다(koala84 80만, 평소 50~73만).
+// 손대기 전 내용을 기억해 두고, 이 뒤 어디서 멈추든 그대로 되돌린 뒤 끝낸다. 가게 자기 폴더(restaurants/<id>)는 그대로 둔다.
+const TOUCH = [
+  ...['sync-lang.sh', 'sync-dasan.sh', 'sync-stores.sh'].map((f) => `restaurants/_shared/${f}`),
+  'tools/seo.mjs', 'tools/export.sh', 'sales/content.js', 'sales/stores/data.js', 'docs/stores.md',
+  'sales/sitemap.xml', 'sales/robots.txt', `sales/img/demo-${id}.jpg`,
+  ...fs.readdirSync(path.join(ROOT, 'sales/stores')).filter((f) => /^(game-data|menu-search[\w-]*)\.js$/.test(f)).map((f) => `sales/stores/${f}`),
+];
+const SNAP = new Map(TOUCH.map((rel) => { const p = path.join(ROOT, rel); return [p, fs.existsSync(p) ? fs.readFileSync(p) : null]; }));
+let armed = true;
+function rollback() {
+  if (!armed) return [];
+  armed = false;
+  const back = [];
+  for (const [p, b] of SNAP) {
+    const now = fs.existsSync(p) ? fs.readFileSync(p) : null;
+    if (b === null ? now === null : now && b.equals(now)) continue;
+    if (b === null) fs.rmSync(p, { force: true }); else fs.writeFileSync(p, b);
+    back.push(path.relative(ROOT, p).replace(/\\/g, '/'));
+  }
+  return back;
+}
+const die2 = (m) => { const b = rollback(); die(m + (b.length ? `\n  → 이번에 바꾼 공통 파일 ${b.length}개를 원래대로 되돌림: ${b.join(', ')}` : '')); };
+process.on('uncaughtException', (e) => die2(`예상 못한 오류: ${String(e && e.stack || e).split('\n').slice(0, 3).join(' / ')}`));
+
 // 파일 고치기: 줄바꿈(LF/CRLF)은 원래대로 둔다
 const done = [];
 function edit(rel, has, fn) {
@@ -73,7 +99,7 @@ function edit(rel, has, fn) {
   const s = raw.replace(/\r\n/g, '\n');
   if (has(s)) { done.push(`${rel}: 이미 있음`); return; }
   const out = fn(s);
-  if (out === s) die(`${rel} 에서 넣을 자리를 못 찾음`);
+  if (out === s) die2(`${rel} 에서 넣을 자리를 못 찾음`);
   fs.writeFileSync(p, crlf ? out.replace(/\n/g, '\r\n') : out);
   done.push(`${rel}: 넣음`);
 }
@@ -110,9 +136,10 @@ edit('docs/stores.md', (s) => s.includes(`| \`restaurants/${id}\` |`), (s) => {
 });
 console.log(done.join('\n'));
 
-const run = (...a) => { try { console.log(execFileSync('node', a, { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').slice(-2).join('\n')); } catch (e) { const t = (e.stderr || e.message || '').toString(), L = t.split('\n'), i = L.findIndex((l) => /^\w*Error\b|Error:|ERR_/.test(l.trim())); die(`${a.join(' ')} 실패: ${i < 0 ? t.slice(-300) : L.slice(Math.max(0, i - 4), i + 1).map((l) => l.trimEnd()).filter(Boolean).join(' / ').slice(0, 500)}`); } }; // 오류 줄(SyntaxError 등)과 그 위 파일:줄을 담는다 — 끝 300자만 넘겨 진짜 오류가 빠지던 건(2026-12-04 84koala)
+const run = (...a) => { try { console.log(execFileSync('node', a, { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').slice(-2).join('\n')); } catch (e) { const t = (e.stderr || e.message || '').toString(), L = t.split('\n'), i = L.findIndex((l) => /^\w*Error\b|Error:|ERR_/.test(l.trim())); die2(`${a.join(' ')} 실패: ${i < 0 ? t.slice(-300) : L.slice(Math.max(0, i - 4), i + 1).map((l) => l.trimEnd()).filter(Boolean).join(' / ').slice(0, 500)}`); } }; // 오류 줄(SyntaxError 등)과 그 위 파일:줄을 담는다 — 끝 300자만 넘겨 진짜 오류가 빠지던 건(2026-12-04 84koala)
 run('tools/demo.mjs', id);
 run('tools/analytics.mjs', id);
 run('tools/seo.mjs', id);
 run('tools/game-data.mjs'); // 메뉴 게임(룰렛·월드컵)에 새 가게 넣기 — 2026-11-16 손으로 안 돌려 빠지던 건
+armed = false;
 console.log(`등록 끝: ${id}. 다음 → node tools/check-shop.mjs ${id}`);
