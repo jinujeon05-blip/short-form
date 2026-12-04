@@ -2252,6 +2252,13 @@
       westPromoVideo.loop = true;
       westPromoVideo.playsInline = true;
       westPromoVideo.preload = 'metadata';
+      // 선별팀 컨베이어 벨트 반복 영상(무음, 9초 이음매 루프) — 본관 배경 위에 덮어씌움
+      const conveyorVideo = document.createElement('video');
+      conveyorVideo.src = '/static/office-anime/assets/conveyor-loop.mp4?v=1';
+      conveyorVideo.muted = true;
+      conveyorVideo.loop = true;
+      conveyorVideo.playsInline = true;
+      conveyorVideo.preload = 'auto';
       let westPromoStarted = false;
       const ensureWestPromoPlay = () => {
         if (westPromoStarted) return;
@@ -5018,6 +5025,13 @@
       }
       if (imgs.bg && viewX0 < W) {
         ctx.drawImage(imgs.bg, 0, 0, W, H);
+        // 📦 선별팀 컨베이어 반복 영상 (2026-12-04): 배경 x90.02~100%, y52.0~83.54% 구역에 덮어씌움. 영상 오른쪽 검은 띠 때문에 왼쪽 97%만 그림
+        if (conveyorVideo.readyState >= 2) {
+          const cx = 0.9002 * W, cy = 0.5200 * H, cw = 0.0998 * W, ch = 0.3154 * H;
+          const vw = conveyorVideo.videoWidth, vh = conveyorVideo.videoHeight;
+          ctx.drawImage(conveyorVideo, 0, 0, vw * 0.97, vh, cx, cy, cw * 0.97, ch);
+          if (conveyorVideo.paused) conveyorVideo.play().catch(() => {});
+        }
         // 🖥️ 본관 4대 PC 모니터(디지털 메뉴 통제실 2대 + 감사실 2대) 실시간 작업 화면 연출!
         const pcMons = [
           { id: 'agy',       kind: 'menu',  x0: 80.83, y0: 32.65, x1: 84.58, y1: 36.21, acc: '#38bdf8' },
