@@ -156,6 +156,9 @@
   }
   @media print { body { background: none; } .page { margin: 0; box-shadow: none; } }
   @media screen and (min-width: 821px) { body { padding: 10mm 0; } .page { box-shadow: 0 2mm 8mm rgba(0,0,0,.12); } }
+  /* 매출·주문·후기 화면 사진 = 시험용 가상 숫자 표시 (2026-12-04 공개 전 점검, 캡틴 다-1) */
+  .ex { position: relative; }
+  .ex::after { content: "Màn hình mẫu · số liệu giả định"; position: absolute; right: 2mm; top: 2mm; background: rgba(224,69,43,.94); color: #fff; font-size: 2.7mm; font-weight: 700; line-height: 1.3; padding: .7mm 2mm; border-radius: 2mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 </style>
 </head>
 <body>
@@ -163,7 +166,7 @@
 <!-- ───────── 표지 ───────── -->
 <section class="page cover">
   <div class="in">
-    <span class="tag">Sách tặng chủ quán đã ký hợp đồng</span>
+    <span class="tag">Sổ tay miễn phí cho chủ quán</span>
     <h1>Thực đơn QR<br>Cẩm nang chủ quán</h1>
     <p class="sub">Cách dùng · Vận hành quán · Lời nói với khách · Mẹo quảng bá<br>Xem từng hình và làm theo từ từ nhé.</p>
     <div class="phones">
@@ -600,7 +603,7 @@
 
 <section class="page">
   <h2><span class="no">4-2</span>Nhận đơn mới</h2>
-  <span class="tablet"><img src="img/vi/k02-new.jpg" alt="Đơn mới"></span>
+  <span class="tablet ex"><img src="img/vi/k02-new.jpg" alt="Đơn mới"></span>
   <p class="cap">Khi có đơn mới vào</p>
   <ol class="num" style="columns:2;column-gap:8mm">
     <li><b>Danh sách / Sơ đồ bàn</b> — đổi cách xem. (4-5)</li>
@@ -615,7 +618,7 @@
 
 <section class="page">
   <h2><span class="no">4-3</span>Đang làm → Xong</h2>
-  <span class="tablet"><img src="img/vi/k03-cook.jpg" alt="Đang làm"></span>
+  <span class="tablet ex"><img src="img/vi/k03-cook.jpg" alt="Đang làm"></span>
   <p class="cap">Bấm 'Nhận đơn' thì đơn chuyển sang cột giữa 'Đang làm'</p>
   <div class="flow">
     <div><span class="ic">🔴</span><b>Đơn mới</b><br>Bấm [Nhận đơn]</div><i>›</i>
@@ -642,7 +645,7 @@
 
 <section class="page">
   <h2><span class="no">4-5</span>Sơ đồ bàn: nhìn các bàn một lượt</h2>
-  <span class="tablet"><img src="img/vi/k04-floor.jpg" alt="Sơ đồ bàn"></span>
+  <span class="tablet ex"><img src="img/vi/k04-floor.jpg" alt="Sơ đồ bàn"></span>
   <p class="cap">Sau khi bấm 'Sơ đồ bàn' ở phía trên</p>
   <div class="grid">
     <div>
@@ -731,8 +734,8 @@
 <section class="page">
   <h2><span class="no">5-1</span>Lịch doanh thu</h2>
   <div class="lesson two">
-    <div><span class="phone"><img src="img/vi/r01-cal.jpg" alt="Lịch doanh thu"></span><p class="cap">Màn hình sau khi bấm 📊 Doanh thu</p></div>
-    <div><span class="phone"><img src="img/vi/r02-sum.jpg" alt="Doanh thu theo khoảng thời gian"></span><p class="cap">Kết quả sau khi bấm 'Tháng trước'</p></div>
+    <div><span class="phone ex"><img src="img/vi/r01-cal.jpg" alt="Lịch doanh thu"></span><p class="cap">Màn hình sau khi bấm 📊 Doanh thu</p></div>
+    <div><span class="phone ex"><img src="img/vi/r02-sum.jpg" alt="Doanh thu theo khoảng thời gian"></span><p class="cap">Kết quả sau khi bấm 'Tháng trước'</p></div>
   </div>
   <div class="grid">
     <div><h3>📅 Lịch</h3><p>Mỗi ô ghi doanh thu ngày đó (ví dụ: 8.2M = 8,2 triệu đồng) và số đơn. <b>Màu càng đậm thì ngày đó bán càng nhiều.</b> Bấm vào ngày để xem riêng ngày đó. Bấm ‹ › để đổi tháng.</p></div>
@@ -743,7 +746,7 @@
 <section class="page">
   <h2><span class="no">5-2</span>Món bán chạy · giờ đông khách</h2>
   <div class="lesson">
-    <div><span class="phone"><img src="img/vi/r03-more.jpg" alt="Món bán chạy"></span><p class="cap">Sau khi kéo xuống</p></div>
+    <div><span class="phone ex"><img src="img/vi/r03-more.jpg" alt="Món bán chạy"></span><p class="cap">Sau khi kéo xuống</p></div>
     <div>
       <p><b>Món bán chạy</b> — xem xếp hạng 'Theo số lượng' / 'Theo doanh thu'.</p>
       <p><b>Đơn theo giờ</b> — cột càng cao là giờ càng đông.</p>
@@ -758,8 +761,8 @@
 <section class="page">
   <h2><span class="no">5-3</span>Báo cáo lượt xem</h2>
   <div class="lesson two">
-    <div><span class="phone"><img src="img/vi/r04-report.jpg" alt="Báo cáo lượt xem"></span><p class="cap">Bấm 'Lượt xem' thì mở trong cửa sổ mới</p></div>
-    <div><span class="phone"><img src="img/vi/r05-report2.jpg" alt="Phần dưới của báo cáo lượt xem"></span><p class="cap">Sau khi kéo xuống</p></div>
+    <div><span class="phone ex"><img src="img/vi/r04-report.jpg" alt="Báo cáo lượt xem"></span><p class="cap">Bấm 'Lượt xem' thì mở trong cửa sổ mới</p></div>
+    <div><span class="phone ex"><img src="img/vi/r05-report2.jpg" alt="Phần dưới của báo cáo lượt xem"></span><p class="cap">Sau khi kéo xuống</p></div>
   </div>
   <table class="t">
     <tr><th style="width:30%">Mục</th><th>Ý nghĩa</th></tr>
@@ -850,7 +853,7 @@
 <section class="page">
   <h2><span class="no">6-4</span>Bật hộp góp ý bí mật</h2>
   <div class="lesson solo">
-    <div><span class="phone"><img src="img/vi/v04-owner.jpg" alt="Cài đặt hộp góp ý"></span><p class="cap">Màn hình chủ quán → 💬 Góp ý</p></div>
+    <div><span class="phone ex"><img src="img/vi/v04-owner.jpg" alt="Cài đặt hộp góp ý"></span><p class="cap">Màn hình chủ quán → 💬 Góp ý</p></div>
     <div>
       <p>Khách để lại <b>số sao (1–5) và vài lời</b> chỉ cho chủ quán. Khách khác không thấy.</p>
       <ol class="step">
@@ -881,7 +884,7 @@
 <section class="page">
   <h2><span class="no">6-6</span>Đọc ý kiến · giữ đánh giá Google</h2>
   <div class="lesson">
-    <div><span class="phone"><img src="img/vi/v05-list.jpg" alt="Ý kiến gần đây của khách"></span><p class="cap">Ý kiến gần đây</p></div>
+    <div><span class="phone ex"><img src="img/vi/v05-list.jpg" alt="Ý kiến gần đây của khách"></span><p class="cap">Ý kiến gần đây</p></div>
     <div>
       <p>Chọn <b>7 ngày / 30 ngày</b> để xem số sao trung bình và số lượng theo từng mức sao. Ý kiến 1–3 sao có dòng màu đỏ.</p>
       <h3 style="margin-top:4mm">😟 Khi có số sao thấp</h3>
@@ -1087,7 +1090,7 @@
     <div><img class="card-img" src="img/common/sns-square.jpg" alt="Hình mạng xã hội hình vuông"><p class="cap">Hình vuông — bài đăng Facebook · Instagram · Zalo</p></div>
     <div style="display:flex;gap:5mm;align-items:flex-start">
       <div style="width:42mm;flex:none"><img class="card-img" src="img/common/sns-story.jpg" alt="Hình mạng xã hội hình dọc"><p class="cap">Hình dọc — Story · Nhật ký</p></div>
-      <div><p>Khi ký hợp đồng, chúng tôi đã gửi hai hình này. Quét mã QR trong hình là mở được thực đơn.</p></div>
+      <div><p>Khi làm thực đơn cho quán, chúng tôi gửi kèm hai hình này. Quét mã QR trong hình là mở được thực đơn.</p></div>
     </div>
   </div>
   <h3 style="margin-top:6mm">📢 Nội dung kèm theo khi đăng (ví dụ)</h3>

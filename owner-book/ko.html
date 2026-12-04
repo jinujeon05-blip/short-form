@@ -150,6 +150,9 @@
   }
   @media print { body { background: none; } .page { margin: 0; box-shadow: none; } }
   @media screen and (min-width: 821px) { body { padding: 10mm 0; } .page { box-shadow: 0 2mm 8mm rgba(0,0,0,.12); } }
+  /* 매출·주문·후기 화면 사진 = 시험용 가상 숫자 표시 (2026-12-04 공개 전 점검, 캡틴 다-1) */
+  .ex { position: relative; }
+  .ex::after { content: "화면 예시 · 가상 숫자"; position: absolute; right: 2mm; top: 2mm; background: rgba(224,69,43,.94); color: #fff; font-size: 2.7mm; font-weight: 700; line-height: 1.3; padding: .7mm 2mm; border-radius: 2mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 </style>
 </head>
 <body>
@@ -157,7 +160,7 @@
 <!-- ───────── 표지 ───────── -->
 <section class="page cover">
   <div class="in">
-    <span class="tag">계약하신 사장님께 드리는 책</span>
+    <span class="tag">사장님을 위한 무료 안내서</span>
     <h1>QR 메뉴판<br>사장님 안내서</h1>
     <p class="sub">쓰는 법 · 가게 운영 · 손님에게 하는 말 · 홍보 요령<br>한 장씩 그림을 보며 천천히 따라 하세요.</p>
     <div class="phones">
@@ -594,7 +597,7 @@
 
 <section class="page">
   <h2><span class="no">4-2</span>새 주문 받기</h2>
-  <span class="tablet"><img src="img/ko/k02-new.jpg" alt="새 주문"></span>
+  <span class="tablet ex"><img src="img/ko/k02-new.jpg" alt="새 주문"></span>
   <p class="cap">새 주문이 들어온 모습</p>
   <ol class="num" style="columns:2;column-gap:8mm">
     <li><b>목록 / 배치도</b> — 보는 방법을 바꿔요. (4-5)</li>
@@ -609,7 +612,7 @@
 
 <section class="page">
   <h2><span class="no">4-3</span>만드는 중 → 완료</h2>
-  <span class="tablet"><img src="img/ko/k03-cook.jpg" alt="만드는 중"></span>
+  <span class="tablet ex"><img src="img/ko/k03-cook.jpg" alt="만드는 중"></span>
   <p class="cap">'접수'를 누르면 가운데 '만드는 중' 칸으로 옮겨가요</p>
   <div class="flow">
     <div><span class="ic">🔴</span><b>새 주문</b><br>[접수] 누르기</div><i>›</i>
@@ -636,7 +639,7 @@
 
 <section class="page">
   <h2><span class="no">4-5</span>배치도: 테이블 한눈에 보기</h2>
-  <span class="tablet"><img src="img/ko/k04-floor.jpg" alt="배치도"></span>
+  <span class="tablet ex"><img src="img/ko/k04-floor.jpg" alt="배치도"></span>
   <p class="cap">위쪽 '배치도'를 누른 모습</p>
   <div class="grid">
     <div>
@@ -725,8 +728,8 @@
 <section class="page">
   <h2><span class="no">5-1</span>매출 달력</h2>
   <div class="lesson two">
-    <div><span class="phone"><img src="img/ko/r01-cal.jpg" alt="매출 달력"></span><p class="cap">📊 매출을 누른 화면</p></div>
-    <div><span class="phone"><img src="img/ko/r02-sum.jpg" alt="기간 매출"></span><p class="cap">'지난달'을 누른 결과</p></div>
+    <div><span class="phone ex"><img src="img/ko/r01-cal.jpg" alt="매출 달력"></span><p class="cap">📊 매출을 누른 화면</p></div>
+    <div><span class="phone ex"><img src="img/ko/r02-sum.jpg" alt="기간 매출"></span><p class="cap">'지난달'을 누른 결과</p></div>
   </div>
   <div class="grid">
     <div><h3>📅 달력</h3><p>칸마다 그날 매출(예: 8.2M = 820만 동)과 주문 수가 나와요. <b>색이 진할수록 많이 판 날</b>이에요. 날짜를 누르면 그날만 보여요. ‹ › 로 달을 바꿔요.</p></div>
@@ -737,7 +740,7 @@
 <section class="page">
   <h2><span class="no">5-2</span>잘 팔린 음식 · 바쁜 시간</h2>
   <div class="lesson">
-    <div><span class="phone"><img src="img/ko/r03-more.jpg" alt="잘 팔린 음식"></span><p class="cap">아래로 내린 모습</p></div>
+    <div><span class="phone ex"><img src="img/ko/r03-more.jpg" alt="잘 팔린 음식"></span><p class="cap">아래로 내린 모습</p></div>
     <div>
       <p><b>잘 팔린 음식</b> — 수량순 / 매출순으로 순위를 봐요.</p>
       <p><b>시간대별 주문</b> — 막대가 높은 시간이 바쁜 시간이에요.</p>
@@ -752,8 +755,8 @@
 <section class="page">
   <h2><span class="no">5-3</span>방문 리포트</h2>
   <div class="lesson two">
-    <div><span class="phone"><img src="img/ko/r04-report.jpg" alt="방문 리포트"></span><p class="cap">'방문 기록'을 누르면 새 창으로 열려요</p></div>
-    <div><span class="phone"><img src="img/ko/r05-report2.jpg" alt="방문 리포트 아래"></span><p class="cap">아래로 내린 모습</p></div>
+    <div><span class="phone ex"><img src="img/ko/r04-report.jpg" alt="방문 리포트"></span><p class="cap">'방문 기록'을 누르면 새 창으로 열려요</p></div>
+    <div><span class="phone ex"><img src="img/ko/r05-report2.jpg" alt="방문 리포트 아래"></span><p class="cap">아래로 내린 모습</p></div>
   </div>
   <table class="t">
     <tr><th style="width:30%">항목</th><th>뜻</th></tr>
@@ -844,7 +847,7 @@
 <section class="page">
   <h2><span class="no">6-4</span>시크릿 고객 소리함 켜기</h2>
   <div class="lesson solo">
-    <div><span class="phone"><img src="img/ko/v04-owner.jpg" alt="소리함 설정"></span><p class="cap">사장님 화면 → 💬 소리함</p></div>
+    <div><span class="phone ex"><img src="img/ko/v04-owner.jpg" alt="소리함 설정"></span><p class="cap">사장님 화면 → 💬 소리함</p></div>
     <div>
       <p>손님이 <b>별점(1~5)과 한마디</b>를 사장님에게만 몰래 남겨요. 다른 손님에게는 안 보여요.</p>
       <ol class="step">
@@ -875,7 +878,7 @@
 <section class="page">
   <h2><span class="no">6-6</span>의견 읽기 · 구글 리뷰 지키기</h2>
   <div class="lesson">
-    <div><span class="phone"><img src="img/ko/v05-list.jpg" alt="최근 손님 의견"></span><p class="cap">최근 손님 의견</p></div>
+    <div><span class="phone ex"><img src="img/ko/v05-list.jpg" alt="최근 손님 의견"></span><p class="cap">최근 손님 의견</p></div>
     <div>
       <p><b>7일 / 30일</b>을 골라 평균 별점과 별점별 수를 봐요. 1~3점 의견은 빨간 줄로 표시돼요.</p>
       <h3 style="margin-top:4mm">😟 낮은 별점이 오면</h3>
@@ -1081,7 +1084,7 @@
     <div><img class="card-img" src="img/common/sns-square.jpg" alt="정사각형 SNS 그림"><p class="cap">정사각형 — 페이스북·인스타그램·Zalo 게시글</p></div>
     <div style="display:flex;gap:5mm;align-items:flex-start">
       <div style="width:42mm;flex:none"><img class="card-img" src="img/common/sns-story.jpg" alt="세로 SNS 그림"><p class="cap">세로 — 스토리·상태</p></div>
-      <div><p>계약하실 때 이 두 그림을 드렸어요. 그림 속 QR을 찍으면 메뉴판이 열려요.</p></div>
+      <div><p>메뉴판을 만들어 드릴 때 이 두 그림을 함께 드려요. 그림 속 QR을 찍으면 메뉴판이 열려요.</p></div>
     </div>
   </div>
   <h3 style="margin-top:6mm">📢 올릴 때 같이 쓰는 글 (예시)</h3>
