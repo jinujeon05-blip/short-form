@@ -72,7 +72,7 @@
       ${done ? `<div class="bd-promo-out"><a href="/shop/${B.id}/print/sns-square.png?t=${t}" target="_blank" rel="noopener"><img src="/shop/${B.id}/print/sns-square.png?t=${t}" alt="SNS 정사각형"></a><a href="/shop/${B.id}/print/sns-story.png?t=${t}" target="_blank" rel="noopener"><img src="/shop/${B.id}/print/sns-story.png?t=${t}" alt="SNS 스토리"></a><a href="/shop/${B.id}/print/table-card.png?t=${t}" target="_blank" rel="noopener"><img src="/shop/${B.id}/print/table-card.png?t=${t}" alt="QR 카드"></a></div>
         <p class="muted">위는 지금 만들어진 이미지예요(누르면 크게). 디자인을 바꾸면 [② 저장·점검]을 다시 눌러야 새로 만들어져요.</p>` : ''}`;
   }
-  const CUISINE = { korean: 'Korean', bbq: 'Korean BBQ', chicken: 'Fried Chicken', noodle: 'Noodles', cafe: 'Cafe', western: 'Western',
+  const CUISINE = { korean: 'Korean', bbq: 'Korean BBQ', chicken: 'Fried Chicken', noodle: 'Noodles', cafe: 'Cafe', western: 'Western', pizza: 'Pizza & Sandwiches',
     seafood: 'Seafood', chinese: 'Korean-Chinese', japanese: 'Japanese', pub: 'Pub', bar: 'Bar', snack: 'Korean Street Food', hotel: 'Hotel' };
 
   const newDraft = () => ({

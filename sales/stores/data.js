@@ -19,6 +19,7 @@ window.CATS = {
   noodle: { icon: "🍜", ko: "면 · 간편식", vi: "Mì · Ăn nhanh", en: "Noodles & quick bites", zh: "面食 · 快餐", ja: "麺・軽食" },
   cafe:   { icon: "☕", ko: "카페 · 디저트", vi: "Cà phê · Tráng miệng", en: "Cafés & desserts", zh: "咖啡 · 甜品", ja: "カフェ・スイーツ" },
   western: { icon: "🍔", ko: "버거 · 양식", vi: "Burger · Món Âu Mỹ", en: "Burgers & Western", zh: "汉堡 · 西餐", ja: "バーガー・洋食" },
+  pizza: { icon: "🍕", ko: "피자 · 샌드위치", vi: "Pizza · Sandwich", en: "Pizza & sandwiches", zh: "披萨 · 三明治", ja: "ピザ・サンドイッチ" },
   seafood: { icon: "🦐", ko: "해산물 · 회", vi: "Hải sản · Gỏi cá", en: "Seafood & sashimi", zh: "海鲜 · 刺身", ja: "海鮮・刺身" },
   chinese: { icon: "🥟", ko: "중식 · 짜장 · 짬뽕", vi: "Món Hoa kiểu Hàn", en: "Korean-Chinese", zh: "韩式中餐", ja: "韓国式中華" },
   cnskewer: { icon: "🍢", ko: "중국식 · 꼬치", vi: "Xiên nướng kiểu Trung", en: "Chinese-style skewers", zh: "中式烤串", ja: "中華風串焼き" },
@@ -221,7 +222,7 @@ window.STORES = [
     type: { ko: "치킨 · 찜닭 · 떡볶이 · 안주", vi: "Gà rán Hàn Quốc · Gà kho · Tteokbokki · Đồ nhậu", en: "Korean fried chicken · Jjimdak · Tteokbokki · Bar food", zh: "韩式炸鸡 · 炖鸡 · 炒年糕 · 下酒菜", ja: "韓国チキン・チムタク・トッポッキ・おつまみ" },
     keywords: "충만치킨 충만 choongman choong man chicken 치킨 스노우어니언 어니언 티꾸닭 숯불 후라이드 양념 간장 파닭 치즈 카스테라 찜닭 안동찜닭 닭도리탕 감자탕 떡볶이 돈까스 똥집 닭발 골뱅이 냉면 하이볼 맥주 소주 sunshine ciputra gà rán gà kho hành tuyết tikku bia fried chicken onion chicken beer soju 韩式炸鸡 洋葱炸鸡 炖鸡 啤酒 チキン オニオンチキン チムタク ビール" },
   { id: "youone", name: "Youone Hotdog", sub: "유원핫도그 · Korean Hotdog", url: "https://youone.qrmenuasia.com", listing: true,
-    region: "hanoi", cats: ["korean", "noodle"], tags: ["photos"],
+    region: "hanoi", cats: ["korean", "noodle", "pizza"], tags: ["photos"],
     address: "Tòa S1 (sảnh sau), Sunshine City, Khu đô thị Ciputra, Phú Thượng, Hà Nội",
     type: { ko: "핫도그 · 떡볶이 · 츄러스 · 빙수", vi: "Hotdog Hàn Quốc · Tokbokki · Churros · Bingsu", en: "Korean hotdogs · Tokbokki · Churros · Bingsu", zh: "韩式热狗 · 炒年糕 · 吉事果 · 刨冰", ja: "韓国ホットドッグ・トッポッキ・チュロス・ピンス" },
     keywords: "유원핫도그 유원 youone you one hotdog 핫도그 콘도그 치즈핫도그 모짜렐라 고구마 감자핫도그 떡볶이 로제떡볶이 츄러스 빙수 아이스크림 샌드위치 치즈볼 sunshine ciputra corn dog hot dog xúc xích phô mai bánh gạo tokbokki churros kem bingsu 韩式热狗 芝士热狗 炒年糕 吉事果 刨冰 ホットドッグ チーズドッグ トッポッキ チュロス" },
@@ -276,7 +277,7 @@ window.STORES = [
     type: { ko: "카페 · 베트남 커피 · 밀크티 · 빙수", vi: "Cà phê · Trà sữa · Sinh tố · Bingsu", en: "Café · Vietnamese coffee · Milk tea · Bingsu", zh: "咖啡馆 · 越南咖啡 · 奶茶 · 刨冰", ja: "カフェ・ベトナムコーヒー・ミルクティー・ピンス" },
     keywords: "라셰리 라 셰리 la cherie lacherie cherie coffee 카페 커피 베트남커피 소금커피 코코넛커피 연유커피 박씨우 에그커피 콜드브루 라테 카푸치노 말차 밀크티 아이스티 히비스커스 요거트 스무디 주스 빙수 팥빙수 망고빙수 반미 크루아상 티라미수 sunshine city ciputra phú thượng cà phê muối cà phê cốt dừa bạc xỉu trà sữa trà đào sinh tố sữa chua bingsu bánh mì cafe coffee shop 咖啡 奶茶 刨冰 カフェ コーヒー かき氷" },
   { id: "snackshack", name: "Snack Shack", sub: "Sports Bar · Burgers · Tacos", url: "https://snackshack.qrmenuasia.com", listing: true,
-    region: "hanoi", cats: ["western", "bar"], tags: ["photos"],
+    region: "hanoi", cats: ["western", "bar", "pizza"], tags: ["photos"],
     address: "Shophouse A5-11, Sunshine City, Ciputra, Hà Nội",
     type: { ko: "스포츠 바 · 버거 · 타코 · 수제 맥주 · 키즈 놀이방", vi: "Sports bar · Burger · Tacos · Bia thủ công · Khu vui chơi trẻ em", en: "Sports bar · Burgers · Tacos · Craft beer · Kids play area", zh: "体育酒吧 · 汉堡 · 塔可 · 精酿啤酒 · 儿童游乐区", ja: "スポーツバー・バーガー・タコス・クラフトビール・キッズスペース" },
     keywords: "스낵섁 스낵쉑 스낵샥 snack shack snackshack 스포츠바 sports bar 버거 햄버거 스매시버거 치즈버거 베이컨 치킨버거 타코 케사디야 나초 치킨윙 치킨텐더 팝콘치킨 클럽샌드위치 핫도그 감자튀김 츄러스 샐러드 수제맥주 생맥주 칼스버그 맥주타워 IPA 키즈메뉴 키즈카페 놀이방 아이 축구 중계 sunshine city ciputra burger tacos quesadilla nachos cánh gà khoai tây chiên bia tươi bia thủ công khu vui chơi trẻ em 汉堡 塔可 啤酒 儿童 ハンバーガー タコス ビール キッズ" },
@@ -291,7 +292,7 @@ window.STORES = [
     type: { ko: "숙성고기 · 숯불구이 전문점", vi: "Thịt ủ chín · Nướng than hoa Hàn Quốc", en: "Aged meat · Korean charcoal BBQ", zh: "熟成肉 · 炭火烧烤专门店", ja: "熟成肉・炭火焼肉専門店" },
     keywords: "이장네 돈가 이장네돈가 이장네 돈가 박닌점 ijang bbq ijang 이장 돈가 숙성고기 숯불구이 고깃집 삼겹살 목살 항정살 꼬들살 가브리살 돼지양념갈비 미국소고기 꽃살 생소갈비살 양념소갈비살 육사시미 육회 육회비빔밥 된장찌개 김치찌개 김치말이국수 비빔국수 냄비라면 계란찜 막걸리 소주 참이슬 처음처럼 진로 새로 좋은데이 võ cường lý nhân tông bắc ninh thịt nướng thịt ba chỉ thịt vai thịt má heo thịt gáy sườn bò mỹ bò sashimi gỏi bò cơm trộn canh kim chi mỳ trộn mỳ kim chi korean bbq pork belly pork neck jowl us beef short rib beef tartare yukhoe sashimi kimchi stew soju makgeolli 烤肉 熟成肉 五花肉 生拌牛肉 焼肉 熟成肉 サムギョプサル ユッケ" },
   { id: "baba", name: "바바 BABA", sub: "한식 주점 · 칵테일 · 크래프트 비어", url: "https://baba.qrmenuasia.com", listing: true,
-    region: "bacninh", cats: ["bar", "korean"], tags: ["photos"],
+    region: "bacninh", cats: ["bar", "korean", "pizza"], tags: ["photos"],
     address: "227 Ngọc Hân Công Chúa, Võ Cường, Bắc Ninh",
     type: { ko: "한식 안주 · 칵테일 · 크래프트 비어 바", vi: "Bar món nhắm Hàn · Cocktail · Bia thủ công", en: "Korean pub food · Cocktails · Craft beer bar", zh: "韩式下酒菜 · 鸡尾酒 · 精酿啤酒吧", ja: "韓国おつまみ・カクテル・クラフトビールバー" },
     keywords: "바바 baba 바바 박닌 baba bac ninh 술집 주점 바 bar pub 칵테일 시그니처 칵테일 클래식 칵테일 모크테일 크래프트 비어 수제맥주 생맥주 맥주타워 하이볼 위스키 인퓨즈드 데이트 분위기 좋은 안주 마른안주 먹태 오징어 한치 쥐포 골뱅이 소면 골뱅이 볶음 떡볶이 어묵탕 짬뽕탕 후라이드 치킨 간장 치킨 양념 치킨 피자 마르게리타 고르곤졸라 하와이안 케사디야 소시지 찹스테이크 스테이크 돈까스 샐러드 핑거푸드 카나페 우동 과일 화채 콤보 võ cường ngọc hân công chúa quán nhậu quán bar cocktail bia tươi bia thủ công mồi khô gà rán pizza đồ nhắm hàn quốc korean pub cocktail craft beer draft beer beer tower highball whisky bar fried chicken tteokbokki snacks 酒吧 鸡尾酒 精酿啤酒 下酒菜 炸鸡 披萨 バー カクテル クラフトビール おつまみ チキン ピザ" },
@@ -316,7 +317,7 @@ window.STORES = [
     type: { ko: "삼겹살 · 한우차돌 · 육회 · 찌개 한국식 고기구이", vi: "Thịt nướng Hàn Quốc · Ba chỉ · Bò Hàn · Gỏi bò sống · Canh", en: "Korean BBQ · Pork belly · Korean beef · Yukhoe · Stews", zh: "韩式烤肉 · 五花肉 · 韩牛 · 生拌牛肉 · 汤锅", ja: "韓国焼肉・サムギョプサル・韓牛・ユッケ・チゲ" },
     keywords: "오뚜기식당 오뚜기 식당 ottugi ottuki ottugi restaurant 오뚜기 하노이 hà nội từ liêm tu liem đình thôn dinh thon mỹ đình my dinh nhà hàng hàn quốc 한식 고기구이 고깃집 삼겹살 냉동삼겹살 꽃대패삼겹살 대패삼겹살 돈차돌 꽃항정 항정살 한우차돌 1++ 생삼겹살 한판 영천식 육회 뭉티기 김치찌개 된장찌개 냄비라면 짜파게티 팔도비빔면 볶음밥 치즈볶음밥 치즈감자전 팥빙수 소주 참이슬 진로 처음처럼 좋은데이 하이볼 보드카맨 맥주 타이거 사이공 thịt ba chỉ thịt nướng hàn quốc gỏi bò sống 韩式烤肉 五花肉 烤肉 韩牛 韓国焼肉 サムギョプサル ユッケ チゲ korean bbq pork belly yukhoe soju" },
   { id: "yeha", name: "예하카페&파스타 Yeha Cafe & Pasta", sub: "와플 · 빙수 · 커피 · 파스타 · 포케 · 분식", url: "https://yeha.qrmenuasia.com", listing: true,
-    region: "hanoi", cats: ["cafe", "western"], tags: [],
+    region: "hanoi", cats: ["cafe", "western", "pizza"], tags: [],
     address: "120 TT3 Khu do thi, Đ. Mỹ Đình, Song Da, Từ Liêm, Hà Nội",
     type: { ko: "카페 · 와플 · 빙수 · 파스타 · 포케 · 분식", vi: "Quán cà phê · Waffle · Bingsu · Mì Ý · Poke · Đồ ăn vặt Hàn", en: "Café · Waffles · Bingsu · Pasta · Poke · Korean snacks", zh: "咖啡馆 · 华夫饼 · 刨冰 · 意面 · 波奇饭 · 韩式小吃", ja: "カフェ・ワッフル・ビンス・パスタ・ポキ・韓国軽食" },
     keywords: "예하카페 예하 카페 예하카페&파스타 예하카페앤파스타 예하 카페 파스타 yeha yeha cafe yeha cafe pasta yeha cafe & pasta yeha & cook yeha food yeha waffle yeha bingsu yeha poke 하노이 hà nội từ liêm tu liem mỹ đình my dinh song da sông đà khu đô thị tt3 120 tt3 카페 디저트 카페 와플 와붕 빙수 눈꽃빙수 눈꽃망고빙수 인절미빙수 말차빙수 오레오빙수 딸기빙수 커피빙수 망고치즈타르트빙수 소금빵 치즈타르트 아이스크림 소프트아이스크림 아포가토 커피 아메리카노 라떼 콜드브루 에이드 스무디 착즙주스 파스타 로제쉬림프파스타 트러플크림파스타 필라프 리조또 목살스테이크샐러드 런치세트 브런치 샌드위치 포케 건강한식사 떡볶이 로제떡볶이 신땡떡볶이 신땡김밥 김밥 컵밥 컵버거 돈가스 닭강정 순살치킨 쥐포 분식 튀김 한국 카페 quán cà phê hàn quốc bánh waffle bingsu mì ý poke tokbokki kimbap cà phê dessert cafe waffle shaved ice korean cafe pasta korean snack tteokbokki gimbap chicken cutlet 咖啡馆 华夫饼 刨冰 意面 炒年糕 紫菜包饭 カフェ ワッフル かき氷 ビンス パスタ トッポッキ キンパ" },
@@ -501,7 +502,7 @@ window.STORES = [
     type: { ko: "숯불 닭갈비 · 닭 특수부위 · 한식 구이", vi: "Gà nướng than hoa Hàn Quốc · Nướng Hàn", en: "Charcoal chicken galbi · Special cuts · Korean BBQ", zh: "炭烤鸡排 · 鸡特殊部位 · 韩式烤肉", ja: "炭火タッカルビ・鶏の希少部位・韓国焼肉" },
     keywords: "팔각도 팔각도하노이 palgakdo 숯불닭갈비 숯불 닭갈비 맵불닭갈비 닭연골 닭목살 닭안창살 닭특수부위 불닭발 각도세트 가브리살 보쌈세트 삼겹살 항정살 갈비살 LA갈비 점심특선 닭장각 크림삼계탕 짬뽕크림파스타 순두부찌개 김치찌개 냉모밀 콘치즈 계란찜 하노이 hanoi hà nội mỹ đình từ liêm trần văn lai gà nướng than hoa gà nướng hàn quốc sườn gà nướng sụn gà nhà hàng hàn quốc 炭烤鸡排 鸡软骨 韩国烤肉 韓国料理 タッカルビ 炭火焼" },
   { id: "hoolala", name: "훌랄라치킨 HOOLALA", sub: "후라이드·참숯 바베큐 치킨 · 피자 · 파스타 · 생맥주", url: "https://hoolala.qrmenuasia.com", listing: true,
-    region: "hanoi", cats: ["chicken", "bar", "western"], tags: ["photos"],
+    region: "hanoi", cats: ["chicken", "bar", "western", "pizza"], tags: ["photos"],
     address: "Block B 005, The Manor, Từ Liêm, Hà Nội",
     type: { ko: "치킨 펍 · 바베큐 치킨 · 맥주", vi: "Quán gà & bia · Gà nướng than · Pizza · Pasta", en: "Chicken pub · Charcoal BBQ chicken · Beer", zh: "炸鸡酒吧 · 炭烤鸡 · 啤酒", ja: "チキンパブ・炭火BBQチキン・ビール" },
     keywords: "훌랄라치킨 훌랄라 hoolala hulala 치킨 후라이드 참숯 바베큐 치킨 순살 로제 눈꽃치즈 파닭 오뎅탕 똥집 치즈나초 피자 고르곤졸라 파스타 리조또 필라프 생맥주 병맥주 소주 치킨집 펍 하노이 hanoi hà nội the manor mỹ đình từ liêm gà rán gà nướng quán bia 炸鸡 炭烤鸡 啤酒 チキン フライドチキン ビール" },
@@ -841,19 +842,19 @@ window.STORES = [
     keywords: "강호동 백정 강호동백정 Baek Jeong BAEK JEONG BBQ Nhà hàng thịt nướng Hàn Quốc 하노이 hà nội từ liêm đỗ đình thiện 고깃집 한식 삼겹살 생오겹살 목살 항정살 갈매기살 소고기 와규 양념갈비 LA갈비 소갈비살 차돌박이 우삼겹 안창살 우설 한우 곱창 대창 막창 냉면 물냉면 비빔냉면 갈비탕 김치찌개 된장찌개 김치전골 불고기 점심 런치 콤보 소주 막걸리"
   },
   { id: "sangdiegopizza", name: "상디에고 피자 & 그릴 SANG DIEGO", sub: "피자 · 스테이크 · 립 · 파스타 · 버거 · 샐러드", url: "https://sangdiegopizza.qrmenuasia.com", listing: true,
-    region: "bacninh", cats: ["western"], tags: ["photos"],
+    region: "bacninh", cats: ["western", "pizza"], tags: ["photos"],
     address: "25 Lê Thái Tổ, Võ Cường, Bắc Ninh", map: "https://www.google.com/maps/place/Sang+Diego+Pizza+%26+Grill+B%E1%BA%AFc+Ninh/@21.1713814,106.0600854,21z",
     type: { ko: "양식 · 피자 · 스테이크 · 파스타 · 바비큐 립", vi: "Nhà hàng Âu · Pizza · Bít tết · Mỳ Ý · Sườn nướng BBQ", en: "Western grill · Pizza · Steak · Pasta · BBQ ribs", zh: "西餐 · 披萨 · 牛排 · 意面 · BBQ 烤肋排", ja: "洋食・ピザ・ステーキ・パスタ・BBQリブ" },
     keywords: "상디에고 피자 그릴 Sang Diego Pizza Grill Bắc Ninh 박닌 피자 스테이크 파스타 립 버거 양식 Lê Thái Tổ Võ Cường"
   },
   { id: "dabangchicken", name: "다방치킨 박닌본점 DA BANG", sub: "후라이드 · 양념치킨 · 장작통닭 · 떡볶이 · 피자", url: "https://dabangchicken.qrmenuasia.com", listing: true,
-    region: "bacninh", cats: ["chicken"], tags: ["photos"],
+    region: "bacninh", cats: ["chicken", "pizza"], tags: ["photos"],
     address: "6 P. Bùi Thị Xuân, Võ Cường, Bắc Ninh", map: "https://www.google.com/maps/place/%23DA+BANG+Chicken+%EB%8B%A4%EB%B0%A9%EC%B9%98%ED%82%A8+%EB%B0%95%EB%8B%8C%EB%B3%B8%EC%A0%90/@21.1713337,106.0579998,17z",
     type: { ko: "한국식 치킨 · 분식 · 피자", vi: "Gà rán Hàn Quốc · Đồ ăn vặt · Pizza", en: "Korean fried chicken · Snacks · Pizza", zh: "韩式炸鸡 · 小吃 · 披萨", ja: "韓国チキン・軽食・ピザ" },
     keywords: "다방치킨 다방 박닌본점 DA BANG Chicken dabang 치킨 후라이드 양념치킨 장작통닭 떡볶이 피자 Bắc Ninh gà rán Hàn Quốc Korean fried chicken 韩式炸鸡 韓国チキン"
   },
   { id: "fujiro", name: "후지로 판께빈 FUJIRO Phan Kế Bính", sub: "돈카츠 · 카츠토지 · 카레라이스 · 덮밥 · 굴튀김", url: "https://fujiro.qrmenuasia.com", listing: true,
-    region: "hanoi", cats: ["japanese"], tags: ["photos"],
+    region: "hanoi", cats: ["japanese", "pizza"], tags: ["photos"],
     address: "47 P. Phan Kế Bính, Giảng Võ, Hà Nội", map: "https://www.google.com/maps/place/FUJIRO%E3%80%90Phan+K%E1%BA%BF+B%C3%ADnh%E3%80%91/@21.0359958,105.8084057,17z",
     type: { ko: "일식 · 돈카츠 · 카츠토지 · 카레", vi: "Nhà hàng Nhật · Tonkatsu · Katsutoji · Cơm cà ri", en: "Japanese tonkatsu · Katsutoji · Curry rice", zh: "日式炸猪排 · 鸡蛋炸排锅 · 咖喱饭", ja: "とんかつ・カツとじ・カレーライス" },
     keywords: "후지로 판께빈 FUJIRO Phan Kế Bính フジロ とんかつ 돈카츠 豚カツ 카츠토지 가츠토지 카레라이스 굴튀김 일식 하노이 Giảng Võ Hà Nội"
@@ -901,7 +902,7 @@ window.STORES = [
     keywords: "치뱅이 민짬뽕 치뱅이&민짬뽕 Chibaengi Minjjamppong 하노이 미딩 Mỹ Đình 윙봉 치킨 짬뽕 짜장면 탕수육 야끼우동 살얼음 생맥주 한식당 호프"
   },
   { id: "donchicken", name: "돈치킨 박닌점 DON CHICKEN", sub: "후라이드 · 구운 치킨 · 피자 · 떡볶이 · 부대찌개", url: "https://donchicken.qrmenuasia.com", listing: true,
-    region: "bacninh", cats: ["chicken","korean","western"], tags: ["photos"],
+    region: "bacninh", cats: ["chicken","korean","western", "pizza"], tags: ["photos"],
     address: "Đ. Lý Thái Tổ, Kinh Bắc, Bắc Ninh", map: "https://www.google.com/maps/place/%EB%8F%88%EC%B9%98%ED%82%A8+%EB%B0%95%EB%8B%8C/@21.1766619,106.06815,20z/data=!4m6!3m5!1s0x31350dc892da0329:0x1ceb62f5f0ea9cb7!8m2!3d21.1766949!4d106.0681503!16s%2Fg%2F11ptzvpv9p",
     type: { ko: "한국식 치킨 · 피자 · 떡볶이 · 한식", vi: "Gà rán Hàn Quốc · Pizza · Tteok-bokki · Món Hàn", en: "Korean fried chicken · Pizza · Tteok-bokki · Korean dishes", zh: "韩式炸鸡 · 披萨 · 辣炒年糕 · 韩餐", ja: "韓国チキン・ピザ・トッポッキ・韓国料理" },
     keywords: "돈치킨 DON CHICKEN Don Chicken 돈치킨 박닌 Gà rán Hàn Quốc Bắc Ninh 치킨 구운치킨 양념치킨 피자 떡볶이 부대찌개 Lý Thái Tổ Kinh Bắc 박닌"
@@ -949,7 +950,7 @@ window.STORES = [
     keywords: "미카도 스시 미딩점 미카도스시 Mikado Sushi Mỹ Đình 미딩 The Manor 회전초밥 스시 초밥 아부리 딤섬 우동 사시미 하노이 sushi băng chuyền"
   },
   { id: "rumor", name: "루머 RUMOR", sub: "피자 · 치킨 · 스테이크 · 수제맥주 · 칵테일", url: "https://rumor.qrmenuasia.com", listing: true,
-    region: "hanoi", cats: ["bar","western","chicken","korean"], tags: ["photos"],
+    region: "hanoi", cats: ["bar","western","chicken","korean", "pizza"], tags: ["photos"],
     address: "CT1, The Manor, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/Rumor/@21.0145065,105.7744368,21z/data=!4m6!3m5!1s0x31345300499287b9:0x6f9e21caabb09c9!8m2!3d21.0145065!4d105.7744368!16s%2Fg%2F11y22wc5cg",
     type: { ko: "레스토랑 & 펍 · 피자 · 치킨 · 수제맥주", vi: "Nhà hàng & Pub · Pizza · Gà rán · Bia thủ công", en: "Restaurant & pub · Pizza · Fried chicken · Craft beer", zh: "餐厅酒吧 · 披萨 · 炸鸡 · 精酿啤酒", ja: "レストラン＆パブ・ピザ・チキン・クラフトビール" },
     keywords: "루머 rumor 하노이 더마노 The Manor Từ Liêm 펍 호프 수제맥주 피자 치킨 스테이크 폭립 칵테일 소주 한식 안주 떡볶이 quán nhậu pub bia thủ công gà rán pizza 餐厅 酒吧 精酿啤酒 パブ クラフトビール"
@@ -967,7 +968,7 @@ window.STORES = [
     keywords: "OBC 치킨 OBC Chicken Oven & Baked Chicken 오비씨치킨 오븐구이 치킨 후라이드 하이볼 하노이 Vinhomes Skylake Cầu Giấy 한식 치킨주점"
   },
   { id: "pizzapub", name: "피자앤펍 PIZZA & PUB", sub: "피자 · 치킨 · 스파게티 · 떡볶이 · 피치 세트", url: "https://pizzapub.qrmenuasia.com", listing: true,
-    region: "hanoi", cats: ["western","korean","chicken"], tags: ["photos"],
+    region: "hanoi", cats: ["western","korean","chicken", "pizza"], tags: ["photos"],
     address: "SO05A - Toà S2, Đường Phạm Hùng, Vinhomes Skylake, Cầu Giấy, Hà Nội", map: "https://www.google.com/maps/place/%ED%94%BC%EC%9E%90%EC%95%A4%ED%8E%8D/@21.0197115,105.7811052,21z/data=!4m6!3m5!1s0x3135ab72159e0331:0x3343fba3c546214b!8m2!3d21.0197115!4d105.7812662!16s%2Fg%2F11jcj4ypln",
     type: { ko: "한국식 피자 · 치킨 · 스파게티 · 떡볶이", vi: "Pizza kiểu Hàn · Gà rán · Mỳ Ý · Tokbokki", en: "Korean-style pizza · Chicken · Spaghetti · Tteokbokki", zh: "韩式披萨 · 炸鸡 · 意面 · 炒年糕", ja: "韓国風ピザ・チキン・スパゲッティ・トッポッキ" },
     keywords: "피자앤펍 피자 앤 펍 PIZZA & PUB Pizza n Pub 빈홈즈 스카이레이크 하노이 한국식 피자 고구마 피자 불고기 피자 치킨 스파게티 떡볶이 피치 세트"
@@ -1087,7 +1088,7 @@ window.STORES = [
     keywords: "소담, So Dam, Sodam, Nhà hàng Hàn Quốc, Korean restaurant Hanoi, Trần Văn Lai, 닭갈비, 보쌈, 부대찌개"
   },
   { id: "cheersbia", name: "치어스 수제비어 Cheers Craft Beer", sub: "Craft Beer Pub · Mỹ Đình", url: "https://cheersbia.qrmenuasia.com", listing: true,
-    region: "hanoi", cats: ["bar","chicken"], tags: ["photos"],
+    region: "hanoi", cats: ["bar","chicken", "pizza"], tags: ["photos"],
     address: "베트남 120000 Hà Nội, Từ Liêm, Mỹ Đình Ki-ốt 10", map: "https://www.google.com/maps/place/%EC%B9%98%EC%96%B4%EC%8A%A4+%EC%88%98%EC%A0%9C%EB%B9%84%EC%96%B4/@21.0180555,105.7797288,21z/data=!4m6!3m5!1s0x3134555ebdd00587:0x518e70bc6b82fed9!8m2!3d21.0179765!4d105.7799062!16s%2Fg%2F11fjbkj2sy?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
     type: { ko: "수제맥주 펍", vi: "Quán bia thủ công", en: "Craft beer pub", zh: "精酿啤酒酒吧", ja: "クラフトビールバー" },
     keywords: "치어스 수제비어, 미딩 맥주집, 하노이 수제맥주, Cheers Craft Beer Hanoi, craft beer Mỹ Đình, bia thủ công Mỹ Đình"
@@ -1153,13 +1154,13 @@ window.STORES = [
     keywords: "미딩초심 Chosim 하노이 한식 고기집 한우 이베리코 Korean BBQ Hanoi Từ Liêm"
   },
   { id: "pizza4psauco", name: "Pizza 4P's Au Co Pizza 4P's Au Co", sub: "Pizza 4P's Tây Hồ", url: "https://pizza4psauco.qrmenuasia.com", listing: true,
-    region: "hanoi", cats: ["western"], tags: ["photos"],
+    region: "hanoi", cats: ["western", "pizza"], tags: ["photos"],
     address: "1A Đ. Âu Cơ, Tây Hồ, Hà Nội 11207 베트남", map: "https://www.google.com/maps/place/Pizza+4P's+Au+Co/@21.0614747,105.8233701,16z/data=!4m6!3m5!1s0x3135ab0036e1aee9:0x5d5a7ff0e3cb436!8m2!3d21.0592393!4d105.8338589!16s%2Fg%2F11v_27g8bn?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
     type: { ko: "피자·이탈리안", vi: "Pizza & món Ý", en: "Pizza & Italian", zh: "披萨·意大利餐", ja: "ピザ・イタリアン" },
     keywords: "Pizza 4Ps Au Co, 피자 4피스, 하노이 피자, 부라타, Hanoi pizza, Tay Ho"
   },
   { id: "olivenbasil", name: "Olive & Basil Pizza Olive & Basil Pizza", sub: "서호 이탈리안 · 피자·파스타", url: "https://olivenbasil.qrmenuasia.com", listing: true,
-    region: "hanoi", cats: ["western"], tags: ["photos"],
+    region: "hanoi", cats: ["western", "pizza"], tags: ["photos"],
     address: "23 ngách 2 Ngõ 612 - Lạc Long Quân, Tây Hồ, Hà Nội 100000 베트남", map: "https://www.google.com/maps/place/Olive+%26+Basil+Pizza/@21.0761286,105.8122898,17z/data=!4m6!3m5!1s0x3135ab0446c82233:0x47582db9c0f742aa!8m2!3d21.0761236!4d105.8148647!16s%2Fg%2F11z298pz01?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
     type: { ko: "이탈리안 피자·파스타", vi: "Pizza & mì Ý", en: "Italian pizza & pasta", zh: "意大利披萨·意面", ja: "イタリアン ピザ・パスタ" },
     keywords: "Olive & Basil Pizza, 올리브앤바질, 하노이 피자, 서호 피자, 하노이 이탈리안, Tay Ho pizza"
@@ -1213,7 +1214,7 @@ window.STORES = [
     keywords: "분보남보, 하노이 맛집, 구시가지, Bun Bo Nam Bo, Hanoi Old Quarter"
   },
   { id: "histeak", name: "하이 스테이크 HI STEAK- 196 Hoàng Hoa Thám", sub: "바크닌 스테이크·파스타·피자", url: "https://histeak.qrmenuasia.com", listing: true,
-    region: "bacninh", cats: ["western"], tags: ["photos"],
+    region: "bacninh", cats: ["western", "pizza"], tags: ["photos"],
     address: "196 Đ. Hoàng Hoa Thám, Võ Cường, Bắc Ninh 16109 베트남", map: "https://www.google.com/maps/place/HI+STEAK-+196+Ho%C3%A0ng+Hoa+Th%C3%A1m/@21.1720542,106.0557163,20z/data=!4m6!3m5!1s0x31350d9b1b49c6bd:0x425ae3b1daf53054!8m2!3d21.1718573!4d106.0563852!16s%2Fg%2F11qqyb2737?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D",
     type: { ko: "스테이크·양식", vi: "Nhà hàng bít tết", en: "Steakhouse", zh: "牛排西餐", ja: "ステーキ・洋食" },
     keywords: "하이 스테이크, 바크닌 맛집, 스테이크, HI STEAK, Bac Ninh steak, bít tết Bắc Ninh"
