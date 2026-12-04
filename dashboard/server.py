@@ -870,9 +870,9 @@ MUSE_RULE = ("\n- 수아 초안 모드(가게 찾기용): 아래 순서만 한�
              "가게id: 같은 체인의 다른 지점(족발신선생 서호점처럼 이미 만든 가게와 이름이 비슷함)이면 `<체인id><지점 영어>`(하이픈 없이 영문 소문자·숫자만, 예: jokbalseoho — 하이픈 id 는 muse-build 등 도구가 거절한다)로 새로 만든다. 이미 있는 가게 폴더에 덮어쓰지 않는다 — muse-build·photos.py prep 이 그 id 가 다른 드라이브 폴더 짝(tools/drive-map.json)이면 멈춘다(2026-12-03 캡틴 가-1). 커밋할 때 tools/drive-map.json 도 같이 넣는다. "
              "① `node tools/muse-build.mjs <가게id> \"<드라이브 폴더>\" \"<수아 html>\"` — 사진 준비·데이터 뽑기·가게 폴더·초안 점검·설정 초안(tools/muse-config/<가게id>.json)까지 한 번에, 채울 칸(TODO)을 알려 준다. 수아 데이터를 node -e 등으로 따로 들여다보지 않는다. "
              "② muse-build 가 운영 감찰관(agy, 무료)을 뒤에서 이미 켰으니 감찰관 일은 담당으로 맡기지 않는다(general-purpose·표 만들기 금지). 한 메시지에서 같이: finder 맡기기 + `node tools/muse-inspect.mjs <가게id> --wait`(최대 9분, Bash timeout 600000). finder 지시는 muse-build 출력의 '다음:' 줄 그대로 짧게(수아 대표 사진이 4장 이상이면 이미 요리 사진으로 들어갔으니 간판만, 4장 미만이면 `pick --add` 로 더 — 수아 대표 사진은 캡틴이 고른 것이라 바꾸지 않는다, 2026-12-01 캡틴 가-1 Olive & Basil 건): '모음 이미지 .scratch/<가게id>/sheet.jpg 한 장만 보고(원본 사진은 열지 않음) <'다음:' 줄의 고를 것>을 골라 `python tools/photos.py pick ...` 한 줄로 끝낸다(자르기·저장·설정 연결까지 됨). AI 가 만든 음식 사진은 고르지 않는다. 보고는 pick 출력만.' 수아 가격이 '?'·'가격 문의'·'시가'·'무료'(뷔페 포함)인 메뉴는 도구가 price: null('가격 문의'·'시가'·'포함' 표시, 규칙 tools/muse-price.mjs)로 넣는다 — skip 에 넣어 빼지 않는다(2026-12-01 캡틴 나-1, 2026-12-04 진로 뷔페 가-1). 비서실장은 요리·간판·모음·메뉴판 사진을 다시 열어 보지 않는다(사진은 대화에 남아 매 왕복마다 다시 읽힌다, 2026-11-30 꼴통 18장 건). "
-             "③ 감찰관 출력에 '!! 감찰관 사용 불가'가 있으면(한도 소진) 기다리거나 다시 돌리지 말고 reviewer 하나에게 '가격 대조만' 맡긴다: '.scratch/<가게id>/menusheets/ 의 모음 사진(메뉴판 4장씩 1장) 전부를 첫 번에 한 메시지로 같이 열고(원본 menus/ 는 글자가 안 보일 때 그 한 장만), 수아 데이터 .scratch/<가게id>/muse_data.json 과 비교해 다른 가격·빠진 메뉴만 짧게'(2026-12-01 피자 4P's: 42장을 한 장씩 12번 열어 63만). 보고에 이유(한도 풀리는 시간)를 적는다. 같은 메시지에서 설정 파일의 TODO 를 Edit 한 번으로 채운다(문구 5개 언어·register·가격 차이·빠진 메뉴는 fix·add 에). 칸 형식과 register.cats 에 쓸 수 있는 값은 muse-build 출력에 있다 — 도구 소스를 뒤지지 않는다. "
+             "③ 감찰관 출력에 '!! 감찰관 사용 불가'가 있으면(한도 소진) 기다리거나 다시 돌리지 말고, 지금 담당을 따로 부르지도 않는다 — 가격 대조는 ⑤의 reviewer 에게 같이 맡긴다(2026-12-04 석정: 가격 reviewer 를 먼저 따로 불러 기다리고 ⑤에서 또 불러, 기다리는 왕복만 4번·약 16만 더 들었다). 보고에 이유(한도 풀리는 시간)를 적는다. 같은 메시지에서 설정 파일의 TODO 를 Edit 한 번으로 채운다(문구 5개 언어·register·가격 차이·빠진 메뉴는 fix·add 에). 칸 형식과 register.cats 에 쓸 수 있는 값은 muse-build 출력에 있다 — 도구 소스를 뒤지지 않는다. "
 "④ `node tools/muse-build.mjs <가게id> --apply`(변환·점검·index.html 문구·등록·소개서 QR·check-shop). "
-             "⑤ designer(스타일만. 지시문에 꼭 넣는다: 'designer.md 의 가게 찾기용 순서대로 — node tools/design-brief.mjs <가게id> 로 시작, index.html 통째로 Read 금지, 캡처는 --check 가 만드는 .scratch/<가게id>/top.png 1장만', 전체 캡처 dashboard/out/<가게id>-ko.png 경로는 주지 않는다)와 reviewer(번역·표준만, 가격 대조는 다시 시키지 않음)를 한 메시지에서 같이 맡긴다. 지적은 설정의 fix(이름 바꾸기도 fix 의 ko)·add(빠진 메뉴)에 넣고 --apply 를 다시 돌린다. designer·reviewer 에게는 '고칠 곳만 짧게 돌려 달라'고 시키고, 비서실장은 index.html·menu.js·캡처를 다시 열어 보지 않는다(muse-build 출력의 check-shop 결과로 충분). "
+             "⑤ designer(스타일만. 지시문에 꼭 넣는다: 'designer.md 의 가게 찾기용 순서대로 — node tools/design-brief.mjs <가게id> 로 시작, index.html 통째로 Read 금지, 캡처는 --check 가 만드는 .scratch/<가게id>/top.png 1장만', 전체 캡처 dashboard/out/<가게id>-ko.png 경로는 주지 않는다)와 reviewer(번역·표준. ③에서 감찰관을 못 썼으면 가격 대조도 같이: '.scratch/<가게id>/menusheets/ 의 모음 사진 전부를 첫 번에 한 메시지로 같이 열고(원본 menus/ 는 글자가 안 보일 때 그 한 장만), 수아 데이터 .scratch/<가게id>/muse_data.json 과 비교해 다른 가격·빠진 메뉴만 짧게' — 2026-12-01 피자 4P's: 42장을 한 장씩 12번 열어 63만)를 한 메시지에서 같이 맡긴다. 담당은 이 둘뿐이다 — 이 앞이나 뒤에 다른 담당을 따로 부르지 않는다(부를 때마다 끝 알림이 와서 비서실장이 대화 전체를 다시 읽는다). 둘의 결과가 다 올 때까지 말을 쓰지 말고 기다린다('기다립니다'만 쓰는 차례도 약 4만). 두 결과를 모아 fix·add 를 Edit 한 번으로 넣고 --apply 는 한 번만 다시 돌린다(이름이 안 맞으면 도구가 '비슷한 것'을 알려 주니 grep 으로 찾지 않는다). 지적은 설정의 fix(이름 바꾸기도 fix 의 ko)·add(빠진 메뉴)에 넣는다. designer·reviewer 에게는 '고칠 곳만 짧게 돌려 달라'고 시키고, 비서실장은 index.html·menu.js·캡처를 다시 열어 보지 않는다(muse-build 출력의 check-shop 결과로 충분). "
              "⑥ 끝은 `node tools/muse-finish.mjs <가게id>` 한 줄(check-shop → 내 가게·등록 공통 파일만 골라 커밋, 다른 가게 파일이나 섞인 작업이 있으면 멈춤). git status·diff·add·commit 을 손으로 하지 않는다. "
              "도구 오류면 멈춘다: muse-build·muse-to-menu·muse-inspect·muse-photo·check-shop 등 tools/ 의 도구가 오류를 내거나 초안을 처리하지 못하면(새 분류·모르는 칸 등) 도구 소스를 열거나 고치지 않는다. 설정 fix·add 로 1번만 피해 보고, 안 되면 그 자리에서 멈추고 커밋하지 않은 채 맨 끝 줄을 '결재: 도구 오류 — <도구 이름> <오류 한 줄>, 도구를 따로 고친 뒤 이 가게 다시 실행'으로 쓴다(2026-12-01 서울솥뚜껑 도구 고치기 88만 토큰 건). menu.js 와 index.html 문구를 직접 고치지 않는다(다시 돌리면 사라진다). 메뉴판 읽기(agy 메뉴 검사관·menu-reader)는 하지 않는다. 수아 초안의 PHOTO_MAP·메뉴 수·'가격 다른 건수'는 믿지 않는다. "
              "정식(계약) 가게면 muse-build 대신 docs/muse-pipeline.md 3장 순서로 한다. 보고에 '수아 초안 사용'과 lint 오류·경고 수를 한 줄로 쓴다.")
@@ -884,7 +884,7 @@ MUSE_BASE = """이 지시는 캡틴(사용자)이 대시보드 'Jinwoo 에이전
 - 가격이 사진끼리·수아 초안과 사진이 다르면 **이미 정해진 규칙: 높은 쪽**이다(가게 찾기용은 캡틴도 정확한 값을 모른다 — 정확한 값은 정식·계약 가게만 알 수 있고, 물가는 오르지 내려가지 않으니 제일 높은 값이 최신일 가능성이 크다). 결재로 묻지 않는다(캡틴 결정, 2026-12-03 무궁화식당 건 — 같은 질문이 여러 번 올라와 캡틴이 다시 읽느라 토큰을 썼다). 사진 쪽이 높으면 설정 fix 의 price 로 올리고, 수아 초안 쪽이 높으면 그대로 둔다. 구판·신판이 섞여 보여도 같다. 보고에는 '가격: 다른 N건 → 높은 쪽 적용(메뉴 이름 나열)' 한 줄만 쓰고 결재 줄을 만들지 않는다. 가격 때문에 결재를 올려도 되는 것은 숫자를 아예 못 읽은 경우뿐이다(그때도 먼저 '가격 문의'로 넣고 진행).
 - 절대 금지(결재를 받아도 안 함): 배포·git push·main 머지, 도메인·Vercel 결제·요금제 변경, 비밀번호 입력·대리 로그인. 외부 발송·삭제도 하지 않는다. 추가 비용 0원 — 돈이 드는 도구는 쓰지 않는다. 사장님 개인 연락처는 다루지 않는다. 비밀값(환경변수)은 출력하지 않는다.
 - 사용량 한도 경고가 뜨면 바로 멈추고 어디까지 했는지 보고한다.
-- **도구 멈춤 두 종류(2026-12-04 캡틴 나-1)**: '멈춤:'(설정 채우기 — TODO·번역 fix·분류 id)은 설정을 채우고 다시 돌린다. **'도구고장:'이 나오면 0번 — 그 자리에서 끝**: 설정(skip·add·fix·photo)·menu.js·사진을 손대지 않고 마지막 줄을 '결재: 도구 고장 — <한 줄>'로 쓴다(대시보드도 그 줄을 보면 실행을 끝낸다). '2번까지 다시'는 내 명령 오타·경로 실수 같은 재시도만이다. 비서실장 혼자 60만 토큰을 넘으면 대시보드가 끝낸다.
+- **도구 멈춤 두 종류(2026-12-04 캡틴 나-1)**: '멈춤:'(설정 채우기 — TODO·번역 fix·분류 id)은 설정을 채우고 다시 돌린다. **'도구고장:'이 나오면 0번 — 그 자리에서 끝**: 설정(skip·add·fix·photo)·menu.js·사진을 손대지 않고 마지막 줄을 '결재: 도구 고장 — <한 줄>'로 쓴다(대시보드도 그 줄을 보면 실행을 끝낸다). '2번까지 다시'는 내 명령 오타·경로 실수 같은 재시도만이다. 비서실장이 명령·담당 호출을 20번 넘게 하면 대시보드가 끝낸다(정상 가게는 6~13번).
 - 확인하지 않은 것을 '됐다'고 쓰지 않는다. 실행·캡처로 본 것만 완료, 나머지는 '미확인'.
 - 화면은 가마솥 구조 그대로 두고 색·장식·문구·메뉴 데이터만 가게에 맞춘다(꾸미기는 designer, 비서실장은 직접 안 꾸밈). 가마솥 모양(왼쪽 띠·물결 무늬 등)은 따르지 않는다. 표준에 없는 요소(맨 아래 사진·별도 문구 상자·캡틴이 정하지 않은 문장)는 넣지 않는다. 글꼴은 하나. 요리 사진은 640×480(4:3) 꽉 차게, 흰 여백 없이. AI 가 만든 음식 사진은 쓰지 않는다.
 - 맨 위 그림은 로고가 있으면 로고(img/logo.png), 없을 때만 간판 사진(img/sign.jpg). 수아 HTML 에 맨 위 그림(LOGO·SIGN 칸 또는 이름 없는 첫 <img>)이 있으면 muse-build 가 이미 넣었다 — 드라이브에서 간판을 다시 찾거나 '간판 없음'으로 묻지 않는다. muse-build 가 '로고인지 간판인지 애매함'으로 멈출 때만 캡틴에게 그 둘 중 하나를 묻는다(2026-12-01 찹스 서호점 건).
@@ -1106,18 +1106,23 @@ def ev_blocks(ev):
 
 
 # 수아 지시 멈춤 감시(2026-12-04 캡틴 나-1, 진로 비비큐 70만 건): 도구가 '도구고장:'으로 멈추면 비서실장이 설정으로
-# 돌아가지 않게 그 자리에서 끝내고 결재함에 올린다. 비서실장 혼자 쓴 양이 HALT_MAIN 을 넘어도 끝낸다
-# (지난 정상 수아 가게의 비서실장 몫 31만~51만, 진로 70만·서울곱창 374만 → 60만).
-HALT_MAIN = 600_000
+# 돌아가지 않게 그 자리에서 끝내고 결재함에 올린다.
+# 사용량 멈춤은 '일한 차례 수'로 센다(2026-12-04 캡틴 가-1, 석정 건): 토큰(다시 읽은 양 포함)으로 60만을 세면
+# 차례마다 대화 전체(2.5만~4.7만)를 다시 읽어서 헛돌지 않은 정상 가게도 17번째 차례(마지막 보고 글)에서 멈췄다.
+# 헛돌면 가장 먼저 늘어나는 것은 명령·담당 호출 차례 수다. 명령이 없는 차례(기다림·마지막 보고)는 세지도, 멈추지도 않는다.
+# 토큰은 HALT_TOKENS(아주 큰 안전선)만 따로 본다. 보고의 사용량은 지금처럼 다시 읽은 양까지 합친다(CLAUDE.md 2장).
+HALT_TURNS = 20
+HALT_TOKENS = 1_500_000
 
 
 # 이어 하기(결재 답하기)까지 한 지시 전체로 센다(2026-12-04 캡틴 가-1, koala84 38만+24만=62만인데 구간마다 0부터 세서 못 잡은 건).
-# o["mainTok"]=이 지시 비서실장 누적, o["mainBase"]=캡틴이 상한 멈춤 뒤 '계속해'로 이어 간 시점의 누적(그때부터 새로 셈).
+# o["mainTok"]/o["mainTurns"]=이 지시 비서실장 누적, o["mainBase"]/o["turnBase"]=캡틴이 상한 멈춤 뒤 '계속해'로 이어 간 시점의 누적.
 class HaltWatch:
     def __init__(self, muse, o=None):
-        self.muse, self.main, self.why, self.kind = muse, {}, None, None
+        self.muse, self.main, self.tools, self.why, self.kind = muse, {}, set(), None, None
         self.o = o if isinstance(o, dict) else {}
         self.start, self.base = int(self.o.get("mainTok") or 0), int(self.o.get("mainBase") or 0)
+        self.tstart, self.tbase = int(self.o.get("mainTurns") or 0), int(self.o.get("turnBase") or 0)
 
     def feed(self, ev):
         if self.why or not isinstance(ev, dict):
@@ -1132,14 +1137,21 @@ class HaltWatch:
         elif ev.get("type") == "assistant" and self.muse and not ev.get("parent_tool_use_id"):
             msg = ev.get("message") if isinstance(ev.get("message"), dict) else {}
             u = msg.get("usage") if isinstance(msg.get("usage"), dict) else {}
-            self.main[msg.get("id")] = sum(int(u.get(k) or 0) for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+            mid = msg.get("id")
+            self.main[mid] = sum(int(u.get(k) or 0) for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
             total = self.start + sum(self.main.values())
             self.o["mainTok"] = total
-            n = total - self.base
-            if n > HALT_MAIN:
+            if not any(b.get("type") == "tool_use" for b in ev_blocks(ev)):
+                return self.why  # 말만 한 차례(기다림·마지막 보고)는 세지 않고 멈추지도 않는다
+            self.tools.add(mid)
+            turns = self.tstart + len(self.tools)
+            self.o["mainTurns"] = turns
+            n, t = total - self.base, turns - self.tbase
+            if t > HALT_TURNS or n > HALT_TOKENS:
                 self.kind = "usage"
-                self.why = (f"사용량 상한 — 비서실장 혼자 {n // 10000}만 토큰(이어 하기 포함, 상한 {HALT_MAIN // 10000}만, 정상 가게는 31만~51만). "
-                            "우회하며 도는 중일 수 있어 멈춤. 계속하려면 '계속해'라고 답하세요")
+                self.why = (f"사용량 상한 — 비서실장이 명령·담당 호출을 {t}번(상한 {HALT_TURNS}번, 정상 가게는 6~13번), "
+                            f"{n // 10000}만 토큰(다시 읽은 양 포함, 안전선 {HALT_TOKENS // 10000}만). "
+                            "같은 일을 돌고 있을 수 있어 멈춤. 계속하려면 '계속해'라고 답하세요")
         return self.why
 
 
@@ -1389,6 +1401,8 @@ def order_args(o, prompt, exe):
         rules += "\n- 캡틴이 이번 이어 하기에서 " + ", ".join(UNBLOCKABLE[k] for k in unblock) + " 사용을 허락했다. 막혔던 일만 그것으로 한다."
     allow = ORDER_ALLOW + unblock
     deny = [d for d in ORDER_DENY if d not in unblock]
+    if muse:  # 담당은 끝나면 알림이 온다 — Monitor 로 기다리면 차례만 는다(2026-12-04 석정)
+        deny += ["Monitor"]
     args = [exe, "-p", "--model", ORDER_MODEL, "--output-format", "stream-json", "--verbose", "--permission-mode", "auto",
             "--strict-mcp-config", "--append-system-prompt", rules,
             "--add-dir", r"G:\내 드라이브\QR메뉴판",
@@ -1417,8 +1431,9 @@ def run_order(o, prompt):
     blocked = []  # 이번 실행에서 막힌 명령 [(풀 수 있는 규칙 또는 None, 한 줄 설명)]
     owners = {}  # 도구 호출 id → 그 일을 하는 담당 (담당 안에서 부른 도구도 그 담당 몫)
     o["active"] = []
-    if o.get("haltKind") == "usage":  # 상한에 걸려 멈춘 뒤 캡틴이 답해 이어 감 = 계속 허락 → 그때부터 60만을 새로 센다
+    if o.get("haltKind") == "usage":  # 상한에 걸려 멈춘 뒤 캡틴이 답해 이어 감 = 계속 허락 → 그때부터 새로 센다(차례·토큰)
         o["mainBase"] = int(o.get("mainTok") or 0)
+        o["turnBase"] = int(o.get("mainTurns") or 0)
     o["haltWhy"] = o["haltKind"] = None  # 도구고장 감시는 이어 하기마다 새로, 사용량은 지시 전체 누적(mainTok)
     with ORDER_LOCK:
         if "talk" not in o and o.get("sessionId"):
@@ -1481,12 +1496,13 @@ def run_order(o, prompt):
         elif o.get("haltKind") == "usage":
             o["status"] = "done"
             n = (int(o.get("mainTok") or 0) - int(o.get("mainBase") or 0)) // 10000
+            t = int(o.get("mainTurns") or 0) - int(o.get("turnBase") or 0)
             text = ("대시보드가 비서실장을 멈췄습니다 — 사용량 상한(2026-12-04 캡틴 가-1)." + chr(10) + chr(10)
-                    + f"- 이번 지시에서 비서실장 혼자 {n}만 토큰을 썼습니다(결재 뒤 이어 한 것 포함, 상한 {HALT_MAIN // 10000}만, 정상 가게는 31만~51만)." + chr(10)
+                    + f"- 이번 지시에서 비서실장이 명령·담당 호출을 {t}번 했습니다(결재 뒤 이어 한 것 포함, 상한 {HALT_TURNS}번, 정상 가게는 6~13번). 토큰은 {n}만(다시 읽은 양 포함)." + chr(10)
                     + "- 같은 일을 돌아가며 하고 있을 수 있어 멈췄습니다. 가게 폴더·설정은 멈춘 그대로입니다." + chr(10)
-                    + f"- 계속하려면: 아래 칸에 '계속해'라고 적고 [수정 요청]을 누르세요. 그때부터 {HALT_MAIN // 10000}만을 새로 셉니다." + chr(10)
+                    + f"- 계속하려면: 아래 칸에 '계속해'라고 적고 [수정 요청]을 누르세요. 그때부터 {HALT_TURNS}번을 새로 셉니다." + chr(10)
                     + "- 그만하려면: [닫기]. 원인을 보려면 PC 클로드 앱 새 세션에 이 결재를 붙여 '왜 많이 들었는지 봐줘'라고 하세요." + chr(10) + chr(10)
-                    + f"결재: 사용량 상한 — 비서실장 {n}만 토큰에서 멈춤. 계속하려면 '계속해'라고 답하세요")
+                    + f"결재: 사용량 상한 — 비서실장 {t}번·{n}만 토큰에서 멈춤. 계속하려면 '계속해'라고 답하세요")
         elif o.get("haltWhy"):
             # 비서실장이 결재 줄을 쓰기 전에 끊었으므로 대시보드가 보고·결재를 쓴다
             o["status"] = "done"

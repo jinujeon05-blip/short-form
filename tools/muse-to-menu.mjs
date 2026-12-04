@@ -59,6 +59,7 @@ window.MENU = [
 `;
 // 설정에 적었는데 아무 메뉴에도 안 걸린 것은 조용히 넘기지 않고 멈춘다(2026-12-01 미딩초심 두루치기 가격 fix 미적용 건).
 const used = { fix: new Set(), skip: new Set(), photo: new Set(), notes: new Set() };
+const allKo = new Set(); // 이름이 안 맞을 때 비슷한 이름을 알려 주려고(2026-12-04 석정 '목살 소금구이 (180g)' 건 — 왕복 2번 더)
 const FIX_KEYS = [...L, 'price'];
 const errs = [], badPrice = [];
 for (const [k, v] of Object.entries(fix)) {
@@ -76,6 +77,7 @@ D.MENU.forEach((c, i) => {
   sizePairs.forEach((p) => { bigOf[p.small] = p; });
   c.items.forEach((it) => {
     // skip 은 이름이 정확히 같을 때만(2026-12-04 진로 뷔페 — 앞부분 일치라 '토시살'을 빼자 '토시살 150g' 등 유료 38개가 같이 빠졌다)
+    allKo.add(it.ko);
     const sk = skip.filter((s) => it.ko.trim() === String(s).trim());
     if (sk.length) { sk.forEach((s) => used.skip.add(s)); return; }
     if (sizePairs.some((p) => it.ko.startsWith(p.big))) return;
@@ -119,7 +121,15 @@ Object.entries(newCats).forEach(([id, nm]) => {
 out += '];\n';
 for (const [name, keys] of [['fix', Object.keys(fix)], ['skip', skip], ['photo', Object.keys(photo)], ['notes', Object.keys(notes)]]) {
   const miss = keys.filter((k) => !used[name].has(k));
-  if (miss.length) errs.push(`${name} 에 적었지만 맞는 메뉴(분류)가 없음: ${miss.join(' | ')} — 수아 초안의 한국어 이름과 글자까지 같아야 함`);
+  if (!miss.length) continue;
+  // 띄어쓰기·괄호를 빼고 서로 포함하면 '비슷한 것'으로 알려 준다 → 비서실장이 grep 으로 다시 찾지 않게
+  const bare = (x) => String(x).replace(/\([^)]*\)|[\s·,]/g, '');
+  const hint = (k) => {
+    if (name === 'notes') return '';
+    const b = bare(k), near = [...allKo].filter((n) => b && (bare(n).includes(b) || b.includes(bare(n)))).slice(0, 4);
+    return near.length ? ` → 비슷한 것: ${near.map((n) => `"${n}"`).join(', ')}` : ' → 비슷한 이름 없음';
+  };
+  errs.push(`${name} 에 적었지만 맞는 메뉴(분류)가 없음 — 수아 초안의 한국어 이름과 글자까지 같아야 함:\n  ` + miss.map((k) => `"${k}"${hint(k)}`).join('\n  '));
 }
 if (badPrice.length) broken(`수아 가격 중 도구가 모르는 글자 ${badPrice.length}개(숫자·가격 문의·시가·무료 어디에도 안 맞음): ${badPrice.slice(0, 8).join(', ')} — tools/muse-price.mjs 에 그 글자를 넣거나 수아 초안을 고친다`);
 if (errs.length) {

@@ -193,7 +193,9 @@ if (!APPLY) {
     cfg.register.og = topFile; writeJSON(CFG, cfg); out.push(`■ 설정 og → ${topFile}(수아 맨 위 그림)`);
   }
   out.push(`■ 수집기 정보: ${info.name || '-'} · ${cfg.phone || '전화 없음'} · ${cfg.address || '주소 없음'} · ${cfg.hours || '시간 없음'}`);
-  out.push('■ 분류(id | 한국어 | 영어 | 메뉴 수): ' + cfg.cats.map((x, i) => `${x[0]}|${x[3]}|${x[1]}|${(D.MENU[i] || { items: [] }).items.length}`).join(' · '));
+  // 긴 줄은 비서실장이 cut -c1-300 으로 잘라 읽어 설정 파일을 다시 열었다(2026-12-04 석정, 왕복 2번 더) → 짧은 줄 여러 개로
+  out.push('■ 분류(id | 한국어 | 영어 | 메뉴 수):');
+  for (let i = 0; i < cfg.cats.length; i += 4) out.push('  ' + cfg.cats.slice(i, i + 4).map((x, j) => `${x[0]}|${x[3]}|${x[1]}|${(D.MENU[i + j] || { items: [] }).items.length}`).join(' · '));
   if (cfg.skip.length) out.push('■ 가격이 숫자가 아니라 뺄 메뉴(skip): ' + cfg.skip.join(', '));
   { const nulls = D.MENU.flatMap((c) => c.items).filter((it) => !/^\s*[\d,]+/.test(String(it.price ?? '')) && !cfg.skip.includes(it.ko));
     const LB = { ask: '가격 문의', market: '시가', included: '포함' };
@@ -211,7 +213,10 @@ if (!APPLY) {
     out.push('■ 수아 대표 사진: ' + short(o, 8).split('\n').filter((l) => !/^요리:/.test(l)).join(' / '));
   }
   out.push(`■ 사진: 모음 이미지 ${WORK}/sheet.jpg · 원본 ${WORK}/src · 감찰관용 줄인 메뉴판 ${WORK}/menus · 가격 대조용 메뉴판 ${msheet || '모음 실패'} ${WORK}/menusheets`);
-  out.push('■ 채울 칸(TODO): ' + todos(cfg).join(', '));
+  { const td = todos(cfg); // 한 줄에 몇 개씩 + 지금 채워진 값(이름·주소)도 같이 → 설정 파일을 따로 열지 않게
+    out.push(`■ 채울 칸(TODO ${td.length}개) — 설정 파일을 cat·node -e 로 다시 열지 말고 이 목록대로 Edit 한 번에:`);
+    for (let i = 0; i < td.length; i += 6) out.push('  ' + td.slice(i, i + 6).join(', '));
+    out.push(`  지금 값: brand=${JSON.stringify(cfg.brand)} · register.region=${cfg.register?.region} · og=${cfg.register?.og}`); }
   // 운영 감찰관(agy, 무료)을 뒤에서 바로 켠다 — 표 만들기·담당 맡기기를 비서실장이 하지 않게(2026-11-29 소담 건)
   const insp = `${WORK}/inspect.txt`;
   if (!/\n끝\s*$/.test(fs.existsSync(insp) ? fs.readFileSync(insp, 'utf8') : '')) {
