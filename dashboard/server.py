@@ -40,7 +40,7 @@ STATIC = HERE / "static"
 OUT = HERE / "out"  # 점검 캡처 저장 (git 제외)
 HOST, PORT = "127.0.0.1", int(os.environ.get("DASH_PORT") or 8899)  # DASH_PORT = 시험용 임시 포트
 HOME = Path.home()
-SHOP_RE = re.compile(r"^[a-z0-9]+$")
+SHOP_RE = re.compile(r"^[a-z][a-z0-9]*$")  # 영문으로 시작(숫자로 시작하면 seo.mjs 문법 오류, 84koala 건)
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 

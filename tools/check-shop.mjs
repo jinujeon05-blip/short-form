@@ -27,7 +27,7 @@ if (process.argv[2] === '--print-all') {
 }
 
 const [id, out = 'dashboard/out'] = process.argv.slice(2);
-if (!/^[a-z0-9]+$/.test(id || '') || !fs.existsSync(`${ROOT}/restaurants/${id}/index.html`)) { console.error('사용법: node tools/check-shop.mjs <가게id> [저장폴더]'); process.exit(1); }
+if (!/^[a-z][a-z0-9]*$/.test(id || '') || !fs.existsSync(`${ROOT}/restaurants/${id}/index.html`)) { console.error('사용법: node tools/check-shop.mjs <가게id> [저장폴더]'); process.exit(1); }
 let bad = 0;
 const run = (label, cmd, args, keep = 12) => {
   let text, ok = true;

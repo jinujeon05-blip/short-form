@@ -34,7 +34,7 @@ const NOTE = `// ko=보내는 파일에 붙는 상호 · name=가게 찾기 목�
 const [id, file = id && `.scratch/${id}/register.json`] = process.argv.slice(2);
 if (id === '--example') { console.log(NOTE + '\n' + JSON.stringify(EXAMPLE, null, 2)); process.exit(0); }
 const die = (m) => { console.error('등록 멈춤: ' + m); process.exit(1); };
-if (!/^[a-z0-9]+$/.test(id || '')) die('사용법: node tools/register-shop.mjs <가게id> [정보.json]  (예시: --example)');
+if (!/^[a-z][a-z0-9]*$/.test(id || '')) die('사용법: node tools/register-shop.mjs <가게id> [정보.json]  (예시: --example)');
 const dir = path.join(ROOT, 'restaurants', id);
 if (!fs.existsSync(path.join(dir, 'menu.js'))) die(`restaurants/${id}/menu.js 가 없음(먼저 new-shop.mjs)`);
 if (!fs.existsSync(path.resolve(ROOT, file))) die(`${file} 가 없음. node tools/register-shop.mjs --example 로 예시를 보고 만든다`);
@@ -110,7 +110,7 @@ edit('docs/stores.md', (s) => s.includes(`| \`restaurants/${id}\` |`), (s) => {
 });
 console.log(done.join('\n'));
 
-const run = (...a) => { try { console.log(execFileSync('node', a, { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').slice(-2).join('\n')); } catch (e) { die(`${a.join(' ')} 실패: ${(e.stderr || e.message || '').toString().slice(-300)}`); } };
+const run = (...a) => { try { console.log(execFileSync('node', a, { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').slice(-2).join('\n')); } catch (e) { const t = (e.stderr || e.message || '').toString(), L = t.split('\n'), i = L.findIndex((l) => /^\w*Error\b|Error:|ERR_/.test(l.trim())); die(`${a.join(' ')} 실패: ${i < 0 ? t.slice(-300) : L.slice(Math.max(0, i - 4), i + 1).map((l) => l.trimEnd()).filter(Boolean).join(' / ').slice(0, 500)}`); } }; // 오류 줄(SyntaxError 등)과 그 위 파일:줄을 담는다 — 끝 300자만 넘겨 진짜 오류가 빠지던 건(2026-12-04 84koala)
 run('tools/demo.mjs', id);
 run('tools/analytics.mjs', id);
 run('tools/seo.mjs', id);

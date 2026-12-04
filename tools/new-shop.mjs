@@ -8,8 +8,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [id, kind, top] = process.argv.slice(2);
-if (!/^[a-z0-9]+$/.test(id || '') || !['listing', 'full'].includes(kind) || !['logo', 'sign'].includes(top)) {
-  console.error('사용법: node tools/new-shop.mjs <가게id(영문 소문자)> <listing|full> <logo|sign>'); process.exit(1);
+if (!/^[a-z][a-z0-9]*$/.test(id || '') || !['listing', 'full'].includes(kind) || !['logo', 'sign'].includes(top)) {
+  console.error('사용법: node tools/new-shop.mjs <가게id(영문 소문자로 시작, 예: koala84)> <listing|full> <logo|sign>'); process.exit(1);
 }
 const STD = path.join(ROOT, 'restaurants/gamasot');
 const dir = path.join(ROOT, 'restaurants', id);

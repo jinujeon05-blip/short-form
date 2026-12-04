@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { ROOT, chromium, serve } from './pw.mjs';
 
 const [id, flag] = process.argv.slice(2);
-if (!id || !/^[a-z0-9]+$/.test(id)) { console.error('사용법: node tools/design-brief.mjs <가게id> [--check]'); process.exit(1); }
+if (!id || !/^[a-z][a-z0-9]*$/.test(id)) { console.error('사용법: node tools/design-brief.mjs <가게id> [--check]'); process.exit(1); }
 const dir = `${ROOT}/restaurants/${id}`, file = `${dir}/index.html`;
 if (!fs.existsSync(file)) { console.error(`멈춤: ${file} 없음`); process.exit(1); }
 const scratch = `${ROOT}/.scratch/${id}`;

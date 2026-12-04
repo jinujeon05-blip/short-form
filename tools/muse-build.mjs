@@ -32,8 +32,8 @@ const APPLY = ARG2 === '--apply';
 const die = (m) => { console.error('멈춤: ' + m); process.exit(1); }; // 설정 채우기 멈춤(비서실장이 설정을 채우면 됨)
 // 도구 고장 멈춤(설정으로 우회 금지, 대시보드가 실행을 끝냄) — tools/muse-stop.mjs. 아래 도구가 고장으로 멈추면 그 내용을 그대로 넘긴다
 const passBroken = (c, o) => { const t = String(o); if (c === BROKEN_CODE || t.includes(BROKEN_MARK)) broken(t.slice(t.indexOf(BROKEN_MARK) + BROKEN_MARK.length).split(String.fromCharCode(10))[0]); };
-if (!/^[a-z0-9]+$/.test(ID || '') || (!APPLY && !ARG2)) {
-  die('사용법: node tools/muse-build.mjs <가게id> "<드라이브 폴더>" [수아 html]  →  설정 채운 뒤  node tools/muse-build.mjs <가게id> --apply');
+if (!/^[a-z][a-z0-9]*$/.test(ID || '') || (!APPLY && !ARG2)) {
+  die('사용법(가게id는 영문 소문자로 시작, 84koala → koala84): node tools/muse-build.mjs <가게id> "<드라이브 폴더>" [수아 html]  →  설정 채운 뒤  node tools/muse-build.mjs <가게id> --apply');
 }
 const CFG = `tools/muse-config/${ID}.json`;
 const SHOP = `restaurants/${ID}`;
@@ -47,6 +47,8 @@ function run(cmd, args) {
     return [e.status ?? 1, String(e.stdout || '') + String(e.stderr || '') || String(e.message)];
   }
 }
+// 오류 줄(SyntaxError·Error·실패 등)을 먼저 — node 스택 끝 4줄만 남던 건(2026-12-04 84koala)
+const errLine = (s) => { const L = String(s).split('\n').map((l) => l.trim()).filter(Boolean); const i = L.findIndex((l) => /^\w*Error\b|Error:|오류|실패|ERR_/.test(l) && !/^at /.test(l)); if (i < 0) return ''; const loc = L.slice(Math.max(0, i - 3), i).find((l) => /\.(m?js|cjs|py|sh):\d+/.test(l)); return (loc ? loc + ' — ' : '') + L[i].slice(0, 300); };
 const short = (s, n = 12, w = 200) => String(s).trim().split('\n').filter((l) => l.trim()).slice(-n).map((l) => l.slice(0, w)).join('\n');
 const readJSON = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const writeJSON = (f, o) => fs.writeFileSync(f, JSON.stringify(o, null, 2) + '\n');
@@ -302,7 +304,7 @@ fs.mkdirSync(WORK, { recursive: true });
 writeJSON(`${WORK}/register.json`, reg);
 [c, o] = run('node', ['tools/register-shop.mjs', ID]);
 out.push('■ 등록:\n' + short(o, 6).replace(/^/gm, '  '));
-if (c) { console.log(out.join('\n')); broken('등록 실패: ' + short(o, 4)); }
+if (c) { console.log(out.join('\n')); broken('등록 실패: ' + (errLine(o) || short(o, 4))); }
 
 // 소개서 QR(없을 때만) — check-shop 이 없으면 실패시킨다(서울곱창 때 한 번 실패)
 if (!fs.existsSync(`sales/img/qr-${ID}.svg`)) {

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(ROOT);
 const [ID, MODE] = process.argv.slice(2);
-if (!/^[a-z0-9]+$/.test(ID || '') || !['--run', '--wait'].includes(MODE)) { console.error('사용법: node tools/muse-inspect.mjs <가게id> --run|--wait'); process.exit(1); }
+if (!/^[a-z][a-z0-9]*$/.test(ID || '') || !['--run', '--wait'].includes(MODE)) { console.error('사용법: node tools/muse-inspect.mjs <가게id> --run|--wait'); process.exit(1); }
 const WORK = `.scratch/${ID}`, OUT = `${WORK}/inspect.txt`;
 const done = () => fs.existsSync(OUT) && /\n끝\s*$/.test(fs.readFileSync(OUT, 'utf8'));
 

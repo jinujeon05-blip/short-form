@@ -13,7 +13,7 @@ process.chdir(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const ID = process.argv[2];
 // 수아 사진·맨 위 그림이 안 붙는 것은 도구 고장으로 멈춘다(사진 연결은 도구 몫 — 비서실장이 손으로 옮기면 설정이 덮인다, 2026-12-04 캡틴 나-1)
 const die = (m) => broken('수아 사진: ' + m);
-if (!/^[a-z0-9]+$/.test(ID || '')) { console.error('사용법: node tools/muse-photo-check.mjs <가게id>'); process.exit(1); }
+if (!/^[a-z][a-z0-9]*$/.test(ID || '')) { console.error('사용법: node tools/muse-photo-check.mjs <가게id>'); process.exit(1); }
 const DATA = `.scratch/${ID}/muse_data.json`, MENU = `restaurants/${ID}/menu.js`, CFG = `tools/muse-config/${ID}.json`;
 if (!fs.existsSync(DATA)) { console.log(`수아 사진 점검: ${DATA} 없음 — 수아 초안 가게가 아니면 건너뜀`); process.exit(0); }
 const D = JSON.parse(fs.readFileSync(DATA, 'utf8'));

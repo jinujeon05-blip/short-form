@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent  # 저장소 루트
 SV = None  # server 모듈
 LOCK = threading.Lock()
-ID_RE = re.compile(r"^[a-z0-9]{2,40}$")  # 하이픈 금지 — muse-build 등 도구가 영문 소문자·숫자만 받는다(2026-12-03 jobakshin-seoho 건)
+ID_RE = re.compile(r"^[a-z][a-z0-9]{1,39}$")  # 영문으로 시작(숫자로 시작하면 seo.mjs 문법 오류, 2026-12-04 84koala 건) · 하이픈 금지 — muse-build 등 도구가 영문 소문자·숫자만 받는다(2026-12-03 jobakshin-seoho 건)
 MAX_AGE = 30 * 86400  # 30일 안에 바뀐 초안만 보여 준다
 
 
@@ -331,7 +331,7 @@ def _run(args):
 def process(shop_id, path, folder="", kind="listing"):
     shop_id = (shop_id or "").strip().lower()
     if not ID_RE.match(shop_id):
-        return None, "가게id는 영어 소문자·숫자만(하이픈 - 없이) 적어 주세요(예: gisasikdang, 지점은 jokbalseoho)"
+        return None, "가게id는 영어 소문자로 시작하고 영어 소문자·숫자만(하이픈 - 없이) 적어 주세요(예: gisasikdang, 지점은 jokbalseoho, 숫자 가게명은 84koala 대신 koala84)"
     known = {it["path"]: it for it in inbox()}
     if path not in known:
         return None, "목록에 있는 수아 초안 파일만 처리할 수 있어요(새로 고침 후 다시)"

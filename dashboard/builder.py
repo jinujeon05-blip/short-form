@@ -23,7 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 SV = None  # server 모듈 (init 에서 받음)
-SHOP_RE = re.compile(r"^[a-z0-9]{2,30}$")
+SHOP_RE = re.compile(r"^[a-z][a-z0-9]{1,29}$")  # 영문으로 시작(84koala 건)
 IMG_RE = re.compile(r"^(logo\.png|sign\.jpg|[a-z0-9-]{1,40}\.jpg)$")
 JOBS = {}  # 가게 id → 저장·점검 진행 상태
 LOCK = threading.Lock()

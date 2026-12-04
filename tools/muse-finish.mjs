@@ -21,7 +21,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(ROOT);
 const [ID, MSG] = process.argv.slice(2);
 const die = (m) => { console.error('멈춤: ' + m); process.exit(1); };
-if (!/^[a-z0-9]+$/.test(ID || '') || !fs.existsSync(`restaurants/${ID}/index.html`)) die('사용법: node tools/muse-finish.mjs <가게id> ["커밋 메시지 첫 줄"]');
+if (!/^[a-z][a-z0-9]*$/.test(ID || '') || !fs.existsSync(`restaurants/${ID}/index.html`)) die('사용법: node tools/muse-finish.mjs <가게id> ["커밋 메시지 첫 줄"]');
 
 const SHARED = new Set([
   'restaurants/_shared/sync-dasan.sh', 'restaurants/_shared/sync-lang.sh', 'restaurants/_shared/sync-stores.sh',

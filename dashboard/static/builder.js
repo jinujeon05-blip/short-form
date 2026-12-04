@@ -125,7 +125,7 @@
   async function create() {
     const id = $('#bd-newid').value.trim().toLowerCase();
     const err = $('#bd-newerr');
-    if (!/^[a-z0-9]{2,30}$/.test(id)) { err.textContent = '가게 id 는 영문 소문자·숫자 2~30자예요'; return; }
+    if (!/^[a-z][a-z0-9]{1,29}$/.test(id)) { err.textContent = '가게 id 는 영문 소문자로 시작하는 영문 소문자·숫자 2~30자예요(예: koala84)'; return; }
     if ((B.meta.shops || []).includes(id)) { err.textContent = `${id} 는 이미 있는 가게예요. 다른 id 를 쓰세요`; return; }
     if ((B.meta.drafts || []).some(d => d.id === id)) { err.textContent = `${id} 는 만들던 초안이 있어요. 아래 '이어서 하기'에서 여세요`; return; }
     B.id = id; B.D = newDraft(); B.D.kind = $('#bd-newkind').value; B.ai = new Set();

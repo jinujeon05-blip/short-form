@@ -18,7 +18,7 @@
     let s = String(raw || '').trim().toLowerCase();
     s = s.replace(/^https?:\/\//, '').replace(/^www\./, '');
     s = s.replace(/\.(qrmenuasia\.com|vercel\.app).*$/, '').replace(/[/?#].*$/, '').trim();
-    return /^[a-z0-9][a-z0-9-]{1,40}$/.test(s) ? s : '';
+    return /^[a-z][a-z0-9-]{1,40}$/.test(s) ? s : ''; // 영문으로 시작(84koala 건)
   };
   async function copyPrompt(txt) {
     try { await navigator.clipboard.writeText(txt); return true; } catch {}

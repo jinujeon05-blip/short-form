@@ -9,7 +9,7 @@ import { kindOf } from './muse-price.mjs';
 import { broken } from './muse-stop.mjs';
 process.chdir(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const ID = process.argv[2];
-if (!/^[a-z0-9]+$/.test(ID || '')) { console.error('사용법: node tools/muse-precheck.mjs <가게id>'); process.exit(1); }
+if (!/^[a-z][a-z0-9]*$/.test(ID || '')) { console.error('사용법: node tools/muse-precheck.mjs <가게id>  — 가게id는 영문 소문자로 시작(숫자로 시작하면 seo.mjs 문법 오류, 예: 84koala → koala84)'); process.exit(1); }
 const F = `.scratch/${ID}/muse_data.json`;
 if (!fs.existsSync(F)) { console.error(`${F} 없음 — 먼저 muse-extract`); process.exit(1); }
 const D = JSON.parse(fs.readFileSync(F, 'utf8'));
