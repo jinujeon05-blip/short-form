@@ -56,8 +56,11 @@ cats.forEach((c) => {
     const w = `[${c.id}] ${it.name.ko}`;
     cell(w, it.name);
     const k = it.name.ko.trim();
-    if (koSeen.has(k)) W(`${w}: 한국어 이름 중복(앞: ${koSeen.get(k)}) — 가격이 다른 줄이면 한쪽만 남겼는지 확인`);
-    else koSeen.set(k, c.id);
+    // 같은 분류에 같은 이름 = 진짜 중복 → 오류(2026-12-04 진로 뷔페: 설정 add 로 유료 메뉴 38개가 두 번 들어간 채 배포됨 — 경고 78개에 묻혀 못 봄).
+    // 다른 분류의 같은 이름(뷔페 무료 + 단품 유료, 세트 + 추가 등)은 흔하고 정상이라 알리지 않는다(경고가 많으면 진짜 문제를 못 본다).
+    const kc = c.id + '|' + k;
+    if (koSeen.has(kc)) E(`${w}: 같은 분류에 같은 이름이 또 있음(중복) — 설정 add·fix 로 두 번 넣었는지 확인, 크기가 다르면 이름에 (小)·300g 처럼 구분`);
+    else koSeen.set(kc, c.id);
     const en = (it.name.en || '').trim().toLowerCase();
     if (en) { if (enSeen.has(en) && enSeen.get(en) !== k) W(`${w}: 영어 이름이 다른 메뉴와 같음 "${it.name.en}" (${enSeen.get(en)})`); else enSeen.set(en, k); }
     const p = it.price;

@@ -74,7 +74,8 @@ D.MENU.forEach((c, i) => {
   const bigOf = {}; // 큰 쪽 줄은 건너뛰고 작은 쪽에 sizes 로 합친다
   sizePairs.forEach((p) => { bigOf[p.small] = p; });
   c.items.forEach((it) => {
-    const sk = skip.filter((s) => it.ko.startsWith(s));
+    // skip 은 이름이 정확히 같을 때만(2026-12-04 진로 뷔페 — 앞부분 일치라 '토시살'을 빼자 '토시살 150g' 등 유료 38개가 같이 빠졌다)
+    const sk = skip.filter((s) => it.ko.trim() === String(s).trim());
     if (sk.length) { sk.forEach((s) => used.skip.add(s)); return; }
     if (sizePairs.some((p) => it.ko.startsWith(p.big))) return;
     const nm = {};
