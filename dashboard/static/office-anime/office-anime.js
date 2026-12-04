@@ -1176,7 +1176,7 @@
     }
     // 처음 열 때 파일만 미리 받아 둠(소리 해독은 첫 터치 뒤) — 합쳐서 약 0.6MB
     if (sfxOn) setTimeout(() => {
-      ['coffee', 'sit', 'water', 'sweep', 'dance', 'brief', 'send'].forEach(n => fetchClip(`sfx/${n}.mp3`));
+      ['coffee', 'sit', 'water', 'sweep', 'dance', 'brief', 'send', 'highfive'].forEach(n => fetchClip(`sfx/${n}.mp3`));
       Object.keys(CHARS).filter(id => !CHARS[id].guest).forEach(id => voiceKinds(id).forEach(k => fetchClip(`voice/${id}-${k}.mp3`)));
     }, 1500);
     const clipOr = (name, vol, fallback) => { playClip(`sfx/${name}.mp3`, vol).then(src => { if (!src && sfxOn) fallback(); }); };
@@ -1260,6 +1260,7 @@
         navigator.vibrate?.(heavy ? [35, 20, 45] : [20]);
       },
       greet:     () => { tone(587.33, 0.09, 'triangle', 0.07); tone(880.0, 0.14, 'triangle', 0.07, 0.08); navigator.vibrate?.(14); },
+      highfive:  () => { navigator.vibrate?.([12, 20, 25]); clipOr('highfive', 0.7, () => { tone(1800, 0.04, 'square', 0.05); tone(240, 0.08, 'sine', 0.09, 0.005); }); }, // 하이파이브 '짝!'
       coffee:    () => clipOr('coffee', 0.8, () => { tone(1174, 0.07, 'sine', 0.05); tone(1568, 0.09, 'sine', 0.045, 0.07); tone(880, 0.12, 'triangle', 0.05, 0.15); }),
       sit:       () => clipOr('sit', 0.7, () => { tone(260, 0.07, 'triangle', 0.065); tone(196, 0.09, 'sine', 0.05, 0.05); }),
       water:     () => clipOr('water', 0.7, () => { [740, 920, 1120, 880].forEach((f, i) => tone(f, 0.07, 'sine', 0.045, i * 0.075)); }),
@@ -8459,7 +8460,7 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
         hfState = { start: performance.now() / 1000, x: cap.x, y: cap.y, sign };
         cap.bubble = '✋ 하이파이브!'; cap.bubbleType = 'ok';
         yr.bubble = '✋ 캡틴, 짝!'; yr.bubbleType = 'ok';
-        hfClapTimer = setTimeout(() => { hfClapTimer = null; SFX.tap?.(); spawnBurst(cap.x + sign * gap / 2, cap.y - 7, '✋ 짝! +15 EXP', 15); }, HF.clapAt * 1000);
+        hfClapTimer = setTimeout(() => { hfClapTimer = null; SFX.highfive(); spawnBurst(cap.x + sign * gap / 2, cap.y - 7, '✋ 짝! +15 EXP', 15); }, HF.clapAt * 1000);
         hfTimer = setTimeout(() => {
           hfTimer = null;
           stopHighFive();
