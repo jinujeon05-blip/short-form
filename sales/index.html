@@ -372,7 +372,7 @@
   <div class="faqs" id="faqs"></div>
 </div></section>
 
-<section id="guide" style="padding-top:0"><div class="wrap">
+<section id="guide" style="padding-top:0" hidden><div class="wrap">
   <a class="guide-card" href="/guide/"><img src="img/ico/book.png" alt="" width="52" height="52"><div><h3 data-t="guideTitle"></h3><p data-t="guideSub"></p></div><span data-t="guideBtn"></span></a>
 </div></section>
 
@@ -383,7 +383,7 @@
   <div id="contactBtns"></div>
   <div class="c-langs"><span>한국어</span><span>English</span><span>中文</span><span>日本語</span><span>Tiếng Việt</span></div>
 </div></section>
-<footer>© QR Menu · <a href="/guide/">Owner guide · Tài liệu</a></footer>
+<footer>© QR Menu<span id="guideFoot" hidden> · <a href="/guide/">Owner guide · Tài liệu</a></span></footer>
 
 <script src="content.js"></script>
 <script>
@@ -511,7 +511,9 @@
 <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
 <!-- sw:end -->
 <!-- analytics:start (tools/analytics.mjs 가 만듦, 직접 고치지 말 것) -->
-<script>(function(){var q=new URLSearchParams(location.search),ig=0;try{var s=localStorage;if(q.has('notrack'))s.setItem('qm_ignore','1');if(q.has('track'))s.removeItem('qm_ignore');ig=s.getItem('qm_ignore')}catch(e){}if(ig)return;try{navigator.sendBeacon('https://qrmenuasia.com/api/hit',JSON.stringify({h:location.hostname,p:location.pathname,l:document.documentElement.lang,s:q.get('utm_source')||'',r:document.referrer,w:screen.width}))}catch(e){}})()</script>
+<script>(function(){var q=new URLSearchParams(location.search),ig=0;try{var s=localStorage;if(q.has('notrack'))s.setItem('qm_ignore','1');if(q.has('track'))s.removeItem('qm_ignore');ig=s.getItem('qm_ignore')}catch(e){}if(ig)return;try{navigator.sendBeacon('https://qrmenuasia.com/api/hit',JSON.stringify({h:location.hostname,p:location.pathname,l:document.documentElement.lang,s:q.get('utm_source')||'',r:document.referrer,w:screen.width}))}catch(e){}})()  // 사장님 자료실은 관리 화면 스위치가 켜졌을 때만 보인다(2026-12-04 캡틴: 잠시 숨김)
+  fetch("/api/hit?guide=1").then((r) => r.json()).then((g) => { if (g && g.on) { $("guide").hidden = false; $("guideFoot").hidden = false; } }).catch(() => {});
+</script>
 <!-- analytics:end -->
 </body>
 </html>

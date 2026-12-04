@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <title>사장님 자료실 · Tài liệu cho chủ quán · 店主资料室 | QR Menu</title>
 <meta name="description" content="QR 메뉴판 사장님 안내서(한국어·베트남어 PDF) 무료 다운로드. Tải miễn phí sổ tay cho chủ quán về thực đơn QR (PDF tiếng Việt · tiếng Hàn · tiếng Trung). 店主指南免费下载（中文 PDF）。">
+<meta name="robots" content="noindex"><!-- 숨김 동안 검색 제외. 정식 공개 때 지우고 tools/seo.mjs all 에 guide/ 다시 넣기 -->
 <link rel="canonical" href="https://qrmenuasia.com/guide/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qrmenuasia.com/guide/">
@@ -88,14 +89,17 @@
 
 <script>
   // 전자책은 한국어·베트남어·중국어(2026-12-04 추가). 화면 글도 세 언어.
+  // PDF 이름(무작위)은 관리 화면에서 공개를 켰을 때만 /api/hit?guide=1 이 알려 준다(2026-12-04 캡틴 바-1).
+  let FILES = null;
   const BOOKS = {
-    ko: { file: "owner-book-ko.pdf", cover: "cover-ko.jpg", save: "QR메뉴판_사장님안내서_한국어.pdf", pages: 56, mb: "6.6" },
-    vi: { file: "owner-book-vi.pdf", cover: "cover-vi.jpg", save: "QRMenu_So-tay-chu-quan_Tieng-Viet.pdf", pages: 56, mb: "6.7" },
-    zh: { file: "owner-book-zh.pdf", cover: "cover-zh.jpg", save: "QR菜单_店主指南_中文.pdf", pages: 56, mb: "6.6" },
+    ko: { cover: "cover-ko.jpg", save: "QR메뉴판_사장님안내서_한국어.pdf", pages: 56, mb: "6.6" },
+    vi: { cover: "cover-vi.jpg", save: "QRMenu_So-tay-chu-quan_Tieng-Viet.pdf", pages: 56, mb: "6.7" },
+    zh: { cover: "cover-zh.jpg", save: "QR菜单_店主指南_中文.pdf", pages: 56, mb: "6.6" },
   };
   const T = {
     ko: {
       title: "사장님 자료실",
+      closed: "사장님 자료실은 준비 중이에요. 곧 열어 드릴게요.",
       sub: "QR 메뉴판을 쓰는 법부터 손님 응대·가게 홍보 요령까지 담은 사장님 안내서예요. 저희와 거래하지 않으셔도 누구나 무료로 받아 보실 수 있어요. 휴대폰에 저장해 두고 필요할 때 펼쳐 보세요.",
       bookName: { ko: "사장님 안내서 · 한국어", vi: "사장님 안내서 · 베트남어", zh: "사장님 안내서 · 중국어" },
       meta: (b) => `PDF · ${b.pages}쪽 · ${b.mb}MB`,
@@ -110,6 +114,7 @@
     },
     vi: {
       title: "Tài liệu cho chủ quán",
+      closed: "Tài liệu cho chủ quán đang được chuẩn bị. Sẽ sớm mở.",
       sub: "Sổ tay cho chủ quán: từ cách dùng thực đơn QR đến mẹo tiếp khách và quảng bá quán. Ai cũng tải miễn phí được, kể cả khi chưa hợp tác với chúng tôi. Hãy lưu vào điện thoại và mở xem khi cần.",
       bookName: { ko: "Sổ tay chủ quán · Tiếng Hàn", vi: "Sổ tay chủ quán · Tiếng Việt", zh: "Sổ tay chủ quán · Tiếng Trung" },
       meta: (b) => `PDF · ${b.pages} trang · ${b.mb}MB`,
@@ -124,6 +129,7 @@
     },
     zh: {
       title: "店主资料室",
+      closed: "店主资料室正在准备中，即将开放。",
       sub: "店主指南：从QR菜单的用法，到接待客人、宣传店铺的技巧，全都写在里面。即使还没有和我们合作，任何人都可以免费下载。存到手机里，需要时随时打开看。",
       bookName: { ko: "店主指南 · 韩语", vi: "店主指南 · 越南语", zh: "店主指南 · 中文" },
       meta: (b) => `PDF · ${b.pages}页 · ${b.mb}MB`,
@@ -187,13 +193,23 @@
       `<button type="button" data-l="${c}" aria-pressed="${c === lang}">${n}</button>`).join("");
     // 지금 언어의 책을 먼저, 다른 언어 책을 옆에
     const order = [lang, ...["ko", "vi", "zh"].filter((k) => k !== lang)];
+    if (!FILES) { // 숨김: 책·목차 대신 안내만
+      $("books").innerHTML = `<div class="book main" style="grid-column:1/-1"><div><h3>${esc(t.closed)}</h3></div></div>`;
+      $("toc").innerHTML = ""; document.querySelector("section").hidden = true;
+      document.querySelector('[data-t="sub"]').hidden = true;
+      $("ctaLink").href = `/?lang=${lang}`;
+      try { localStorage.setItem("guideLang", lang); } catch (e) {}
+      return;
+    }
+    document.querySelector("section").hidden = false;
+    document.querySelector('[data-t="sub"]').hidden = false;
     $("books").innerHTML = order.map((k, i) => {
       const b = BOOKS[k], note = t[k + "Note"] || "";
       return `<div class="book ${i === 0 ? "main" : ""}">
         <img class="cover" src="${b.cover}" alt="" width="96" height="136" loading="lazy">
         <div><h3>${esc(t.bookName[k])}</h3><span class="meta">${esc(t.meta(b))}</span>
         ${note ? `<span class="note">${esc(note)}</span>` : ""}
-        <a class="dl" href="${b.file}" download="${b.save}"><img src="/img/ico/download.png" alt="">${esc(t.dl)}</a></div>
+        <a class="dl" href="${FILES[k]}" download="${b.save}"><img src="/img/ico/download.png" alt="">${esc(t.dl)}</a></div>
       </div>`;
     }).join("");
     $("toc").innerHTML = TOC[lang].map(([h, p], i) => `<li><b>${i + 1}</b><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></li>`).join("");
@@ -206,7 +222,10 @@
   const q = new URLSearchParams(location.search).get("lang");
   let saved = null; try { saved = localStorage.getItem("guideLang"); } catch (e) {}
   const phone = (navigator.languages || [navigator.language || ""]).join(",").toLowerCase();
-  render(T[q] ? q : T[saved] ? saved : /(^|,)ko/.test(phone) ? "ko" : /(^|,)zh/.test(phone) ? "zh" : "vi");
+  let cur = T[q] ? q : T[saved] ? saved : /(^|,)ko/.test(phone) ? "ko" : /(^|,)zh/.test(phone) ? "zh" : "vi";
+  $("books").innerHTML = "";
+  fetch("/api/hit?guide=1").then((r) => r.json()).then((g) => { FILES = g && g.on && g.files ? g.files : null; }).catch(() => {}).finally(() => render(cur));
+  $("langs").addEventListener("click", (e) => { const b = e.target.closest("button[data-l]"); if (b) cur = b.dataset.l; });
 </script>
 </body>
 </html>

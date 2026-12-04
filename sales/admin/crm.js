@@ -8,7 +8,7 @@
   const nameOf = (id) => (STORES.find((s) => s.id === id) || { name: id }).name;
   const STATUS = { listing: '가게 찾기용(동의 전)', pitched: '제안함', talking: '협의 중', contracted: '정식·계약', paused: '보류' };
   const defStatus = (s) => (s.listing ? 'listing' : 'contracted');
-  const ACT = { 'menu-save': '메뉴 저장', 'menu-restore': '이전 버전으로 복원', 'menu-reset': '기본 메뉴로 초기화', photo: '사진 올림', login: '점주 로그인', 'owner-pw': '점주 비밀번호 발급', 'owner-off': '점주 로그인 끔', crm: '영업 정보 수정', 'k-login': '주방 기기 로그인', 'k-set': '주방 주문 설정', 'k-pin': '주방 PIN 발급', 'k-logout': '주방 기기 모두 로그아웃', 'k-test': '시험 주문', 'popup-on': '운영자 팝업 켬', 'popup-off': '운영자 팝업 끔', 'popup-def': '운영자 팝업 기본값', 'popup-design': '운영자 팝업 디자인 바꿈', 'popup-msg': '운영자 팝업 문구 바꿈' };
+  const ACT = { 'guide-on': '사장님 자료실 공개', 'guide-off': '사장님 자료실 숨김', 'menu-save': '메뉴 저장', 'menu-restore': '이전 버전으로 복원', 'menu-reset': '기본 메뉴로 초기화', photo: '사진 올림', login: '점주 로그인', 'owner-pw': '점주 비밀번호 발급', 'owner-off': '점주 로그인 끔', crm: '영업 정보 수정', 'k-login': '주방 기기 로그인', 'k-set': '주방 주문 설정', 'k-pin': '주방 PIN 발급', 'k-logout': '주방 기기 모두 로그아웃', 'k-test': '시험 주문', 'popup-on': '운영자 팝업 켬', 'popup-off': '운영자 팝업 끔', 'popup-def': '운영자 팝업 기본값', 'popup-design': '운영자 팝업 디자인 바꿈', 'popup-msg': '운영자 팝업 문구 바꿈' };
   const ACTOR = { admin: '관리자', owner: '점주', kitchen: '주방' };
   const fmtT = (ts) => new Date(ts).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   let crm = { shops: {} }, owners = {}, custom = {}, pop = { shops: {}, defaults: [], designs: {}, design: 'basic', msgs: {}, msg: 'notice' }, sel = null, editor = null, menuShop = null, statsCache = null;
@@ -258,7 +258,23 @@
     let j; try { j = await api('log-list'); } catch { box.innerHTML = '<div class="card">불러오지 못했어요.</div>'; return; }
     box.innerHTML = `<div class="cards" style="grid-template-columns:repeat(3,1fr)"><div class="card"><small>이번 한 시간 틀린 로그인</small><b>${j.failsThisHour}</b><i>한 기기(IP)에서 8번 틀리면 한 시간 막혀요</i></div><div class="card"><small>점주 로그인 켜진 가게</small><b>${Object.keys(owners).length || '–'}</b></div><div class="card"><small>직접 고친 메뉴가 있는 가게</small><b>${Object.keys(custom).length || '–'}</b></div></div>
       <div class="card"><h2 style="margin-top:0">최근 활동 (최근 3일)</h2><div class="scroll"><table><thead><tr><th>시간</th><th>누가</th><th>무엇을</th><th>가게</th></tr></thead><tbody>${j.rows.map((r) => `<tr style="cursor:default"><td class="num">${fmtT(r.ts)}</td><td>${ACTOR[r.actor] || esc(r.actor)}</td><td>${ACT[r.action] || esc(r.action)}</td><td>${esc(r.shop && r.shop !== 'na' ? nameOf(r.shop) : '')}</td></tr>`).join('') || '<tr><td colspan="4" class="zero">아직 기록이 없어요</td></tr>'}</tbody></table></div></div>
+      <div class="card" id="guideCard"><h2 style="margin-top:0">사장님 자료실 (전자책)</h2><p class="note" style="margin:0 0 10px">켜면 소개 페이지에 '사장님 안내서 무료로 받기' 띠가 보이고, <a href="/guide/" target="_blank" rel="noopener">qrmenuasia.com/guide</a> 에서 한국어·베트남어·중국어 PDF를 누구나 받을 수 있어요. 끄면 띠·링크가 숨고 자료실은 '준비 중'으로 보이며, PDF 주소도 알려 주지 않아요. 바꾸면 1분 안에 반영돼요.</p><div id="guideSw">불러오는 중…</div></div>
       <p class="note">· 관리자 비밀번호를 바꾸고 싶으면 저(Claude)에게 “비밀번호 바꿔줘”라고 하세요(약 1분). · 점주 비밀번호는 위 <b>가게 관리</b> 탭에서 가게마다 새로 만들거나 끌 수 있어요.</p>`;
+    guideSwitch();
+  }
+
+  // 사장님 자료실 공개 스위치(2026-12-04 캡틴: 만들었지만 잠시 숨김)
+  async function guideSwitch() {
+    const box = $('guideSw'); if (!box) return;
+    let c; try { c = await api('guide-get'); } catch { box.textContent = '불러오지 못했어요.'; return; }
+    const paint = () => { box.innerHTML = `<div class="tg" style="display:flex;gap:8px;max-width:360px"><button class="btn${c.on ? ' primary' : ''}" data-g="1">공개 (켜짐)</button><button class="btn${c.on ? '' : ' primary'}" data-g="0">숨김 (꺼짐)</button></div><p class="note" style="margin:8px 0 0">지금: <b>${c.on ? '공개 중' : '숨김'}</b>${c.at ? ' · ' + fmtT(c.at) + ' 바꿈' : ''}</p>`; };
+    paint();
+    box.onclick = async (e) => {
+      const b = e.target.closest('[data-g]'); if (!b) return;
+      const on = b.dataset.g === '1'; if (on === !!c.on) return;
+      if (on && !confirm('사장님 자료실을 공개할까요? 누구나 전자책 PDF를 받을 수 있게 돼요.')) return;
+      try { c = await api('guide-set', { on }); paint(); } catch (er) { if (er.message !== 'auth' && er.message !== 'blocked') alert('바꾸지 못했어요. 잠시 뒤 다시 해 주세요.'); }
+    };
   }
 
   // ───── 매출 탭(공용 revenue.js, 주방 주문 기록으로 날짜별 주문·음식별 매출) ─────

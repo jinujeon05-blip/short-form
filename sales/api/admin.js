@@ -29,6 +29,9 @@ module.exports = async (req, res) => {
       const c = await P.readCfg(true);
       return res.json({ shops: c.shops, defaults: [...P.listingSet()], designs: c.designs || {}, design: c.design || 'basic', msgs: c.msgs || {}, msg: c.msg || 'notice' });
     }
+    if (action === 'guide-get') { // 사장님 자료실(/guide) 공개 스위치
+      return res.json(await require('./_guide').readCfg());
+    }
     if (action === 'log-list') {
       const days = [0, 1, 2].map((i) => L.dateOf(Date.now() - i * 86400000));
       const rows = [];
@@ -54,6 +57,11 @@ module.exports = async (req, res) => {
       const c = await P.setAllMsg(body.msg);
       await L.logEvent('admin', 'popup-msg', 'all');
       return res.json({ ok: true, msgs: c.msgs, msg: c.msg });
+    }
+    if (action === 'guide-set') {
+      const c = await require('./_guide').setOn(body.on === true);
+      await L.logEvent('admin', c.on ? 'guide-on' : 'guide-off', 'na');
+      return res.json(c);
     }
     const shop = String(body.shop || '');
     if (!L.validShop(shop)) return res.status(400).json({ error: 'bad_shop' });

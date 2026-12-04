@@ -6,6 +6,14 @@ module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'OPTIONS') { res.setHeader('Access-Control-Allow-Headers', 'content-type'); return res.status(204).end(); }
+  // 사장님 자료실 공개 여부(2026-12-04, 함수 수를 늘리지 않으려고 여기에): 켜졌을 때만 PDF 무작위 이름을 알려 준다
+  if (req.method === 'GET' && req.query.guide) {
+    try {
+      const G = require('./_guide'), c = await G.readCfg();
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=20, stale-while-revalidate=60');
+      return res.json(c.on ? { on: true, files: G.FILES } : { on: false });
+    } catch (e) { console.error('guide 읽기 실패', e && e.message); return res.json({ on: false }); }
+  }
   if (req.method !== 'POST') return res.status(405).end();
   try {
     let b = req.body;

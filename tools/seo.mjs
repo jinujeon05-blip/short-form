@@ -350,7 +350,7 @@ const salesChanged = ONLY.length ? false : inject(`${sales}/index.html`, block([
   `<meta property="og:url" content="${main}">`,
   `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'QR Menu Asia', url: main })}</script>`,
 ]));
-const all = [main, `${main}stores/`, `${main}guide/`, ...shopUrls]; // guide = 사장님 자료실(2026-12-04)
+const all = [main, `${main}stores/`, ...shopUrls]; // 사장님 자료실 guide/ 는 숨김 동안 뺌(2026-12-04, 정식 공개 때 다시 넣기)
 writeIfChanged(`${sales}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /owner/\nDisallow: /report/\nDisallow: /api/\nSitemap: ${main}sitemap.xml\n`);
 const salesMod = (u) => shopMod[u] || (!salesChanged && lastmodOf(`${sales}/sitemap.xml`, u)) || today;
 writeIfChanged(`${sales}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((u) => `  <url><loc>${u}</loc><lastmod>${salesMod(u)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
