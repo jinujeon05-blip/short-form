@@ -2156,7 +2156,7 @@ def read_usage(f):
     models, agents, kinds = {}, {}, {}
     # 담당별 실측(2026-11-29 캡틴 '나-1'): 담당 안 메시지(parent_tool_use_id)의 usage 를 다시 읽은 양까지 더한다.
     # 완료 알림의 total_tokens 는 다시 읽은 양이 빠져 10분의 1로 보였다(서울곱창 finder 8.5만 → 실제 75만).
-    agent_of, full, seen = {}, {}, set()
+    agent_of, full, seen, calls = {}, {}, set(), {}
     peak, has_delta = {}, False  # peak: 대화 id → 모델별 가장 큰 누적값
     denied = images = agy = 0
     main = None
@@ -2227,8 +2227,10 @@ def read_usage(f):
                         else:
                             lab = b.get("name") + " " + " ".join(str(inp.get("command") or inp.get("pattern") or "").split())[:60]
                         call_of[b["id"]] = (who_now, lab)
-                    if b.get("name") in ("Agent", "Task") and b.get("id"):
+                    if b.get("name") in ("Agent", "Task") and b.get("id") and b["id"] not in agent_of:
                         agent_of[b["id"]] = b["input"].get("subagent_type") or "general-purpose"
+                        # 담당 호출 횟수(2026-12-04 캡틴: 보고에 토큰만 있고 몇 번 불렀는지가 없었음)
+                        calls[agent_of[b["id"]]] = calls.get(agent_of[b["id"]], 0) + 1
                     if top and b.get("name") == "Read" and str(b["input"].get("file_path", "")).lower().endswith(IMG_EXT):
                         images += 1
                     # agy 직접 명령 + 수아 흐름(muse-build 가 뒤에서 켠 감찰관, muse-inspect 로 결과 기다림)도 agy 일로 센다
@@ -2245,7 +2247,7 @@ def read_usage(f):
     for name, n in models.items():
         by[model_short(name)] = by.get(model_short(name), 0) + n
     return {"total": sum(models.values()), "models": by, "main": model_short(main) if main else None,
-            "agents": agents, "agentsFull": full, "denied": denied, "images": images, "agy": agy, "acts": acts}
+            "agents": agents, "agentsFull": full, "calls": calls, "denied": denied, "images": images, "agy": agy, "acts": acts}
 
 
 # 가게 만들기에서 한 사람 몫이 이보다 크면 보고에 경고 한 줄(2026-12-04 캡틴 가-2 — 하나씩 막다 보면 다른 담당에서 또 늘어서,
@@ -2282,12 +2284,15 @@ def usage_table(u, warn=False):
         return ""
     man = lambda n: f"{n / 10000:,.1f}만"
     agents = {k: v for k, v in (u.get("agentsFull") or {}).items() if v}
-    rows = [f"| 비서실장({u.get('main') or '?'}) | {man(max(total - sum(agents.values()), 0))} |"]
-    rows += [f"| {k} | {man(v)} |" for k, v in sorted(agents.items(), key=lambda x: -x[1])]
+    calls = u.get("calls") or {}
+    for k in calls:  # 불렀지만 토큰 기록이 없는 담당도 줄은 보이게
+        agents.setdefault(k, 0)
+    rows = [f"| 비서실장({u.get('main') or '?'}) | - | {man(max(total - sum(agents.values()), 0))} |"]
+    rows += [f"| {k} | {calls.get(k, '?')}번 | {man(v)} |" for k, v in sorted(agents.items(), key=lambda x: -x[1])]
     nl = "\n"
     return (nl * 2 + "**실측 사용량(대시보드 계산, 다시 읽은 양 포함)**: 합계 " + man(total)
             + " (" + " · ".join(f"{k} {man(v)}" for k, v in (u.get("models") or {}).items()) + ")"
-            + nl * 2 + "| 누구 | 토큰 |" + nl + "|---|---|" + nl + nl.join(rows)
+            + nl * 2 + "| 누구 | 호출 | 토큰 |" + nl + "|---|---|---|" + nl + nl.join(rows)
             + (nl * 2 + "운영 감찰관·메뉴 검사관(agy)도 일했습니다(" + str(u.get("agy")) + "회 실행). 안티그래비티 안에서 돌아 Claude 기록에 토큰이 남지 않아 "
                "사용량은 '측정 불가'이며 위 숫자에 없습니다(Claude 한도 0, 구글 쪽 사용량은 세션에서 안 보임)." if u.get("agy") else "")
             + (usage_warnings(u) if warn else ""))
