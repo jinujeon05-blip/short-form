@@ -357,6 +357,8 @@ window.DEMOS = [
     name: "CURRY HOUSE CoCo Ichibanya CURRY HOUSE CoCo Ichibanya", type: { ko: "일본식 카레 전문점", vi: "Quán cà ri Nhật", en: "Japanese curry house", zh: "日式咖喱专门店", ja: "日本式カレー専門店" } },
   { id: "jinrobbqbn", hidden: true, url: "https://jinrobbqbn.qrmenuasia.com", shot: "img/demo-jinrobbqbn.jpg", qr: "img/qr-jinrobbqbn.svg",
     name: "진로 비비큐 박닌점 Jinro BBQ Bac Ninh", type: { ko: "고기 뷔페", vi: "Buffet nướng Hàn Quốc", en: "Korean BBQ Buffet", zh: "烤肉自助", ja: "焼肉ビュッフェ" } },
+  { id: "84koala", hidden: true, url: "https://84koala.qrmenuasia.com", shot: "img/demo-84koala.jpg", qr: "img/qr-84koala.svg",
+    name: "84 koala 84 koala", type: { ko: "한식 호프", vi: "Quán nhậu Hàn Quốc", en: "Korean Pub", zh: "韩式酒馆", ja: "韓国風パブ" } },
 ];
 
 window.T = {
@@ -415,7 +417,7 @@ window.T = {
       ["테이블 주문 시스템 (주문 알림 화면)", "별도 상담"],
     ],
     guideTitle: "사장님 안내서 무료로 받기",
-    guideSub: "QR 메뉴판 쓰는 법·가게 운영 요령을 담은 전자책(한국어·베트남어 PDF)이에요. 거래 전이라도 누구나 받아 보실 수 있어요.",
+    guideSub: "QR 메뉴판 쓰는 법·가게 운영 요령을 담은 전자책(한국어·베트남어·중국어 PDF)이에요. 거래 전이라도 누구나 받아 보실 수 있어요.",
     guideBtn: "받기 →",
     faqTitle: "자주 묻는 질문",
     faqs: [
@@ -493,7 +495,7 @@ window.T = {
       ["Hệ thống gọi món tại bàn (màn hình báo đơn)", "Tư vấn riêng"],
     ],
     guideTitle: "Tải miễn phí sổ tay cho chủ quán",
-    guideSub: "Sách điện tử về cách dùng thực đơn QR và mẹo vận hành quán (PDF tiếng Việt · tiếng Hàn). Ai cũng tải được, kể cả khi chưa hợp tác.",
+    guideSub: "Sách điện tử về cách dùng thực đơn QR và mẹo vận hành quán (PDF tiếng Việt · tiếng Hàn · tiếng Trung). Ai cũng tải được, kể cả khi chưa hợp tác.",
     guideBtn: "Tải về →",
     faqTitle: "Câu hỏi thường gặp",
     faqs: [
@@ -571,7 +573,7 @@ window.T = {
       ["Table ordering system (order alert screen)", "Ask us"],
     ],
     guideTitle: "Free owner's guide",
-    guideSub: "An e-book on using a QR menu and running your restaurant (PDF in Korean · Vietnamese). Free for anyone.",
+    guideSub: "An e-book on using a QR menu and running your restaurant (PDF in Korean · Vietnamese · Chinese). Free for anyone.",
     guideBtn: "Download →",
     faqTitle: "FAQ",
     faqs: [
@@ -649,7 +651,7 @@ window.T = {
       ["桌边点餐系统（订单提醒屏幕）", "另行咨询"],
     ],
     guideTitle: "免费领取店主指南",
-    guideSub: "介绍二维码菜单用法和餐厅经营技巧的电子书（韩语·越南语 PDF），任何人都可免费下载。",
+    guideSub: "介绍二维码菜单用法和餐厅经营技巧的电子书（中文·韩语·越南语 PDF），任何人都可免费下载。",
     guideBtn: "下载 →",
     faqTitle: "常见问题",
     faqs: [
@@ -727,7 +729,7 @@ window.T = {
       ["テーブル注文システム（注文通知画面）", "別途ご相談"],
     ],
     guideTitle: "オーナーガイドを無料で",
-    guideSub: "QRメニューの使い方とお店の運営のコツをまとめた電子書籍（韓国語・ベトナム語PDF）。どなたでも無料で受け取れます。",
+    guideSub: "QRメニューの使い方とお店の運営のコツをまとめた電子書籍（韓国語・ベトナム語・中国語PDF）。どなたでも無料で受け取れます。",
     guideBtn: "受け取る →",
     faqTitle: "よくある質問",
     faqs: [

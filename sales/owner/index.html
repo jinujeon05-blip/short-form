@@ -29,7 +29,7 @@
 <div class="wrap">
   <header>
     <h1 id="title">메뉴 관리</h1>
-    <span class="lang" id="lang"><button type="button" data-l="ko">한국어</button><button type="button" data-l="vi">Tiếng Việt</button></span>
+    <span class="lang" id="lang"><button type="button" data-l="ko">한국어</button><button type="button" data-l="vi">Tiếng Việt</button><button type="button" data-l="zh">中文</button></span>
     <button class="btn" id="sales" type="button" hidden></button>
     <button class="btn" id="loyal" type="button" hidden></button>
     <button class="btn" id="voice" type="button" hidden></button>
@@ -63,9 +63,10 @@
   const S = {
     ko: { t: '메뉴 관리', lt: '점주 로그인', ls: '가게 비밀번호를 입력해 주세요', shop: '가게 아이디 (예: ijang)', pw: '비밀번호', go: '들어가기', visits: '방문 기록', sales: '📊 매출', loyal: '🎁 단골', voice: '💬 소리함', menu: '✎ 메뉴', out: '나가기', wrong: '비밀번호가 맞지 않아요', blocked: '시도가 너무 많아 한 시간 막혔어요', fail: '잠시 뒤 다시 시도해 주세요' },
     vi: { t: 'Quản lý thực đơn', lt: 'Đăng nhập chủ quán', ls: 'Nhập mật khẩu của quán', shop: 'Mã quán (ví dụ: ijang)', pw: 'Mật khẩu', go: 'Vào', visits: 'Lượt xem', sales: '📊 Doanh thu', loyal: '🎁 Khách quen', voice: '💬 Góp ý', menu: '✎ Thực đơn', out: 'Thoát', wrong: 'Mật khẩu không đúng', blocked: 'Thử sai quá nhiều, bị khóa 1 giờ', fail: 'Vui lòng thử lại sau' },
+    zh: { t: '菜单管理', lt: '店主登录', ls: '请输入店铺密码', shop: '店铺ID（例：ijang）', pw: '密码', go: '进入', visits: '访问记录', sales: '📊 营业额', loyal: '🎁 常客', voice: '💬 顾客意见', menu: '✎ 菜单', out: '退出', wrong: '密码不正确', blocked: '尝试次数过多，已锁定一小时', fail: '请稍后再试' },
   };
   const q = new URLSearchParams(location.search);
-  let ui = q.get('lang') || (() => { try { return localStorage.getItem('owner-lang'); } catch { return null; } })() || ((navigator.language || '').startsWith('vi') ? 'vi' : 'ko');
+  let ui = q.get('lang') || (() => { try { return localStorage.getItem('owner-lang'); } catch { return null; } })() || ((navigator.language || '').startsWith('vi') ? 'vi' : (navigator.language || '').startsWith('zh') ? 'zh' : 'ko');
   if (!S[ui]) ui = 'ko';
   let shop = (q.get('shop') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const storeName = (id) => { const s = (window.STORES || []).find((x) => x.id === id); return s ? s.name : id; };
@@ -136,7 +137,7 @@
       const j = await r.json();
       const url = j && j.report;
       if (!r.ok || typeof url !== 'string' || !url.startsWith('/report/')) throw 0;
-      const w = window.open(url, '_blank'); // noopener 옵션을 주면 새 탭이 열려도 null이 반환돼 현재 탭까지 이동하므로 opener를 직접 끊는다
+      const w = window.open(url + (url.includes('?') ? '&' : '?') + 'lang=' + ui, '_blank'); // 리포트도 사장님 화면 언어로(2026-12-04) // noopener 옵션을 주면 새 탭이 열려도 null이 반환돼 현재 탭까지 이동하므로 opener를 직접 끊는다
       if (w) w.opener = null; else location.href = url;
     } catch { alert(S[ui].fail); }
   };

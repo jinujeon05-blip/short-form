@@ -23,6 +23,16 @@
       close: 'Đóng', changes: (s) => `Mã QR đổi sau ${s} giây`, how: 'Cách dùng', steps: ['Nhập ưu đãi, bật tích tem rồi lưu', 'Trên máy tính bảng/điện thoại ở quầy, bấm "Mở mã QR tích tem ở quầy"', 'Khi thanh toán, khách quét QR là được 1 tem', 'Khách đủ tem quét QR "Dùng ưu đãi" và đưa màn hình cho nhân viên'],
       offNote: 'Khi tắt tích tem, khách quét QR cũng không được tem.',
     },
+    zh: {
+      title: '集章 · 今日优惠', loyal: '常客集章', on: '开启集章', goal: '集满几个章', reward: '可获得的优惠', rewardPh: '例：赠送饮料1杯',
+      banner: '今日优惠横幅', bannerHint: '会以横幅形式显示在顾客菜单最上方。会原样显示您写的文字，请用顾客的语言书写。', text: '文字', textPh: '例：午餐泡菜汤8折（11~14点）',
+      from: '开始日期', to: '结束日期', dateHint: '日期留空则一直显示。删除文字则横幅消失。', save: '保存', saved: '已保存。顾客画面将在1分钟内显示。',
+      needReward: '开启集章前请先填写优惠内容', fail: '保存失败。请稍后再点一次。', loadFail: '加载失败。',
+      counter: '放大显示收银台集章二维码', counterHint: '结账时请把这个画面给顾客看。顾客扫码即可获得1个章（每天1次）。',
+      give: '送章', use: '使用优惠', giveHint: '请让顾客用手机相机扫描 → 获得1个章', useHint: '只让集满章的顾客扫描 → 显示已使用优惠的画面',
+      close: '关闭', changes: (s) => `二维码将在${s}秒后更换`, how: '使用方法', steps: ['先在上方设定优惠，开启集章并保存', '在收银台的平板或手机上点“放大显示收银台集章二维码”', '结账时顾客扫描二维码即可获得1个章', '集满章的顾客扫描“使用优惠”二维码，并把完成画面给员工看'],
+      offNote: '集章关闭时，顾客扫码也不会累积章。',
+    },
   };
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const CSS = `

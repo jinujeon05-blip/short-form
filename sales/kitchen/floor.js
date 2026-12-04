@@ -26,6 +26,17 @@
       lCall: "직원 호출", lBill: "계산 요청", lFood: "식사 중", lVip: "예약석",
       clear: "🧹 자리 정리 (손님 나감)", clearQ: "이 테이블을 정리할까요? 빈 자리로 돌아가요.", clearQ2: "아직 안 끝난 주문이 {n}건 있어요. 그래도 정리할까요?", cleared: "자리를 정리했어요", noOrder: "주문이 없어요", since: "시작", close: "닫기", total: "합계",
     },
+    zh: {
+      list: "列表", floor: "桌位图", edit: "✎ 编辑布局", save: "保存", cancel: "取消", addTable: "+ 桌", addDecor: "+ 装饰…",
+      addZone: "+ 区域", renZone: "区域名称", delZone: "删除区域", zoneQ: "区域名称（例：1楼、2楼、户外）", delZoneQ: "要删除这个区域以及里面所有的桌子和装饰吗？", lastZone: "至少要保留1个区域",
+      zone0: "大厅", name: "桌号", nameH: "必须与桌子二维码上的编号一致，订单才会显示在这个位置", dname: "名称", shape: "形状", round: "圆形", square: "方形", rect: "长方形", seats: "椅子", size: "大小", rot: "↻ 旋转", flip: "⇋ 翻转", copy: "⧉ 复制", del: "🗑 删除",
+      kitchen: "厨房", counter: "收银台", wc: "洗手间", door: "入口", stairs: "楼梯", wall: "墙", plant: "盆栽",
+      sEmpty: "空桌", sNew: "新订单", sCook: "制作中", sDone: "已上菜（用餐中）", more: "等", extra: "桌位图上没有的桌",
+      hint: "拖动桌子即可移动。点击桌子可修改桌号、形状、椅子数量。完成后点保存。", dirtyQ: "要放弃未保存的修改吗？", saved: "已保存布局", dup: "桌号重复：", saveFail: "保存失败 – 请重试",
+      style: "样式", st0: "基础木桌（自选椅子数）", rv: "预订座", bg: "地面", bg0: "基础", bgwood: "原木地板", bgcheck: "格子地砖", bgbeige: "米色地砖",
+      lCall: "呼叫员工", lBill: "请求买单", lFood: "用餐中", lVip: "预订座",
+      clear: "🧹 收桌（顾客已走）", clearQ: "要收拾这张桌子吗？将恢复为空桌。", clearQ2: "这张桌还有{n}个订单未完成。仍要收桌吗？", cleared: "已收桌", noOrder: "没有订单", since: "开始", close: "关闭", total: "合计",
+    },
   };
   // 장식: 문(입구)·벽은 여기서, 나머지는 floor-icons.js(QKIcons)의 그림 아이콘
   const IC = (window.QKIcons && window.QKIcons.kinds) || {};
@@ -319,7 +330,7 @@
     function renderTable() {
       const key = openTable, x = tx(), list = active(key), sm = summary(list);
       $("tbTitle").textContent = `${ctx.t().table} ${key.toUpperCase()}`;
-      $("tbSum").textContent = list.length ? `${x.since} ${new Date(sm.first).toLocaleTimeString(ctx.lang() === "ko" ? "ko-KR" : "vi-VN", { hour: "2-digit", minute: "2-digit" })} · ${x.total} ${ctx.money(sm.total, sm.cur)}${sm.market ? " + " + ctx.t().market : ""}` : x.noOrder;
+      $("tbSum").textContent = list.length ? `${x.since} ${new Date(sm.first).toLocaleTimeString(({ ko: "ko-KR", zh: "zh-CN" }[ctx.lang()] || "vi-VN"), { hour: "2-digit", minute: "2-digit" })} · ${x.total} ${ctx.money(sm.total, sm.cur)}${sm.market ? " + " + ctx.t().market : ""}` : x.noOrder;
       $("tbList").innerHTML = list.map(([id, o]) => ctx.card(id, o)).join("");
       $("tbClear").textContent = x.clear; $("tbClear").hidden = !list.length; $("tbClose").textContent = x.close;
     }

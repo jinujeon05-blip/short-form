@@ -20,6 +20,15 @@
       fail: 'Không lưu được. Vui lòng thử lại sau.', loadFail: 'Không tải được.',
       list: 'Ý kiến gần đây', d7: '7 ngày', d30: '30 ngày', none: 'Chưa có ý kiến nào', avg: 'Trung bình', n: (k) => `${k} ý kiến`, table: 'Bàn', alerted: 'Đã báo bếp', noText: '(không ghi gì)', reload: 'Tải lại',
     },
+    zh: {
+      set: '匿名顾客意见箱', on: '开启意见箱', review: 'Google评价链接', reviewPh: 'https://g.page/r/…/review',
+      reviewHint: '从Google商家资料 → “获取评价”中复制的链接。留空则不显示Google按钮。',
+      policy: 'Google按钮对所有顾客一视同仁，与星级无关。（Google政策：只挑选好评顾客邀请评价，评价可能会被删除）',
+      how: '只有通过桌上二维码进入的顾客才能看到（通过找店铺或搜索进入的人无法使用）。顾客可通过菜单最下方的按钮，或呼叫“买单”时打分。打1~3星时，厨房屏幕会带声音弹出红色“不满提醒”（已开启厨房点单的店铺）。',
+      save: '保存', saved: '已保存。顾客画面将在1分钟内显示。', badUrl: '不是Google评价链接。请输入g.page或google.com的链接。',
+      fail: '保存失败。请稍后再点一次。', loadFail: '加载失败。',
+      list: '最近的顾客意见', d7: '7天', d30: '30天', none: '还没有意见', avg: '平均', n: (k) => `${k}条`, table: '桌', alerted: '已通知厨房', noText: '（没有留言）', reload: '刷新',
+    },
   };
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const CSS = `
@@ -64,7 +73,7 @@
     };
 
     let days = 7;
-    const fmt = (ms) => new Date(ms).toLocaleString(o.ui === 'vi' ? 'vi-VN' : 'ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const fmt = (ms) => new Date(ms).toLocaleString(({ vi: 'vi-VN', zh: 'zh-CN' }[o.ui] || 'ko-KR'), { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     const load = () => {
       $('vc-list').innerHTML = '<p class="hint">…</p>';
       call(`/api/loyal?op=voices&days=${days}&shop=${encodeURIComponent(o.shop)}`).then((j) => {

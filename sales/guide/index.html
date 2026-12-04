@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#16130f">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<title>사장님 자료실 · Tài liệu cho chủ quán | QR Menu</title>
-<meta name="description" content="QR 메뉴판 사장님 안내서(한국어·베트남어 PDF) 무료 다운로드. Tải miễn phí sổ tay cho chủ quán về thực đơn QR (PDF tiếng Việt · tiếng Hàn).">
+<title>사장님 자료실 · Tài liệu cho chủ quán · 店主资料室 | QR Menu</title>
+<meta name="description" content="QR 메뉴판 사장님 안내서(한국어·베트남어 PDF) 무료 다운로드. Tải miễn phí sổ tay cho chủ quán về thực đơn QR (PDF tiếng Việt · tiếng Hàn · tiếng Trung). 店主指南免费下载（中文 PDF）。">
 <link rel="canonical" href="https://qrmenuasia.com/guide/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qrmenuasia.com/guide/">
@@ -31,10 +31,10 @@
   .hero p { color: #d8cfc3; margin: 10px 0 0; max-width: 640px; }
   section { padding: 40px 0 0; }
   .sec-title { font-size: 24px; font-weight: 800; }
-  .books { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: -24px; }
-  .book { display: flex; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: 0 10px 28px rgba(22,19,15,.08); }
+  .books { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: -24px; }
+  .book { display: flex; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: 0 10px 28px rgba(22,19,15,.08); }
   .book.main { border-color: rgba(224,69,43,.45); }
-  .book img.cover { flex: none; width: 96px; height: 136px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
+  .book img.cover { flex: none; width: 84px; height: 119px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
   .book div { min-width: 0; display: flex; flex-direction: column; }
   .book h3 { font-size: 18px; }
   .book .meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
@@ -87,18 +87,20 @@
 <footer>© QR Menu · <a href="/">qrmenuasia.com</a></footer>
 
 <script>
-  // 전자책은 한국어·베트남어 두 가지. 화면 글도 두 언어만 둔다.
+  // 전자책은 한국어·베트남어·중국어(2026-12-04 추가). 화면 글도 세 언어.
   const BOOKS = {
     ko: { file: "owner-book-ko.pdf", cover: "cover-ko.jpg", save: "QR메뉴판_사장님안내서_한국어.pdf", pages: 56, mb: "6.6" },
     vi: { file: "owner-book-vi.pdf", cover: "cover-vi.jpg", save: "QRMenu_So-tay-chu-quan_Tieng-Viet.pdf", pages: 56, mb: "6.7" },
+    zh: { file: "owner-book-zh.pdf", cover: "cover-zh.jpg", save: "QR菜单_店主指南_中文.pdf", pages: 56, mb: "6.6" },
   };
   const T = {
     ko: {
       title: "사장님 자료실",
       sub: "QR 메뉴판을 쓰는 법부터 손님 응대·가게 홍보 요령까지 담은 사장님 안내서예요. 저희와 거래하지 않으셔도 누구나 무료로 받아 보실 수 있어요. 휴대폰에 저장해 두고 필요할 때 펼쳐 보세요.",
-      bookName: { ko: "사장님 안내서 · 한국어", vi: "사장님 안내서 · 베트남어" },
+      bookName: { ko: "사장님 안내서 · 한국어", vi: "사장님 안내서 · 베트남어", zh: "사장님 안내서 · 중국어" },
       meta: (b) => `PDF · ${b.pages}쪽 · ${b.mb}MB`,
       viNote: "직원분께 보여 주기 좋아요. 베트남어판은 지금 원어민이 다시 읽어 보는 중이에요.",
+      zhNote: "중국어판은 지금 원어민이 다시 읽어 보는 중이에요.",
       koNote: "",
       dl: "무료로 받기",
       tocTitle: "책에 담긴 내용",
@@ -109,15 +111,30 @@
     vi: {
       title: "Tài liệu cho chủ quán",
       sub: "Sổ tay cho chủ quán: từ cách dùng thực đơn QR đến mẹo tiếp khách và quảng bá quán. Ai cũng tải miễn phí được, kể cả khi chưa hợp tác với chúng tôi. Hãy lưu vào điện thoại và mở xem khi cần.",
-      bookName: { ko: "Sổ tay chủ quán · Tiếng Hàn", vi: "Sổ tay chủ quán · Tiếng Việt" },
+      bookName: { ko: "Sổ tay chủ quán · Tiếng Hàn", vi: "Sổ tay chủ quán · Tiếng Việt", zh: "Sổ tay chủ quán · Tiếng Trung" },
       meta: (b) => `PDF · ${b.pages} trang · ${b.mb}MB`,
       viNote: "Bản tiếng Việt đang được người bản xứ đọc lại. Nếu thấy chỗ nào chưa tự nhiên, xin báo cho chúng tôi.",
+      zhNote: "Bản tiếng Trung đang được người bản xứ đọc lại.",
       koNote: "",
       dl: "Tải miễn phí",
       tocTitle: "Nội dung sổ tay",
       ctaTitle: "Muốn làm thực đơn QR cho quán mình?",
       ctaSub: "Chỉ cần gửi ảnh thực đơn, chúng tôi làm thực đơn 5 ngôn ngữ cho quán.",
       ctaBtn: "Xem chi tiết →",
+    },
+    zh: {
+      title: "店主资料室",
+      sub: "店主指南：从QR菜单的用法，到接待客人、宣传店铺的技巧，全都写在里面。即使还没有和我们合作，任何人都可以免费下载。存到手机里，需要时随时打开看。",
+      bookName: { ko: "店主指南 · 韩语", vi: "店主指南 · 越南语", zh: "店主指南 · 中文" },
+      meta: (b) => `PDF · ${b.pages}页 · ${b.mb}MB`,
+      viNote: "适合给越南员工看。",
+      zhNote: "中文版正在请母语人士校对，如有不通顺的地方，欢迎告诉我们。",
+      koNote: "",
+      dl: "免费下载",
+      tocTitle: "指南内容",
+      ctaTitle: "想为自己的店做一份QR菜单？",
+      ctaSub: "只要发来菜单照片，我们就为您制作5种语言的菜单。",
+      ctaBtn: "了解详情 →",
     },
   };
   // 차례 = owner-book/ko.html·vi.html 의 차례와 같게
@@ -146,6 +163,18 @@
       ["Mẹo quảng bá quán", "Hình mạng xã hội · Google Maps · Zalo · Facebook"],
       ["Câu hỏi thường gặp · Khi gặp sự cố", "Không có tiếng · máy in · tem · liên hệ"],
     ],
+    zh: [
+      ["开始使用", "QR菜单是什么，能给店里带来什么好处"],
+      ["了解客人看到的画面", "语言 · 照片 · 购物车 · 点菜单 · 呼叫服务员 · 已点菜品"],
+      ["店主画面：修改菜单", "登录 · 价格 · 售罄 · 照片 · 店铺信息 · 今日优惠"],
+      ["厨房画面与小票打印机", "接单 · 桌位图 · 连接打印机"],
+      ["看数字：营业额与访问", "按日期 · 按菜品的营业额，访问报告"],
+      ["培养常客", "集章 · 顾客意见 · 谷歌评价"],
+      ["店铺经营技巧", "QR卡片放哪里 · 员工培训 · 每日检查表"],
+      ["对客人说的话", "不同情况下的说话例句"],
+      ["店铺宣传技巧", "社交媒体图片 · 谷歌地图 · Zalo · Facebook"],
+      ["常见问题 · 遇到问题时", "没有声音 · 打印机 · 集章 · 联系方式"],
+    ],
   };
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -154,12 +183,12 @@
     const t = T[lang];
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t[el.dataset.t]; });
-    $("langs").innerHTML = [["ko", "한국어"], ["vi", "Tiếng Việt"]].map(([c, n]) =>
+    $("langs").innerHTML = [["ko", "한국어"], ["vi", "Tiếng Việt"], ["zh", "中文"]].map(([c, n]) =>
       `<button type="button" data-l="${c}" aria-pressed="${c === lang}">${n}</button>`).join("");
     // 지금 언어의 책을 먼저, 다른 언어 책을 옆에
-    const order = lang === "vi" ? ["vi", "ko"] : ["ko", "vi"];
+    const order = [lang, ...["ko", "vi", "zh"].filter((k) => k !== lang)];
     $("books").innerHTML = order.map((k, i) => {
-      const b = BOOKS[k], note = k === "vi" ? t.viNote : t.koNote;
+      const b = BOOKS[k], note = t[k + "Note"] || "";
       return `<div class="book ${i === 0 ? "main" : ""}">
         <img class="cover" src="${b.cover}" alt="" width="96" height="136" loading="lazy">
         <div><h3>${esc(t.bookName[k])}</h3><span class="meta">${esc(t.meta(b))}</span>
@@ -177,7 +206,7 @@
   const q = new URLSearchParams(location.search).get("lang");
   let saved = null; try { saved = localStorage.getItem("guideLang"); } catch (e) {}
   const phone = (navigator.languages || [navigator.language || ""]).join(",").toLowerCase();
-  render(T[q] ? q : T[saved] ? saved : /(^|,)ko/.test(phone) ? "ko" : "vi");
+  render(T[q] ? q : T[saved] ? saved : /(^|,)ko/.test(phone) ? "ko" : /(^|,)zh/.test(phone) ? "zh" : "vi");
 </script>
 </body>
 </html>

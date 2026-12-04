@@ -104,7 +104,7 @@
   <input class="pin" id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="8">
   <button class="btn big primary" id="lGo"></button>
   <div class="err" id="lErr"></div>
-  <p style="margin-top:18px"><button class="btn hb" data-lang="vi">Tiếng Việt</button> <button class="btn hb" data-lang="ko">한국어</button></p>
+  <p style="margin-top:18px"><button class="btn hb" data-lang="vi">Tiếng Việt</button> <button class="btn hb" data-lang="ko">한국어</button> <button class="btn hb" data-lang="zh">中文</button></p>
 </div>
 
 <div class="center" id="vStart" hidden>
@@ -142,7 +142,7 @@
 
 <div class="sheet" id="vSet" hidden><div>
   <h3 id="tSet"></h3>
-  <div class="row"><span id="tLang"></span><select id="oLang"><option value="vi">Tiếng Việt</option><option value="ko">한국어</option></select></div>
+  <div class="row"><span id="tLang"></span><select id="oLang"><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="zh">中文</option></select></div>
   <div class="row"><span><span id="tName"></span><small id="tNameH"></small></span><input type="text" id="oName" maxlength="30"></div>
   <div class="row"><span><span id="tPrinter"></span><small id="tPrinterH"></small></span><select id="oPrinter"></select></div>
   <div class="row"><span id="tPaper"></span><select id="oPaper"><option value="58">58mm</option><option value="80">80mm</option></select></div>
@@ -218,8 +218,19 @@
       push: "휴대폰 알림", pushH: "직원이 주문을 접수하면 이 폰이 울려요 (화면이 꺼져 있어도)", testPush: "알림 시험",
       pushOk: "켜졌어요. 주문이 접수되면 이 폰으로 알림이 와요.", pushNoSup: "이 브라우저는 알림을 지원하지 않아요.", pushIos: "아이폰·아이패드: 공유 버튼 → ‘홈 화면에 추가’ 후, 그 아이콘으로 열어서 여기서 다시 켜 주세요.", pushDeny: "알림이 막혀 있어요. 브라우저 설정에서 알림을 허용한 뒤 다시 해 주세요.", pushFail: "알림을 켜지 못했어요. 잠시 뒤 다시 해 주세요.", pushSent: "{n}대에 시험 알림을 보냈어요", pushNone: "알림을 켠 폰이 없어요", pushMany: "알림은 30대까지 켤 수 있어요.",
       help: "블루투스 프린터: 안드로이드 기기에 무료 앱 “RawBT” 설치 → 프린터 블루투스 연결 → RawBT에서 프린터 선택 → 여기서 “시험 인쇄”. 아이폰·아이패드는 “브라우저 인쇄”를 쓰세요." },
+    zh: { login: "厨房屏幕登录", loginH: "请输入管理员提供的6位PIN码。", go: "进入", wrong: "PIN码不正确", blocked: "输错次数过多。请1小时后再试。", noShop: "网址中缺少店铺ID（?shop=…）",
+      start: "开始接单", startH: "点击按钮后，新订单提示音会开启，屏幕也不会熄灭。", startGo: "▶ 开始",
+      cNew: "新订单", cCook: "制作中", cDone: "已完成（今天）", accept: "接单", done: "完成", print: "打印", cancel: "取消", undo: "撤销", none: "没有订单", table: "桌", ago: "分钟前", now: "刚刚",
+      total: "合计", market: "时价", test: "测试", ok: "已连接", bad: "连接中断 – 正在重试", off: "本店的线上点单已关闭。顾客暂时无法下单（请在admin中开启）。", cancelQ: "要取消这个订单吗？",
+      set: "本设备设置", lang: "语言", name: "设备名称", nameH: "例：厨房1、收银台", printer: "打印机", printerH: "默认由管理员设定", paper: "纸张宽度", auto: "新订单自动打印", autoH: "需要RawBT应用。如果没有自动打印，请点“打印”按钮。", sound: "提示音", vol: "音量大小", volH: "如果设备音量很小，网页无法再调大。请把设备音量调到最大。", v1: "中等", v2: "大声", v3: "超大声", tone: "提示音类型", tones: ["叮咚门铃", "三声提示音", "铃铃电话声", "嘟嘟嘟（嘈杂的厨房）", "木琴（柔和）"],
+      pRawbt: "蓝牙打印机（RawBT应用）", pBrowser: "浏览器打印", pNone: "不打印", testPrint: "测试打印", testSound: "测试声音", out: "退出登录", close: "关闭", newOrder: "新订单", printed: "已发送打印指令",
+      newCall: "顾客呼叫", callOk: "确认", gCancel: "顾客取消", gEdit: "顾客修改", repl: "修改 #{n}", replP: "修改订单 — 替换 #{n}", gCancelT: "顾客取消了订单", req: { water: "请送水", refill: "加小菜", ice: "请送冰块", utensils: "小碟、筷子和勺子", bill: "请买单", staff: "呼叫员工", voice: "不满提醒" }, voiceH: "请马上去桌边看看",
+      push: "手机通知", pushH: "员工接单后，这部手机会响（屏幕熄灭时也会）", testPush: "测试通知",
+      pushOk: "已开启。订单被接收后，这部手机会收到通知。", pushNoSup: "此浏览器不支持通知。", pushIos: "iPhone/iPad：点“分享”按钮 → “添加到主屏幕”，然后从该图标打开，并在这里重新开启。", pushDeny: "通知被禁止了。请在浏览器设置中允许通知后再试。", pushFail: "无法开启通知。请稍后再试。", pushSent: "已向{n}台设备发送测试通知", pushNone: "没有开启通知的手机", pushMany: "最多可开启30台设备的通知。",
+      help: "蓝牙打印机：在安卓设备上安装免费应用“RawBT” → 连接打印机蓝牙 → 在RawBT中选择打印机 → 回到这里点“测试打印”。iPhone/iPad请使用“浏览器打印”。" },
   };
-  let lang = get("lang", (navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "vi");
+  let lang = get("lang", (navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "vi");
+  if (!["ko", "vi", "zh"].includes(lang)) lang = "vi";
   const t = () => TX[lang];
   let token = OP || get("token", ""), since = 0, cfg = { on: false, poll: 15, printer: "rawbt", paper: 58 };
   const orders = new Map(); // id → { status, data }
@@ -263,7 +274,7 @@
   }
   function logout() {
     token = ""; set("token", ""); stop(); orders.clear(); since = 0; view("vLogin");
-    if (OP) { ss((s) => s.removeItem(OPK)); $("lHelp").textContent = lang === "ko" ? "운영자 열쇠가 끝났어요(2시간). 관리 화면에서 [배치 편집]을 다시 눌러 주세요." : "Phiên quản lý đã hết hạn. Hãy mở lại từ trang admin."; }
+    if (OP) { ss((s) => s.removeItem(OPK)); $("lHelp").textContent = ({ ko: "운영자 열쇠가 끝났어요(2시간). 관리 화면에서 [배치 편집]을 다시 눌러 주세요.", zh: "管理员钥匙已过期（2小时）。请在管理画面重新点击[编辑桌位图]。" }[lang] || "Phiên quản lý đã hết hạn. Hãy mở lại từ trang admin."); }
   }
 
   async function login() {
@@ -318,7 +329,7 @@
     timer = setTimeout(poll, wait * 1000);
   }
   function stop() { clearTimeout(timer); timer = null; }
-  function setConn(ok) { $("dot").className = "dot " + (ok ? "ok" : "bad"); $("hSt").textContent = ok ? `${t().ok} · ${new Date().toLocaleTimeString(lang === "ko" ? "ko-KR" : "vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}` : t().bad; }
+  function setConn(ok) { $("dot").className = "dot " + (ok ? "ok" : "bad"); $("hSt").textContent = ok ? `${t().ok} · ${new Date().toLocaleTimeString(({ ko: "ko-KR", zh: "zh-CN" }[lang] || "vi-VN"), { hour: "2-digit", minute: "2-digit", second: "2-digit" })}` : t().bad; }
 
   async function setStatus(id, status) {
     const o = orders.get(id) || calls.get(id); if (!o) return;
@@ -335,7 +346,7 @@
     const acts = o.status === "new" ? `<button class="go" data-s="cooking" data-id="${id}">${x.accept}</button><button class="sm" data-p="${id}">🖨 ${x.print}</button><button class="sm" data-s="cancel" data-id="${id}">✕</button>`
       : o.status === "cooking" ? `<button class="fin" data-s="done" data-id="${id}">✓ ${x.done}</button><button class="sm" data-p="${id}">🖨 ${x.print}</button><button class="sm" data-s="cancel" data-id="${id}">✕</button>`
       : `<button class="sm" data-p="${id}">🖨 ${x.print}</button>`;
-    return `<article class="o ${o.status}"><div class="oh"><span class="no">#${d.no}</span><span class="tb">${esc(x.table)} ${esc(d.table)}</span>${d.test ? `<span class="tag">${x.test}</span>` : ""}${d.repl ? `<span class="tag ed">✏️ ${esc(x.repl.replace("{n}", d.repl))}</span>` : ""}${o.by ? `<span class="tag gx">${esc(o.by === "e" ? x.gEdit : x.gCancel)}</span>` : ""}<span class="tm">${new Date(d.at).toLocaleTimeString(lang === "ko" ? "ko-KR" : "vi-VN", { hour: "2-digit", minute: "2-digit" })} · ${ago(d.at)}</span></div>
+    return `<article class="o ${o.status}"><div class="oh"><span class="no">#${d.no}</span><span class="tb">${esc(x.table)} ${esc(d.table)}</span>${d.test ? `<span class="tag">${x.test}</span>` : ""}${d.repl ? `<span class="tag ed">✏️ ${esc(x.repl.replace("{n}", d.repl))}</span>` : ""}${o.by ? `<span class="tag gx">${esc(o.by === "e" ? x.gEdit : x.gCancel)}</span>` : ""}<span class="tm">${new Date(d.at).toLocaleTimeString(({ ko: "ko-KR", zh: "zh-CN" }[lang] || "vi-VN"), { hour: "2-digit", minute: "2-digit" })} · ${ago(d.at)}</span></div>
       <ul>${items}</ul>${d.note ? `<div class="nt">${esc(d.note)}</div>` : ""}<div class="tot">${x.total} ${money(d.total, d.currency)}${d.market ? ` + ${x.market}` : ""}</div><div class="acts">${acts}</div></article>`;
   }
   // 직원 호출: 아직 [확인] 안 한 것(1시간 안, 그 테이블 '자리 정리' 전 것은 뺌)
@@ -459,7 +470,7 @@
     add(`#${d.no}${d.test ? "  [TEST]" : ""}`, 22, 700, "left", 2);
     if (d.repl) add(`✎ ${t().replP.replace("{n}", d.repl)}`, 22, 800, "left", 4);
     add(`${t().table} ${d.table}`, 40, 800, "left", 4);
-    add(new Date(d.at).toLocaleString(lang === "ko" ? "ko-KR" : "vi-VN"), 18, 400, "left", 4);
+    add(new Date(d.at).toLocaleString(({ ko: "ko-KR", zh: "zh-CN" }[lang] || "vi-VN")), 18, 400, "left", 4);
     rule();
     d.items.forEach((it) => { add(`${it.q} × ${it.name}`, 26, 700, "left", 2); if (it.sub && it.sub !== it.name) add(`   ${it.sub}`, 18, 400, "left", 4); });
     rule();
@@ -533,7 +544,7 @@
 
   function start() {
     started = true; view("vMain"); $("hName").textContent = shop;
-    if (OP) { $("hName").insertAdjacentHTML("beforeend", ` <span class="opb">${lang === "ko" ? "운영자 모드" : "Quản lý"}</span>`); setTab("floor"); $("hTabs").hidden = true; poll(); }
+    if (OP) { $("hName").insertAdjacentHTML("beforeend", ` <span class="opb">${({ ko: "운영자 모드", zh: "管理员模式" }[lang] || "Quản lý")}</span>`); setTab("floor"); $("hTabs").hidden = true; poll(); }
     else { try { audioOut(); } catch {} setTab(tab); keepAwake(); poll(); beat(); setInterval(beat, 5 * 60e3); }
     setInterval(() => { if (orders.size || calls.size) render(); }, 60e3); // '몇 분 전' 갱신
   }
@@ -543,7 +554,7 @@
   const floor = window.QKFloor ? QKFloor.init({ $, esc, money, ago, card, call, toast, get, set, orders, lang: () => lang, t, hasCall: (key) => pendingCalls().some(([, c]) => norm(c.data.table) === key),
     callOf: (key) => { const l = pendingCalls().filter(([, c]) => norm(c.data.table) === key); return !l.length ? "" : l.some(([, c]) => c.data.req === "bill") ? "bill" : l[0][1].data.req || "staff"; } }) : null;
   function setTab(v) {
-    if (v === "list" && floor && floor.editing()) return toast(lang === "ko" ? "배치 편집을 먼저 저장하거나 취소해 주세요" : "Hãy Lưu hoặc Hủy sửa sơ đồ trước");
+    if (v === "list" && floor && floor.editing()) return toast(({ ko: "배치 편집을 먼저 저장하거나 취소해 주세요", zh: "请先保存或取消桌位图编辑" }[lang] || "Hãy Lưu hoặc Hủy sửa sơ đồ trước"));
     tab = floor ? v : "list"; set("tab", tab);
     $("hTabs").hidden = !floor; $("hTabL").classList.toggle("on", tab === "list"); $("hTabF").classList.toggle("on", tab === "floor");
     $("lView").hidden = tab !== "list"; $("fView").hidden = tab !== "floor";
@@ -617,7 +628,7 @@
   $("oTone").onchange = () => { set("tone", $("oTone").value); beep(true); };
   $("bTestSound").onclick = () => beep(true);
   $("oPush").onchange = pushToggle; $("bTestPush").onclick = pushTest;
-  $("bTestPrint").onclick = () => printData({ no: 0, test: true, table: "TEST", at: Date.now(), note: lang === "ko" ? "시험 인쇄 · 한글 Tiếng Việt" : "In thử · Tiếng Việt 한글", currency: "₫", total: 150000, market: false, items: [{ q: 2, name: "Phở bò tái", sub: "소고기 쌀국수", price: 100000 }, { q: 1, name: "Trà đá", sub: "아이스티", price: 50000 }] });
+  $("bTestPrint").onclick = () => printData({ no: 0, test: true, table: "TEST", at: Date.now(), note: ({ ko: "시험 인쇄 · 한글 Tiếng Việt", zh: "测试打印 · 中文 Tiếng Việt 한글" }[lang] || "In thử · Tiếng Việt 한글"), currency: "₫", total: 150000, market: false, items: [{ q: 2, name: "Phở bò tái", sub: "소고기 쌀국수", price: 100000 }, { q: 1, name: "Trà đá", sub: "아이스티", price: 50000 }] });
   $("bOut").onclick = () => { $("vSet").hidden = true; logout(); };
   window.__qk = { orders, calls, ticketCanvas, escpos }; // 시험용
 

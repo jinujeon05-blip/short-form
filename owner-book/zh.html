@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QR菜单 店主指南</title>
+<style>
+  :root {
+    --ink: #2a2522; --soft: #6b625b; --bg: #f3ede4; --paper: #fffaf3; --line: #eadfce;
+    --main: #e8601c; --main-soft: #fde9dc; --green: #2f8f5b; --green-soft: #e3f3e9;
+    --blue: #2b6cb0; --blue-soft: #e4eef9; --red: #e03131; --red-soft: #fde4e4; --gold: #f2c12e;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Microsoft YaHei", "微软雅黑", "Malgun Gothic", sans-serif; font-size: 13.5pt; line-height: 1.6; word-break: normal; line-break: strict; counter-reset: pg; }
+  .page { position: relative; width: 210mm; height: 297mm; margin: 0 auto 10mm; padding: 16mm 15mm 18mm; background: var(--paper); overflow: hidden; page-break-after: always; break-after: page; counter-increment: pg; }
+  .page:not(.cover)::after { content: counter(pg); position: absolute; bottom: 8mm; left: 0; right: 0; text-align: center; font-size: 11pt; color: var(--soft); }
+  .page:not(.cover)::before { content: "QR菜单 店主指南"; position: absolute; top: 7mm; right: 15mm; font-size: 9.5pt; color: #b3a796; }
+  h1, h2, h3, p { margin: 0; }
+  h2 { font-size: 21pt; line-height: 1.3; margin-bottom: 4mm; }
+  h2 .no { display: inline-block; min-width: 13mm; padding: 0 2.5mm; margin-right: 2.5mm; border-radius: 3mm; background: var(--main); color: #fff; font-size: 16pt; text-align: center; vertical-align: 2px; }
+  h3 { font-size: 15.5pt; margin: 0 0 2mm; }
+  p + p { margin-top: 2mm; }
+  b.hl { background: linear-gradient(transparent 55%, #ffe08a 55%); }
+
+  /* 표지 */
+  .cover { padding: 0; background: linear-gradient(160deg, #e8601c 0%, #f08a3c 55%, #f6b15d 100%); color: #fff; }
+  .cover .in { position: absolute; inset: 0; padding: 26mm 18mm; display: flex; flex-direction: column; }
+  .cover .tag { align-self: flex-start; padding: 2mm 5mm; border-radius: 99px; background: rgba(255,255,255,.22); font-size: 13pt; font-weight: 700; }
+  .cover h1 { margin-top: 10mm; font-size: 40pt; line-height: 1.22; letter-spacing: -1px; }
+  .cover .sub { margin-top: 6mm; font-size: 16pt; opacity: .95; }
+  .cover .phones { position: absolute; right: 16mm; bottom: 52mm; display: flex; gap: 6mm; align-items: flex-end; }
+  .cover .phones .phone { width: 54mm; transform: rotate(-4deg); }
+  .cover .phones .phone + .phone { width: 47mm; transform: rotate(5deg); margin-bottom: 14mm; }
+  .cover .bottom { margin-top: auto; font-size: 13pt; line-height: 1.7; }
+  .cover .bottom b { font-size: 17pt; display: block; }
+
+  /* 폰 틀 */
+  .phone { display: block; width: 100%; border: 2.2mm solid #1d1b1a; border-radius: 6mm; overflow: hidden; background: #1d1b1a; box-shadow: 0 2mm 6mm rgba(60,30,10,.18); }
+  .phone img { display: block; width: 100%; border-radius: 3.6mm; }
+  .card-img { display: block; width: 100%; border-radius: 3mm; box-shadow: 0 2mm 6mm rgba(60,30,10,.18); }
+
+  /* 장 시작 */
+  .chap { background: var(--main); color: #fff; }
+  .chap::before, .chap::after { color: rgba(255,255,255,.75) !important; }
+  .chap .big { font-size: 80pt; font-weight: 800; line-height: 1; opacity: .35; margin-top: 18mm; }
+  .chap h2 { font-size: 34pt; margin-top: 2mm; }
+  .chap .lead { font-size: 16pt; margin-top: 4mm; }
+  .chap .learn { margin-top: 14mm; background: #fff; color: var(--ink); border-radius: 5mm; padding: 8mm 9mm; }
+  .chap .learn h3 { color: var(--main); }
+  .chap .box { color: var(--ink); }
+  .chap .learn ol { margin: 0; padding-left: 7mm; font-size: 14.5pt; }
+  .chap .learn li + li { margin-top: 1.5mm; }
+
+  /* 배우기 칸 */
+  .lesson { display: grid; grid-template-columns: 47mm 1fr; gap: 7mm; align-items: start; }
+  .lesson + .lesson { margin-top: 8mm; padding-top: 7mm; border-top: 0.6mm dashed var(--line); }
+  .lesson.two { grid-template-columns: 1fr 1fr; justify-items: center; }
+  .lesson.two > div { width: 56mm; max-width: 100%; }
+  .lesson.solo { grid-template-columns: 66mm 1fr; }
+  .lesson.wide { grid-template-columns: 68mm 1fr; }
+  .shots { display: flex; gap: 4mm; }
+  .shots .phone { flex: 1; }
+  .cap { margin-top: 2mm; text-align: center; font-size: 10.5pt; color: var(--soft); }
+  ol.num { list-style: none; margin: 3mm 0 0; padding: 0; counter-reset: n; }
+  ol.num > li { position: relative; padding-left: 11mm; min-height: 9mm; counter-increment: n; }
+  ol.num > li + li { margin-top: 2.6mm; }
+  ol.num > li::before { content: counter(n); position: absolute; left: 0; top: 0.4mm; width: 8mm; height: 8mm; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; font-size: 13pt; line-height: 8mm; text-align: center; }
+  ol.step { list-style: none; margin: 3mm 0 0; padding: 0; counter-reset: s; }
+  ol.step > li { position: relative; padding: 2.4mm 3mm 2.4mm 15mm; background: #fff; border: 0.4mm solid var(--line); border-radius: 3mm; counter-increment: s; }
+  ol.step > li + li { margin-top: 2mm; }
+  ol.step > li::before { content: "第" counter(s) "步"; position: absolute; left: 2.6mm; top: 2.6mm; font-size: 9.5pt; font-weight: 800; color: var(--main); }
+  .box { margin-top: 4mm; padding: 3.5mm 4.5mm; border-radius: 3.5mm; font-size: 12.5pt; }
+  .box b:first-child { display: block; font-size: 13pt; margin-bottom: 0.6mm; }
+  .tip { background: var(--green-soft); border-left: 2mm solid var(--green); }
+  .tip b:first-child { color: var(--green); }
+  .warn { background: var(--red-soft); border-left: 2mm solid var(--red); }
+  .warn b:first-child { color: var(--red); }
+  .note { background: var(--blue-soft); border-left: 2mm solid var(--blue); }
+  .note b:first-child { color: var(--blue); }
+  .say { margin-top: 4mm; padding: 3.5mm 5mm; border-radius: 5mm 5mm 5mm 1mm; background: #fff; border: 0.5mm solid var(--main); font-size: 12.5pt; }
+  .say::before { content: "🗣 请这样对客人说"; display: block; font-size: 10pt; font-weight: 800; color: var(--main); margin-bottom: 0.6mm; }
+  .tagline { display: inline-block; padding: 0.5mm 3mm; border-radius: 99px; font-size: 10.5pt; font-weight: 700; vertical-align: 2px; }
+  .t-base { background: var(--green-soft); color: var(--green); }
+  .t-ask { background: var(--blue-soft); color: var(--blue); }
+  .t-self { background: var(--main-soft); color: var(--main); }
+
+  /* 목차·카드 */
+  .toc { list-style: none; margin: 5mm 0 0; padding: 0; }
+  .toc li { display: flex; gap: 5mm; align-items: center; padding: 3mm 0; border-bottom: 0.4mm solid var(--line); font-size: 14.5pt; }
+  .toc .n { flex: none; width: 11mm; height: 11mm; border-radius: 3mm; background: var(--main); color: #fff; font-weight: 800; text-align: center; line-height: 11mm; }
+  .toc small { display: block; font-size: 11pt; color: var(--soft); line-height: 1.4; }
+  .toc .soon .n { background: #cbbfae; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 5mm; }
+  .card { background: #fff; border: 0.4mm solid var(--line); border-radius: 4mm; padding: 4mm 5mm; }
+  .card .ic { font-size: 22pt; line-height: 1.2; }
+  .card h3 { font-size: 14pt; margin: 1mm 0 0.5mm; }
+  .card p { font-size: 12pt; color: var(--soft); line-height: 1.5; }
+  .flow { display: flex; align-items: stretch; gap: 3mm; margin-top: 5mm; }
+  .flow > div { flex: 1; background: #fff; border: 0.4mm solid var(--line); border-radius: 4mm; padding: 4mm 3mm; text-align: center; font-size: 12.5pt; }
+  .flow > div .ic { font-size: 28pt; display: block; }
+  .flow > i { align-self: center; font-style: normal; font-size: 18pt; color: var(--main); font-weight: 800; }
+  table.t { width: 100%; border-collapse: collapse; margin-top: 4mm; font-size: 12pt; background: #fff; }
+  table.t th, table.t td { border: 0.4mm solid var(--line); padding: 2.2mm 3mm; text-align: left; vertical-align: top; }
+  table.t th { background: var(--main-soft); }
+  .check { list-style: none; margin: 3mm 0 0; padding: 0; }
+  .check li { padding-left: 10mm; position: relative; font-size: 13.5pt; }
+  .check li + li { margin-top: 2mm; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 1mm; width: 6mm; height: 6mm; border: 0.6mm solid var(--main); border-radius: 1.2mm; background: #fff; }
+  .url { display: inline-block; padding: 1mm 3mm; border-radius: 2mm; background: #fff; border: 0.4mm solid var(--line); font-weight: 700; color: var(--blue); }
+
+  .tablet { display: block; max-width: 160mm; margin: 0 auto; border: 2mm solid #1d1b1a; border-radius: 4mm; overflow: hidden; background: #1d1b1a; box-shadow: 0 2mm 6mm rgba(60,30,10,.18); }
+  .tablet img { display: block; width: 100%; }
+  .phrase { margin-top: 3mm; background: #fff; border: 0.4mm solid var(--line); border-radius: 4mm; padding: 3mm 5mm; }
+  .phrase h3 { font-size: 13.5pt; margin-bottom: 1mm; }
+  .phrase p { margin: 1.2mm 0 0; font-size: 12.5pt; line-height: 1.5; padding-left: 12mm; position: relative; }
+  .phrase p::before { position: absolute; left: 0; top: 0.5mm; font-size: 9pt; font-weight: 800; padding: 0 1.5mm; border-radius: 1.5mm; color: #fff; }
+  /* 중국어판: 영어 줄 자리를 줄이고 .ko = 중국어 줄(주황 '中文'), .en = 한국어 줄(파랑 '韩语')로 쓴다 */
+  .phrase .ko::before { content: "中文"; background: var(--main); font-size: 8pt; }
+  .phrase .vi::before { content: "Việt"; background: var(--red); }
+  .phrase .en::before { content: "韩语"; background: var(--blue); }
+  .phrase .vi { color: #7a1f1f; } .phrase .en { color: var(--blue); font-size: 11.5pt; }
+  .faq { margin-top: 3.5mm; padding: 3mm 4.5mm; background: #fff; border: 0.4mm solid var(--line); border-radius: 3.5mm; }
+  .faq > b { display: block; font-size: 13.5pt; color: var(--main); }
+  .faq p { margin-top: 1mm; font-size: 12.5pt; }
+  table.fill td { height: 13mm; vertical-align: middle; color: #9a8f82; word-break: break-all; }
+
+  /* 폰·좁은 화면에서 볼 때 */
+  @media screen and (max-width: 820px) {
+    body { font-size: 17px; }
+    .page { width: auto; height: auto; min-height: 0; margin: 0 0 14px; padding: 34px 16px 44px; overflow: visible; }
+    .page:not(.cover)::before { right: 16px; top: 10px; }
+    .cover { min-height: 640px; }
+    .cover .in { position: relative; padding: 40px 22px; min-height: 640px; }
+    .cover h1 { font-size: 34px; }
+    .cover .phones { right: 12px; bottom: 120px; }
+    .cover .phones .phone { width: 120px; } .cover .phones .phone + .phone { width: 105px; }
+    .cover .bottom { margin-top: 260px; }
+    .chap .big { margin-top: 10px; font-size: 64px; }
+    .chap h2 { font-size: 30px; }
+    .lesson, .lesson.wide, .lesson.two, .lesson.solo { grid-template-columns: 1fr; }
+    .lesson > .shots, .lesson > div:first-child > .phone { max-width: 300px; }
+    .grid { grid-template-columns: 1fr !important; }
+    .shots { flex-direction: column; } .shots > div { max-width: 300px; }
+    ol.num[style] { columns: 1 !important; }
+    .lesson[style] { grid-template-columns: 1fr !important; }
+    .lesson > div[style] { flex-direction: column; }
+    .flow { flex-direction: column; } .flow > i { transform: rotate(90deg); }
+  }
+  @media print { body { background: none; } .page { margin: 0; box-shadow: none; } }
+  @media screen and (min-width: 821px) { body { padding: 10mm 0; } .page { box-shadow: 0 2mm 8mm rgba(0,0,0,.12); } }
+  /* 매출·주문·후기 화면 사진 = 시험용 가상 숫자 표시 (2026-12-04 공개 전 점검, 캡틴 다-1) */
+  .ex { position: relative; }
+  .ex::after { content: "画面示例 · 虚拟数字"; position: absolute; right: 2mm; top: 2mm; background: rgba(224,69,43,.94); color: #fff; font-size: 2.7mm; font-weight: 700; line-height: 1.3; padding: .7mm 2mm; border-radius: 2mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+</style>
+</head>
+<body>
+
+<!-- ───────── 표지 ───────── -->
+<section class="page cover">
+  <div class="in">
+    <span class="tag">店主专属免费指南</span>
+    <h1>QR菜单<br>店主指南</h1>
+    <p class="sub">使用方法 · 店铺运营 · 对客话术 · 宣传技巧<br>一页一页看图，慢慢跟着做。</p>
+    <div class="phones">
+      <span class="phone"><img src="img/zh/g01-home.jpg" alt="顾客菜单画面"></span>
+      <span class="phone"><img src="img/zh/o02-editor.jpg" alt="店主画面"></span>
+    </div>
+    <p class="bottom"><b>QR MENU · qrmenuasia.com</b>中文版 · 2026年12月</p>
+  </div>
+</section>
+
+<!-- ───────── 이 책 보는 법 + 차례 ───────── -->
+<section class="page">
+  <h2>本书阅读方法</h2>
+  <div class="grid" style="margin-top:2mm">
+    <div class="card"><div class="ic">🔴</div><h3>红色圆圈数字</h3><p>图中的红色数字和旁边说明的数字是一样的。请按数字顺序看。</p></div>
+    <div class="card"><div class="ic">💡</div><h3>绿色框 = 小窍门</h3><p>对做生意有帮助的小技巧。</p></div>
+    <div class="card"><div class="ic">⚠️</div><h3>红色框 = 注意</h3><p>常见的失误，请一定要读。</p></div>
+    <div class="card"><div class="ic">🗣</div><h3>气泡 = 对客人说的话</h3><p>照着念就可以。培训员工时也能用。</p></div>
+  </div>
+  <div class="box tip" style="margin-top:8mm"><b>💡 这样读</b>不用从头读到尾。今天需要哪一章，就翻到那一章，对着图用手机一起点一点。培训员工时，请一起看第2章和第8章。</div>
+</section>
+
+<section class="page">
+  <h2>目录</h2>
+  <ol class="toc">
+    <li><span class="n">1</span><div>开始使用<small>QR菜单是什么，我们店会有哪些好处</small></div></li>
+    <li><span class="n">2</span><div>了解顾客画面<small>语言 · 照片 · 购物车 · 订单 · 呼叫服务员 · 已点菜品</small></div></li>
+    <li><span class="n">3</span><div>店主画面：修改菜单<small>登录 · 价格 · 售罄 · 照片 · 店铺信息 · 今日优惠</small></div></li>
+    <li><span class="n">4</span><div>厨房屏幕和小票打印机<small>接单 · 桌位图 · 连接打印机</small></div></li>
+    <li><span class="n">5</span><div>看数字：营业额和访问<small>按日期 · 按菜品的营业额，访问报告</small></div></li>
+    <li><span class="n">6</span><div>培养常客<small>集章 · 意见箱 · Google评价</small></div></li>
+    <li><span class="n">7</span><div>店铺运营技巧<small>二维码卡片放哪里 · 员工培训 · 每日检查表</small></div></li>
+    <li><span class="n">8</span><div>对客话术<small>各种情况的话术范例</small></div></li>
+    <li><span class="n">9</span><div>店铺宣传技巧<small>社交媒体图片 · Google地图 · Zalo · Facebook</small></div></li>
+    <li><span class="n">10</span><div>常见问题 · 出问题时<small>没声音 · 打印机 · 集章 · 联系方式</small></div></li>
+  </ol>
+</section>
+
+<!-- ───────── 1장 ───────── -->
+<section class="page chap">
+  <div class="big">01</div>
+  <h2>开始使用</h2>
+  <p class="lead">QR菜单就是装在客人手机里的本店菜单。<br>一点也不难。只读这一章，今天就能用。</p>
+  <div class="learn">
+    <h3>这一章要了解的</h3>
+    <ol>
+      <li>QR菜单怎么用？</li>
+      <li>我们店会有哪些好处？</li>
+      <li>我们店开启了哪些功能？</li>
+      <li>第一天一定要做的5件事</li>
+    </ol>
+  </div>
+  <div style="position:absolute;right:15mm;bottom:22mm;width:62mm"><img class="card-img" src="img/common/qr-card.jpg" alt="桌上的二维码卡片"><p class="cap" style="color:#fff">放在桌上的二维码卡片（例：진미식당）</p></div>
+</section>
+
+<section class="page">
+  <h2><span class="no">1-1</span>QR菜单是这样用的</h2>
+  <p>客人<b class="hl">不需要下载App。</b>只要有手机相机就行。</p>
+  <div class="flow">
+    <div><span class="ic">🪑</span>客人入座</div><i>›</i>
+    <div><span class="ic">📷</span>用手机相机扫桌上的二维码卡片</div><i>›</i>
+    <div><span class="ic">📱</span>点屏幕上出现的网址，菜单就打开了</div><i>›</i>
+    <div><span class="ic">🍲</span>看着照片选菜点餐</div>
+  </div>
+  <div class="lesson wide" style="margin-top:8mm">
+    <div><span class="phone"><img src="img/zh/g01-home.jpg" alt="客人第一眼看到的画面"></span><p class="cap">客人扫码后第一眼看到的画面</p></div>
+    <div>
+      <h3>本店菜单网址</h3>
+      <p>每家店都有一个专属网址。</p>
+      <p style="margin-top:2mm"><span class="url">https://店名.qrmenuasia.com</span></p>
+      <p style="margin-top:2mm;font-size:12pt;color:var(--soft)">例）진미식당 → jinmi.qrmenuasia.com</p>
+      <div class="box tip"><b>💡 小窍门</b>请把这个网址贴在店铺的Zalo、Facebook简介里。客人来店之前也能看菜单。</div>
+      <div class="box note"><b>📌 请注意</b>放在每张桌子上的二维码卡片里有<b>桌号</b>。所以客人不用另外填桌号，订单里会自动带上。</div>
+      <div class="box warn"><b>⚠️ 注意</b>如果把二维码卡片挪到别的桌子，桌号就会错。卡片一定要放回原位。</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">1-2</span>给我们店带来的8个好处</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">🌏</div><h3>外国客人也能自己点餐</h3><p>支持韩语、英语、中文、日语、越南语5种语言。会根据客人手机的语言自动切换。</p></div>
+    <div class="card"><div class="ic">📸</div><h3>看着照片直接选</h3><p>点一下菜品照片就能放大。“这是什么菜？”的提问会变少。</p></div>
+    <div class="card"><div class="ic">✏️</div><h3>价格用手机直接改</h3><p>价格变了也不用重新印菜单。修改并保存后，1分钟内就会更新。</p></div>
+    <div class="card"><div class="ic">🚫</div><h3>售罄标记</h3><p>食材用完了，勾选一下就行。顾客画面会显示“售罄”，不会再有人点做不了的菜。</p></div>
+    <div class="card"><div class="ic">🧾</div><h3>订单减少失误</h3><p>客人选的菜会用员工的语言大字整理好。听错的情况会减少。</p></div>
+    <div class="card"><div class="ic">🔔</div><h3>呼叫服务员</h3><p>水、小菜、账单，按一下按钮就能叫人。客人不用举着手等。</p></div>
+    <div class="card"><div class="ic">🎁</div><h3>常客集章</h3><p>不用纸质优惠券，章直接积累在手机里。客人会再来。</p></div>
+    <div class="card"><div class="ic">📊</div><h3>营业额·访问数字</h3><p>哪些菜卖得好、有多少人看过菜单，都能用数字看到。</p></div>
+  </div>
+  <div class="box tip" style="margin-top:6mm"><b>💡 一句话总结</b>QR菜单 = 纸质菜单的作用（展示），加上员工的一部分工作（点餐、呼叫），再加上老板的小账本（营业额、常客）。</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">1-3</span>我们店开启的功能</h2>
+  <p>功能分为三种。请看表中的彩色标签。</p>
+  <p style="margin-top:2mm"><span class="tagline t-base">一开始就开启</span> &nbsp;<span class="tagline t-ask">告诉我们就帮您开启</span> &nbsp;<span class="tagline t-self">店主在店主画面自己开启</span></p>
+  <p style="margin-top:2mm">店主画面和厨房画面可切换为中文、韩语、越南语。</p>
+  <table class="t">
+    <tr><th style="width:34%">功能</th><th style="width:30%">开启方式</th><th>见本书哪里</th></tr>
+    <tr><td>菜单 · 5种语言 · 照片</td><td><span class="tagline t-base">一开始就开启</span></td><td>第2章</td></tr>
+    <tr><td>购物车 · 给服务员看</td><td><span class="tagline t-base">一开始就开启</span></td><td>第2章</td></tr>
+    <tr><td>修改菜品·价格·售罄·照片</td><td><span class="tagline t-base">一开始就开启</span></td><td>第3章</td></tr>
+    <tr><td>发送订单到厨房 · 呼叫服务员 · 已点菜品</td><td><span class="tagline t-ask">告诉我们就帮您开启</span></td><td>第2章 · 第4章</td></tr>
+    <tr><td>厨房屏幕 · 小票打印机</td><td><span class="tagline t-ask">告诉我们就帮您开启</span></td><td>第4章</td></tr>
+    <tr><td>查看营业额</td><td>从开启厨房点单那天起累积</td><td>第5章</td></tr>
+    <tr><td>访问记录</td><td><span class="tagline t-base">一开始就开启</span></td><td>第5章</td></tr>
+    <tr><td>常客集章 · 今日优惠横幅</td><td><span class="tagline t-self">店主自己开启</span></td><td>第3章 · 第6章</td></tr>
+    <tr><td>意见箱（顾客打星）</td><td><span class="tagline t-self">店主自己开启</span></td><td>第6章</td></tr>
+  </table>
+  <h3 style="margin-top:8mm">✅ 第一天一定要做的5件事</h3>
+  <ul class="check">
+    <li>在每张桌子上放<b>桌号正确的</b>二维码卡片。</li>
+    <li>用店主的手机亲自扫一下二维码，打开菜单看看。</li>
+    <li>加入一道菜，一直点到“给服务员看”。（第2章）</li>
+    <li>登录店主画面，只看一下某个菜的价格。（第3章）</li>
+    <li>把员工召集起来，一起翻看本书第2章。</li>
+  </ul>
+</section>
+
+<!-- ───────── 2장 ───────── -->
+<section class="page chap">
+  <div class="big">02</div>
+  <h2>了解顾客画面</h2>
+  <p class="lead">知道客人看到什么，解释起来才容易。<br>请用店主的手机亲自跟着点一点。</p>
+  <div class="learn">
+    <h3>这一章要了解的</h3>
+    <ol>
+      <li>首页和切换语言</li>
+      <li>找菜和查看大图</li>
+      <li>加入菜品和订单</li>
+      <li>给服务员看 · 发送到厨房</li>
+      <li>呼叫服务员 · 本桌已点菜品</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">2-1</span>首页和切换语言</h2>
+  <div class="lesson">
+    <div><span class="phone"><img src="img/zh/g01-home.jpg" alt="首页"></span><p class="cap">首页</p></div>
+    <div>
+      <p>扫码后，最上面是<b>店铺招牌（或Logo）</b>和店名，下面是菜单。</p>
+      <ol class="num"><li><b>语言按钮</b> — 显示当前的语言。点一下可以选其他语言。</li></ol>
+      <div class="box note"><b>📌 自动匹配</b>越南客人的手机会以越南语打开，韩国客人的手机会以韩语打开。客人不用另外操作。</div>
+    </div>
+  </div>
+  <div class="lesson">
+    <div><span class="phone"><img src="img/zh/g02-lang.jpg" alt="选择语言"></span><p class="cap">点语言按钮后的样子</p></div>
+    <div>
+      <p>国旗旁边会展开<b>5种语言</b>。</p>
+      <p>🇰🇷 한국어 · 🇬🇧 English · 🇨🇳 中文 · 🇯🇵 日本語 · 🇻🇳 Tiếng Việt</p>
+      <div class="say">“点一下右上角的按钮，就能换成您想要的语言。”</div>
+      <div class="box tip"><b>💡 小窍门</b>菜名下面会用小字同时显示越南语名称（因店而异）。员工不懂韩语，看客人的画面也能知道是什么菜。</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">2-2</span>找菜和查看大图</h2>
+  <div class="lesson">
+    <div><span class="phone"><img src="img/zh/g04-item.jpg" alt="菜品列表"></span><p class="cap">菜品列表</p></div>
+    <div>
+      <p>菜单上方有一条<b>分类名称</b>（炖锅、汤、盖饭……）。点一下就会直接跳到那一类。</p>
+      <ol class="num">
+        <li><b>菜品照片</b> — 点一下可以放大。</li>
+        <li><b>+ 加入</b> — 点一下就放进购物车。再点一次就是2份。</li>
+      </ol>
+      <div class="box tip"><b>💡 小窍门</b>有照片的菜卖得更好。没有照片的菜，请看第3章上传照片。</div>
+    </div>
+  </div>
+  <div class="lesson">
+    <div><span class="phone"><img src="img/zh/g05-zoom.jpg" alt="查看大图"></span><p class="cap">点照片后的样子</p></div>
+    <div>
+      <p>照片会占满整个屏幕，下面显示菜名。</p>
+      <p><b>点任意位置</b>就会回到菜品列表。</p>
+      <div class="say">“点一下照片，就可以看大图。”</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">2-3</span>加入菜品和订单</h2>
+  <div class="lesson">
+    <div><span class="phone"><img src="img/zh/g06-bar.jpg" alt="购物车栏"></span><p class="cap">加入菜品之后</p></div>
+    <div>
+      <ol class="num">
+        <li><b>购物车栏</b> — 显示已加入的数量和合计。点“查看订单”就会打开订单。</li>
+        <li><b>呼叫服务员</b> — 呼叫水、小菜等的按钮。（见2-5）</li>
+        <li><b>已点菜品</b> — 可以看到本桌已点的菜。（见2-5）</li>
+      </ol>
+      <div class="box note"><b>📌 请注意</b>第2、3个按钮只在开启了“发送订单到厨房”的店里才显示。</div>
+    </div>
+  </div>
+  <div class="lesson">
+    <div><span class="phone"><img src="img/zh/g07-sheet.jpg" alt="订单"></span><p class="cap">订单</p></div>
+    <div>
+      <ol class="num">
+        <li><b>数量</b> — 用 − / + 修改份数。</li>
+        <li><b>备注</b> — 可以写“少辣”、“多拿2个碟子”。</li>
+        <li><b>发送订单到厨房</b> — 订单会直接发到厨房屏幕。（仅限已开启的店）</li>
+        <li><b>给服务员看</b> — 把屏幕给员工看的方式。</li>
+      </ol>
+      <div class="box note"><b>📌 桌号</b>如果是通过二维码卡片进来的，桌号已经提前填好了。</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">2-4</span>给服务员看 · 发送到厨房</h2>
+  <div class="lesson two">
+    <div>
+      <span class="phone"><img src="img/zh/g08-staff.jpg" alt="给服务员看"></span>
+      <p class="cap">点“给服务员看”后的画面</p>
+    </div>
+    <div>
+      <span class="phone"><img src="img/zh/g09-sent.jpg" alt="发送到厨房之后"></span>
+      <p class="cap">点“发送订单到厨房”之后</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>👀 给服务员看</h3><p style="color:var(--ink)">客人把手机拿给员工看。菜名用<b>员工的语言（越南语）大字</b>显示，客人的语言用小字。桌号和合计也会显示。员工看着画面记下订单就行。</p></div>
+    <div class="card"><h3>📨 发送订单到厨房</h3><p style="color:var(--ink)">订单会<b>直接发到厨房屏幕</b>。客人画面会显示“订单已送到厨房”和<b>订单号</b>。员工不用跑到桌边。（第4章）</p></div>
+  </div>
+  <div class="say">“选好后，请点‘查看订单’，再点‘发送订单到厨房’。厨房马上就收到了。”</div>
+  <div class="box warn"><b>⚠️ 注意</b>只点“给服务员看”的话，订单不会自动传到厨房。员工一定要记下来，或者转告厨房。</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">2-5</span>呼叫服务员 · 本桌已点菜品</h2>
+  <div class="lesson">
+    <div><span class="phone"><img src="img/zh/g10-call.jpg" alt="呼叫服务员"></span><p class="cap">点“呼叫服务员”后的样子</p></div>
+    <div>
+      <p>点6个按钮中的任意一个，<b>厨房屏幕就会收到提醒</b>。</p>
+      <p style="font-size:12.5pt">💧 请给我水 · 🥢 加小菜 · 🧊 请给我冰块 · 🍽 加碗碟餐具 · 🧾 买单 · 🙋 请服务员过来</p>
+      <div class="box note"><b>📌 请注意</b>同一个按钮30秒内不能再点。这是为了防止有人乱点很多次。</div>
+      <div class="box tip"><b>💡 小窍门</b>收到提醒后，请在厨房屏幕上点[确认]。没确认之前，每30秒会响一次“叮”。</div>
+    </div>
+  </div>
+  <div class="lesson">
+    <div><span class="phone"><img src="img/zh/g11-bill.jpg" alt="已点菜品"></span><p class="cap">点“已点菜品”后的样子</p></div>
+    <div>
+      <p>同桌的朋友<b>各自用手机点的菜也全部</b>显示在同一个地方。</p>
+      <p>每道菜都会显示当前状态：<br><b>已下单 → 制作中 → 已上菜</b></p>
+      <div class="say">“点‘已点菜品’，就能看到菜做到哪一步了。”</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 3장 ───────── -->
+<section class="page chap">
+  <div class="big">03</div>
+  <h2>店主画面：<br>修改菜单</h2>
+  <p class="lead">价格、售罄、照片，店主用手机自己就能改。<br>点保存后，顾客画面会在<b>1分钟内</b>更新。</p>
+  <div class="learn">
+    <h3>这一章要了解的</h3>
+    <ol>
+      <li>进入店主画面</li>
+      <li>浏览首页</li>
+      <li>修改价格 · 标记售罄 · 换照片</li>
+      <li>说明 · BEST标记 · 店铺信息</li>
+      <li>改错时恢复</li>
+      <li>今日优惠横幅</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">3-1</span>进入店主画面</h2>
+  <div class="lesson solo">
+    <div><span class="phone"><img src="img/zh/o01-login.jpg" alt="店主登录"></span><p class="cap">登录画面</p></div>
+    <div>
+      <p>请点我们发给您的<b>店主画面网址</b>。</p>
+      <p style="margin-top:2mm"><span class="url">qrmenuasia.com/owner/?shop=店铺ID</span></p>
+      <ol class="num">
+        <li><b>密码</b> — 输入我们另外告诉您的店铺密码。</li>
+        <li><b>进入</b> — 点一下就会打开店主画面。</li>
+      </ol>
+      <div class="box tip"><b>💡 小窍门：添加到主屏幕</b>打开网址后，在浏览器菜单（⋮）里点<b>“添加到主屏幕”</b>，手机上就会出现像App一样的图标。下次一点就能进去。</div>
+      <div class="box warn"><b>⚠️ 注意</b>密码只告诉可以信任的人。输错8次会被锁定1小时。关闭窗口或过很久（12小时）就要重新输入。</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">3-2</span>浏览首页</h2>
+  <div class="lesson solo">
+    <div><span class="phone"><img src="img/zh/o02-editor.jpg" alt="店主首页"></span><p class="cap">登录后的首页</p></div>
+    <div>
+      <p>最上面右边的<b>한국어 / 中文 / Tiếng Việt</b>按钮可以切换画面文字。交给越南员工用的时候很方便。</p>
+      <ol class="num">
+        <li><b>📊 营业额</b> — 按日期、按菜品看营业额（第5章）</li>
+        <li><b>🎁 常客</b> — 集章、今日优惠横幅（3-6、第6章）</li>
+        <li><b>💬 顾客意见</b> — 顾客的星级和留言（第6章）</li>
+        <li><b>访问记录</b> — 看过菜单的人数（第5章）</li>
+        <li><b>保存并更新到顾客画面</b> — 修改之后<b class="hl">一定要点的按钮</b>。</li>
+      </ol>
+      <div class="box warn"><b>⚠️ 最常见的失误</b>只改了内容，却忘了点第5个“保存”。不保存的话，顾客画面不会变。如果上面显示“有未保存的修改”，就说明还没保存。</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">3-3</span>修改价格 · 售罄 · 照片</h2>
+  <div class="lesson">
+    <div><span class="phone"><img src="img/zh/o03-item.jpg" alt="一道菜的栏目"></span><p class="cap">一道菜的栏目</p></div>
+    <div>
+      <ol class="num">
+        <li><b>照片</b> — 现在顾客看到的照片。</li>
+        <li><b>菜品名称</b> — 上面一栏是韩语，下面一栏是越南语。</li>
+        <li>这一行有<b>售罄 · 上传照片 · 删除照片</b>按钮。</li>
+      </ol>
+      <p style="margin-top:3mm">下面是<b>价格（₫ 或 ₩）</b>栏。</p>
+      <div class="box tip"><b>💡 时价菜品</b>价格栏留空，顾客画面会显示“请询问价格”。</div>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:6mm">
+    <div>
+      <h3>💰 修改价格</h3>
+      <ol class="step">
+        <li>点要修改的菜的价格栏。</li>
+        <li>只写数字。例）<b>120000</b></li>
+        <li>点最上面的<b>“保存并更新到顾客画面”</b>。</li>
+        <li>用自己的手机打开顾客菜单确认。</li>
+      </ol>
+    </div>
+    <div>
+      <h3>🚫 标记售罄</h3>
+      <ol class="step">
+        <li>勾选那道菜的<b>“售罄”</b>。</li>
+        <li>点<b>“保存并更新到顾客画面”</b>。</li>
+        <li>顾客画面里这道菜会变淡，并显示红色“售罄”。</li>
+        <li>食材到货后，取消勾选再保存。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">3-4</span>换照片 · 说明 · BEST标记</h2>
+  <div class="lesson">
+    <div><span class="phone"><img src="img/zh/o04-more.jpg" alt="展开后的样子"></span><p class="cap">点“展开”后的样子</p></div>
+    <div>
+      <h3>📷 换照片</h3>
+      <ol class="step">
+        <li>点那道菜的<b>“上传照片”</b>。</li>
+        <li>从手机相册里选菜品照片。</li>
+        <li>点<b>“保存并更新到顾客画面”</b>。</li>
+      </ol>
+      <h3 style="margin-top:5mm">📝 在“展开”里可以做的事</h3>
+      <p>· <b>说明</b> — “2~3人份”、“很辣”这样的简短说明<br>· <b>标签</b> — BEST · 新品 · 推荐<br>· <b>辣的菜品</b> — 勾选后会显示&quot;🌶 辣&quot;<br>· <b>其他语言显示的文字</b> — 英语、中文、日语</p>
+      <div class="box note"><b>📌 自动翻译</b>只要填写韩语、越南语两栏，英语、中文、日语会在保存时自动翻译。如果翻译失败，会直接显示您输入的文字。</div>
+    </div>
+  </div>
+  <div class="box tip"><b>💡 拍出好卖的菜品照片</b>① 在窗边这样的<b>明亮处</b> ② <b>横着</b>拍 ③ 从上方斜着（45度）拍 ④ 让菜品占满画面 ⑤ 趁冒着热气时马上拍。</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">3-5</span>店铺信息 · 改错时恢复</h2>
+  <div class="lesson">
+    <div><span class="phone"><img src="img/zh/o05-info.jpg" alt="店铺信息"></span><p class="cap">店铺信息栏</p></div>
+    <div>
+      <p><b>营业时间 · 电话 · 地址 · WiFi（名称·密码）</b>在这里修改。会显示在顾客菜单的下方。</p>
+      <div class="box tip"><b>💡 小窍门</b>写上WiFi，顾客不用问员工就能直接连接。休息日、节假日的营业时间也请提前改好。</div>
+      <div class="box note"><b>📌 添加菜品 · 调整顺序</b>在分类下面点<b>“+ 添加菜品”</b>添加新菜，点<b>“+ 添加分类”</b>添加新分类。用<b>▲ ▼</b>调整顺序，用<b>删除</b>删掉。</div>
+    </div>
+  </div>
+  <div class="lesson">
+    <div><span class="phone"><img src="img/zh/o06-hist.jpg" alt="历史版本"></span><p class="cap">点“历史版本”后的样子</p></div>
+    <div>
+      <h3>↩️ 恢复的2种方法</h3>
+      <p><b>历史版本</b> — 每次保存都会留下记录。在列表里选日期，点<b>“使用此版本”</b>就会回到那个时候。</p>
+      <p><b>恢复为初始菜单</b> — 回到我们最初帮您做好的菜单。历史版本记录会保留。</p>
+      <div class="box tip"><b>💡 请放心</b>改错了随时都能恢复。别害怕，大胆点点看。</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">3-6</span>今日优惠横幅</h2>
+  <div class="lesson solo">
+    <div><span class="phone"><img src="img/zh/o07-loyal.jpg" alt="常客画面"></span><p class="cap">点🎁常客按钮后的画面</p></div>
+    <div>
+      <p>优惠消息会以<b>📣横幅</b>的形式，显示在顾客菜单的<b>菜品列表正上方</b>。适合午餐优惠、新菜活动。</p>
+      <ol class="step">
+        <li>在店主画面点<b>🎁 常客</b>。</li>
+        <li>在<b>“今日优惠横幅”</b>的文字栏里填写。<br>例）午餐泡菜汤优惠20%（11~14点）</li>
+        <li>选开始日期和结束日期。留空就一直显示。</li>
+        <li>点下面的<b>“保存”</b>。</li>
+      </ol>
+      <div class="box note"><b>📌 请注意</b>横幅文字会原样显示（不会自动翻译）。最好用顾客的语言一起写。例）午餐优惠20% · Giảm 20% buổi trưa</div>
+      <div class="box warn"><b>⚠️ 注意</b>要关闭横幅，请删除文字后保存。常客集章（同一画面的上方）会在第6章详细介绍。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 4장 ───────── -->
+<section class="page chap">
+  <div class="big">04</div>
+  <h2>厨房屏幕和<br>小票打印机</h2>
+  <p class="lead">客人点“发送订单到厨房”后，订单会出现在厨房的平板（或手机）上。<br>不用再用纸记录了。</p>
+  <div class="learn">
+    <h3>这一章要了解的</h3>
+    <ol>
+      <li>打开厨房屏幕</li>
+      <li>接新订单 · 制作中 · 完成</li>
+      <li>顾客呼叫和不满提醒</li>
+      <li>用桌位图一眼看清所有桌子</li>
+      <li>设备设置（声音·打印机）</li>
+      <li>连接小票打印机</li>
+    </ol>
+  </div>
+  <div class="box note" style="margin-top:8mm;background:#fff"><b>📌 这个功能告诉我们就帮您开启</b>开启厨房点单后，我们会告诉您<b>厨房屏幕网址</b>和<b>6位PIN码（密码）</b>。</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">4-1</span>打开厨房屏幕</h2>
+  <span class="tablet"><img src="img/zh/k01-login.jpg" alt="厨房屏幕登录"></span>
+  <p class="cap">在厨房平板上第一眼看到的画面</p>
+  <div class="grid">
+    <div>
+      <ol class="num">
+        <li>输入<b>6位PIN码</b>。</li>
+        <li>点<b>进入</b>。</li>
+      </ol>
+      <p style="margin-top:3mm">然后请一定要点<b>“▶ 开始”</b>按钮。这样新订单的<b>提示音才会开启</b>，屏幕也不会熄灭。</p>
+    </div>
+    <div>
+      <p><span class="url">qrmenuasia.com/kitchen/?shop=店铺ID</span></p>
+      <div class="box tip"><b>💡 小窍门</b>进去一次后，<b>60天</b>内不用再输PIN码。平板请<b>插着充电器</b>，放在厨房容易看到的地方。</div>
+    </div>
+  </div>
+  <div class="box warn"><b>⚠️ 注意</b>PIN码只告诉厨房员工。员工离职时请告诉我们。我们会重新生成PIN码，并让其他设备全部退出登录。</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">4-2</span>接新订单</h2>
+  <span class="tablet ex"><img src="img/zh/k02-new.jpg" alt="新订单"></span>
+  <p class="cap">新订单进来的样子</p>
+  <ol class="num" style="columns:2;column-gap:8mm">
+    <li><b>列表 / 桌位图</b> — 切换查看方式。（4-5）</li>
+    <li><b>顾客呼叫栏</b> — 顾客呼叫水、买单等。（4-4）</li>
+    <li><b>新订单栏</b> — 进来的订单会显示红色边框。</li>
+    <li><b>红色“接单”按钮</b> — 表示已确认订单。</li>
+    <li><b>⚙ 设置</b> — 修改声音、打印机。（4-6）</li>
+  </ol>
+  <div class="box note"><b>📌 声音</b>有新订单时会响“叮咚”声，屏幕也会闪烁。<b>在点“接单”之前，每20秒</b>会再响一次。</div>
+  <div class="box tip"><b>💡 订单卡片</b>桌号 · 几分钟前 · 菜品（越南语大字，韩语小字） · 备注 · 合计 · [接单] [🖨 打印] [✕ 取消]</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">4-3</span>制作中 → 完成</h2>
+  <span class="tablet ex"><img src="img/zh/k03-cook.jpg" alt="制作中"></span>
+  <p class="cap">点“接单”后，订单会移到中间的“制作中”栏</p>
+  <div class="flow">
+    <div><span class="ic">🔴</span><b>新订单</b><br>点[接单]</div><i>›</i>
+    <div><span class="ic">🟡</span><b>制作中</b><br>菜做好后点[完成]</div><i>›</i>
+    <div><span class="ic">🟢</span><b>已完成（今天）</b><br>今天结束的订单都集中在这里</div>
+  </div>
+  <div class="box note"><b>📌 顾客的手机也会一起变化</b>在厨房一点，顾客的“已点菜品”里也会自动变成<b>已下单 → 制作中 → 已上菜</b>。</div>
+  <div class="box warn"><b>⚠️ 取消时</b>点[取消]后会再确认一次。取消的订单会从营业额里扣除，也会从顾客的已点菜品里消失。点错了的话，请点[撤销]。</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">4-4</span>顾客呼叫 · 不满提醒</h2>
+  <span class="tablet"><img src="img/zh/k06-voice.jpg" alt="呼叫横条"></span>
+  <p class="cap">厨房屏幕最上面出现的横条</p>
+  <table class="t">
+    <tr><th style="width:26%">横条颜色</th><th>含义</th><th style="width:32%">要做的事</th></tr>
+    <tr><td>🔵 蓝色</td><td>水 · 加小菜 · 冰块 · 小碟、筷子和勺子 · 呼叫员工</td><td>送过去后点[确认]</td></tr>
+    <tr><td>🟠 橙色</td><td>请买单</td><td>把账单拿过去后点[确认]</td></tr>
+    <tr><td>🔴 红色</td><td><b>不满提醒</b> — 给意见箱打了1~3颗星的顾客（第6章）</td><td><b>马上去桌边</b>问问哪里不满意，然后点[确认]</td></tr>
+  </table>
+  <div class="box note"><b>📌 声音</b>呼叫的声音是比订单铃声更短的“叮叮”声。在点[确认]之前，每30秒会响一次。过了1小时会自动消失。</div>
+  <div class="box tip"><b>💡 不满提醒是个机会</b>在客人离店之前道歉并解决问题，差评就会变成回头客。</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">4-5</span>桌位图：一眼看清所有桌子</h2>
+  <span class="tablet ex"><img src="img/zh/k04-floor.jpg" alt="桌位图"></span>
+  <p class="cap">点上面“桌位图”后的样子</p>
+  <div class="grid">
+    <div>
+      <h3>🎨 桌子边框颜色</h3>
+      <p>⚪ 灰色 — 空桌<br>🔴 红色（闪烁） — 新订单<br>🟡 黄色 — 制作中<br>🔵 蓝色 — 已上菜（用餐中）</p>
+      <p style="margin-top:2mm">点桌子就会打开那张桌子的订单。客人走后点<b>[收桌]</b>，就恢复为空桌。</p>
+    </div>
+    <div>
+      <h3>✎ 改成我们店的样子</h3>
+      <ol class="step">
+        <li>点<b>✎ 编辑布局</b>。</li>
+        <li>用手指拖动桌子来移动。<b>+ 桌</b>、<b>+ 装饰</b>（厨房·收银台·洗手间·楼梯·盆栽…）、<b>+ 区域</b>（1楼·2楼·户外）</li>
+        <li>点<b>保存</b>。</li>
+      </ol>
+    </div>
+  </div>
+  <div class="box warn"><b>⚠️ 注意</b>桌位图上的桌号要和<b>二维码卡片上的桌号一致</b>，订单才会显示在那个位置。</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">4-6</span>设备设置：声音 · 打印机</h2>
+  <div class="lesson" style="grid-template-columns:82mm 1fr">
+    <div><span class="tablet"><img src="img/zh/k05-set.jpg" alt="本设备设置"></span><p class="cap">⚙ 本设备设置</p></div>
+    <div>
+      <p>设置是<b>每台设备单独</b>保存的。厨房平板和收银台手机可以设置得不一样。</p>
+      <ol class="num">
+        <li><b>打印机</b> — 蓝牙打印机（RawBT应用）/ 浏览器打印 / 不打印</li>
+        <li><b>纸张宽度</b> — 58mm 或 80mm（打印机纸的宽度）</li>
+        <li><b>提示音类型</b> — 叮咚门铃 · 三声提示音 · 铃铃电话声 · 嘟嘟嘟（嘈杂的厨房）· 木琴</li>
+        <li><b>音量大小</b> — 中等 / 大声 / 超大声</li>
+        <li><b>测试打印 · 测试声音</b> — 确认是否正常。</li>
+      </ol>
+    </div>
+  </div>
+  <div class="box warn"><b>⚠️ 声音太小时</b>即使在画面上选了“超大声”，如果<b>设备音量</b>很小也没用。请用平板侧边的音量键把声音调到最大。也请关闭静音（振动）模式。</div>
+  <div class="box tip"><b>💡 设备名称</b>给设备起个名字，如“厨房1”、“收银台”，就不会弄混。</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">4-7</span>连接小票打印机</h2>
+  <div class="lesson" style="grid-template-columns:62mm 1fr">
+    <div><img class="card-img" src="img/common/ticket.jpg" alt="小票示例" style="border:0.4mm solid var(--line)"><p class="cap">订单小票示例</p></div>
+    <div>
+      <p>有订单时，可以像这样打印出<b>厨房用小票</b>。桌号很大，菜品用越南语·韩语显示。</p>
+      <div class="box note"><b>📌 没有打印机也没关系</b>只看厨房屏幕做菜也可以。这时请在设置里选“不打印”。</div>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:6mm">
+    <div>
+      <h3>📱 安卓平板·手机</h3>
+      <ol class="step">
+        <li>在Google Play商店安装免费应用<b>RawBT</b>。</li>
+        <li>蓝牙打印机：在手机蓝牙里连接打印机（密码通常是0000或1234）。<br>网线打印机：在RawBT里选“网络”，填入打印机IP。</li>
+        <li>在RawBT里选好打印机。</li>
+        <li>厨房屏幕 ⚙ → 打印机选<b>“蓝牙打印机（RawBT应用）”</b> → <b>测试打印</b>。</li>
+      </ol>
+    </div>
+    <div>
+      <h3>💻 电脑 · iPad</h3>
+      <ol class="step">
+        <li>先把打印机连到电脑上（安装打印机厂商的程序）。</li>
+        <li>厨房屏幕 ⚙ → 打印机选<b>“浏览器打印”</b>。</li>
+        <li>点[🖨 打印]，在打印窗口里选那台打印机。</li>
+      </ol>
+      <div class="box tip"><b>💡 如果觉得难</b>请把打印机型号（背面贴纸）拍照发给我们。我们会告诉您适合的连接方法。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 5장 ───────── -->
+<section class="page chap">
+  <div class="big">05</div>
+  <h2>看数字：<br>营业额和访问</h2>
+  <p class="lead">把凭感觉做的生意，用数字确认一下。<br>能看到热销菜品、忙碌时段、客人来自哪些国家。</p>
+  <div class="learn">
+    <h3>这一章要了解的</h3>
+    <ol>
+      <li>看营业额日历</li>
+      <li>热销菜品 · 各时段订单</li>
+      <li>怎么读访问报告</li>
+      <li>把数字用在生意上的窍门</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">5-1</span>营业额日历</h2>
+  <div class="lesson two">
+    <div><span class="phone ex"><img src="img/zh/r01-cal.jpg" alt="营业额日历"></span><p class="cap">📊 点“营业额”后的画面</p></div>
+    <div><span class="phone ex"><img src="img/zh/r02-sum.jpg" alt="期间营业额"></span><p class="cap">点“上月”后的结果</p></div>
+  </div>
+  <div class="grid">
+    <div><h3>📅 日历</h3><p>每一格会显示当天营业额（例：8.2M = 820万越南盾）和订单数。<b>颜色越深，卖得越多</b>。点日期就只看那一天。用 ‹ › 切换月份。</p></div>
+    <div><h3>⏱ 快捷按钮</h3><p>今天 · 昨天 · 最近7天 · 本月 · 上月。也可以自己选开始、结束日期（最多93天）。结果里会显示<b>营业额 · 订单数 · 平均每单</b>。</p></div>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">5-2</span>热销菜品 · 忙碌时段</h2>
+  <div class="lesson">
+    <div><span class="phone ex"><img src="img/zh/r03-more.jpg" alt="热销菜品"></span><p class="cap">往下滑后的样子</p></div>
+    <div>
+      <p><b>热销菜品</b> — 按数量 / 按营业额看排名。</p>
+      <p><b>各时段订单</b> — 柱子高的时段就是忙碌时段。</p>
+      <p><b>每日营业额</b> — 在选定的期间内逐日比较。</p>
+      <p><b>按菜品CSV · 按日期CSV</b> — 可以用Excel打开，贴到账本里。</p>
+      <div class="box warn"><b>⚠️ 统计的范围</b>只统计顾客通过<b>“发送订单到厨房”</b>发来的订单。员工手写接的订单、“给服务员看”、Zalo订单都不会计入。取消的订单会扣除。从开启厨房点单那天起累积。</div>
+      <div class="box tip"><b>💡 用数字的窍门</b>① 第1~3名的菜加BEST标记、用好照片 ② 几乎卖不动的菜，换照片或从菜单里撤掉 ③ 客人少的时段挂上“今日优惠横幅”（3-6）</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">5-3</span>访问报告</h2>
+  <div class="lesson two">
+    <div><span class="phone ex"><img src="img/zh/r04-report.jpg" alt="访问报告"></span><p class="cap">点“访问记录”会在新窗口打开</p></div>
+    <div><span class="phone ex"><img src="img/zh/r05-report2.jpg" alt="访问报告下半部分"></span><p class="cap">往下滑后的样子</p></div>
+  </div>
+  <table class="t">
+    <tr><th style="width:30%">项目</th><th>含义</th></tr>
+    <tr><td>访客</td><td>打开过菜单的人数（同一个人一天只算1次）</td></tr>
+    <tr><td>页面浏览量</td><td>菜单被打开的次数</td></tr>
+    <tr><td>顾客使用的语言</td><td>可以知道哪个国家的客人多</td></tr>
+    <tr><td>从哪里进来的</td><td>扫二维码 · 找店铺 · 直接访问 · Google等</td></tr>
+  </table>
+  <div class="box tip"><b>💡 小窍门</b>用“打印 / 保存为PDF”把每月的报告保存起来。外国客人多的话，用他们的语言做宣传会很好（第9章）。</div>
+</section>
+
+<!-- ───────── 6장 ───────── -->
+<section class="page chap">
+  <div class="big">06</div>
+  <h2>培养常客</h2>
+  <p class="lead">比起招揽新客人，让来过的客人再来更容易。<br>我们来介绍集章和意见箱这两种工具。</p>
+  <div class="learn">
+    <h3>这一章要了解的</h3>
+    <ol>
+      <li>开启常客集章</li>
+      <li>用收银台集章二维码给客人盖章</li>
+      <li>使用优惠 · 换了手机的客人</li>
+      <li>开启匿名顾客意见箱</li>
+      <li>阅读顾客意见并应对 · Google评价</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">6-1</span>开启常客集章</h2>
+  <div class="lesson solo">
+    <div><span class="phone"><img src="img/zh/l01-owner.jpg" alt="集章设置"></span><p class="cap">店主画面 → 🎁 常客</p></div>
+    <div>
+      <p>不用纸质优惠券，章会积累在客人的手机里。<b>不收客人的手机号。</b></p>
+      <ol class="step">
+        <li>在店主画面点<b>🎁 常客</b>。</li>
+        <li><b>勾选“开启集章”</b>。</li>
+        <li>在<b>“集满几个章”</b>栏里写数字（3~20个）。例）10</li>
+        <li>写上<b>“可获得的优惠”</b>。例）赠送饮料1杯 · Tặng 1 ly nước</li>
+        <li>点<b>保存</b>。</li>
+      </ol>
+      <div class="box warn"><b>⚠️ 最常见的失误</b>在第2步<b>忘了勾选“开启集章”</b>就保存。这样保存的就是关闭状态。保存后，一定要确认顾客菜单上出现了“🎁 章”这一行。</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">6-2</span>给客人盖章</h2>
+  <div class="lesson two">
+    <div><span class="phone"><img src="img/zh/l02-counter.jpg" alt="收银台集章二维码"></span><p class="cap">“放大显示收银台集章二维码”</p></div>
+    <div><span class="phone"><img src="img/zh/l03-guest.jpg" alt="顾客菜单里的集章行"></span><p class="cap">顾客菜单里多出来的一行</p></div>
+  </div>
+  <div class="grid">
+    <div>
+      <ol class="step">
+        <li>客人结账时，在收银台手机上点<b>“放大显示收银台集章二维码”</b>。</li>
+        <li>把<b>🎁 送章</b>标签里的二维码给客人看。</li>
+        <li>客人用手机相机一扫，就得到1个章！</li>
+      </ol>
+    </div>
+    <div>
+      <p><b>① 📣优惠横幅</b>和<b>② 🎁集章行</b>会显示在顾客菜单里。</p>
+      <div class="box note"><b>📌 请注意</b>二维码<b>每分钟更换一次</b>。拍成照片发给别人也没用。每位客人<b>一天只能领1次</b>。</div>
+    </div>
+  </div>
+  <div class="say">“结账时扫这个二维码就能集章。集满10个，送您一杯饮料。”</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">6-3</span>使用优惠 · 换了手机的客人</h2>
+  <div class="lesson">
+    <div><span class="phone"><img src="img/zh/l04-stamp.jpg" alt="集章卡"></span><p class="cap">领到章的客人的画面</p></div>
+    <div>
+      <p>客人画面上会出现<b>“已获得1个章”</b>和集章卡。</p>
+      <h3 style="margin-top:4mm">🎉 集满章的客人</h3>
+      <ol class="step">
+        <li>在收银台二维码画面上点<b>✅ 使用优惠</b>标签。</li>
+        <li>客人扫那个二维码，章就会被扣除，优惠即被使用。</li>
+        <li>把约定的优惠（饮料等）送给客人。</li>
+      </ol>
+      <h3 style="margin-top:4mm">📱 换了手机的客人</h3>
+      <p>集章卡下面有<b>恢复码</b>（例：abcd-efgh）。在新手机上填入“用恢复码找回”，章就回来了。</p>
+      <div class="box tip"><b>💡 小窍门</b>集章数量不要太多（5~10个）。第一次来的客人觉得“很快就能集满”，才会再来。</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">6-4</span>开启匿名顾客意见箱</h2>
+  <div class="lesson solo">
+    <div><span class="phone ex"><img src="img/zh/v04-owner.jpg" alt="意见箱设置"></span><p class="cap">店主画面 → 💬 顾客意见</p></div>
+    <div>
+      <p>客人可以悄悄地只留给老板<b>星级（1~5）和一句话</b>。其他客人看不到。</p>
+      <ol class="step">
+        <li>在店主画面点<b>💬 顾客意见</b>。</li>
+        <li><b>勾选“开启意见箱”</b>。</li>
+        <li>填入<b>Google评价链接</b>。（不知道的话，我们帮您找）</li>
+        <li>点<b>保存</b>。</li>
+      </ol>
+      <div class="box note"><b>📌 谁可以写？</b>只有<b>通过桌上二维码卡片进来的客人</b>才能写。所以竞争对手或恶作剧的假投诉发不进来。</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">6-5</span>顾客看到的意见箱</h2>
+  <div class="shots">
+    <div style="flex:1"><span class="phone"><img src="img/zh/v01-button.jpg" alt="意见箱按钮"></span><p class="cap">① 菜单下方的按钮</p></div>
+    <div style="flex:1"><span class="phone"><img src="img/zh/v02-popup.jpg" alt="打星写意见"></span><p class="cap">② 星级和一句话</p></div>
+    <div style="flex:1"><span class="phone"><img src="img/zh/v03-sent.jpg" alt="发送之后"></span><p class="cap">③ 发送之后（2颗星）</p></div>
+  </div>
+  <ol class="num">
+    <li>菜单下方一直有<b>“💬 今天用餐怎么样？”</b>按钮。客人呼叫“买单”时，也会自动弹出一次。</li>
+    <li>点星星，写一句话，点<b>发送</b>。</li>
+    <li>打1~3颗星的话，客人会看到道歉的话，<b>厨房屏幕上会出现红色不满提醒</b>（4-4）。所有客人都会同样看到<b>写Google评价</b>按钮。</li>
+  </ol>
+</section>
+
+<section class="page">
+  <h2><span class="no">6-6</span>读意见 · 守住Google评价</h2>
+  <div class="lesson">
+    <div><span class="phone ex"><img src="img/zh/v05-list.jpg" alt="最近的顾客意见"></span><p class="cap">最近的顾客意见</p></div>
+    <div>
+      <p>选<b>7天 / 30天</b>，可以看平均星级和各星级的数量。1~3分的意见会用红色标出。</p>
+      <h3 style="margin-top:4mm">😟 收到低星级时</h3>
+      <ol class="step">
+        <li>马上去桌边问：“有什么不方便的地方吗？”</li>
+        <li>不要辩解，先道歉 → 能马上改的马上改。</li>
+        <li>同样的不满出现多次，就在员工会议上讨论。</li>
+      </ol>
+      <div class="box warn"><b>⚠️ Google规定 — 一定要遵守</b>① 不能只请星级高的客人写评价。② 不能用折扣、饮料、集章来换评价。③ 也不能写假评价。违反的话，<b>Google可能会删除评价或限制店铺信息。</b>所以意见箱对所有客人都同样显示评价按钮。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 7장 ───────── -->
+<section class="page chap">
+  <div class="big">07</div>
+  <h2>店铺运营技巧</h2>
+  <p class="lead">工具要养成每天使用的习惯，才能发挥作用。<br>从二维码卡片的摆放，到每日检查表，都整理好了。</p>
+  <div class="learn">
+    <h3>这一章要了解的</h3>
+    <ol>
+      <li>二维码卡片，放在哪里、怎么放？</li>
+      <li>员工培训10分钟</li>
+      <li>每日检查表（开门前 · 营业中 · 打烊）</li>
+      <li>每周 · 每月检查</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">7-1</span>二维码卡片的摆放</h2>
+  <div class="lesson" style="grid-template-columns:62mm 1fr">
+    <div><img class="card-img" src="img/common/qr-card.jpg" alt="桌上的二维码卡片"><p class="cap">桌上的二维码卡片（A6）</p></div>
+    <div>
+      <h3>👍 请这样放</h3>
+      <ul class="check">
+        <li>客人<b>一坐下就能看到的地方</b> — 桌子中间，筷子筒、纸巾盒旁边</li>
+        <li>用卡片座或亚克力架<b>立起来</b></li>
+        <li>二维码部分要<b>覆膜</b>，不折不湿</li>
+        <li>每周确认桌号和卡片编号<b>是否一致</b></li>
+      </ul>
+      <h3 style="margin-top:5mm">👎 这样扫不出来</h3>
+      <p>· 灯光反光的地方 · 沾了油渍的卡片 · 太低或太偏的地方 · 二维码上贴了贴纸或价签</p>
+      <div class="box tip"><b>💡 店门口也放一个</b>在门口或收银台放一个大二维码，等位的客人就能提前选菜。（请要不带桌号的二维码）</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">7-2</span>员工培训10分钟</h2>
+  <p>来了新员工，请按这张表一起做10分钟。翻开本书第2章·第4章·第8章来做会更容易。</p>
+  <table class="t">
+    <tr><th style="width:9%">顺序</th><th style="width:35%">内容</th><th>做法</th></tr>
+    <tr><td>1</td><td>了解顾客画面（2分钟）</td><td>用员工的手机扫二维码，加入菜品 → 订单 → 一直点到“给服务员看”。</td></tr>
+    <tr><td>2</td><td>读订单（1分钟）</td><td>读“给服务员看”画面上的越南语大字 · 桌号 · 备注。</td></tr>
+    <tr><td>3</td><td>厨房屏幕（3分钟）</td><td>发送1个测试订单，点[接单] → [完成]。也点一下呼叫栏的[确认]。</td></tr>
+    <tr><td>4</td><td>桌位图（1分钟）</td><td>客人走后点[收桌]。</td></tr>
+    <tr><td>5</td><td>对客话术（2分钟）</td><td>把第8章的话出声读两三遍。</td></tr>
+    <tr><td>6</td><td>集章 · 意见箱（1分钟）</td><td>结账时出示收银台集章二维码，收到红色不满提醒就马上去桌边。</td></tr>
+  </table>
+  <div class="box warn"><b>⚠️ 不要告诉员工的事</b>店主画面的密码和营业额，不要让员工看到。厨房屏幕上不会显示营业额。</div>
+  <div class="box tip"><b>💡 把店主画面文字改成越南语</b>点店主画面右上角的“Tiếng Việt”，越南籍管理员也能修改菜单。</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">7-3</span>每日检查表</h2>
+  <p>请把这一页打印出来，贴在厨房或收银台。</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:3.5mm">
+    <div class="card"><h3>🌅 开门前</h3>
+      <ul class="check" style="font-size:12pt">
+        <li>打开厨房平板 · 插上充电器</li>
+        <li>厨房屏幕点“▶ 开始”</li>
+        <li>⚙ → 测试声音</li>
+        <li>打印机纸张 · 测试打印</li>
+        <li>今天没有的食材 → 勾选售罄 · 保存</li>
+        <li>二维码卡片在原位 · 是否干净</li>
+      </ul></div>
+    <div class="card"><h3>🍽 营业中</h3>
+      <ul class="check" style="font-size:12pt">
+        <li>新订单马上[接单]</li>
+        <li>菜上桌后点[完成]</li>
+        <li>呼叫栏马上点[确认]</li>
+        <li>红色不满提醒 → 马上去桌边</li>
+        <li>食材用完马上标售罄</li>
+        <li>客人走后点[收桌]</li>
+      </ul></div>
+    <div class="card"><h3>🌙 打烊</h3>
+      <ul class="check" style="font-size:12pt">
+        <li>处理没结束的订单（完成·取消）</li>
+        <li>取消售罄勾选 · 保存</li>
+        <li>📊 查看今天营业额</li>
+        <li>💬 读意见箱的意见</li>
+        <li>给平板充电</li>
+      </ul></div>
+  </div>
+  <h2 style="margin-top:8mm"><span class="no">7-4</span>每周 · 每月检查</h2>
+  <table class="t">
+    <tr><th style="width:18%">什么时候</th><th>要做什么</th></tr>
+    <tr><td>每周一</td><td>📊 最近7天 — 给热销前1~3名的菜加BEST标记 · 💬 看意见箱7天平均星级 · 确认二维码卡片编号</td></tr>
+    <tr><td>每月1日</td><td>📊 上月营业额 · 保存访问报告 · 给卖不动的菜换照片或撤掉 · 修改变了价的菜 · 计划本月的优惠横幅</td></tr>
+    <tr><td>出新菜时</td><td>拍照（3-4）→ “+ 添加菜品” → 标新品 → 用优惠横幅宣传 → 发到社交媒体（第9章）</td></tr>
+  </table>
+</section>
+
+<!-- ───────── 8장 ───────── -->
+<section class="page chap">
+  <div class="big">08</div>
+  <h2>对客话术</h2>
+  <p class="lead">第一次来的客人可能对二维码不熟悉。<br>亲切地说一句短话就够了。照着念就行。</p>
+  <div class="learn">
+    <h3>这一章要了解的</h3>
+    <ol>
+      <li>带位时 · 不会用手机的客人</li>
+      <li>外国客人 · 确认订单 · 售罄</li>
+      <li>上菜慢时 · 结账时 · 集章</li>
+      <li>客人不满时 · 送客时</li>
+    </ol>
+  </div>
+  <div class="box note" style="margin-top:8mm;background:#fff"><b>📌 这样看</b>上面一行是<b>中文</b>（给您看的），中间是<b>越南语</b>（越南客人、员工用），下面是<b>韩语</b>（韩国客人用）。</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">8-1</span>带位 · 点餐时</h2>
+  <div class="phrase"><h3>🪑 客人入座时</h3>
+    <p class="ko">“用手机相机扫一下桌上的二维码，就能看到带照片的菜单。在上面可以直接点餐。”</p>
+    <p class="vi">"Anh/chị quét mã QR trên bàn bằng camera điện thoại là xem được thực đơn có hình. Có thể gọi món ngay trên đó ạ."</p>
+    <p class="en">"테이블의 QR을 휴대폰 카메라로 찍으시면 사진 메뉴판이 나와요. 거기서 바로 주문하실 수 있어요."</p></div>
+  <div class="phrase"><h3>👵 不会用手机的客人</h3>
+    <p class="ko">“我来帮您。请打开相机，对准这个方块……对，现在点一下这个黄色的网址就可以了。”</p>
+    <p class="vi">"Để em giúp ạ. Anh/chị mở camera, hướng vào ô vuông này… Dạ, bấm vào đường link màu vàng là được ạ."</p>
+    <p class="en">"제가 도와드릴게요. 카메라를 켜서 여기 네모에 대 보세요. … 네, 이 노란 주소를 누르시면 돼요."</p></div>
+  <div class="phrase"><h3>🌏 外国客人</h3>
+    <p class="ko">“点一下右上角的按钮，也可以切换成英语、中文、日语来看。”</p>
+    <p class="vi">"Bấm nút góc trên bên phải là đổi được sang tiếng Anh, Trung, Nhật ạ."</p>
+    <p class="en">"오른쪽 위 버튼을 누르시면 영어·중국어·일본어로도 보실 수 있어요."</p></div>
+  <div class="phrase"><h3>🧾 客人选好菜时</h3>
+    <p class="ko">“请点下面的‘查看订单’，再点‘发送订单到厨房’。马上就会传到厨房。”</p>
+    <p class="vi">"Anh/chị bấm 'Xem đơn' ở dưới rồi bấm 'Gửi đơn vào bếp' nhé. Bếp nhận được ngay ạ."</p>
+    <p class="en">"아래 '주문서 보기'를 누르고 '주방으로 주문 보내기'를 눌러 주세요. 바로 주방에 들어가요."</p></div>
+</section>
+
+<section class="page">
+  <h2><span class="no">8-2</span>售罄 · 上菜慢时 · 呼叫</h2>
+  <div class="phrase"><h3>🚫 售罄时</h3>
+    <p class="ko">“不好意思，今天那道菜的食材卖完了。○○怎么样？很多客人都点。”</p>
+    <p class="vi">"Xin lỗi, hôm nay món đó hết rồi ạ. Anh/chị thử món ○○ nhé? Món này khách gọi nhiều lắm ạ."</p>
+    <p class="en">"죄송해요, 오늘은 그 메뉴 재료가 다 떨어졌어요. 대신 ○○ 어떠세요? 손님들이 많이 찾으세요."</p></div>
+  <div class="phrase"><h3>⏳ 客人问菜什么时候好时</h3>
+    <p class="ko">“正在做了。点一下‘已点菜品’，就能看到做到哪一步了。”</p>
+    <p class="vi">"Bếp đang làm rồi ạ. Anh/chị bấm 'Món đã gọi' là xem được món đang tới đâu ạ."</p>
+    <p class="en">"지금 만들고 있어요. '주문 내역'을 누르시면 어디까지 됐는지 보실 수 있어요."</p></div>
+  <div class="phrase"><h3>🔔 需要水、小菜时</h3>
+    <p class="ko">“需要什么的话，请点‘呼叫服务员’。水、小菜、买单，都可以用按钮叫我们。”</p>
+    <p class="vi">"Cần gì anh/chị cứ bấm 'Gọi nhân viên' nhé. Nước, thêm đồ ăn kèm, tính tiền đều có nút ạ."</p>
+    <p class="en">"필요하신 게 있으면 '직원 호출'을 누르세요. 물, 반찬, 계산서 모두 버튼으로 부르실 수 있어요."</p></div>
+  <div class="phrase"><h3>✅ 确认订单时（给服务员看）</h3>
+    <p class="ko">“能给我看一下您的手机屏幕吗？泡菜汤2份、牛骨汤1份，对吗？”</p>
+    <p class="vi">"Anh/chị cho em xem màn hình được không ạ? 2 canh kimchi, 1 canh thịt bò, đúng không ạ?"</p>
+    <p class="en">"휴대폰 화면 한번 보여 주시겠어요? 김치찌개 2개, 설렁탕 1개 맞으시죠?"</p></div>
+</section>
+
+<section class="page">
+  <h2><span class="no">8-3</span>结账 · 集章 · 不满 · 送客</h2>
+  <div class="phrase"><h3>🎁 结账时（集章）</h3>
+    <p class="ko">“扫这个二维码就能集章。集满10个，送您一杯饮料。不需要手机号。”</p>
+    <p class="vi">"Anh/chị quét mã này để tích điểm nhé. Đủ 10 dấu được tặng 1 ly nước. Không cần số điện thoại ạ."</p>
+    <p class="en">"이 QR을 찍으시면 도장이 쌓여요. 10개 모으시면 음료 한 잔 드려요. 전화번호는 필요 없어요."</p></div>
+  <div class="phrase"><h3>💬 请客人留意见时</h3>
+    <p class="ko">“今天用餐怎么样？请用菜单下方的按钮留一句话，对我们帮助很大。只有老板能看到。”</p>
+    <p class="vi">"Anh/chị để lại vài lời ở nút cuối thực đơn giúp quán nhé. Chỉ chủ quán đọc thôi ạ."</p>
+    <p class="en">"오늘 식사 어떠셨는지 메뉴판 아래 버튼으로 한마디 남겨 주시면 큰 도움이 돼요. 사장님만 봐요."</p></div>
+  <div class="phrase"><h3>😟 客人不满时</h3>
+    <p class="ko">“给您带来不便，真的非常抱歉。请告诉我们哪里不满意，我们马上改正。”</p>
+    <p class="vi">"Thành thật xin lỗi anh/chị. Anh/chị cho em biết chưa hài lòng chỗ nào, quán sửa ngay ạ."</p>
+    <p class="en">"불편을 드려 정말 죄송합니다. 무엇이 불편하셨는지 말씀해 주시면 바로 고칠게요."</p></div>
+  <div class="phrase"><h3>👋 送客时</h3>
+    <p class="ko">“谢谢光临！把菜单网址存下来，下次来之前就可以先选好菜。”</p>
+    <p class="vi">"Cảm ơn anh/chị! Lưu lại đường link thực đơn, lần sau có thể chọn món trước khi đến ạ."</p>
+    <p class="en">"감사합니다! 메뉴판 주소를 저장해 두시면 다음엔 오시기 전에 미리 고르실 수 있어요."</p></div>
+  <div class="box warn"><b>⚠️ 这句话不能说</b>“您写个好评，就给您打折”✕ — 违反Google规定（6-6）。</div>
+</section>
+
+<!-- ───────── 9장 ───────── -->
+<section class="page chap">
+  <div class="big">09</div>
+  <h2>店铺宣传技巧</h2>
+  <p class="lead">只靠一个菜单网址，就能在店里、店外、网上做宣传。<br>这里只收集了不花钱的方法。</p>
+  <div class="learn">
+    <h3>这一章要了解的</h3>
+    <ol>
+      <li>怎么用社交媒体图片</li>
+      <li>把菜单连到Google地图</li>
+      <li>怎么用Zalo · Facebook</li>
+      <li>优惠横幅创意日历</li>
+      <li>不能做的宣传</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">9-1</span>怎么用社交媒体图片</h2>
+  <div class="lesson" style="grid-template-columns:1fr 1fr">
+    <div><img class="card-img" src="img/common/sns-square.jpg" alt="正方形社交媒体图片"><p class="cap">正方形 — Facebook·Instagram·Zalo 帖子</p></div>
+    <div style="display:flex;gap:5mm;align-items:flex-start">
+      <div style="width:42mm;flex:none"><img class="card-img" src="img/common/sns-story.jpg" alt="竖版社交媒体图片"><p class="cap">竖版 — 快拍·动态</p></div>
+      <div><p>我们帮您做菜单时，会把这两张图一起交给您。扫图里的二维码就会打开菜单。</p></div>
+    </div>
+  </div>
+  <h3 style="margin-top:6mm">📢 发布时一起用的文字（示例）</h3>
+  <div class="phrase" style="margin-top:2mm">
+    <p class="ko">진미식당的菜单上手机啦！看着照片选，在座位上直接点餐。👉 jinmi.qrmenuasia.com</p>
+    <p class="vi">Thực đơn Jinmi đã có trên điện thoại! Xem hình, chọn món và gọi ngay tại bàn. 👉 jinmi.qrmenuasia.com</p>
+    <p class="en">진미식당 메뉴판이 휴대폰으로 들어왔어요! 사진 보고 고르고, 자리에서 바로 주문하세요. 👉 jinmi.qrmenuasia.com</p></div>
+  <div class="box tip"><b>💡 小窍门</b>除了图片，也一定要把<b>菜单网址写进文字里</b>。用手机看的人没法扫二维码，只能点网址。</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">9-2</span>把菜单连到Google地图</h2>
+  <p>客人选餐厅时，经常会看Google地图。您可以<b>免费</b>完善本店的Google信息。</p>
+  <ol class="step">
+    <li>在手机上，用<b>Google商家资料</b>（Google Business Profile）登记为店主。在Google地图上用店名搜索，点“您是这家商家的所有者吗？”。</li>
+    <li>在“菜单链接”或“网站”栏里填入<b>菜单网址</b>。</li>
+    <li>填入营业时间 · 电话 · 菜品照片。<b>照片越多</b>，展示得越多。</li>
+    <li>对顾客的评价，<b>不管好评还是差评，都简短回复</b>。</li>
+  </ol>
+  <div class="box note"><b>📌 如果自己做有困难</b>请告诉我们。我们会按画面顺序告诉您点哪里。（密码要由您自己输入）</div>
+  <div class="box tip"><b>💡 回复评价示例</b>好评：“感谢您吃得开心！下次一定要试试排骨汤（Galbitang）。”<br>差评：“给您带来不便，很抱歉。您说的问题我们已经马上改正。请再给我们一次机会。”</div>
+  <div class="box note" style="margin-top:3mm"><b>📌 找店铺网站</b>我们的网站 <span class="url">qrmenuasia.com/stores</span> 上也介绍了本店。客人会按地区、菜系来找。</div>
+</section>
+
+<section class="page">
+  <h2><span class="no">9-3</span>Zalo · Facebook</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">💬</div><h3>Zalo</h3>
+      <p style="color:var(--ink)">· 在店铺Zalo资料的简介里写上<b>菜单网址</b><br>· 在常客Zalo群里发布新菜、优惠消息<br>· 收到订位咨询时，先发菜单网址<br>· 在动态（Nhật ký）里发竖版社交图片</p></div>
+    <div class="card"><div class="ic">📘</div><h3>Facebook</h3>
+      <p style="color:var(--ink)">· 在店铺主页的“简介”里写上菜单网址<br>· 每周发1~2次菜品照片+网址<br>· 在本地群组、韩国人群组里介绍（遵守群规）<br>· 评论、私信在一天之内回复</p></div>
+  </div>
+  <h3 style="margin-top:6mm">📸 客人喜欢的帖子</h3>
+  <table class="t">
+    <tr><th style="width:30%">类型</th><th>示例</th></tr>
+    <tr><td>冒着热气的菜品照片</td><td>“今天的排骨汤，熬了12个小时”</td></tr>
+    <tr><td>新菜</td><td>“本周新菜 — 看着照片，直接在菜单上点吧”</td></tr>
+    <tr><td>优惠消息</td><td>“下雨天海鲜煎饼优惠10%（请看菜单上方的横幅）”</td></tr>
+    <tr><td>店里人的故事</td><td>“主厨坚守了30年的泡菜味道”</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h2><span class="no">9-4</span>优惠横幅创意日历</h2>
+  <p>“今日优惠横幅”（3-6）所有打开菜单的客人都会看到。可以这样写。</p>
+  <table class="t">
+    <tr><th style="width:24%">时机</th><th>横幅文字示例</th></tr>
+    <tr><td>客人少的时段</td><td>下午2~5点饮料买一送一 · 2–5h chiều mua 1 tặng 1 đồ uống</td></tr>
+    <tr><td>午餐</td><td>午餐套餐优惠10%（11~14点） · Giảm 10% set trưa (11–14h)</td></tr>
+    <tr><td>下雨天</td><td>下雨天海鲜煎饼优惠10% · Trời mưa giảm 10% bánh xèo hải sản</td></tr>
+    <tr><td>新菜</td><td>新菜○○第一周优惠15% · Món mới ○○ giảm 15% tuần đầu</td></tr>
+    <tr><td>节日·纪念日</td><td>春节假期照常营业（○日~○日） · Tết vẫn mở cửa (○–○)</td></tr>
+    <tr><td>提醒常客</td><td>集满10个章 = 饮料1杯！结账时请扫二维码 · Tích đủ 10 dấu tặng 1 ly nước</td></tr>
+  </table>
+  <div class="box tip"><b>💡 小窍门</b>一定要填开始、结束日期。已经结束的优惠还在显示，会和客人起争执。</div>
+  <h2 style="margin-top:8mm"><span class="no">9-5</span>不能做的宣传</h2>
+  <ul style="margin:2mm 0 0;padding-left:6mm;font-size:13pt">
+    <li>写评价就送折扣·礼物 ✕（违反Google规定）</li>
+    <li>只请星级高的客人写评价 ✕</li>
+    <li>家人、员工写假评价 ✕</li>
+    <li>未经允许使用别家店的照片、文章 ✕</li>
+    <li>菜单价格和实际结账价格不一致 ✕ — 价格变了要马上改（3-3）。</li>
+  </ul>
+</section>
+
+<!-- ───────── 10장 ───────── -->
+<section class="page chap">
+  <div class="big">10</div>
+  <h2>常见问题 ·<br>出问题时</h2>
+  <p class="lead">大部分问题1分钟就能解决。<br>如果还是不行，请通过最后一页的联系方式告诉我们。</p>
+  <div class="learn">
+    <h3>这一章要了解的</h3>
+    <ol>
+      <li>顾客画面的问题</li>
+      <li>店主画面的问题</li>
+      <li>厨房屏幕 · 打印机的问题</li>
+      <li>集章 · 意见箱 · 营业额的问题</li>
+      <li>联系方式</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page">
+  <h2><span class="no">10-1</span>顾客画面 · 店主画面</h2>
+  <div class="faq"><b>问：客人手机上二维码打不开。</b><p>请打开相机应用，对准二维码1~2秒。下面出现网址后点一下。不行的话，用Zalo的扫一扫或Google Lens也可以。卡片湿了或反光的话，就不容易扫出来。</p></div>
+  <div class="faq"><b>问：顾客画面显示“请重新扫描桌上的二维码”。</b><p>这是因为桌上的二维码卡片被换过，或者扫成了别的桌子的卡片。请让客人重新扫那张桌子的卡片。</p></div>
+  <div class="faq"><b>问：看不到“发送订单到厨房”或“呼叫服务员”按钮。</b><p>这些按钮只在开启了厨房点单的店里显示，而且只有<b>通过桌上二维码卡片进来的</b>客人才能看到。从找店铺或Google进来的客人，只会看到“给服务员看”。</p></div>
+  <div class="faq"><b>问：我改了价格，但顾客画面没变。</b><p>① 点了“保存并更新到顾客画面”吗？② 等1分钟左右，把顾客画面往下拉刷新一下。</p></div>
+  <div class="faq"><b>问：我忘了店主画面的密码。</b><p>请联系我们。我们会为您生成新密码。（我们也看不到旧密码）</p></div>
+  <div class="faq"><b>问：显示“登录已失效” / 进不去。</b><p>关闭了窗口或过了12小时，就要重新输入密码。输错8次会被锁定1小时。请1小时后再试。</p></div>
+  <div class="faq"><b>问：我改错了，菜单变得奇怪了。</b><p>在“历史版本”里选修改之前的日期，点“使用此版本”（3-5）。</p></div>
+</section>
+
+<section class="page">
+  <h2><span class="no">10-2</span>厨房 · 打印机 · 集章 · 营业额</h2>
+  <div class="faq"><b>问：厨房屏幕没有声音。</b><p>① 点了“▶ 开始”吗？② 把平板音量调到最大，关闭静音模式 ③ ⚙ → 音量大小选“超大声” → 测试声音。</p></div>
+  <div class="faq"><b>问：厨房屏幕左上角的圆点是灰色/红色。</b><p>说明网络断了。请检查WiFi。重新连上后会自动变成绿色，订单也会重新进来。</p></div>
+  <div class="faq"><b>问：小票打不出来。</b><p>① 打印机电源·纸张 ② 纸的方向（热敏面朝外） ③ RawBT应用里是否选好了打印机 ④ ⚙ → 测试打印。如果“新订单自动打印”不工作，请点[🖨 打印]。</p></div>
+  <div class="faq"><b>问：客人说章没盖上。</b><p>每位客人<b>一天只能领1次</b>。另外二维码每分钟更换，必须马上扫屏幕上的二维码。提前拍成照片的二维码不行。</p></div>
+  <div class="faq"><b>问：客人换了手机，章没了。</b><p>把旧手机集章卡上的<b>恢复码</b>填到新手机里，章就回来了。没有恢复码就无法找回。</p></div>
+  <div class="faq"><b>问：营业额比实际少。</b><p>只统计通过“发送订单到厨房”进来的订单。员工手写接的订单、取消的订单不会计入（5-2）。</p></div>
+  <div class="faq"><b>问：我想改很多菜 / 需要更多二维码卡片。</b><p>请把照片和清单发给我们。我们会一次性帮您改好，卡片也会重新制作。</p></div>
+</section>
+
+<section class="page">
+  <h2><span class="no">10-3</span>联系方式 · 本店信息</h2>
+  <p>请填写下面的栏目，放在收银台。员工换了也容易找到。</p>
+  <table class="t fill">
+    <tr><th style="width:38%">本店菜单网址</th><td>https://__________________.qrmenuasia.com</td></tr>
+    <tr><th>店主画面网址</th><td>qrmenuasia.com/owner/?shop=__________</td></tr>
+    <tr><th>厨房屏幕网址</th><td>qrmenuasia.com/kitchen/?shop=__________</td></tr>
+    <tr><th>求助对象（负责人）</th><td>姓名：______________</td></tr>
+    <tr><th>联系方式</th><td>Zalo / 电话：______________</td></tr>
+    <tr><th>打印机型号 · 纸张宽度</th><td>______________ / 58mm · 80mm</td></tr>
+  </table>
+  <div class="box warn"><b>⚠️ 不要把密码和PIN码写在这里</b>丢了的话，我们会重新生成。写在纸上，别人可能会看到。</div>
+  <h3 style="margin-top:8mm">📞 联系我们时，请一起发来</h3>
+  <ul class="check">
+    <li>店名</li>
+    <li>用一行字说明做什么操作时出了问题</li>
+    <li>手机屏幕截图1张</li>
+  </ul>
+  <div class="box tip" style="margin-top:8mm"><b>💡 最后</b>只要第一周每天用一用就行。熟练以后，每天5分钟就够了。有疑问随时问我们。祝您生意兴隆！🙌</div>
+</section>
+
+</body>
+</html>

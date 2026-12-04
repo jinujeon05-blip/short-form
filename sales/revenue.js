@@ -26,6 +26,17 @@
       tooLong: 'Chỉ xem tối đa 93 ngày', day: (d) => { const x = new Date(d + 'T00:00:00Z'); return `${['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][x.getUTCDay()]}, ${x.getUTCDate()}/${x.getUTCMonth() + 1}`; },
       csv: { date: 'Ngày', food: 'Món', sub: 'Tên khác', qty: 'Số lượng', mq: 'SL thời giá', amt: 'Doanh thu', orders: 'Số đơn', avg: 'TB mỗi đơn', cancel: 'Hủy', open: 'Chưa xong' },
     },
+    zh: {
+      title: '营业额', month: (y, m) => `${y}年${m}月`, wk: ['一', '二', '三', '四', '五', '六', '日'], monthAll: '查看整月',
+      today: '今天', yday: '昨天', last7: '最近7天', thisM: '本月', lastM: '上月', show: '查看', from: '开始', to: '结束',
+      sales: '营业额', orders: '订单', avg: '平均每单', cnt: (n) => `${n}单`, rank: '热销菜品', byQ: '按数量', byA: '按营业额',
+      food: '菜品', qty: '数量', amt: '营业额', share: '占比', hours: '各时段订单', daily: '每日营业额', none: '这段时间没有订单',
+      csvF: '按菜品CSV', csvD: '按日期CSV', loading: '加载中…', fail: '加载失败。请稍后再点一次。', reload: '刷新',
+      cancelled: (n) => `已排除${n}个已取消的订单`, open: (n) => `包含${n}个尚未完成的订单`, market: (n) => `${n}个时价菜品不计入营业额`,
+      live: '今天和昨天可能还会有新订单或变动', note: '只统计顾客通过菜单发送到厨房的订单（从开启厨房点单的那天起）。',
+      tooLong: '最多可查看93天', day: (d) => { const x = new Date(d + 'T00:00:00Z'); return `${x.getUTCMonth() + 1}月${x.getUTCDate()}日（周${'日一二三四五六'[x.getUTCDay()]}）`; },
+      csv: { date: '日期', food: '菜品', sub: '其他语言名称', qty: '数量', mq: '时价数量', amt: '营业额', orders: '订单数', avg: '平均每单', cancel: '取消', open: '未完成' },
+    },
   };
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const DAY = 86400000;

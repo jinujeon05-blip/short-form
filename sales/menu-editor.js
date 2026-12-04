@@ -29,6 +29,18 @@
       fail: 'Không lưu được. Vui lòng thử lại sau.', trWarn: 'Không kết nối được dịch tự động nên {n} chữ đang hiện bản gốc tạm thời. Lưu lại sau để thử dịch lần nữa.', trOk: 'Đã dịch tự động {n} chữ.',
       emptyCat: 'Nhóm trống', skipped: 'Đã bỏ {n} món không có tên khi lưu.', sourceDefault: 'Chưa chỉnh sửa lần nào (đang dùng menu gốc của quán)', sourceCustom: 'Lần lưu gần nhất', close: 'Đóng', more: 'Xem thêm', less: 'Thu gọn',
     },
+    zh: {
+      loading: '加载中…', save: '保存并更新到顾客画面', saving: '正在保存…（含翻译，需要稍等）', saved: '已保存。顾客画面将在1分钟内更新。',
+      dirty: '有未保存的修改', clean: '已保存', history: '历史版本', reset: '恢复为初始菜单', srcLang: '我输入的语言',
+      srcHelp: '请在韩语和越南语两栏中亲自填写。英语、中文、日语会尝试自动翻译，如果不成功，会直接显示您输入的文字。', info: '店铺信息', hours: '营业时间', hoursPh: '例：11:00 – 22:00', phone: '电话', address: '地址', wifi: 'WiFi', ssid: '名称', pw: '密码',
+      cats: '菜单分类', addCat: '+ 添加分类', addItem: '+ 添加菜品', catName: '分类名称', note: '提示文字（选填）', name: '菜品名称', price: '价格（₫ 或 ₩）', priceAsk: '留空则显示“请询问价格”',
+      desc: '说明（选填）', spicy: '辣的菜品', soldOut: '售罄', tag: '标签', tagNone: '无', tagBest: 'BEST', tagNew: '新品', tagSpecial: '推荐', photo: '照片', photoAdd: '上传照片', photoDel: '删除照片',
+      other: '其他语言显示的文字', auto: '自动翻译', todo: '等待翻译', emptyAuto: '（保存后自动翻译）', del: '删除', up: '▲', down: '▼', sizes: '多种价格',
+      confirmDel: '确定要删除吗？', confirmReset: '要清除所有修改并恢复为初始菜单吗？（历史版本记录会保留）', confirmRestore: '要恢复到这个版本吗？', restore: '使用此版本',
+      noHist: '还没有保存记录', upErr: '照片上传失败', upBig: '照片太大', authErr: '登录已失效。请重新登录。', blocked: '登录尝试次数过多，暂时被锁定。请1小时后再试。',
+      fail: '保存失败。请稍后再试。', trWarn: '无法连接自动翻译服务，有{n}处文字暂时显示原文。稍后再次保存会重新尝试翻译。', trOk: '已自动翻译{n}处文字。',
+      emptyCat: '这是空分类', skipped: '保存时已略过{n}个没有名称的菜品。', sourceDefault: '还没有修改过（已载入店铺默认菜单）', sourceCustom: '上次保存', close: '关闭', more: '展开', less: '收起',
+    },
   };
   const CSS = `
   .me{--me-line:#e7e0d2;--me-muted:#7a7466;--me-accent:#e8590c;--me-bg:#fff;--me-soft:#f6f3ee;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:inherit}
@@ -50,7 +62,7 @@
   @media (prefers-color-scheme:dark){.me{--me-line:#33363f;--me-muted:#9a9484;--me-bg:#20222a;--me-soft:#1a1b20}.me .msg{background:#3a2a1a;color:#fdba74}.me .msg.ok{background:#16301f;color:#86efac}}`;
 
   function mount(root, opts) {
-    const ui = opts.ui || ((navigator.language || '').startsWith('vi') ? 'vi' : 'ko');
+    const ui = TXT[opts.ui] ? opts.ui : ((navigator.language || '').startsWith('vi') ? 'vi' : 'ko');
     const T = TXT[ui];
     const $ = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; };
     const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

@@ -29,7 +29,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="top noprint"><span class="lang"><button data-l="ko" type="button">한국어</button><button data-l="vi" type="button">Tiếng Việt</button></span><button class="btn" id="print" type="button"></button></div>
+  <div class="top noprint"><span class="lang"><button data-l="ko" type="button">한국어</button><button data-l="vi" type="button">Tiếng Việt</button><button data-l="zh" type="button">中文</button></span><button class="btn" id="print" type="button"></button></div>
   <h1 id="h1"></h1><p class="sub" id="sub"></p>
   <div id="body"></div>
   <p class="foot" id="foot"></p>
@@ -39,7 +39,7 @@
   const $ = (id) => document.getElementById(id);
   const q = new URLSearchParams(location.search);
   const shop = (q.get('shop') || '').toLowerCase(), days = +q.get('days') || 30, tok = q.get('t') || '';
-  let ui = q.get('lang') === 'vi' ? 'vi' : 'ko', data = null;
+  let ui = ['vi', 'zh'].includes(q.get('lang')) ? q.get('lang') : 'ko', data = null;
   const D = {
     ko: { title: '방문 리포트', print: '인쇄 / PDF로 저장', vis: '방문자', pv: '페이지뷰', avg: '하루 평균 방문자', best: '가장 많이 온 날', daily: '일별 방문자', lang: '손님이 본 언어', dev: '접속 기기', src: '어디서 들어왔나',
       period: (a, b, n) => `${a} ~ ${b} (${n}일)`, people: (n) => `${n}명`, foot: 'QR 메뉴판 방문 기록입니다. 같은 사람이 하루에 여러 번 열어도 방문자 1명으로 세고, 로봇(검색엔진 등)은 뺐어요. 날짜는 베트남 시간 기준이에요.', err: '리포트를 불러오지 못했어요. 링크를 다시 확인해 주세요.', empty: '이 기간에 기록된 방문이 아직 없어요.',
@@ -47,6 +47,9 @@
     vi: { title: 'Báo cáo lượt truy cập', print: 'In / Lưu PDF', vis: 'Khách truy cập', pv: 'Lượt xem trang', avg: 'Trung bình mỗi ngày', best: 'Ngày đông nhất', daily: 'Khách theo ngày', lang: 'Ngôn ngữ khách xem', dev: 'Thiết bị', src: 'Khách đến từ đâu',
       period: (a, b, n) => `${a} ~ ${b} (${n} ngày)`, people: (n) => `${n} người`, foot: 'Ghi nhận lượt truy cập thực đơn QR. Một người mở nhiều lần trong ngày chỉ tính 1 khách; đã loại trừ robot. Ngày tính theo giờ Việt Nam.', err: 'Không tải được báo cáo. Vui lòng kiểm tra lại đường dẫn.', empty: 'Chưa có lượt truy cập nào trong khoảng thời gian này.',
       L: { ko: 'Tiếng Hàn', vi: 'Tiếng Việt', en: 'Tiếng Anh', 'zh-hans': 'Tiếng Trung', zh: 'Tiếng Trung', ja: 'Tiếng Nhật', na: 'Không rõ' }, V: { mobile: 'Điện thoại', desktop: 'Máy tính' }, S: { direct: 'Trực tiếp/QR', qr: 'Quét QR', site: 'Từ trang khác của chúng tôi', stores: 'Tìm quán', search: 'Tìm kiếm', social: 'Mạng xã hội', link: 'Liên kết khác', na: 'Không rõ' } },
+    zh: { title: '访问报告', print: '打印 / 保存为PDF', vis: '访客', pv: '页面浏览量', avg: '日均访客', best: '访客最多的一天', daily: '每日访客', lang: '顾客使用的语言', dev: '访问设备', src: '访客来源',
+      period: (a, b, n) => `${a} ~ ${b}（${n}天）`, people: (n) => `${n}人`, foot: '这是二维码菜单的访问记录。同一个人一天内打开多次只算1位访客，机器人（搜索引擎等）已排除。日期按越南时间计算。', err: '无法加载报告。请重新检查链接。', empty: '这段时间内还没有访问记录。',
+      L: { ko: '韩语', vi: '越南语', en: '英语', 'zh-hans': '中文', zh: '中文', ja: '日语', na: '未知' }, V: { mobile: '手机', desktop: '电脑' }, S: { direct: '直接访问/二维码', qr: '扫二维码', site: '站内跳转', stores: '找店铺', search: '搜索', social: '社交软件', link: '其他链接', na: '未知' } },
   };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = (n) => Number(n || 0).toLocaleString('ko-KR');
