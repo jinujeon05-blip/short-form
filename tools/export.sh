@@ -187,6 +187,7 @@ name() {
     tablestar) echo "Table Star" ;;
     hanwadam) echo "한와담" ;;
     tantannoodles) echo "탄탄면공방" ;;
+    fourseasons) echo "four seasons" ;;
     *) echo "$1" ;;
   esac
 }

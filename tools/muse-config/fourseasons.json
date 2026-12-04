@@ -1,0 +1,177 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs fourseasons --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "four seasons",
+    "en": "four seasons"
+  },
+  "phone": "0368 786 823",
+  "address": "CT4, Từ Liêm, Hà Nội",
+  "hours": "16:00 – 02:00",
+  "source": "가게 찾기용 (four seasons, Hà Nội)",
+  "cats": [
+    [
+      "camping-bbq-set",
+      "Camping BBQ Set",
+      null,
+      "야장 캠핑 세트"
+    ],
+    [
+      "add-ons",
+      "Add-ons",
+      null,
+      "추가 메뉴"
+    ],
+    [
+      "bar-snacks",
+      "Bar Snacks",
+      null,
+      "안주"
+    ],
+    [
+      "drinks",
+      "Drinks",
+      null,
+      "주류·음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "베이컨치즈샐러드": {
+      "vi": "Salad Bacon Phô Mai"
+    },
+    "해물떡볶이뚝배기": {
+      "vi": "Tokbokki Hải Sản Cay Nồi Đất"
+    },
+    "매콤닭꼬치&떡튀김": {
+      "en": "Spicy Chicken Skewers & Fried Rice Cake",
+      "ja": "ピリ辛チキン串とトック揚げ"
+    },
+    "먹태": {
+      "en": "Dried Pollack (Meoktae)",
+      "vi": "Cá Minh Thái Khô"
+    },
+    "일식오뎅탕": {
+      "ja": "おでん鍋"
+    },
+    "전갱이튀김": {
+      "en": "Horse Mackerel Fry"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "전갱이튀김": "dish1",
+    "새우튀김": "dish2",
+    "나초&칩스": "dish3",
+    "베이크드빈즈 브레드": "dish4",
+    "보일링 씨푸드": "dish5",
+    "포시즌 찜닭": "dish6",
+    "매콤닭꼬치&떡튀김": "dish7",
+    "쇼이 치킨": "dish8",
+    "치즈치킨스테이크": "dish9"
+  },
+  "priceLabel": "ask",
+  "page": {
+    "ko": {
+      "tagline": "하노이 야장 감성 한식 주점 · 안주와 술",
+      "chips": [
+        "야장 캠핑 세트",
+        "밤 2시까지"
+      ],
+      "team": "포시즌은 따뜻한 한식 안주와 시원한 술을 야장 분위기에서 즐기는 하노이의 한식 주점입니다."
+    },
+    "en": {
+      "tagline": "Korean pub in Hanoi · open-air camping vibe, snacks & drinks",
+      "chips": [
+        "Camping BBQ Set",
+        "Open until 2 AM"
+      ],
+      "team": "four seasons is a Korean pub in Hanoi serving warm Korean bar snacks and cold drinks in a relaxed open-air camping mood."
+    },
+    "zh": {
+      "tagline": "河内韩式酒馆 · 露营风下酒菜与酒水",
+      "chips": [
+        "露营烧烤套餐",
+        "营业至凌晨2点"
+      ],
+      "team": "four seasons 是河内的韩式酒馆，在露营风氛围中享用热腾腾的韩式下酒菜和冰爽饮品。"
+    },
+    "ja": {
+      "tagline": "ハノイの韓国居酒屋 · キャンプ風のおつまみとお酒",
+      "chips": [
+        "キャンプBBQセット",
+        "深夜2時まで"
+      ],
+      "team": "four seasons はハノイの韓国居酒屋。キャンプ気分の雰囲気で、温かい韓国風おつまみと冷たいお酒を楽しめます。"
+    },
+    "vi": {
+      "tagline": "Quán nhậu Hàn Quốc ở Hà Nội · đồ nhắm và đồ uống phong cách cắm trại",
+      "chips": [
+        "Set BBQ cắm trại",
+        "Mở đến 2 giờ sáng"
+      ],
+      "team": "four seasons là quán nhậu Hàn Quốc ở Hà Nội, phục vụ đồ nhắm nóng hổi và đồ uống lạnh trong không khí cắm trại ngoài trời.",
+      "desc": "Thực đơn four seasons – quán nhậu Hàn Quốc ở Từ Liêm, Hà Nội: set BBQ cắm trại, đồ nhắm, bia rượu. Mở cửa 16:00 – 02:00."
+    }
+  },
+  "register": {
+    "sub": "하노이 한식 주점 · 야장 캠핑 세트·안주·주류",
+    "region": "hanoi",
+    "cats": [
+      "bar",
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식 주점",
+      "en": "Korean Pub",
+      "zh": "韩式酒馆",
+      "ja": "韓国居酒屋",
+      "vi": "Quán nhậu Hàn Quốc"
+    },
+    "keywords": "four seasons, 포시즌, 하노이 한식 주점, 야장, 안주, Korean pub Hanoi, Từ Liêm, quán nhậu Hàn Quốc",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Bar food"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/four+seasons/@21.0174613,105.7803673,19z/data=!3m1!4b1!4m6!3m5!1s0x313455007b67ef5f:0x3f65b481d257cad6!8m2!3d21.0174613!4d105.7803673!16s%2Fg%2F11nvbb3zr6!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

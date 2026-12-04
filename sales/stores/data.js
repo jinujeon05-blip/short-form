@@ -1315,6 +1315,12 @@ window.STORES = [
     type: { ko: "탄탄면 전문점", vi: "Quán mì tantan", en: "Tantan Noodle Restaurant", zh: "担担面专门店", ja: "坦々麺専門店" },
     keywords: "탄탄면공방, 탄탄면, 하노이 롯데몰, 웨스트레이크, Tantan Noodles Kitchen, mì tantan, Lotte Mall Tây Hồ"
   },
+  { id: "fourseasons", name: "four seasons four seasons", sub: "하노이 한식 주점 · 야장 캠핑 세트·안주·주류", url: "https://fourseasons.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bar","korean"], tags: ["photos"],
+    address: "CT4, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/four+seasons/@21.0174613,105.7803673,19z/data=!3m1!4b1!4m6!3m5!1s0x313455007b67ef5f:0x3f65b481d257cad6!8m2!3d21.0174613!4d105.7803673!16s%2Fg%2F11nvbb3zr6!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식 주점", vi: "Quán nhậu Hàn Quốc", en: "Korean Pub", zh: "韩式酒馆", ja: "韓国居酒屋" },
+    keywords: "four seasons, 포시즌, 하노이 한식 주점, 야장, 안주, Korean pub Hanoi, Từ Liêm, quán nhậu Hàn Quốc"
+  },
 ];
 window.SI = {
   ko: {

@@ -242,6 +242,7 @@ const SHOPS = {
   tablestar: { type: 'Restaurant', cuisine: ['Korean', 'Italian'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   hanwadam: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   tantannoodles: { type: 'Restaurant', cuisine: ['Korean', 'Noodles'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
+  fourseasons: { type: 'Restaurant', cuisine: ['Korean', 'Bar food'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
 };
 
 const today = new Date().toISOString().slice(0, 10);

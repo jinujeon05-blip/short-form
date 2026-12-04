@@ -369,6 +369,8 @@ window.DEMOS = [
     name: "한와담 Hanwadam", type: { ko: "한우·와규 구이 전문점", vi: "Nhà hàng bò nướng Hàn Quốc", en: "Hanwoo & Wagyu BBQ", zh: "韩牛和牛烤肉店", ja: "韓牛・和牛焼肉店" } },
   { id: "tantannoodles", hidden: true, url: "https://tantannoodles.qrmenuasia.com", shot: "img/demo-tantannoodles.jpg", qr: "img/qr-tantannoodles.svg",
     name: "탄탄면공방 Tantan Noodles Kitchen", type: { ko: "탄탄면 전문점", vi: "Quán mì tantan", en: "Tantan Noodle Restaurant", zh: "担担面专门店", ja: "坦々麺専門店" } },
+  { id: "fourseasons", hidden: true, url: "https://fourseasons.qrmenuasia.com", shot: "img/demo-fourseasons.jpg", qr: "img/qr-fourseasons.svg",
+    name: "four seasons four seasons", type: { ko: "한식 주점", vi: "Quán nhậu Hàn Quốc", en: "Korean Pub", zh: "韩式酒馆", ja: "韓国居酒屋" } },
 ];
 
 window.T = {

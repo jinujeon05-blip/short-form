@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fourseasons.qrmenuasia.com/sitemap.xml
