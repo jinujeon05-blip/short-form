@@ -248,6 +248,9 @@
       if (id === 'captain') {
         imgs.walk[id].idle2 = [];
         for (let i = 1; i <= 24; i++) qHigh(imgs.walk[id].idle2, i - 1, `/static/office-anime/assets/walk/captain-idle2-${i}.webp?v=idle2`);
+        // 캡틴·유리 하이파이브 4초 48프레임(두 사람이 한 장에 들어 있는 투명 그림, 12fps)
+        imgs.walk[id].highfive = [];
+        for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].highfive, i - 1, `/static/office-anime/assets/walk/highfive-${i}.webp?v=hf1`);
       }
       // 유리 수행비서 대기 24프레임 x2(기존 + 스마트폰/머리 넘기기 신규) + 요가·필라테스 48프레임 + 복싱짐 벤치 4컷
       if (id === 'yuri') {
@@ -396,6 +399,10 @@
             <button type="button" class="oa-sk sk-sdance" data-staffing-dance title="인력 공급팀 팀장 댄스 (전용 BGM 박자 동기화)">
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></i>
               <span>인력춤</span>
+            </button>
+            <button type="button" class="oa-sk sk-hifive" data-hifive title="캡틴·유리 하이파이브 (4초)">
+              <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></svg></i>
+              <span>하이파이브</span>
             </button>
             <button type="button" class="oa-sk sk-combo3" data-cap-combo3 title="캡틴 신형 격투 10단 콤보(9) · 연속 클릭 시 30단 연계">
               <em class="oa-key">9</em>
@@ -3564,12 +3571,34 @@
     }
 
     // ---------------------------------------------------------------- 렌더링 (실측 책상 경계 클리핑 + 의자 실루엣 마스크!)
+    // ✋ 캡틴·유리 하이파이브(2026-12-04): 두 사람이 한 장에 담긴 48프레임(521×511)을 캡틴 발 위치에 맞춰 얹고, 그동안 개별 그림은 숨김
+    const HF = { fps: 12, n: 48, capFootX: 77.5, capFootY: 504, yuriFootX: 412.5, capH: 496, clapAt: 2.3 };
+    let hfState = null; // { start, x, y, sign(+1 유리가 오른쪽, -1 왼쪽) }
+    const hfGapPct = () => (HF.yuriFootX - HF.capFootX) * (STAND_H_MALE / HF.capH) / W * 100; // 두 사람 발 사이 간격(화면 가로 %)
+    function drawHighFive(t) {
+      const st = hfState, frames = imgs.walk.captain?.highfive;
+      if (!st || !frames?.length) return;
+      const idx = Math.min(HF.n - 1, Math.max(0, Math.floor((t - st.start) * HF.fps)));
+      const im = frames[idx] || frames.find(f => f && f.naturalWidth);
+      if (!im || !im.naturalWidth) return;
+      const k = STAND_H_MALE / HF.capH;          // 영상 1px = 화면 k px (캡틴 키를 232에 맞춤)
+      const cx = (st.x / 100) * W, cy = (st.y / 100) * H;
+      const sh = (x, h) => { ctx.beginPath(); ctx.ellipse(x, cy + 6, 26 * h / 164, 7.5 * h / 164, 0, 0, Math.PI * 2); ctx.fill(); };
+      ctx.save();
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+      sh(cx, standPx('captain')); sh(cx + st.sign * (HF.yuriFootX - HF.capFootX) * k, standPx('yuri'));
+      ctx.translate(cx, cy);
+      ctx.scale(st.sign, 1);
+      ctx.drawImage(im, -HF.capFootX * k, -HF.capFootY * k, im.naturalWidth * k, im.naturalHeight * k);
+      ctx.restore();
+    }
     const WRITE_DUR = [0.45, 0.32, 0.32, 0.4, 1.3, 0.38, 0.4, 0.35, 0.45, 0.7, 0.5, 0.45];
     const WRITE_TOTAL = WRITE_DUR.reduce((a, b) => a + b, 0);
     const WRITE_SCALE = (226 / 650) * (499 / 214); // = 앉은 그림 목표 높이 / s.h
     const WRITE_CLIP = 0.49;
     function drawNpc(n, t) {
       if (n.hidden) return;
+      if (hfState && (n.id === 'captain' || n.id === 'yuri')) { if (n.id === 'captain') drawHighFive(t); return; } // 하이파이브 중엔 한 장짜리 그림으로 대신
       const cfg = CHARS[n.id];
       const wset = imgs.walk[n.id];
       if (!wset) return;
@@ -3814,6 +3843,7 @@
     let lastCapInput = performance.now() / 1000;
     function touchCaptainInput() {
       lastCapInput = performance.now() / 1000;
+      if (hfState) stopHighFive();
       const cap = npcs.captain;
       if (cap && cap.customSeat) {
         if (cap.customSeat.stand) { cap.x = cap.customSeat.stand[0]; cap.y = cap.customSeat.stand[1]; }
@@ -7285,6 +7315,7 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
     root.querySelector('[data-rpg-stat]')?.addEventListener('click', () => openWestModal('west_quest'));
     root.querySelector('[data-spar-btn]')?.addEventListener('click', () => startSparringMatch(1));
     root.querySelector('[data-yuri-dance]')?.addEventListener('click', () => yuriSoloDance());
+    root.querySelector('[data-hifive]')?.addEventListener('click', () => startHighFive());
 
     // ---------------------------------------------------------------- 🥊 신관 복싱짐 1:1 보스 스파링 대전 미니게임
     const sparImgs = { idle: null, atk: [] };
@@ -8379,6 +8410,68 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
     }
 
     let staffingDanceActive = false;
+    // ✋ 캡틴·유리 하이파이브 버튼(2026-12-04): 유리가 캡틴 옆으로 와서 4초 동작 → 각자 자리로 (캡틴이 움직이면 바로 멈춤)
+    let hfTimer = null, hfClapTimer = null;
+    const hfBtn = root.querySelector('[data-hifive]');
+    function stopHighFive() {
+      if (hfTimer) { clearTimeout(hfTimer); hfTimer = null; }
+      if (hfClapTimer) { clearTimeout(hfClapTimer); hfClapTimer = null; }
+      const was = !!hfState;
+      hfState = null;
+      hfBtn?.classList.remove('on');
+      if (was) {
+        for (const id of ['captain', 'yuri']) {
+          const n = npcs[id]; if (!n) continue;
+          n.mode = 'stand'; n.dir = 'front'; n.emote = null; n.emoteLoop = false;
+        }
+      }
+    }
+    function startHighFive() {
+      if (briefingActive) return false;
+      if (hfState || hfTimer) { stopHighFive(); return true; }
+      const cap = npcs.captain, yr = npcs.yuri;
+      if (!cap || !yr || !imgs.walk.captain?.highfive?.[0]?.naturalWidth) { log('✋ 하이파이브 그림을 아직 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.'); return false; }
+      if (yuriYogaActive) toggleYuriYoga(false);
+      stopInspectorSolo(true);
+      stopStaffingDance();
+      stopYuriDance();
+      // 캡틴이 앉아 있으면 일어서고, 유리도 자리에서 일어남
+      if (cap.customSeat) { const st = cap.customSeat.stand; cap.customSeat = null; if (st) { cap.x = st[0]; cap.y = st[1]; } }
+      if (cap.mode === 'idle') { const sp = CHARS.captain.standPos; if (sp) { cap.x = sp[0]; cap.y = sp[1]; } }
+      cap.mode = 'stand'; cap.path = [];
+      if (yr.customSeat) { const st = yr.customSeat.stand; yr.customSeat = null; yr.mode = 'stand'; if (st) { yr.x = st[0]; yr.y = st[1]; } }
+      const gap = hfGapPct();
+      // 유리가 설 자리: 캡틴 오른쪽 → 안 되면 왼쪽(그림을 좌우로 뒤집어 사용)
+      let sign = 0;
+      for (const sg of [1, -1]) {
+        const tx = cap.x + sg * gap;
+        if (tx > 2 && tx < 98 && canWalk(tx, cap.y) && canWalk(cap.x + sg * gap / 2, cap.y)) { sign = sg; break; }
+      }
+      if (!sign) { log('✋ 여기는 좁아서 하이파이브를 할 수 없어요. 넓은 곳으로 이동해 다시 눌러 주세요.'); return false; }
+      hfBtn?.classList.add('on');
+      hfTimer = setTimeout(() => { hfTimer = null; }, 60000); // 유리가 걸어오는 동안 중복 클릭 방지용 표식(시작되면 아래에서 교체)
+      cap.dir = sign > 0 ? 'east' : 'west';
+      const begin = () => {
+        if (!hfTimer || briefingActive) { stopHighFive(); return; }
+        clearTimeout(hfTimer);
+        yr.x = cap.x + sign * gap; yr.y = cap.y; yr.path = [];
+        yr.mode = 'stand';
+        hfState = { start: performance.now() / 1000, x: cap.x, y: cap.y, sign };
+        cap.bubble = '✋ 하이파이브!'; cap.bubbleType = 'ok';
+        yr.bubble = '✋ 캡틴, 짝!'; yr.bubbleType = 'ok';
+        hfClapTimer = setTimeout(() => { hfClapTimer = null; SFX.tap?.(); spawnBurst(cap.x + sign * gap / 2, cap.y - 7, '✋ 짝! +15 EXP', 15); }, HF.clapAt * 1000);
+        hfTimer = setTimeout(() => {
+          hfTimer = null;
+          stopHighFive();
+          cap.bubble = ''; yr.bubble = '😊 좋아요, 캡틴!'; yr.bubbleType = 'ok';
+          setTimeout(() => { if (yr.bubble?.includes('좋아요, 캡틴')) yr.bubble = ''; }, 2600);
+        }, 4000);
+      };
+      if (Math.hypot(yr.x - (cap.x + sign * gap), yr.y - cap.y) < 1.2) begin();
+      else walkNpcSafe('yuri', cap.x + sign * gap, cap.y, { force: true, speedMult: 2.2, bubble: '✋ 캡틴, 하이파이브요~', onArrive: begin });
+      return true;
+    }
+
     let staffingDanceTimer = null;
     let staffingReturnTimer = null;
     const staffingDanceBtn = root.querySelector('[data-staffing-dance]');
@@ -8743,6 +8836,7 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       for (const o of Object.values(npcs)) {
         if (o === cap || o.hidden || o.customSeat || overlapRank(o) > 0) continue;
         if (o.mode === 'emote' && (o.emote === 'dance' || o.emote === 'yoga')) continue;
+        if (hfState && o.id === 'yuri') continue;
         if ((o.id === 'staffing' && staffingDanceActive) || (o.id === 'yuri' && (yuriDanceActive || yuriYogaActive))) continue;
         if (o.path && o.path.length) continue; // 걷는 중인 사람은 그대로 지나감
         if (!inWay(o.x, o.y) || now - (capYieldAt[o.id] || 0) < 900) continue;
@@ -8786,6 +8880,7 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
         return;
       }
       if (sparState.active && (m.id === 'captain' || m.id === 'yuri')) return;
+      if ((hfState || hfTimer) && (m.id === 'captain' || m.id === 'yuri')) return;
       if (m.mode === 'emote' && (m.emote === 'dance' || m.emote === 'yoga')) return;
       if (m.id === 'yuri' && (yuriDanceActive || yuriYogaActive)) return;
       if (m.id === 'staffing' && staffingDanceActive) return;

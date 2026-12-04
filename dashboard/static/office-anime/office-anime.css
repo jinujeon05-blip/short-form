@@ -523,12 +523,15 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 .oa-skills .sk-stamp  { --r: 3.5; --a: 65deg; }
 .oa-skills .sk-sit    { --r: 3.5; --a: 85deg; }
 .oa-skills .sk-dance  { --r: 4.9; --a: 1deg; }
-.oa-skills .sk-solo   { --r: 4.9; --a: 14.5deg; }
-.oa-skills .sk-ydance { --r: 4.9; --a: 28deg; }
-.oa-skills .sk-sdance { --r: 4.9; --a: 41.5deg; }
-.oa-skills .sk-combo  { --r: 4.9; --a: 55.5deg; }
-.oa-skills .sk-baek   { --r: 4.9; --a: 70deg; }
-.oa-skills .sk-combo3 { --r: 4.9; --a: 85deg; }
+.oa-skills .sk-solo   { --r: 4.9; --a: 13deg; }
+.oa-skills .sk-ydance { --r: 4.9; --a: 25deg; }
+.oa-skills .sk-sdance { --r: 4.9; --a: 37deg; }
+.oa-skills .sk-hifive { --r: 4.9; --a: 49deg; }
+.oa-skills .sk-combo  { --r: 4.9; --a: 61.7deg; }
+.oa-skills .sk-baek   { --r: 4.9; --a: 75.1deg; }
+.oa-skills .sk-combo3 { --r: 4.9; --a: 88.5deg; }
+.oa-sk.sk-hifive { background: radial-gradient(circle at 32% 22%, rgba(74,222,128,0.95), rgba(22,163,74,0.95) 68%, rgba(5,46,22,0.98)); border-color: #bbf7d0; color: #f0fdf4; }
+.oa-sk.sk-hifive span { font-size: 0.78em; letter-spacing: -0.06em; }
 .oa-sk.sk-praise { background: radial-gradient(circle at 32% 22%, rgba(250,204,21,0.95), rgba(217,119,6,0.95) 68%, rgba(120,53,15,0.98)); border-color: #fde68a; color: #fffbeb; box-shadow: 0 4px 12px rgba(0,0,0,0.55), 0 0 10px rgba(250,204,21,0.45), inset 0 2px 4px rgba(255,255,255,0.3); }
 .oa-sk.sk-stamp  { background: radial-gradient(circle at 32% 22%, rgba(129,140,248,0.95), rgba(79,70,229,0.95) 68%, rgba(30,27,75,0.98)); border-color: #c7d2fe; color: #eef2ff; box-shadow: 0 4px 12px rgba(0,0,0,0.55), 0 0 10px rgba(99,102,241,0.45), inset 0 2px 4px rgba(255,255,255,0.3); }
 .oa-skills .oa-sk-fold { right: calc(var(--m) / 2 - 8px); bottom: calc(var(--m) / 2 + var(--s) * 5.5 + 4px); }
@@ -732,3 +735,4 @@ body:has(.oa-stage.oa-sparring) .office-acts.og-float { display: none !important
 .oa-west-modal .oa-wm-sales .badge.b-stop { background: rgba(220, 38, 38, 0.3); color: #fca5a5; }
 .oa-west-modal .oa-wm-sales .muted, .oa-west-modal .oa-wm-sales .sl-row-top small, .oa-west-modal .oa-wm-sales .sl-row-sub, .oa-west-modal .oa-wm-sales .sl-work-meta, .oa-west-modal .oa-wm-sales .sl-field span, .oa-west-modal .oa-wm-sales .sl-follow h4 { color: #cbd5e1; }
 .oa-west-modal .oa-wm-sales .sl-landline { color: #fdba74; }
+.oa-sk.sk-hifive.on { border-color: #fde047; box-shadow: 0 0 18px rgba(74,222,128,0.95), 0 0 8px rgba(250,204,21,0.8); animation: oaPulse 1.4s infinite; }
