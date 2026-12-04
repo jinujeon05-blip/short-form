@@ -183,6 +183,7 @@ name() {
     jinrobbqbn) echo "진로 비비큐 박닌점" ;;
     koala84) echo "84 koala" ;;
     banjiu) echo "반주식당" ;;
+    seokjeong) echo "석정" ;;
     *) echo "$1" ;;
   esac
 }

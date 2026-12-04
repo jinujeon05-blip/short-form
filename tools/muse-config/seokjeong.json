@@ -1,0 +1,282 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs seokjeong --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "석정",
+    "en": "Seok Jeong"
+  },
+  "phone": "0585 808 809",
+  "address": "2Q34+69R, Tây Mỗ, Hà Nội 100000 베트남",
+  "hours": "09:00 – 22:00",
+  "source": "가게 찾기용 (석정 한식당 ( Seok Jeong Korean restaurant / Premium BBQ / 고급 프리미엄 한식당 / 한국 식당 / 구이 전문 ), Hà Nội 100000 베트남)",
+  "cats": [
+    [
+      "lunch-special",
+      "Lunch Special",
+      null,
+      "점심특선"
+    ],
+    [
+      "beef",
+      "Beef",
+      null,
+      "소고기"
+    ],
+    [
+      "hanwoo",
+      "Hanwoo",
+      null,
+      "석정 한우"
+    ],
+    [
+      "seasoned-beef",
+      "Seasoned Beef",
+      null,
+      "소고기 양념류"
+    ],
+    [
+      "pork-and-lamb",
+      "Pork & Lamb",
+      null,
+      "돼지고기·양고기"
+    ],
+    [
+      "side-dishes",
+      "Side Dishes",
+      null,
+      "사이드 메뉴"
+    ],
+    [
+      "special-menu",
+      "Special Menu",
+      null,
+      "석정 특선메뉴"
+    ],
+    [
+      "signature",
+      "Signature",
+      null,
+      "석정 시그니처"
+    ],
+    [
+      "specialties",
+      "Specialties",
+      null,
+      "일품 요리"
+    ],
+    [
+      "meals",
+      "Meals",
+      null,
+      "식사류"
+    ],
+    [
+      "soju",
+      "Soju",
+      null,
+      "소주"
+    ],
+    [
+      "drinks",
+      "Drinks",
+      null,
+      "음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "진로이즈백": {
+      "en": "Jinro Is Back (Soju)",
+      "vi": "Soju Jinro Is Back",
+      "zh": "真露 IS BACK"
+    },
+    "후식물냉면": {
+      "en": "Small Mul Naengmyeon (Dessert Size)"
+    },
+    "후식비빔냉면": {
+      "en": "Small Bibim Naengmyeon (Dessert Size)"
+    },
+    "항정살 (150g)": {
+      "en": "Pork Jowl (150g)",
+      "vi": "Thịt Heo Má (150g)",
+      "zh": "猪颈肉 (150g)",
+      "ja": "豚トロ (150g)"
+    },
+    "항정살 (180g)": {
+      "en": "Pork Jowl (180g)",
+      "vi": "Thịt Heo Má (180g)",
+      "zh": "猪颈肉 (180g)",
+      "ja": "豚トロ (180g)"
+    },
+    "삼겹살 (150g)": {
+      "en": "Pork Belly (150g)",
+      "zh": "五花肉 (150g)",
+      "ja": "サムギョプサル (150g)",
+      "vi": "Ba Chỉ Heo (150g)"
+    },
+    "삼겹살 (180g)": {
+      "en": "Pork Belly (180g)",
+      "zh": "五花肉 (180g)",
+      "ja": "サムギョプサル (180g)",
+      "vi": "Ba Chỉ Heo (180g)"
+    },
+    "숯불장어구이 (1kg)": {
+      "en": "Charcoal-Grilled Eel (1kg)",
+      "vi": "Lươn Nướng Than Hoa (1kg)"
+    },
+    "숯불장어구이 (0.5kg)": {
+      "en": "Charcoal-Grilled Eel (0.5kg)",
+      "vi": "Lươn Nướng Than Hoa (0.5kg)"
+    },
+    "부채살 (100g)": {
+      "en": "Hanwoo Top Blade (100g)"
+    },
+    "부채살 (120g)": {
+      "en": "Hanwoo Top Blade (120g)"
+    },
+    "돼지양념갈비 (180g)": {
+      "en": "Marinated Pork Ribs (Grilled, 180g)"
+    },
+    "콜라": {
+      "en": "Coca-Cola",
+      "vi": "Coca-Cola"
+    },
+    "뚝배기불고기": {
+      "en": "Bulgogi in Earthenware Pot",
+      "vi": "Bulgogi Nồi Đất"
+    },
+    "닭도리탕": {
+      "en": "Spicy Braised Chicken (Dakdoritang)",
+      "vi": "Gà Hầm Cay Kiểu Hàn"
+    },
+    "해물파전": {
+      "en": "Seafood Green Onion Pancake"
+    },
+    "물냉면": {
+      "en": "Mul Naengmyeon (Cold Noodles in Broth)"
+    },
+    "비빔냉면": {
+      "en": "Bibim Naengmyeon (Spicy Mixed Cold Noodles)"
+    },
+    "석정 점심 특선 세트": {
+      "zh": "石亭午餐特选套餐"
+    },
+    "목살 소금구이 (180g)": {
+      "zh": "盐烤梅花肉",
+      "en": "Salt-Grilled Pork Neck (Moksal)"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "숯불장어구이 (1kg)": "dish1",
+    "숯불장어구이 (0.5kg)": "dish2",
+    "숯불장어구이": "dish3",
+    "물냉면": "dish4",
+    "갈비탕 (보통)": "dish5",
+    "된장찌개": "dish6",
+    "안창살 (150g)": "dish7"
+  },
+  "page": {
+    "ko": {
+      "tagline": "숯불 한우·장어구이 전문 한식당",
+      "chips": [
+        "한우·숯불구이",
+        "점심특선"
+      ],
+      "team": "석정 한식당 팀이 정성껏 모십니다."
+    },
+    "en": {
+      "tagline": "Korean BBQ: Hanwoo & Charcoal Eel",
+      "chips": [
+        "Hanwoo & Charcoal Grill",
+        "Lunch Specials"
+      ],
+      "team": "The Seok Jeong Korean restaurant team welcomes you."
+    },
+    "zh": {
+      "tagline": "炭火韩牛·烤鳗鱼韩餐厅",
+      "chips": [
+        "韩牛·炭火烧烤",
+        "午市特餐"
+      ],
+      "team": "石井韩餐厅团队竭诚为您服务。"
+    },
+    "ja": {
+      "tagline": "炭火韓牛・うなぎ焼きの韓国料理店",
+      "chips": [
+        "韓牛・炭火焼き",
+        "ランチ特選"
+      ],
+      "team": "ソクジョン韓国料理店のスタッフがお迎えします。"
+    },
+    "vi": {
+      "tagline": "Nhà hàng Hàn Quốc: bò Hanwoo & lươn nướng than",
+      "chips": [
+        "Hanwoo & nướng than",
+        "Set trưa đặc biệt"
+      ],
+      "team": "Đội ngũ nhà hàng Hàn Quốc Seok Jeong hân hạnh phục vụ quý khách.",
+      "desc": "Menu nhà hàng Hàn Quốc Seok Jeong ở Tây Mỗ, Hà Nội: bò Hanwoo, lươn nướng than, thịt nướng, set trưa."
+    }
+  },
+  "register": {
+    "sub": "Hàn Quốc · Thịt nướng",
+    "region": "hanoi",
+    "cats": [
+      "korean",
+      "bbq"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식당·고기구이",
+      "en": "Korean BBQ",
+      "zh": "韩国烤肉餐厅",
+      "ja": "韓国焼肉店",
+      "vi": "Nhà hàng Hàn Quốc"
+    },
+    "keywords": "석정, 한식당, 한우, 장어구이, Seok Jeong, Korean BBQ, Tây Mỗ, Hà Nội",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EC%84%9D%EC%A0%95+%ED%95%9C%EC%8B%9D%EB%8B%B9+(+Seok+Jeong+Korean+restaurant+%2F+Premium+BBQ+%2F+%EA%B3%A0%EA%B8%89+%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84+%ED%95%9C%EC%8B%9D%EB%8B%B9+%2F+%ED%95%9C%EA%B5%AD+%EC%8B%9D%EB%8B%B9+%2F+%EA%B5%AC%EC%9D%B4+%EC%A0%84%EB%AC%B8+)/@21.0031125,105.7540699,17z/data=!4m6!3m5!1s0x3134530055c758f7:0x2e9cbd61cee471e1!8m2!3d21.0031125!4d105.7558906!16s%2Fg%2F11lv7g8f0v!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

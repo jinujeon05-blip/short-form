@@ -1291,6 +1291,12 @@ window.STORES = [
     type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" },
     keywords: "반주식당, 박닌 한식, 연변냉면, 국밥, 덮밥, BanJiu, Bắc Ninh Korean restaurant"
   },
+  { id: "seokjeong", name: "석정 Seok Jeong", sub: "Hàn Quốc · Thịt nướng", url: "https://seokjeong.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["korean","bbq"], tags: ["photos"],
+    address: "2Q34+69R, Tây Mỗ, Hà Nội 100000 베트남", map: "https://www.google.com/maps/place/%EC%84%9D%EC%A0%95+%ED%95%9C%EC%8B%9D%EB%8B%B9+(+Seok+Jeong+Korean+restaurant+%2F+Premium+BBQ+%2F+%EA%B3%A0%EA%B8%89+%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84+%ED%95%9C%EC%8B%9D%EB%8B%B9+%2F+%ED%95%9C%EA%B5%AD+%EC%8B%9D%EB%8B%B9+%2F+%EA%B5%AC%EC%9D%B4+%EC%A0%84%EB%AC%B8+)/@21.0031125,105.7540699,17z/data=!4m6!3m5!1s0x3134530055c758f7:0x2e9cbd61cee471e1!8m2!3d21.0031125!4d105.7558906!16s%2Fg%2F11lv7g8f0v!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당·고기구이", vi: "Nhà hàng Hàn Quốc", en: "Korean BBQ", zh: "韩国烤肉餐厅", ja: "韓国焼肉店" },
+    keywords: "석정, 한식당, 한우, 장어구이, Seok Jeong, Korean BBQ, Tây Mỗ, Hà Nội"
+  },
 ];
 window.SI = {
   ko: {

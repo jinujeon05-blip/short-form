@@ -361,6 +361,8 @@ window.DEMOS = [
     name: "84 koala 84 koala", type: { ko: "한식 호프", vi: "Quán nhậu Hàn Quốc", en: "Korean Pub", zh: "韩式酒馆", ja: "韓国風パブ" } },
   { id: "banjiu", hidden: true, url: "https://banjiu.qrmenuasia.com", shot: "img/demo-banjiu.jpg", qr: "img/qr-banjiu.svg",
     name: "반주식당 Banjiu Restaurant", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" } },
+  { id: "seokjeong", hidden: true, url: "https://seokjeong.qrmenuasia.com", shot: "img/demo-seokjeong.jpg", qr: "img/qr-seokjeong.svg",
+    name: "석정 Seok Jeong", type: { ko: "한식당·고기구이", vi: "Nhà hàng Hàn Quốc", en: "Korean BBQ", zh: "韩国烤肉餐厅", ja: "韓国焼肉店" } },
 ];
 
 window.T = {
