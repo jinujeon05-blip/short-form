@@ -96,7 +96,8 @@
   /* ── 특징 ── */
   .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
   .feat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-  .feat b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #fff1ec; color: var(--accent); font-size: 18px; }
+  .feat b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #fff1ec; }
+  .feat b img { width: 28px; height: 28px; display: block; }
   .feat h3 { font-size: 17px; margin-top: 12px; }
   .feat p { margin: 6px 0 0; font-size: 14.5px; color: var(--muted); }
 
@@ -123,7 +124,18 @@
   .opt { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
   .opt span:last-child { font-weight: 700; white-space: nowrap; }
   .calc-link { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 16px; text-decoration: none; font-weight: 800; font-size: 16px; color: var(--accent); background: #fff4ef; border: 1px solid rgba(224,69,43,.35); border-radius: 14px; padding: 14px 16px; text-align: center; }
+  .calc-link::before { content: ""; flex: none; width: 24px; height: 24px; background: url(img/ico/savings.png) center/contain no-repeat; }
   .calc-link:hover { background: #ffe9df; }
+  /* 사장님 자료실 띠 (2026-12-04) */
+  .guide-card { display: flex; align-items: center; gap: 16px; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .guide-card:hover { border-color: rgba(224,69,43,.45); }
+  .guide-card img { flex: none; width: 52px; height: 52px; padding: 10px; border-radius: 14px; background: #fff1ec; }
+  .guide-card div { flex: 1; min-width: 0; }
+  .guide-card h3 { font-size: 18px; }
+  .guide-card p { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+  .guide-card span { flex: none; font-weight: 800; color: var(--accent); }
+  footer a { color: #a89c8e; }
+  @media (max-width: 600px) { .guide-card { flex-wrap: wrap; padding: 16px; } .guide-card img { width: 44px; height: 44px; padding: 8px; } .guide-card div { flex-basis: calc(100% - 60px); } .guide-card span { margin-left: 60px; } }
   .note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 
   /* ── FAQ ── */
@@ -277,7 +289,7 @@
     footer { display: none; }
     #steps { break-before: page; }
     /* 2026-11-19: 화면이 길어져 3~4쪽이 됨 → 인쇄할 때만 줄여 A4 2쪽 */
-    .demos .demo:nth-child(n+8), .calc-link { display: none; }
+    .demos .demo:nth-child(n+8), .calc-link, #guide { display: none; }
     .phones { height: 180px; }
     .phone { width: 98px; }
     .feats { grid-template-columns: repeat(3, 1fr); }
@@ -360,6 +372,10 @@
   <div class="faqs" id="faqs"></div>
 </div></section>
 
+<section id="guide" style="padding-top:0"><div class="wrap">
+  <a class="guide-card" href="/guide/"><img src="img/ico/book.png" alt="" width="52" height="52"><div><h3 data-t="guideTitle"></h3><p data-t="guideSub"></p></div><span data-t="guideBtn"></span></a>
+</div></section>
+
 <section class="contact" id="contact"><div class="wrap">
   <span class="c-kicker" data-t="contactKicker"></span>
   <h2 data-t="contactTitle"></h2>
@@ -367,13 +383,13 @@
   <div id="contactBtns"></div>
   <div class="c-langs"><span>한국어</span><span>English</span><span>中文</span><span>日本語</span><span>Tiếng Việt</span></div>
 </div></section>
-<footer>© QR Menu</footer>
+<footer>© QR Menu · <a href="/guide/">Owner guide · Tài liệu</a></footer>
 
 <script src="content.js"></script>
 <script>
   const LANGS = [["ko", "한국어"], ["vi", "Tiếng Việt"], ["zh", "中文"], ["ja", "日本語"], ["en", "English"]];
   const SUPPORTED = LANGS.map(([c]) => c);
-  const FEAT_ICONS = ["🌐", "🎨", "🔳", "✏️", "📶", "📱", "🛠️", "📊", "🔎"];
+  const FEAT_ICONS = ["lang", "design", "qrcard", "price", "wifi", "noapp", "edit", "report", "listing"]; // img/ico/*.png (2026-12-04 이모지 대신 그림)
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const vnd = (n) => n.toLocaleString("en-US") + "₫";
@@ -435,7 +451,7 @@
     $("findLink").href = `stores/?lang=${lang}`;
 
     $("feats").innerHTML = t.feats.map(([h, p], i) =>
-      `<div class="feat"><b>${FEAT_ICONS[i]}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+      `<div class="feat"><b><img src="img/ico/${FEAT_ICONS[i]}.png" alt="" width="28" height="28"></b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
 
     $("stepList").innerHTML = t.steps.map(([h, p]) => `<div class="step"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
 

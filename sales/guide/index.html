@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16130f">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<title>사장님 자료실 · Tài liệu cho chủ quán | QR Menu</title>
+<meta name="description" content="QR 메뉴판 사장님 안내서(한국어·베트남어 PDF) 무료 다운로드. Tải miễn phí sổ tay cho chủ quán về thực đơn QR (PDF tiếng Việt · tiếng Hàn).">
+<link rel="canonical" href="https://qrmenuasia.com/guide/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qrmenuasia.com/guide/">
+<meta property="og:title" content="사장님 자료실 · Tài liệu cho chủ quán">
+<meta property="og:image" content="https://qrmenuasia.com/guide/cover-ko.jpg">
+<!-- 사장님 자료실 (2026-12-04 캡틴 가-1). 전자책 원본은 owner-book/, 고치면 PDF를 다시 만들어 여기로 복사한다 -->
+<style>
+  :root { --ink: #16130f; --paper: #faf7f2; --card: #fff; --line: #e9e2d7; --muted: #6f675d; --accent: #e0452b; --accent-2: #f2a03d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; word-break: keep-all; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { line-height: 1.25; margin: 0; letter-spacing: -.3px; }
+  .hero { background: radial-gradient(120% 90% at 85% 0%, #3a2416 0%, var(--ink) 55%); color: #fff; padding: 18px 0 44px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .logo { font-weight: 800; letter-spacing: .5px; display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; }
+  .logo i { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; font-style: normal; font-size: 13px; }
+  .langs { display: flex; gap: 6px; }
+  .langs button { font: inherit; font-size: 13px; font-weight: 600; color: #d8cfc3; background: transparent; border: 1px solid #5a4f43; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { color: var(--ink); background: #fff; border-color: #fff; }
+  .hero h1 { font-size: 34px; font-weight: 800; margin-top: 36px; }
+  .hero p { color: #d8cfc3; margin: 10px 0 0; max-width: 640px; }
+  section { padding: 40px 0 0; }
+  .sec-title { font-size: 24px; font-weight: 800; }
+  .books { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: -24px; }
+  .book { display: flex; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: 0 10px 28px rgba(22,19,15,.08); }
+  .book.main { border-color: rgba(224,69,43,.45); }
+  .book img.cover { flex: none; width: 96px; height: 136px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
+  .book div { min-width: 0; display: flex; flex-direction: column; }
+  .book h3 { font-size: 18px; }
+  .book .meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .book .note { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .dl { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--accent), #f0662f); border-radius: 12px; padding: 10px 16px; margin-top: 12px; }
+  .dl img { width: 20px; height: 20px; filter: brightness(0) invert(1); }
+  .toc { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .toc li { display: flex; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .toc b { flex: none; width: 30px; height: 30px; border-radius: 9px; background: #fff1ec; color: var(--accent); display: grid; place-items: center; font-size: 14px; }
+  .toc h3 { font-size: 16px; }
+  .toc p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+  .cta { margin: 40px 0 0; display: flex; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .cta div { flex: 1; min-width: 0; }
+  .cta h3 { font-size: 17px; }
+  .cta p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+  .cta a { flex: none; font-weight: 800; color: var(--accent); text-decoration: none; border: 1px solid #f3c9bd; border-radius: 999px; padding: 9px 16px; background: #fff; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 36px 0 30px; }
+  footer a { color: var(--muted); }
+  @media (max-width: 720px) {
+    .hero h1 { font-size: 26px; margin-top: 26px; }
+    .books, .toc { grid-template-columns: 1fr; }
+    .book img.cover { width: 80px; height: 113px; }
+    .cta { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="/"><i>QR</i><span>QR Menu</span></a>
+    <div class="langs" id="langs"></div>
+  </div>
+  <h1 data-t="title"></h1>
+  <p data-t="sub"></p>
+</div></header>
+
+<div class="wrap">
+  <div class="books" id="books"></div>
+
+  <section>
+    <h2 class="sec-title" data-t="tocTitle"></h2>
+    <ul class="toc" id="toc"></ul>
+  </section>
+
+  <div class="cta">
+    <div><h3 data-t="ctaTitle"></h3><p data-t="ctaSub"></p></div>
+    <a href="/" id="ctaLink" data-t="ctaBtn"></a>
+  </div>
+</div>
+<footer>© QR Menu · <a href="/">qrmenuasia.com</a></footer>
+
+<script>
+  // 전자책은 한국어·베트남어 두 가지. 화면 글도 두 언어만 둔다.
+  const BOOKS = {
+    ko: { file: "owner-book-ko.pdf", cover: "cover-ko.jpg", save: "QR메뉴판_사장님안내서_한국어.pdf", pages: 56, mb: "6.6" },
+    vi: { file: "owner-book-vi.pdf", cover: "cover-vi.jpg", save: "QRMenu_So-tay-chu-quan_Tieng-Viet.pdf", pages: 56, mb: "6.7" },
+  };
+  const T = {
+    ko: {
+      title: "사장님 자료실",
+      sub: "QR 메뉴판을 쓰는 법부터 손님 응대·가게 홍보 요령까지 담은 사장님 안내서예요. 저희와 거래하지 않으셔도 누구나 무료로 받아 보실 수 있어요. 휴대폰에 저장해 두고 필요할 때 펼쳐 보세요.",
+      bookName: { ko: "사장님 안내서 · 한국어", vi: "사장님 안내서 · 베트남어" },
+      meta: (b) => `PDF · ${b.pages}쪽 · ${b.mb}MB`,
+      viNote: "직원분께 보여 주기 좋아요. 베트남어판은 지금 원어민이 다시 읽어 보는 중이에요.",
+      koNote: "",
+      dl: "무료로 받기",
+      tocTitle: "책에 담긴 내용",
+      ctaTitle: "우리 가게도 QR 메뉴판을 만들고 싶다면",
+      ctaSub: "메뉴판 사진만 보내 주시면 5개 언어 메뉴판을 만들어 드려요.",
+      ctaBtn: "자세히 보기 →",
+    },
+    vi: {
+      title: "Tài liệu cho chủ quán",
+      sub: "Sổ tay cho chủ quán: từ cách dùng thực đơn QR đến mẹo tiếp khách và quảng bá quán. Ai cũng tải miễn phí được, kể cả khi chưa hợp tác với chúng tôi. Hãy lưu vào điện thoại và mở xem khi cần.",
+      bookName: { ko: "Sổ tay chủ quán · Tiếng Hàn", vi: "Sổ tay chủ quán · Tiếng Việt" },
+      meta: (b) => `PDF · ${b.pages} trang · ${b.mb}MB`,
+      viNote: "Bản tiếng Việt đang được người bản xứ đọc lại. Nếu thấy chỗ nào chưa tự nhiên, xin báo cho chúng tôi.",
+      koNote: "",
+      dl: "Tải miễn phí",
+      tocTitle: "Nội dung sổ tay",
+      ctaTitle: "Muốn làm thực đơn QR cho quán mình?",
+      ctaSub: "Chỉ cần gửi ảnh thực đơn, chúng tôi làm thực đơn 5 ngôn ngữ cho quán.",
+      ctaBtn: "Xem chi tiết →",
+    },
+  };
+  // 차례 = owner-book/ko.html·vi.html 의 차례와 같게
+  const TOC = {
+    ko: [
+      ["시작하기", "QR 메뉴판이 뭔지, 우리 가게에 무엇이 좋아지는지"],
+      ["손님 화면 알아보기", "언어 · 사진 · 장바구니 · 주문서 · 직원 호출 · 주문 내역"],
+      ["사장님 화면: 메뉴 고치기", "로그인 · 가격 · 품절 · 사진 · 가게 정보 · 오늘의 할인"],
+      ["주방 화면과 영수증 프린터", "주문 받기 · 배치도 · 프린터 연결"],
+      ["숫자 보기: 매출과 방문", "날짜별 · 음식별 매출, 방문 리포트"],
+      ["단골 만들기", "도장 적립 · 소리함 · 구글 리뷰"],
+      ["가게 운영 요령", "QR 카드 놓는 곳 · 직원 교육 · 하루 점검표"],
+      ["손님에게 하는 말", "상황별 말하기 예문"],
+      ["가게 홍보 요령", "SNS 그림 · 구글 지도 · Zalo · 페이스북"],
+      ["자주 묻는 질문 · 문제가 생겼을 때", "소리 안 남 · 프린터 · 도장 · 연락처"],
+    ],
+    vi: [
+      ["Bắt đầu", "Thực đơn QR là gì, quán mình được lợi gì"],
+      ["Làm quen màn hình của khách", "Ngôn ngữ · hình ảnh · giỏ món · đơn gọi món · gọi nhân viên · món đã gọi"],
+      ["Màn hình chủ quán: sửa thực đơn", "Đăng nhập · giá · hết món · hình ảnh · thông tin quán · ưu đãi hôm nay"],
+      ["Màn hình bếp và máy in hóa đơn", "Nhận đơn · sơ đồ bàn · kết nối máy in"],
+      ["Xem số liệu: doanh thu và lượt xem", "Doanh thu theo ngày · theo món, báo cáo lượt xem"],
+      ["Giữ chân khách quen", "Tích tem · hộp góp ý · đánh giá Google"],
+      ["Mẹo vận hành quán", "Chỗ đặt thẻ QR · huấn luyện nhân viên · bảng kiểm tra hằng ngày"],
+      ["Lời nói với khách", "Câu mẫu theo từng tình huống"],
+      ["Mẹo quảng bá quán", "Hình mạng xã hội · Google Maps · Zalo · Facebook"],
+      ["Câu hỏi thường gặp · Khi gặp sự cố", "Không có tiếng · máy in · tem · liên hệ"],
+    ],
+  };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function render(lang) {
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t[el.dataset.t]; });
+    $("langs").innerHTML = [["ko", "한국어"], ["vi", "Tiếng Việt"]].map(([c, n]) =>
+      `<button type="button" data-l="${c}" aria-pressed="${c === lang}">${n}</button>`).join("");
+    // 지금 언어의 책을 먼저, 다른 언어 책을 옆에
+    const order = lang === "vi" ? ["vi", "ko"] : ["ko", "vi"];
+    $("books").innerHTML = order.map((k, i) => {
+      const b = BOOKS[k], note = k === "vi" ? t.viNote : t.koNote;
+      return `<div class="book ${i === 0 ? "main" : ""}">
+        <img class="cover" src="${b.cover}" alt="" width="96" height="136" loading="lazy">
+        <div><h3>${esc(t.bookName[k])}</h3><span class="meta">${esc(t.meta(b))}</span>
+        ${note ? `<span class="note">${esc(note)}</span>` : ""}
+        <a class="dl" href="${b.file}" download="${b.save}"><img src="/img/ico/download.png" alt="">${esc(t.dl)}</a></div>
+      </div>`;
+    }).join("");
+    $("toc").innerHTML = TOC[lang].map(([h, p], i) => `<li><b>${i + 1}</b><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></li>`).join("");
+    $("ctaLink").href = `/?lang=${lang}`;
+    try { localStorage.setItem("guideLang", lang); } catch (e) {}
+  }
+  $("langs").addEventListener("click", (e) => { const b = e.target.closest("button[data-l]"); if (b) render(b.dataset.l); });
+
+  // 언어: 주소 ?lang= → 전에 고른 것 → 폰 언어(한국어면 ko, 나머지는 vi)
+  const q = new URLSearchParams(location.search).get("lang");
+  let saved = null; try { saved = localStorage.getItem("guideLang"); } catch (e) {}
+  const phone = (navigator.languages || [navigator.language || ""]).join(",").toLowerCase();
+  render(T[q] ? q : T[saved] ? saved : /(^|,)ko/.test(phone) ? "ko" : "vi");
+</script>
+</body>
+</html>
