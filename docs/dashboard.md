@@ -1,4 +1,4 @@
-# 사업용 대시보드 (`dashboard/`, 2026-10-27)
+'"D:qrmenu	oolsun-hidden.vbs# 사업용 대시보드 (`dashboard/`, 2026-10-27)
 
 > **막힌 명령은 캡틴에게 묻는다(2026-12-03 캡틴 가-1, 진미식당 QR 확인 56만 토큰 건)**: 지시 실행 중 명령이 거절(⛔)되면 `server.py`가 기록해 보고 끝에 '⛔ 막힌 명령 N번'을 붙이고, 비서실장이 결재 줄을 안 써도 결재함에 '막힌 명령 허락 — …'을 띄운다. [확정]하면 **그 다음 이어 하기 한 번만** `UNBLOCKABLE`(curl·WebFetch·WebSearch)을 푼다. push·merge·reset·rm -r·vercel·sleep 등은 확정해도 안 풀린다. 가게 사이트 확인은 허락 없이 `node tools/site-check.mjs <가게id>`(규칙 `SITE_RULE`, 모든 지시에 붙음).
 
