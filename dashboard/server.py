@@ -1111,9 +1111,13 @@ def ev_blocks(ev):
 HALT_MAIN = 600_000
 
 
+# 이어 하기(결재 답하기)까지 한 지시 전체로 센다(2026-12-04 캡틴 가-1, koala84 38만+24만=62만인데 구간마다 0부터 세서 못 잡은 건).
+# o["mainTok"]=이 지시 비서실장 누적, o["mainBase"]=캡틴이 상한 멈춤 뒤 '계속해'로 이어 간 시점의 누적(그때부터 새로 셈).
 class HaltWatch:
-    def __init__(self, muse):
-        self.muse, self.main, self.why = muse, {}, None
+    def __init__(self, muse, o=None):
+        self.muse, self.main, self.why, self.kind = muse, {}, None, None
+        self.o = o if isinstance(o, dict) else {}
+        self.start, self.base = int(self.o.get("mainTok") or 0), int(self.o.get("mainBase") or 0)
 
     def feed(self, ev):
         if self.why or not isinstance(ev, dict):
@@ -1124,14 +1128,18 @@ class HaltWatch:
                     # 줄 맨 앞의 '도구고장:'만(도구 소스·문서를 읽은 결과에 든 글자로 멈추지 않게)
                     m = re.search(r"(?m)^\s*도구고장:\s*(.+)$", text_of(b.get("content")))
                     if m:
-                        self.why = "도구 고장 — " + m.group(1).strip()[:300]
+                        self.why, self.kind = "도구 고장 — " + m.group(1).strip()[:300], "tool"
         elif ev.get("type") == "assistant" and self.muse and not ev.get("parent_tool_use_id"):
             msg = ev.get("message") if isinstance(ev.get("message"), dict) else {}
             u = msg.get("usage") if isinstance(msg.get("usage"), dict) else {}
             self.main[msg.get("id")] = sum(int(u.get(k) or 0) for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
-            n = sum(self.main.values())
+            total = self.start + sum(self.main.values())
+            self.o["mainTok"] = total
+            n = total - self.base
             if n > HALT_MAIN:
-                self.why = f"사용량 상한 — 비서실장 혼자 {n // 10000}만 토큰(상한 {HALT_MAIN // 10000}만, 정상 가게는 31만~51만). 우회하며 도는 중일 수 있어 멈춤"
+                self.kind = "usage"
+                self.why = (f"사용량 상한 — 비서실장 혼자 {n // 10000}만 토큰(이어 하기 포함, 상한 {HALT_MAIN // 10000}만, 정상 가게는 31만~51만). "
+                            "우회하며 도는 중일 수 있어 멈춤. 계속하려면 '계속해'라고 답하세요")
         return self.why
 
 
@@ -1409,7 +1417,9 @@ def run_order(o, prompt):
     blocked = []  # 이번 실행에서 막힌 명령 [(풀 수 있는 규칙 또는 None, 한 줄 설명)]
     owners = {}  # 도구 호출 id → 그 일을 하는 담당 (담당 안에서 부른 도구도 그 담당 몫)
     o["active"] = []
-    o["haltWhy"] = None  # 이어 하기(답하기)는 새로 감시한다
+    if o.get("haltKind") == "usage":  # 상한에 걸려 멈춘 뒤 캡틴이 답해 이어 감 = 계속 허락 → 그때부터 60만을 새로 센다
+        o["mainBase"] = int(o.get("mainTok") or 0)
+    o["haltWhy"] = o["haltKind"] = None  # 도구고장 감시는 이어 하기마다 새로, 사용량은 지시 전체 누적(mainTok)
     with ORDER_LOCK:
         if "talk" not in o and o.get("sessionId"):
             talk_backfill(o)  # 기능 전 지시를 '답하기'로 이어 가면 앞 대화부터 채운다
@@ -1424,7 +1434,7 @@ def run_order(o, prompt):
         killer = threading.Timer(ORDER_TIMEOUT, p.kill)
         killer.start()
         watch = EndWatch()
-        halt = HaltWatch(bool(o.get("muse")))
+        halt = HaltWatch(bool(o.get("muse")), o)
         threading.Thread(target=end_watch_loop, args=(o, p, watch), daemon=True).start()
         with open(log, "ab") as f:
             for raw in p.stdout:
@@ -1438,7 +1448,7 @@ def run_order(o, prompt):
                 with ORDER_LOCK:
                     watch.feed(ev)
                     if not o.get("haltWhy") and halt.feed(ev):
-                        o["haltWhy"] = halt.why
+                        o["haltWhy"], o["haltKind"] = halt.why, halt.kind
                         o["turns"].append({"by": "system", "text": "대시보드가 비서실장을 멈춤: " + halt.why, "at": time.time()})
                         try:
                             p.kill()
@@ -1468,6 +1478,15 @@ def run_order(o, prompt):
         o["active"] = []
         if o.get("status") == "stopping":
             o["status"], text = "stopped", "사용자가 멈췄습니다."
+        elif o.get("haltKind") == "usage":
+            o["status"] = "done"
+            n = (int(o.get("mainTok") or 0) - int(o.get("mainBase") or 0)) // 10000
+            text = ("대시보드가 비서실장을 멈췄습니다 — 사용량 상한(2026-12-04 캡틴 가-1)." + chr(10) + chr(10)
+                    + f"- 이번 지시에서 비서실장 혼자 {n}만 토큰을 썼습니다(결재 뒤 이어 한 것 포함, 상한 {HALT_MAIN // 10000}만, 정상 가게는 31만~51만)." + chr(10)
+                    + "- 같은 일을 돌아가며 하고 있을 수 있어 멈췄습니다. 가게 폴더·설정은 멈춘 그대로입니다." + chr(10)
+                    + f"- 계속하려면: 아래 칸에 '계속해'라고 적고 [수정 요청]을 누르세요. 그때부터 {HALT_MAIN // 10000}만을 새로 셉니다." + chr(10)
+                    + "- 그만하려면: [닫기]. 원인을 보려면 PC 클로드 앱 새 세션에 이 결재를 붙여 '왜 많이 들었는지 봐줘'라고 하세요." + chr(10) + chr(10)
+                    + f"결재: 사용량 상한 — 비서실장 {n}만 토큰에서 멈춤. 계속하려면 '계속해'라고 답하세요")
         elif o.get("haltWhy"):
             # 비서실장이 결재 줄을 쓰기 전에 끊었으므로 대시보드가 보고·결재를 쓴다
             o["status"] = "done"
