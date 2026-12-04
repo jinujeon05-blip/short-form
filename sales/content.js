@@ -367,6 +367,8 @@ window.DEMOS = [
     name: "Table Star Table Star", type: { ko: "이탈리안 레스토랑", vi: "Nhà hàng Ý", en: "Italian restaurant", zh: "意式餐厅", ja: "イタリアン" } },
   { id: "hanwadam", hidden: true, url: "https://hanwadam.qrmenuasia.com", shot: "img/demo-hanwadam.jpg", qr: "img/qr-hanwadam.svg",
     name: "한와담 Hanwadam", type: { ko: "한우·와규 구이 전문점", vi: "Nhà hàng bò nướng Hàn Quốc", en: "Hanwoo & Wagyu BBQ", zh: "韩牛和牛烤肉店", ja: "韓牛・和牛焼肉店" } },
+  { id: "tantannoodles", hidden: true, url: "https://tantannoodles.qrmenuasia.com", shot: "img/demo-tantannoodles.jpg", qr: "img/qr-tantannoodles.svg",
+    name: "탄탄면공방 Tantan Noodles Kitchen", type: { ko: "탄탄면 전문점", vi: "Quán mì tantan", en: "Tantan Noodle Restaurant", zh: "担担面专门店", ja: "坦々麺専門店" } },
 ];
 
 window.T = {

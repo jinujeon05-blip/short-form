@@ -1,0 +1,204 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs tantannoodles --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "탄탄면공방",
+    "en": "Tantan Noodles Kitchen"
+  },
+  "phone": "",
+  "address": "683 Đ. Lạc Long Quân, Khu đô thị Ciputra, Tây Hồ, Hà Nội",
+  "hours": "10:00 – 22:00",
+  "source": "가게 찾기용 (탄탄면공방 하노이 롯데몰 웨스트레이크점 (Tantan Noodles Kitchen Lotte Mall West Lake Hanoi), Hà Nội)",
+  "cats": [
+    [
+      "set-menu",
+      "Set Menu",
+      null,
+      "세트"
+    ],
+    [
+      "main",
+      "Main",
+      null,
+      "메인"
+    ],
+    [
+      "side",
+      "Side",
+      null,
+      "사이드"
+    ],
+    [
+      "toppings-and-banchan",
+      "Toppings & Banchan",
+      null,
+      "토핑·반찬 추가"
+    ],
+    [
+      "drinks",
+      "Drinks",
+      null,
+      "음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "청양탄탄면": {
+      "zh": "青阳辣椒担担面"
+    },
+    "매운청양소스": {
+      "zh": "青阳辣椒辣酱"
+    },
+    "1인 혼탄세트": {
+      "en": "A Set for 1 (Tantan + Soy Egg Rice)",
+      "vi": "A Set mỳ tantan cho 1 người"
+    },
+    "1인 교자세트": {
+      "en": "C Set for 1 (Dumplings)",
+      "vi": "C Set sủi cảo chiên cho 1 người"
+    },
+    "2인 탄탄세트": {
+      "en": "D Set for 2",
+      "vi": "D Set mỳ tantan cho 2 người"
+    },
+    "생수": {
+      "vi": "Nước suối"
+    },
+    "파채": {
+      "en": "Shredded Green Onion"
+    },
+    "볶음김치": {
+      "en": "Stir-fried Kimchi"
+    },
+    "교자 1개 + 닭튀김 50g": {
+      "zh": "炸饺1个+炸鸡50克"
+    },
+    "치킨에그마요덮밥": {
+      "en": "Chicken Egg Mayo Rice Bowl"
+    },
+    "미니 치킨에그마요덮밥": {
+      "en": "Mini Chicken Egg Mayo Rice Bowl"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "탄탄면": "dish1",
+    "치즈탄탄면": "dish2",
+    "냉탄탄면": "dish3",
+    "새콤비빔탄탄면": "dish4",
+    "치킨에그마요덮밥": "dish5",
+    "간장계란밥": "dish6",
+    "육고명튀김교자 (2ea)": "dish7",
+    "바삭순살닭튀김 (150g)": "dish8",
+    "사이드 샘플러": "dish9",
+    "1인 교자세트": "dish10",
+    "2인 탄탄세트": "dish11",
+    "반숙맛계란": "dish12",
+    "숙주": "dish13",
+    "파채": "dish14",
+    "육고명": "dish15",
+    "반찬3종": "dish16"
+  },
+  "page": {
+    "ko": {
+      "tagline": "진한 국물과 고소한 탄탄면 전문점",
+      "chips": [
+        "탄탄면",
+        "교자·튀김"
+      ],
+      "team": "탄탄면공방 롯데몰 웨스트레이크점 팀"
+    },
+    "en": {
+      "tagline": "Rich, nutty tantan noodles made fresh",
+      "chips": [
+        "Tantan Noodles",
+        "Gyoza & Fried"
+      ],
+      "team": "Tantan Noodles Kitchen Lotte Mall West Lake Team"
+    },
+    "zh": {
+      "tagline": "浓郁香醇的担担面专门店",
+      "chips": [
+        "担担面",
+        "饺子·炸物"
+      ],
+      "team": "坦坦面工房 乐天店团队"
+    },
+    "ja": {
+      "tagline": "濃厚で香ばしい坦々麺専門店",
+      "chips": [
+        "坦々麺",
+        "餃子・揚げ物"
+      ],
+      "team": "タンタン麺工房 ロッテモール店チーム"
+    },
+    "vi": {
+      "tagline": "Chuyên mì tantan đậm vị béo thơm",
+      "chips": [
+        "Mì Tantan",
+        "Sủi cảo & Đồ chiên"
+      ],
+      "team": "Đội ngũ Tantan Noodles Kitchen Lotte Mall Tây Hồ",
+      "desc": "Tantan Noodles Kitchen Lotte Mall Tây Hồ, Hà Nội: mì tantan, cơm trộn, sủi cảo chiên. Xem thực đơn có ảnh."
+    }
+  },
+  "register": {
+    "sub": "Mì tantan · Hà Nội Tây Hồ",
+    "region": "hanoi",
+    "cats": [
+      "noodle"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "탄탄면 전문점",
+      "en": "Tantan Noodle Restaurant",
+      "zh": "担担面专门店",
+      "ja": "坦々麺専門店",
+      "vi": "Quán mì tantan"
+    },
+    "keywords": "탄탄면공방, 탄탄면, 하노이 롯데몰, 웨스트레이크, Tantan Noodles Kitchen, mì tantan, Lotte Mall Tây Hồ",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Noodles"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%ED%83%84%ED%83%84%EB%A9%B4%EA%B3%B5%EB%B0%A9+%ED%95%98%EB%85%B8%EC%9D%B4+%EB%A1%AF%EB%8D%B0%EB%AA%B0+%EC%9B%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%ED%81%AC%EC%A0%90+(Tantan+Noodles+Kitchen+Lotte+Mall+West+Lake+Hanoi)/@21.0759648,105.8128046,19z/data=!3m1!4b1!4m6!3m5!1s0x3135ab90249e4249:0x1990cecedfff88dc!8m2!3d21.0759648!4d105.8128046!16s%2Fg%2F11v41243gw!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

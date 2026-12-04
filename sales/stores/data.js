@@ -1309,6 +1309,12 @@ window.STORES = [
     type: { ko: "한우·와규 구이 전문점", vi: "Nhà hàng bò nướng Hàn Quốc", en: "Hanwoo & Wagyu BBQ", zh: "韩牛和牛烤肉店", ja: "韓牛・和牛焼肉店" },
     keywords: "한와담, Hanwadam, 롯데몰 떠이호, Lotte Mall Tay Ho, 한우, 와규, 하노이 한식당, Korean BBQ Hanoi"
   },
+  { id: "tantannoodles", name: "탄탄면공방 Tantan Noodles Kitchen", sub: "Mì tantan · Hà Nội Tây Hồ", url: "https://tantannoodles.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["noodle"], tags: ["photos"],
+    address: "683 Đ. Lạc Long Quân, Khu đô thị Ciputra, Tây Hồ, Hà Nội", map: "https://www.google.com/maps/place/%ED%83%84%ED%83%84%EB%A9%B4%EA%B3%B5%EB%B0%A9+%ED%95%98%EB%85%B8%EC%9D%B4+%EB%A1%AF%EB%8D%B0%EB%AA%B0+%EC%9B%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%ED%81%AC%EC%A0%90+(Tantan+Noodles+Kitchen+Lotte+Mall+West+Lake+Hanoi)/@21.0759648,105.8128046,19z/data=!3m1!4b1!4m6!3m5!1s0x3135ab90249e4249:0x1990cecedfff88dc!8m2!3d21.0759648!4d105.8128046!16s%2Fg%2F11v41243gw!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "탄탄면 전문점", vi: "Quán mì tantan", en: "Tantan Noodle Restaurant", zh: "担担面专门店", ja: "坦々麺専門店" },
+    keywords: "탄탄면공방, 탄탄면, 하노이 롯데몰, 웨스트레이크, Tantan Noodles Kitchen, mì tantan, Lotte Mall Tây Hồ"
+  },
 ];
 window.SI = {
   ko: {
