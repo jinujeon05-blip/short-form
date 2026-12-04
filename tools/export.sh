@@ -184,6 +184,7 @@ name() {
     koala84) echo "84 koala" ;;
     banjiu) echo "반주식당" ;;
     seokjeong) echo "석정" ;;
+    tablestar) echo "Table Star" ;;
     *) echo "$1" ;;
   esac
 }

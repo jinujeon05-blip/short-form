@@ -363,6 +363,8 @@ window.DEMOS = [
     name: "반주식당 Banjiu Restaurant", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" } },
   { id: "seokjeong", hidden: true, url: "https://seokjeong.qrmenuasia.com", shot: "img/demo-seokjeong.jpg", qr: "img/qr-seokjeong.svg",
     name: "석정 Seok Jeong", type: { ko: "한식당·고기구이", vi: "Nhà hàng Hàn Quốc", en: "Korean BBQ", zh: "韩国烤肉餐厅", ja: "韓国焼肉店" } },
+  { id: "tablestar", hidden: true, url: "https://tablestar.qrmenuasia.com", shot: "img/demo-tablestar.jpg", qr: "img/qr-tablestar.svg",
+    name: "Table Star Table Star", type: { ko: "이탈리안 레스토랑", vi: "Nhà hàng Ý", en: "Italian restaurant", zh: "意式餐厅", ja: "イタリアン" } },
 ];
 
 window.T = {

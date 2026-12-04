@@ -1,0 +1,278 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs tablestar --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "Table Star",
+    "en": "Table Star"
+  },
+  "phone": "0346 223 268",
+  "address": "cạnh Uniqlo Lotte Mall West Lake, 272 Đ. Võ Chí Công, Khu đô thị Ciputra, Tây Hồ, Hà Nội 11200 베트남",
+  "hours": "10:00 – 22:00",
+  "source": "가게 찾기용 (Table Star, Hà Nội 11200 베트남)",
+  "cats": [
+    [
+      "drinks",
+      "Drinks",
+      null,
+      "음료"
+    ],
+    [
+      "pasta-oil",
+      "Pasta (Oil)",
+      null,
+      "파스타 오일"
+    ],
+    [
+      "pasta-tomato",
+      "Pasta (Tomato)",
+      null,
+      "파스타 토마토"
+    ],
+    [
+      "pasta-cream",
+      "Pasta (Cream)",
+      null,
+      "파스타 크림"
+    ],
+    [
+      "pasta-special",
+      "Pasta Special",
+      null,
+      "파스타 스페셜"
+    ],
+    [
+      "risotto",
+      "Risotto",
+      null,
+      "리조또"
+    ],
+    [
+      "salad",
+      "Salad",
+      null,
+      "샐러드"
+    ],
+    [
+      "steak-and-grill",
+      "Steak & Grill",
+      null,
+      "스테이크·그릴"
+    ],
+    [
+      "pizza",
+      "Pizza",
+      null,
+      "피자"
+    ],
+    [
+      "side-and-snack",
+      "Side & Snack",
+      null,
+      "사이드·스낵"
+    ],
+    [
+      "set-menu",
+      "Set Menu",
+      null,
+      "세트"
+    ],
+    [
+      "lunch-set",
+      "Lunch Set",
+      null,
+      "런치 세트"
+    ],
+    [
+      "unlimited-lunch",
+      "Unlimited Lunch",
+      null,
+      "무제한 런치"
+    ],
+    [
+      "wine",
+      "Wine",
+      null,
+      "와인"
+    ],
+    [
+      "new-menu",
+      "New Menu",
+      null,
+      "신메뉴"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "파인애플 주스": {
+      "en": "Pineapple Juice"
+    },
+    "수박 주스": {
+      "en": "Watermelon Juice"
+    },
+    "패션후르츠 주스": {
+      "en": "Passion Fruit Juice"
+    },
+    "오렌지 스쿼시": {
+      "vi": "Nước cam vắt (squash)"
+    },
+    "고르곤졸라": {
+      "en": "Gorgonzola"
+    },
+    "스파이시 피멘트": {
+      "vi": "Pizza bò sốt cay"
+    },
+    "미니 치즈 깔죠네 클래식": {
+      "vi": "Pizza nhân phô mai sốt rau củ quả"
+    },
+    "메가 크런치 (소금·후추)": {
+      "en": "Mega Crunch (Salt & pepper)"
+    },
+    "메가 크런치 (메이플 시럽)": {
+      "en": "Mega Crunch (Maple syrup)"
+    },
+    "Tower A": {
+      "vi": "Set Tower A"
+    },
+    "Tower B": {
+      "vi": "Set Tower B"
+    },
+    "Table set": {
+      "zh": "Table Star 套餐"
+    },
+    "LA 갈비 고추장 파스타": {
+      "zh": "LA牛仔骨韩式辣酱意面"
+    },
+    "LA 갈비 추가": {
+      "zh": "加LA牛仔骨"
+    },
+    "바질페스토 쉬림프 피자": {
+      "en": "Basil Pesto Shrimp Pizza"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "스타 피자": "dish1",
+    "감베로니 오일/토마토/로제": "dish2",
+    "뽈로": "dish3",
+    "가지 리카토니": "dish4",
+    "카프레제": "dish5",
+    "비프 샐러드": "dish6",
+    "비프 토마토 리조또": "dish7",
+    "와사비 크림": "dish8",
+    "새우크림 반미": "dish9",
+    "까르보나라": "dish10",
+    "뚝배기": "dish11",
+    "페스카토레": "dish12",
+    "미니 치즈 깔죠네": "dish13",
+    "해산물 깔조네": "dish14",
+    "메가 크런치 (소금·후추)": "dish15",
+    "마르게리타": "dish16",
+    "리코타 플랫 브레드": "dish17",
+    "트리플 햄 피자": "dish18",
+    "스파이시 피멘트": "dish19",
+    "갈비 스테이크 리조또": "dish20"
+  },
+  "priceLabel": "included",
+  "page": {
+    "ko": {
+      "tagline": "파스타·피자·스테이크, 웨스트레이크 롯데몰 옆 이탈리안 레스토랑",
+      "chips": [
+        "파스타·리조또",
+        "피자·스테이크"
+      ],
+      "team": "Table Star 메뉴판 · QR로 5개 언어 메뉴를 확인하세요"
+    },
+    "en": {
+      "tagline": "Pasta, pizza and steak — Italian-style dining next to Lotte Mall West Lake",
+      "chips": [
+        "Pasta & Risotto",
+        "Pizza & Steak"
+      ],
+      "team": "Table Star menu · browse in 5 languages via QR"
+    },
+    "zh": {
+      "tagline": "意面、披萨、牛排——西湖乐天商场旁的意式餐厅",
+      "chips": [
+        "意面·烩饭",
+        "披萨·牛排"
+      ],
+      "team": "Table Star 菜单 · 扫码查看5种语言"
+    },
+    "ja": {
+      "tagline": "パスタ・ピザ・ステーキ、ロッテモール西湖そばのイタリアン",
+      "chips": [
+        "パスタ・リゾット",
+        "ピザ・ステーキ"
+      ],
+      "team": "Table Star メニュー · QRで5言語対応"
+    },
+    "vi": {
+      "tagline": "Pasta, pizza và bít tết — nhà hàng kiểu Ý cạnh Lotte Mall Tây Hồ",
+      "chips": [
+        "Pasta & Risotto",
+        "Pizza & Bít tết"
+      ],
+      "team": "Thực đơn Table Star · quét QR xem 5 ngôn ngữ",
+      "desc": "Thực đơn Table Star tại Lotte Mall Tây Hồ, Hà Nội: pasta, pizza, risotto, bít tết, salad, rượu vang. Xem bằng 5 ngôn ngữ."
+    }
+  },
+  "register": {
+    "sub": "파스타·피자·스테이크",
+    "region": "hanoi",
+    "cats": [
+      "western"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "이탈리안 레스토랑",
+      "en": "Italian restaurant",
+      "zh": "意式餐厅",
+      "ja": "イタリアン",
+      "vi": "Nhà hàng Ý"
+    },
+    "keywords": "Table Star, 타이 호, 서호, 롯데몰, 파스타, 피자, 스테이크, pasta, pizza, steak, Tây Hồ, Lotte Mall",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Italian"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/Table+Star/@21.0772257,105.8123279,21z/data=!4m6!3m5!1s0x3135ab9749c25dbd:0x9b6879964de6dbba!8m2!3d21.0772257!4d105.8126256!16s%2Fg%2F11vcln272j!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

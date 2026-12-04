@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e2b92b">
+<title>Table Star Table Star 메뉴</title>
+<meta name="description" content="Table Star Table Star · Thực đơn Table Star tại Lotte Mall Tây Hồ, Hà Nội: pasta, pizza, risotto, bít tết, salad, rượu vang. Xem bằng 5 ngôn ngữ. — cạnh Uniqlo Lotte Mall West Lake, 272 Đ. Võ Chí Công, Khu đô thị Ciputra, Tây Hồ, Hà Nội 11200 베트남">
+<style>
+  :root {
+    --paper: #fbf7ec;
+    --paper-2: #f3e9c9;
+    --band: #e2b92b;
+    --band-2: #231f1a;
+    --ink: #231f1a;
+    --muted: #7d7368;
+    --line: #e2d9cb;
+    --rust: #a5573c;
+    --gold: #b08a4f;
+    /* 원본 메뉴판의 물결(청해파) 무늬 */
+    --waves:
+      radial-gradient(circle at 50% 100%, transparent 9px, #ddd4c5 9px 10px, transparent 10px 15px, #ddd4c5 15px 16px, transparent 16px 21px, #ddd4c5 21px 22px, transparent 22px) 0 0 / 46px 23px,
+      radial-gradient(circle at 50% 100%, transparent 9px, #ddd4c5 9px 10px, transparent 10px 15px, #ddd4c5 15px 16px, transparent 16px 21px, #ddd4c5 21px 22px, transparent 22px) 23px 11.5px / 46px 23px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+  body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans SC", "Noto Sans JP", sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.4;
+  }
+  :lang(ko) body { word-break: keep-all; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+  /* ── 상단 ── */
+  header { position: relative; overflow: hidden; text-align: center; padding: 12px 0 30px; border-top: 8px solid var(--band); }
+  header::after { display: none; content: ""; position: absolute; right: -10px; bottom: -6px; width: 210px; height: 92px; background: var(--waves); opacity: .9;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 45%); mask: linear-gradient(90deg, transparent, #000 45%); pointer-events: none; }
+  .corner { display: none; position: absolute; top: 46px; width: 54px; height: 54px; border: 3px solid #c9bda9; pointer-events: none; }
+  .corner.l { left: 14px; border-right: 0; border-bottom: 0; }
+  .corner.r { right: 14px; border-left: 0; border-bottom: 0; }
+  .langs { position: relative; z-index: 1; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+  .langs button { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: rgba(255,255,255,.6); border: 1px solid #cfc4b2; border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { color: var(--band); background: var(--band); border-color: var(--band); }
+  .logo { display: block; width: 132px; height: auto; margin: 26px auto 0; }
+  .logo.sign { width: 100%; max-width: 440px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; margin-top: 18px; }
+  h1 { margin: 6px 0 0; font-size: 40px; font-weight: 900; letter-spacing: 4px; text-transform: uppercase; background: linear-gradient(transparent 62%, var(--band) 62% 92%, transparent 92%); display: inline-block; padding: 0 6px; line-height: 1; }
+  .en { margin: 6px 0 0; font-size: 18px; font-weight: 700; letter-spacing: 5px; }
+  .tagline { margin: 12px 0 0; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+  .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 14px; position: relative; z-index: 1; }
+  .chips span { font-size: 12.5px; font-weight: 700; color: var(--band-2); background: var(--paper-2); border: 1px solid #d8cdbb; border-radius: 999px; padding: 4px 11px; }
+
+  /* ── 카테고리 탭 ── */
+  nav { position: sticky; top: 0; z-index: 10; background: var(--band); box-shadow: 0 4px 12px rgba(60,48,36,.18); }
+  nav .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding-top: 7px; padding-bottom: 7px; }
+  nav .wrap::-webkit-scrollbar { display: none; }
+  nav a { flex: none; color: #3a2f12; text-decoration: none; font-size: 14px; font-weight: 700; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+  nav a.active { color: var(--band); background: var(--band-2); }
+
+  /* ── 메뉴 ── */
+  section { padding: 30px 0 6px; }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .head::before, .head::after { content: ""; flex: 1; height: 3px; background: var(--band-2); }
+  h2 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: 1px; text-align: center; }
+  h2 small { display: block; margin-top: 3px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .note { margin: 12px 0 0; font-size: 13.5px; color: var(--band-2); background: var(--paper-2); border-left: 3px solid var(--band); border-radius: 0 10px 10px 0; padding: 8px 12px; }
+  .tip { margin: 14px 0 0; font-size: 13.5px; color: var(--ink); background: #fff; border: 1px dashed #cdbfa9; border-radius: 12px; padding: 10px 12px; }
+  .tip b { color: var(--rust); margin-right: 4px; }
+
+  ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  li { display: flex; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  li:last-child { border-bottom: 0; }
+  .thumb { flex: none; width: 96px; height: 72px; border-radius: 12px; overflow: hidden; padding: 0; border: 1px solid var(--line); background: var(--paper); cursor: zoom-in; }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .info { flex: 1; min-width: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
+  .tags span { font-size: 10.5px; font-weight: 800; letter-spacing: .3px; color: #fff; background: var(--rust); border-radius: 3px; padding: 1px 6px; }
+  .tags .best { background: var(--band-2); color: var(--band); }
+  .tags .special { background: var(--band); color: var(--band-2); }
+  .tags .hot { background: #fff; color: #c2402a; border: 1px solid #e6b3a6; }
+  .row { display: flex; align-items: baseline; gap: 8px; }
+  .row b { font-size: 17px; font-weight: 800; }
+  .row .unit { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .row .leader { flex: 1; min-width: 10px; border-bottom: 2px dotted #cdbfa9; transform: translateY(-4px); }
+  .price { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .price small { font-size: 11px; color: var(--muted); margin-left: 1px; }
+  .sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+  .sizes span { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; }
+  .sizes span i { font-style: normal; font-size: 11px; font-weight: 800; color: var(--band); background: var(--band); border-radius: 4px; padding: 0 4px; margin-right: 5px; }
+  .desc { margin-top: 4px; font-size: 13px; color: #5d544b; }
+  .sub { margin-top: 3px; font-size: 13px; color: var(--muted); }
+  .sub.it { font-style: italic; }
+
+  /* ── 가게 정보 ── */
+  footer { margin-top: 40px; background: var(--band-2); color: #f3ecdf; padding: 30px 0 calc(28px + env(safe-area-inset-bottom)); }
+  .quote { text-align: center; font-size: 15px; line-height: 1.7; margin: 0 0 18px; }
+  .quote small { display: block; margin-top: 4px; font-size: 12.5px; opacity: .8; }
+  .pills { display: grid; gap: 10px; }
+  .pill { display: flex; align-items: center; gap: 12px; width: 100%; font: inherit; text-align: left; color: var(--ink); text-decoration: none; background: var(--paper); border: 0; border-radius: 16px; padding: 10px 14px 10px 10px; cursor: pointer; }
+  .pill i { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--band); }
+  .pill i svg { width: 20px; height: 20px; color: var(--band-2); }
+  .pill div { flex: 1; min-width: 0; }
+  .pill small { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .pill strong { display: block; font-size: 16px; font-weight: 800; word-break: break-word; }
+  .pill em { flex: none; font-style: normal; font-size: 12px; font-weight: 700; color: var(--rust); }
+  .vnd { text-align: center; margin: 16px 0 0; font-size: 12px; opacity: .8; }
+
+  .zoom { position: fixed; inset: 0; z-index: 30; display: none; place-items: center; padding: 16px; background: rgba(43,38,34,.88); cursor: zoom-out; }
+  .zoom.show { display: grid; }
+  .zoom figure { margin: 0; max-width: 560px; width: 100%; }
+  .zoom img { width: 100%; border-radius: 16px; display: block; background: var(--paper); }
+  .zoom figcaption { margin-top: 10px; text-align: center; font-size: 16px; font-weight: 800; color: #fff; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 40; background: var(--band-2); color: #fff; font-size: 14px; font-weight: 700; padding: 10px 18px; border-radius: 999px; opacity: 0; transition: .2s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<style id="partner-theme">
+  /* 하단 파트너 배너(다산·JS welink) 색을 이 메뉴판에 맞춘다 */
+  :root { --pt-mode: light; --pt-bg: #fff; --pt-ink: #2b2622; --pt-muted: #7d7368; --pt-line: #e2d9cb; --pt-accent: #e2b92b; --pt-btn: #231f1a; --pt-btn-ink: #e2b92b; --pt-shadow: 0 6px 16px rgba(60,48,36,.12); }
+</style>
+<!-- seo:start (tools/seo.mjs 가 만듦, 직접 고치지 말 것) -->
+<link rel="canonical" href="https://tablestar.qrmenuasia.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Table Star Table Star 메뉴">
+<meta property="og:description" content="Table Star Table Star · Thực đơn Table Star tại Lotte Mall Tây Hồ, Hà Nội: pasta, pizza, risotto, bít tết, salad, rượu vang. Xem bằng 5 ngôn ngữ. — cạnh Uniqlo Lotte Mall West Lake, 272 Đ. Võ Chí Công, Khu đô thị Ciputra, Tây Hồ, Hà Nội 11200 베트남">
+<meta property="og:url" content="https://tablestar.qrmenuasia.com/">
+<meta property="og:image" content="https://tablestar.qrmenuasia.com/img/sign.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Table Star Table Star","url":"https://tablestar.qrmenuasia.com/","address":{"@type":"PostalAddress","streetAddress":"cạnh Uniqlo Lotte Mall West Lake, 272 Đ. Võ Chí Công, Khu đô thị Ciputra, Tây Hồ, Hà Nội 11200 베트남","addressCountry":"VN"},"telephone":"0346223268","image":"https://tablestar.qrmenuasia.com/img/sign.jpg","servesCuisine":["Korean","Italian"],"hasMenu":{"@type":"Menu","name":"Table Star Table Star menu","inLanguage":["ko","en","zh","ja","vi"],"hasMenuSection":[{"@type":"MenuSection","name":"Drinks","hasMenuItem":[{"@type":"MenuItem","name":"Hibiscus Tea","alternateName":["히비스커스 차","Trà Hibiscus","洛神花茶","ハイビスカスティー"],"offers":{"@type":"Offer","price":123000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Lime Juice","alternateName":["라임 주스","Nước chanh tươi","青柠汁","ライムジュース"],"offers":{"@type":"Offer","price":48000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pineapple Juice","alternateName":["파인애플 주스","Nước ép dứa","菠萝汁","パイナップルジュース"],"offers":{"@type":"Offer","price":62000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mango Juice","alternateName":["망고 주스","Nước ép xoài","芒果汁","マンゴージュース"],"offers":{"@type":"Offer","price":92000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Orange Squash","alternateName":["오렌지 스쿼시","Nước cam vắt (squash)","橙子汽水","オレンジスカッシュ"],"offers":{"@type":"Offer","price":92000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Watermelon Juice","alternateName":["수박 주스","Nước ép dưa hấu","西瓜汁","スイカジュース"],"offers":{"@type":"Offer","price":62000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Kiwi Squash","alternateName":["키위 스쿼시","Nước kiwi","猕猴桃汽水","キウイスカッシュ"],"offers":{"@type":"Offer","price":82000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Orange Juice","alternateName":["오렌지 주스","Nước cam ép","橙汁","オレンジジュース"],"offers":{"@type":"Offer","price":82000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grapefruit Star Ade","alternateName":["자몽 스타 에이드","Bưởi hồng Star","葡萄柚星空特饮","グレープフルーツスターエード"],"offers":{"@type":"Offer","price":82000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Rainbow Star","alternateName":["레인보우 스타","Cầu vồng sao","彩虹星空特饮","レインボースター"],"offers":{"@type":"Offer","price":82000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Blueberry Star Ade","alternateName":["블루베리 스타 에이드","Việt quất Star","蓝莓星空特饮","ブルーベリースターエード"],"offers":{"@type":"Offer","price":82000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Lemongrass Peach Tea","alternateName":["레몬 그라스 복숭아차","Trà đào sả","柠檬草蜜桃茶","レモングラスピーチティー"],"offers":{"@type":"Offer","price":62000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Change Lemon Star","alternateName":["체인지 레몬 스타 에이드","Chanh Đổi Màu Star","变色柠檬星空特饮","チェンジレモンスターエード"],"offers":{"@type":"Offer","price":62000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Chia Seeds Lychee Oolong Tea","alternateName":["치아시드 리치 우롱차","Trà vải hạt chia","奇亚籽荔枝乌龙茶","チアシードライチウーロン茶"],"offers":{"@type":"Offer","price":62000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mint Watermelon Black Tea","alternateName":["민트 수박 홍차","Hồng trà dưa hấu bạc hà","薄荷西瓜红茶","ミントスイカ紅茶"],"offers":{"@type":"Offer","price":62000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Passion Fruit Juice","alternateName":["패션후르츠 주스","Nước chanh leo","百香果汁","パッションフルーツジュース"],"offers":{"@type":"Offer","price":62000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Pasta (Oil)","hasMenuItem":[{"@type":"MenuItem","name":"Vongole","alternateName":["봉골레","Mỳ dầu ngao","蛤蜊意面","ボンゴレ"],"offers":{"@type":"Offer","price":215000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Aglio e olio","alternateName":["알리오 올리오","Mỳ dầu tỏi","蒜香橄榄油意面","アーリオ・オーリオ"],"offers":{"@type":"Offer","price":195000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Genovese","alternateName":["제노베제","Mỳ Ý Sốt Genovese","罗勒青酱意面","ジェノベーゼ"],"offers":{"@type":"Offer","price":195000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Pasta (Tomato)","hasMenuItem":[{"@type":"MenuItem","name":"Bacon Tomato Pasta","alternateName":["베이컨 토마토 파스타","Mì Ý Bacon Sốt Cà Chua","培根番茄意面","ベーコントマトパスタ"],"offers":{"@type":"Offer","price":195000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Ttukbaegi","alternateName":["뚝배기","Mỳ hải sản cay","韩式辣海鲜意面","トゥッペギ"],"offers":{"@type":"Offer","price":299000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pescatore","alternateName":["페스카토레","Mỳ hải sản","海鲜番茄意面","ペスカトーレ"],"offers":{"@type":"Offer","price":299000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Beef spaghetti","alternateName":["비프 스파게티","Mỳ bò","牛肉番茄意面","ビーフスパゲッティ"],"offers":{"@type":"Offer","price":297000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra beef (Beef spaghetti, 80g)","alternateName":["소고기 추가 (비프 스파게티, 80g)","Thêm thịt bò (Mỳ bò, 80g)","加牛肉（牛肉番茄意面，80克）","牛肉追加（ビーフスパゲッティ、80g）"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra beef (Beef spaghetti, 120g)","alternateName":["소고기 추가 (비프 스파게티, 120g)","Thêm thịt bò (Mỳ bò, 120g)","加牛肉（牛肉番茄意面，120克）","牛肉追加（ビーフスパゲッティ、120g）"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Pasta (Cream)","hasMenuItem":[{"@type":"MenuItem","name":"Wasabi cream","alternateName":["와사비 크림","Mỳ ngao sốt kem wasabi","芥末奶油意面","わさびクリーム"],"offers":{"@type":"Offer","price":263000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Shrimp cream baguette","alternateName":["새우크림 반미","Mỳ Ý tôm sốt kem bánh mỳ","虾仁奶油意面配法棍","エビクリームバゲット"],"offers":{"@type":"Offer","price":263000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Carbonara","alternateName":["까르보나라","Mỳ kem thịt lợn hun khói","卡邦尼意面","カルボナーラ"],"offers":{"@type":"Offer","price":195000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Pollo","alternateName":["뽈로","Mỳ gà nướng","奶油鸡肉宽面","ポッロ"],"offers":{"@type":"Offer","price":297000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra baguette (1 piece)","alternateName":["바게트 추가 (1조각)","Thêm bánh mỳ (1 miếng)","加法棍（1片）","バゲット追加（1枚）"],"offers":{"@type":"Offer","price":10000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Pasta Special","hasMenuItem":[{"@type":"MenuItem","name":"Gagi rigatoni","alternateName":["가지 리카토니","Mỳ ống sốt cà tím thịt bằm","茄子肉酱通心粉","ナスリガトーニ"],"offers":{"@type":"Offer","price":279000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Royal bolognese","alternateName":["로얄 볼로네제","Mỳ sốt bò hầm cà chua","皇家肉酱意面","ロイヤルボロネーゼ"],"offers":{"@type":"Offer","price":275000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Gamberoni Oil/ Tomato/ Rose","alternateName":["감베로니 오일/토마토/로제","Mỳ tôm sú","大虾意面（油酱/番茄酱/粉红酱三选一）","ガンベローニ オイル/トマト/ロゼ"],"offers":{"@type":"Offer","price":271000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Burning Pasta","alternateName":["슈퍼스파이시 파스타","Mỳ Ý siêu cay","超级辣意面","スーパースパイシーパスタ"],"offers":{"@type":"Offer","price":299000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Risotto","hasMenuItem":[{"@type":"MenuItem","name":"Beef tomato risotto","alternateName":["비프 토마토 리조또","Cơm bò sốt cà chua","牛肉番茄烩饭","ビーフトマトリゾット"],"offers":{"@type":"Offer","price":269000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Galgi steak risotto","alternateName":["갈비 스테이크 리조또","Cơm thịt bò nướng","烤牛排烩饭","カルビステーキリゾット"],"offers":{"@type":"Offer","price":299000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Seafood risotto","alternateName":["해산물 리조또","Cơm hải sản","海鲜烩饭","シーフードリゾット"],"offers":{"@type":"Offer","price":279000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mushroom Risotto","alternateName":["버섯 리조또","Cơm nấm","蘑菇烩饭","マッシュルームリゾット"],"offers":{"@type":"Offer","price":252000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra beef (Beef tomato risotto, 80g)","alternateName":["소고기 추가 (비프 토마토 리조또, 80g)","Thêm thịt bò (Cơm bò sốt cà chua, 80g)","加牛肉（牛肉番茄烩饭，80克）","牛肉追加（ビーフトマトリゾット、80g）"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra beef (Beef tomato risotto, 120g)","alternateName":["소고기 추가 (비프 토마토 리조또, 120g)","Thêm thịt bò (Cơm bò sốt cà chua, 120g)","加牛肉（牛肉番茄烩饭，120克）","牛肉追加（ビーフトマトリゾット、120g）"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra galgi steak (80g)","alternateName":["갈비 스테이크 추가 (80g)","Thêm thịt bò nướng (80g)","加烤牛排（80克）","カルビステーキ追加（80g）"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra galgi steak (120g)","alternateName":["갈비 스테이크 추가 (120g)","Thêm thịt bò nướng (120g)","加烤牛排（120克）","カルビステーキ追加（120g）"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Salad","hasMenuItem":[{"@type":"MenuItem","name":"Beef salad","alternateName":["비프 샐러드","Salad bò","烤牛肉沙拉","ビーフサラダ"],"offers":{"@type":"Offer","price":245000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fresh green salad (S)","alternateName":["프레쉬 그린 샐러드 (S)","Salad hoa quả (S)","新鲜水果沙拉（小）","フレッシュグリーンサラダ（S）"],"offers":{"@type":"Offer","price":96000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Fresh green salad (L)","alternateName":["프레쉬 그린 샐러드 (L)","Salad hoa quả (L)","新鲜水果沙拉（大）","フレッシュグリーンサラダ（L）"],"offers":{"@type":"Offer","price":186000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Watermelon caprese salad","alternateName":["수박 카프레제 샐러드","Salad dưa hấu và phô mai","西瓜卡普雷塞沙拉","スイカカプレーゼサラダ"],"offers":{"@type":"Offer","price":199000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Caesar salad","alternateName":["시저 샐러드","Salad gà","凯撒沙拉","シーザーサラダ"],"offers":{"@type":"Offer","price":204000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Smoked duck salad","alternateName":["패션후르츠 훈제 오리 샐러드","Salad vịt hun khói","百香果烟熏鸭沙拉","パッションフルーツスモークダックサラダ"],"offers":{"@type":"Offer","price":245000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Seafood Salad","alternateName":["해산물 샐러드","Salad hải sản sốt chanh vàng","海鲜沙拉","シーフードサラダ"],"offers":{"@type":"Offer","price":245000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Caprese","alternateName":["카프레제","Salad phô mai kẹp cà chua","卡普雷塞","カプレーゼ"],"offers":{"@type":"Offer","price":142000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra beef (Beef salad, 80g)","alternateName":["소고기 추가 (비프 샐러드, 80g)","Thêm thịt bò (Salad bò, 80g)","加牛肉（烤牛肉沙拉，80克）","牛肉追加（ビーフサラダ、80g）"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra beef (Beef salad, 120g)","alternateName":["소고기 추가 (비프 샐러드, 120g)","Thêm thịt bò (Salad bò, 120g)","加牛肉（烤牛肉沙拉，120克）","牛肉追加（ビーフサラダ、120g）"],"offers":{"@type":"Offer","price":120000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra chicken (Caesar salad, 100g)","alternateName":["닭고기 추가 (시저 샐러드, 100g)","Thêm thịt gà (Salad gà, 100g)","加鸡肉（凯撒沙拉，100克）","鶏肉追加（シーザーサラダ、100g）"],"offers":{"@type":"Offer","price":80000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra smoked-duck (100g)","alternateName":["훈제 오리 추가 (100g)","Thêm thịt vịt (100g)","加烟熏鸭（100克）","スモークダック追加（100g）"],"offers":{"@type":"Offer","price":90000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Steak & Grill","hasMenuItem":[{"@type":"MenuItem","name":"Chopped Steak / Spicy","alternateName":["찹 스테이크/스파이시","Bò lúc lắc","红酒牛柳块","チョップドステーキ/スパイシー"],"offers":{"@type":"Offer","price":425000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled chicken (2 pieces)","alternateName":["그릴드 치킨 (2 pieces)","Gà nướng (2 miếng)","烤鸡（2块）","グリルドチキン（2ピース）"],"offers":{"@type":"Offer","price":452000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Grilled chicken (3 pieces)","alternateName":["그릴드 치킨 (3 pieces)","Gà nướng (3 miếng)","烤鸡（3块）","グリルドチキン（3ピース）"],"offers":{"@type":"Offer","price":599000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Striploin steak (200g)","alternateName":["채끝 스테이크 (200g)","Bít tết striploin (200g)","西冷牛排（200克）","ストリップロインステーキ（200g）"],"offers":{"@type":"Offer","price":748000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Striploin steak (300g)","alternateName":["채끝 스테이크 (300g)","Bít tết striploin (300g)","西冷牛排（300克）","ストリップロインステーキ（300g）"],"offers":{"@type":"Offer","price":1090000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Star Pork Ribs (Small)","alternateName":["스타폭립 (Small)","Sườn nướng BBQ Size nhỏ","招牌烤猪肋排（小）","スターポークリブ（スモール）"],"offers":{"@type":"Offer","price":499000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Star Pork Ribs (Large)","alternateName":["스타폭립 (Large)","Sườn nướng BBQ Size lớn","招牌烤猪肋排（大）","スターポークリブ（ラージ）"],"offers":{"@type":"Offer","price":899000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Teriyaki sauce (extra)","alternateName":["데리야끼 소스 추가","Nước sốt Teriyaki","照烧酱","照り焼きソース追加"],"offers":{"@type":"Offer","price":20000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Garlic sauce (extra)","alternateName":["갈릭 소스 추가","Nước sốt tỏi","蒜香酱","ガーリックソース追加"],"offers":{"@type":"Offer","price":20000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Onion sauce (extra)","alternateName":["어니언 소스 추가","Nước sốt hành tây","洋葱酱","オニオンソース追加"],"offers":{"@type":"Offer","price":20000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Salsa sauce (extra)","alternateName":["살사 소스 추가","Nước sốt salsa","莎莎酱","サルサソース追加"],"offers":{"@type":"Offer","price":20000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Tartar sauce (extra)","alternateName":["타르타르 소스 추가","Nước sốt tartar","塔塔酱","タルタルソース追加"],"offers":{"@type":"Offer","price":20000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Pizza","hasMenuItem":[{"@type":"MenuItem","name":"Bulgogi Calzone","alternateName":["불고기 깔조네","Pizza nhân thịt bò bulgogi","烤肉披萨卷","プルコギカルツォーネ"],"offers":{"@type":"Offer","price":380000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Basil Pesto Shrimp Pizza","alternateName":["바질페스토 쉬림프 피자","Pizza Tôm Pesto","罗勒青酱虾仁披萨","バジルペストシュリンプピザ"],"offers":{"@type":"Offer","price":329000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Seafood Calzone","alternateName":["해산물 깔조네","Pizza nhân hải sản","海鲜披萨卷","シーフードカルツォーネ"],"offers":{"@type":"Offer","price":325000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Triple Ham Pizza","alternateName":["트리플 햄 피자","Pizza 3 loại thịt nguội","三重火腿披萨","トリプルハムピザ"],"offers":{"@type":"Offer","price":273000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Star Pizza","alternateName":["스타 피자","Pizza Ngôi Sao","招牌星形披萨","スターピザ"],"offers":{"@type":"Offer","price":369000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Ricotta flat bread","alternateName":["리코타 플랫 브레드","Pizza phô mai ricotta","里科塔芝士扁面包披萨","リコッタフラットブレッド"],"offers":{"@type":"Offer","price":318000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Margherita","alternateName":["마르게리타","Pizza phômai cà chua","玛格丽特披萨","マルゲリータ"],"offers":{"@type":"Offer","price":262000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Gorgonzola","alternateName":["고르곤졸라","Pizza sốt bechamel và hạt","戈贡佐拉披萨","ゴルゴンゾーラ"],"offers":{"@type":"Offer","price":286000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Spicy piment","alternateName":["스파이시 피멘트","Pizza bò sốt cay","辣味甜椒牛肉披萨","スパイシーピメント"],"offers":{"@type":"Offer","price":239000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Chopped Steak Pizza","alternateName":["찹스테이크 피자","Pizza thịt bò nướng","牛柳块披萨","チョップドステーキピザ"],"offers":{"@type":"Offer","price":345000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mini cheese calzone","alternateName":["미니 치즈 깔죠네","Mini Pizza nhân phô mai kéo sợi","迷你芝士披萨卷","ミニチーズカルツォーネ"],"offers":{"@type":"Offer","price":180000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mini cheese calzone classic","alternateName":["미니 치즈 깔죠네 클래식","Pizza nhân phô mai sốt rau củ quả","迷你芝士披萨卷经典款","ミニチーズカルツォーネクラシック"],"offers":{"@type":"Offer","price":314000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Kaymak sauce (Star Pizza)","alternateName":["카이막 소스 추가 (스타 피자)","Thêm sốt Kaymak","加卡伊马克酱","カイマックソース追加"],"offers":{"@type":"Offer","price":30000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Side & Snack","hasMenuItem":[{"@type":"MenuItem","name":"Mega Crunch (Salt & pepper)","alternateName":["메가 크런치 (소금·후추)","Khoai tây chiên (Muối, tiêu)","脆薯条（盐·胡椒味）","メガクランチ（塩・こしょう）"],"offers":{"@type":"Offer","price":149000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Mega Crunch (Maple syrup)","alternateName":["메가 크런치 (메이플 시럽)","Khoai tây chiên (Syrup lá phong)","脆薯条（枫糖味）","メガクランチ（メープルシロップ）"],"offers":{"@type":"Offer","price":160000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Kaymak Bread Salad","alternateName":["카이막 브레드 샐러드","Salad bánh mì Kaymak","卡伊马克面包沙拉","カイマックブレッドサラダ"],"offers":{"@type":"Offer","price":186000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra Kaymak sauce (Kaymak Bread Salad)","alternateName":["카이막 소스 추가 (카이막 브레드 샐러드)","Thêm sốt Kaymak","加卡伊马克酱","カイマックソース追加"],"offers":{"@type":"Offer","price":30000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Set Menu","hasMenuItem":[{"@type":"MenuItem","name":"Tower A","alternateName":["Set Tower A","A塔套餐","タワーA"],"offers":{"@type":"Offer","price":740000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Tower B","alternateName":["Set Tower B","B塔套餐","タワーB"],"offers":{"@type":"Offer","price":719000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Couple set","alternateName":["Set Couple","情侣套餐","カップルセット"],"offers":{"@type":"Offer","price":644000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Twin set","alternateName":["Set Twin","双人套餐","ツインセット"],"offers":{"@type":"Offer","price":662000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Table set","alternateName":["Set Table","Table Star 套餐","テーブルセット"],"offers":{"@type":"Offer","price":640000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Star set","alternateName":["Set Star","明星套餐","スターセット"],"offers":{"@type":"Offer","price":1024000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"SET NO MEAT","alternateName":["无肉套餐","ノーミートセット"],"offers":{"@type":"Offer","price":964000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Lunch Set","hasMenuItem":[{"@type":"MenuItem","name":"Weekday Lunch Set (2 people)","alternateName":["평일 런치 세트 (2인)","Set trưa ngày thường (2 người)","平日午餐套餐（2人）","平日ランチセット（2名）"],"offers":{"@type":"Offer","price":640000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Weekday Lunch Set (3 people)","alternateName":["평일 런치 세트 (3인)","Set trưa ngày thường (3 người)","平日午餐套餐（3人）","平日ランチセット（3名）"],"offers":{"@type":"Offer","price":869000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Free Dessert Bar","alternateName":["디저트바","Quầy tráng miệng miễn phí","甜品吧","デザートバー"]}]},{"@type":"MenuSection","name":"Unlimited Lunch","hasMenuItem":[{"@type":"MenuItem","name":"Unlimited Lunch COMBO 1","alternateName":["무제한 런치 COMBO 1","Combo 1 không giới hạn","无限量午餐套餐1","食べ放題ランチ コンボ1"],"offers":{"@type":"Offer","price":299000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Unlimited Lunch SET B","alternateName":["무제한 런치 SET B","Set B không giới hạn","无限量午餐套餐B","食べ放題ランチ セットB"],"offers":{"@type":"Offer","price":349000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"Wine","hasMenuItem":[{"@type":"MenuItem","name":"Pinot Grigio delle Venezie DOC_CANTI (Glass)","alternateName":["피노 그리지오 (잔)","Pinot Grigio delle Venezie DOC_CANTI (Ly)","灰皮诺（杯）","ピノ・グリージョ（グラス）"],"offers":{"@type":"Offer","price":140000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Echeverria Intervalo Sauvignon Blanc (Bottle)","alternateName":["에체베리아 소비뇽 블랑 (병)","Echeverria Intervalo Sauvignon Blanc (Chai)","长相思白葡萄酒（瓶）","ソーヴィニヨン・ブラン（ボトル）"],"offers":{"@type":"Offer","price":799000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Costa Toscana Vermentino IGT_PICCINI (Bottle)","alternateName":["베르멘티노 (병)","Costa Toscana Vermentino IGT_PICCINI (Chai)","维蒙蒂诺白葡萄酒（瓶）","ヴェルメンティーノ（ボトル）"],"offers":{"@type":"Offer","price":1100000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Champagne Charles Heidsieck Blanc De Blancs (Bottle)","alternateName":["샴페인 샤를 에드직 (병)","Champagne Charles Heidsieck Blanc De Blancs (Chai)","夏尔·海德西克香槟（瓶）","シャンパーニュ シャルル・エドシック（ボトル）"],"offers":{"@type":"Offer","price":3990000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Cuvee' Dolce CANTI (Bottle)","alternateName":["뀌베 돌체 (병)","Cuvee' Dolce CANTI (Chai)","甜型起泡酒（瓶）","キュヴェ・ドルチェ（ボトル）"],"offers":{"@type":"Offer","price":750000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Veuve Ambal Methode Traditionnelle Blanc De Blancs (Bottle)","alternateName":["뵈브 앙발 (병)","Veuve Ambal Methode Traditionnelle Blanc De Blancs (Chai)","安巴尔夫人传统法起泡酒（瓶）","ヴーヴ・アンバル（ボトル）"],"offers":{"@type":"Offer","price":700000,"priceCurrency":"VND"}}]},{"@type":"MenuSection","name":"New Menu","hasMenuItem":[{"@type":"MenuItem","name":"LA Galbi Gochujang Pasta","alternateName":["LA 갈비 고추장 파스타","Mì Ý Sườn Bò LA Sốt Gochujang","LA牛仔骨韩式辣酱意面","LAカルビコチュジャンパスタ"],"offers":{"@type":"Offer","price":349000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Whole Squid Ink Pasta","alternateName":["통오징어 먹물 파스타","Mì Ý Mực Đen Nguyên Con","整只鱿鱼墨汁意面","丸ごとイカ墨パスタ"],"offers":{"@type":"Offer","price":349000,"priceCurrency":"VND"}},{"@type":"MenuItem","name":"Extra LA Galbi","alternateName":["LA 갈비 추가","Thêm Sườn Bò LA","加LA牛仔骨","LAカルビ追加"],"offers":{"@type":"Offer","price":170000,"priceCurrency":"VND"}}]}]}}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+  <span class="corner l"></span><span class="corner r"></span>
+  <div class="wrap">
+    <div class="langs" id="langs"></div>
+    <img class="logo sign" src="img/sign.jpg" alt="">
+    <h1>Table Star</h1>
+    <p class="en">Table Star</p>
+    <p class="tagline" id="tagline"></p>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<nav><div class="wrap" id="nav"></div></nav>
+
+<main class="wrap" id="menu"></main>
+
+<footer>
+  <div class="wrap">
+    <p class="quote" id="quote"></p>
+    <div class="pills">
+      <button class="pill" id="wifi" type="button" hidden>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></i>
+        <div><small id="wifiLabel"></small><strong id="wifiText"></strong></div>
+        <em id="wifiCopy"></em>
+      </button>
+      <div class="pill" id="hours" hidden>
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></i>
+        <div><small id="hoursLabel"></small><strong id="hoursText"></strong></div>
+      </div>
+      <a class="pill" id="call">
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></i>
+        <div><small id="callLabel"></small><strong id="callText"></strong></div>
+      </a>
+      <a class="pill" id="map" target="_blank" rel="noopener">
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i>
+        <div><small id="mapLabel"></small><strong id="mapText"></strong></div>
+      </a>
+    </div>
+    <p class="vnd" id="foot"></p>
+  </div>
+</footer>
+
+<div class="zoom" id="zoom"><figure><img id="zoomImg" alt=""><figcaption id="zoomCap"></figcaption></figure></div>
+<div class="toast" id="toast"></div>
+
+<script src="menu.js"></script>
+<!-- override:start (tools/analytics.mjs 가 만듦, 직접 고치지 말 것) -->
+<script src="https://qrmenuasia.com/api/override?shop=tablestar"></script>
+<!-- override:end -->
+<script>
+  const LANGS = [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["vi", "Tiếng Việt"]];
+  const UI = {
+    ko: { title: "메뉴", tagline: "파스타·피자·스테이크, 웨스트레이크 롯데몰 옆 이탈리안 레스토랑", chips: ["파스타·리조또", "피자·스테이크"],
+      must: "Must Try", best: "BEST", special: "스페셜", spicy: "🌶 매콤", tip: "TIP", market: "포함",
+      quote: "좋은 사람들과 함께하는 맛있는 한 끼,<br>행복한 순간이 되셨으면 진심으로 좋겠습니다.<small>– Table Star 메뉴판 · QR로 5개 언어 메뉴를 확인하세요 –</small>",
+      copy: "복사", copied: "비밀번호를 복사했어요", hours: "영업시간", call: "전화 · 예약 · 배달", map: "주소 · 지도", vnd: "가격 단위: 베트남 동(VND) · 메뉴·가격은 구글 지도에 올린 메뉴판 기준이며 바뀔 수 있어요" },
+    en: { title: "Menu", tagline: "Pasta, pizza and steak — Italian-style dining next to Lotte Mall West Lake", chips: ["Pasta & Risotto", "Pizza & Steak"],
+      must: "Must Try", best: "BEST", special: "Special", spicy: "🌶 Spicy", tip: "TIP", market: "Included",
+      quote: "We sincerely hope your meal with good company<br>becomes a happy moment.<small>– Table Star menu · browse in 5 languages via QR –</small>",
+      copy: "Copy", copied: "Password copied", hours: "Opening hours", call: "Call · Reservations · Delivery", map: "Address · Map", vnd: "Prices in Vietnamese đồng (VND) · Menu and prices are based on the menu posted on Google Maps and may change" },
+    zh: { title: "菜单", tagline: "意面、披萨、牛排——西湖乐天商场旁的意式餐厅", chips: ["意面·烩饭", "披萨·牛排"],
+      must: "必吃", best: "人气", special: "特色", spicy: "🌶 辣", tip: "小贴士", market: "已含",
+      quote: "与好友共享美味的一餐，<br>衷心希望成为您幸福的时刻。<small>– Table Star 菜单 · 扫码查看5种语言 –</small>",
+      copy: "复制", copied: "密码已复制", hours: "营业时间", call: "电话 · 预订 · 外送", map: "地址 · 地图", vnd: "价格单位：越南盾（VND）· 菜单和价格以谷歌地图上发布的菜单为准，可能会有变动" },
+    ja: { title: "メニュー", tagline: "パスタ・ピザ・ステーキ、ロッテモール西湖そばのイタリアン", chips: ["パスタ・リゾット", "ピザ・ステーキ"],
+      must: "Must Try", best: "BEST", special: "スペシャル", spicy: "🌶 辛口", tip: "TIP", market: "込み",
+      quote: "大切な人と囲む美味しいひととき、<br>幸せな時間になりますように。<small>– Table Star メニュー · QRで5言語対応 –</small>",
+      copy: "コピー", copied: "パスワードをコピーしました", hours: "営業時間", call: "電話・ご予約・デリバリー", map: "住所・地図", vnd: "価格はベトナムドン（VND）です・メニューと価格はGoogleマップに掲載されたメニュー表に基づいており、変更される場合があります" },
+    vi: { title: "Thực đơn", tagline: "Pasta, pizza và bít tết — nhà hàng kiểu Ý cạnh Lotte Mall Tây Hồ", chips: ["Pasta & Risotto", "Pizza & Bít tết"],
+      must: "Must Try", best: "BEST", special: "Đặc biệt", spicy: "🌶 Cay", tip: "TIP", market: "Đã bao gồm",
+      quote: "Chúc quý khách có một bữa ăn ngon miệng.<small>– Thực đơn Table Star · quét QR xem 5 ngôn ngữ –</small>",
+      copy: "Sao chép", copied: "Đã sao chép mật khẩu", hours: "Giờ mở cửa", call: "Gọi điện · Đặt bàn · Giao hàng", map: "Địa chỉ · Bản đồ", vnd: "Giá tính bằng VND · Thực đơn và giá theo menu đăng trên Google Maps, có thể thay đổi" },
+  };
+  const SUPPORTED = LANGS.map(([c]) => c);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const storage = (fn) => { try { return fn(localStorage); } catch { return null; } };
+  let observer;
+
+  // 우선순위: ?lang= → 손님이 직접 고른 언어 → 휴대폰 언어 → 영어
+  function detectLang() {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (SUPPORTED.includes(q)) return q;
+    const saved = storage((s) => s.getItem("menu-lang"));
+    if (SUPPORTED.includes(saved)) return saved;
+    for (const l of navigator.languages || [navigator.language]) {
+      const code = (l || "").toLowerCase().split("-")[0];
+      if (SUPPORTED.includes(code)) return code;
+    }
+    return "en";
+  }
+
+  const fmt = (n) => n.toLocaleString("en-US");
+
+  function priceHtml(it, t) {
+    if (it.sizes) return `<div class="sizes">${it.sizes.map(([s, p]) => `<span><i>${s}</i>${fmt(p)}<small>₫</small></span>`).join("")}</div>`;
+    return "";
+  }
+
+  function render(lang) {
+    const t = UI[lang], R = window.RESTAURANT;
+    // 아랫줄: 한국어 화면 → 베트남어(직원용), 그 외 → 한국어
+    const second = lang === "ko" ? "vi" : "ko";
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+    document.title = `${R.brand.ko} ${R.brand.en} · ${t.title}`;
+
+    $("langs").innerHTML = LANGS.map(([c, label]) => `<button type="button" data-lang="${c}" aria-pressed="${c === lang}">${label}</button>`).join("");
+    $("tagline").textContent = t.tagline;
+    $("chips").innerHTML = t.chips.map((c) => `<span>${esc(c)}</span>`).join("");
+    $("nav").innerHTML = MENU.map((cat) => `<a href="#${cat.id}">${esc(cat.name[lang])}</a>`).join("");
+
+    $("menu").innerHTML = MENU.map((cat) => `
+      <section id="${cat.id}">
+        <div class="head"><h2>${esc(cat.name[lang])}${lang !== "vi" ? `<small>${esc(cat.name.vi)}</small>` : `<small>${esc(cat.name.ko)}</small>`}</h2></div>
+        ${cat.note ? `<p class="note">${esc(cat.note[lang])}</p>` : ""}
+        <ul>${cat.items.map((it) => {
+          const tags = [it.tag ? `<span class="${it.tag}">${esc(t[it.tag])}</span>` : "", it.spicy ? `<span class="hot">${esc(t.spicy)}</span>` : ""].join("");
+          const single = it.sizes ? "" : `<span class="leader"></span><span class="price">${it.price == null ? esc(t.market) : `${fmt(it.price)}<small>₫</small>`}</span>`;
+          return `
+          <li>
+            ${it.photo ? `<button class="thumb" type="button" data-photo="${it.photo}" data-cap="${esc(it.name[lang])}"><img src="${it.photo}" alt="${esc(it.name[lang])}" loading="lazy"></button>` : ""}
+            <div class="info">
+              ${tags.trim() ? `<div class="tags">${tags}</div>` : ""}
+              <div class="row"><b>${esc(it.name[lang])}</b>${it.unit ? `<span class="unit">${esc(it.unit)}</span>` : ""}${single}</div>
+              ${priceHtml(it, t)}
+              ${it.desc ? `<div class="desc">${esc(it.desc[lang])}</div>` : ""}
+              <div class="sub ${second === "vi" ? "it" : ""}">${esc(it.name[second])}</div>
+            </div>
+          </li>`; }).join("")}
+        </ul>
+        ${cat.tip ? `<p class="tip"><b>${esc(t.tip)}</b>${esc(cat.tip[lang])}</p>` : ""}
+      </section>`).join("");
+
+    $("quote").innerHTML = t.quote;
+    if (R.wifi) {
+      $("wifi").hidden = false;
+      $("wifiLabel").textContent = `Wi-Fi · ${R.wifi.ssid}`;
+      $("wifiText").textContent = R.wifi.password;
+      $("wifiCopy").textContent = t.copy;
+    }
+    if (R.hours) {
+      $("hours").hidden = false;
+      $("hoursLabel").textContent = t.hours;
+      $("hoursText").textContent = typeof R.hours === "string" ? R.hours : R.hours[lang];
+    }
+    $("callLabel").textContent = t.call;
+    $("callText").textContent = R.phone;
+    $("call").href = "tel:" + R.phone.replace(/[^\d+]/g, "");
+    $("mapLabel").textContent = t.map;
+    $("mapText").textContent = R.address;
+    $("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(R.brand.en + " " + R.address);
+    $("foot").textContent = t.vnd;
+    observeSections();
+  }
+
+  let lang = detectLang();
+  render(lang);
+
+  $("langs").addEventListener("click", (e) => {
+    const c = e.target.closest("button")?.dataset.lang;
+    if (!c || c === lang) return;
+    lang = c;
+    storage((s) => s.setItem("menu-lang", c));
+    render(lang);
+  });
+
+  $("menu").addEventListener("click", (e) => {
+    const b = e.target.closest(".thumb");
+    if (!b) return;
+    $("zoomImg").src = b.dataset.photo;
+    $("zoomCap").textContent = b.dataset.cap;
+    $("zoom").classList.add("show");
+  });
+  $("zoom").addEventListener("click", () => $("zoom").classList.remove("show"));
+
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => el.classList.remove("show"), 1600);
+  }
+  $("wifi").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(RESTAURANT.wifi.password); toast(UI[lang].copied); }
+    catch { toast(RESTAURANT.wifi.password); }
+  });
+
+  // 스크롤 위치에 맞춰 상단 카테고리 강조
+  function observeSections() {
+    observer?.disconnect();
+    observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        document.querySelectorAll("nav a").forEach((a) => {
+          const on = a.getAttribute("href") === "#" + e.target.id;
+          a.classList.toggle("active", on);
+          if (on) a.parentElement.scrollTo({ left: a.offsetLeft - a.parentElement.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth" });
+        });
+      }
+    }, { rootMargin: "-70px 0px -70% 0px" });
+    document.querySelectorAll("main section").forEach((s) => observer.observe(s));
+  }
+</script>
+<script src="dasan.js"></script>
+<script src="stores-link.js"></script>
+<script src="lang-menu.js"></script>
+<script src="qr-home.js"></script>
+<!-- analytics:start (tools/analytics.mjs 가 만듦, 직접 고치지 말 것) -->
+<script>(function(){var q=new URLSearchParams(location.search),ig=0;try{var s=localStorage;if(q.has('notrack'))s.setItem('qm_ignore','1');if(q.has('track'))s.removeItem('qm_ignore');ig=s.getItem('qm_ignore')}catch(e){}if(ig)return;try{navigator.sendBeacon('https://qrmenuasia.com/api/hit',JSON.stringify({h:location.hostname,p:location.pathname,l:document.documentElement.lang,s:q.get('utm_source')||'',r:document.referrer,w:screen.width}))}catch(e){}})()</script>
+<!-- analytics:end -->
+</body>
+</html>

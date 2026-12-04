@@ -1297,6 +1297,12 @@ window.STORES = [
     type: { ko: "한식당·고기구이", vi: "Nhà hàng Hàn Quốc", en: "Korean BBQ", zh: "韩国烤肉餐厅", ja: "韓国焼肉店" },
     keywords: "석정, 한식당, 한우, 장어구이, Seok Jeong, Korean BBQ, Tây Mỗ, Hà Nội"
   },
+  { id: "tablestar", name: "Table Star Table Star", sub: "파스타·피자·스테이크", url: "https://tablestar.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["western"], tags: ["photos"],
+    address: "cạnh Uniqlo Lotte Mall West Lake, 272 Đ. Võ Chí Công, Khu đô thị Ciputra, Tây Hồ, Hà Nội 11200 베트남", map: "https://www.google.com/maps/place/Table+Star/@21.0772257,105.8123279,21z/data=!4m6!3m5!1s0x3135ab9749c25dbd:0x9b6879964de6dbba!8m2!3d21.0772257!4d105.8126256!16s%2Fg%2F11vcln272j!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "이탈리안 레스토랑", vi: "Nhà hàng Ý", en: "Italian restaurant", zh: "意式餐厅", ja: "イタリアン" },
+    keywords: "Table Star, 타이 호, 서호, 롯데몰, 파스타, 피자, 스테이크, pasta, pizza, steak, Tây Hồ, Lotte Mall"
+  },
 ];
 window.SI = {
   ko: {
