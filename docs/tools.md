@@ -17,6 +17,7 @@
   - 카드는 `restaurants/<가게>/print/`에 두고, 폰트는 `public/fonts`(잘난체·G마켓 산스)를 쓴다.
 - **SNS·카드 디자인 틀**(2026-11-14): `--design photo|neon|collage|chalk|minimal`을 `sns.mjs`·`card.mjs`에 붙이면 배치·모양이 다른 틀로 만든다(안 붙이면 지금 모양). 고르기: `node tools/promo-designs.mjs --recommend <지역키> [모양 스타일] [사진 수]` — 같은 도시에서 쓴 디자인은 뒤로. 아래 'SNS·카드 디자인 틀' 참고.
 - **SNS 이미지**: `node tools/sns.mjs <가게> [vi|ko] [버튼 글자] [가게 이름]` — 정사각형·스토리.
+- **가게 찾기 손님용 SNS 이미지**(2026-12-04): `node tools/finder-sns.mjs [ko vi en]` → `promo/finder-sns/finder-<언어>-square.png`·`-story.png`. 가게 수는 data.js에서 세고 QR은 qrmenuasia.com/stores 를 가리킨다.
   - 가게 이름은 `sales/content.js`의 `DEMOS`에서 가져온다.
   - QR 아래 안내는 **5개 언어 모두** 넣는다.
   - 한국 매장은 `ko`.
