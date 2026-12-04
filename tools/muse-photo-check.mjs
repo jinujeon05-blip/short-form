@@ -8,10 +8,12 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { broken } from './muse-stop.mjs';
 process.chdir(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const ID = process.argv[2];
-const die = (m) => { console.error('멈춤(수아 사진): ' + m); process.exit(1); };
-if (!/^[a-z0-9]+$/.test(ID || '')) die('사용법: node tools/muse-photo-check.mjs <가게id>');
+// 수아 사진·맨 위 그림이 안 붙는 것은 도구 고장으로 멈춘다(사진 연결은 도구 몫 — 비서실장이 손으로 옮기면 설정이 덮인다, 2026-12-04 캡틴 나-1)
+const die = (m) => broken('수아 사진: ' + m);
+if (!/^[a-z0-9]+$/.test(ID || '')) { console.error('사용법: node tools/muse-photo-check.mjs <가게id>'); process.exit(1); }
 const DATA = `.scratch/${ID}/muse_data.json`, MENU = `restaurants/${ID}/menu.js`, CFG = `tools/muse-config/${ID}.json`;
 if (!fs.existsSync(DATA)) { console.log(`수아 사진 점검: ${DATA} 없음 — 수아 초안 가게가 아니면 건너뜀`); process.exit(0); }
 const D = JSON.parse(fs.readFileSync(DATA, 'utf8'));
@@ -47,6 +49,6 @@ for (const g of G) {
   else if (!it.photo) miss.push(`${g.ko} — 메뉴는 있는데 photo 가 없음(드라이브 사진으로 바뀌었거나 빠짐)`);
   else if (!fs.existsSync(`restaurants/${ID}/${it.photo}`)) miss.push(`${g.ko} — ${it.photo} 파일 없음`);
 }
-if (miss.length) die(`수아 사진 ${G.length}장 중 ${miss.length}장이 메뉴판에 없음 → python tools/photos.py gallery ${ID} 로 다시 넣고(드라이브 사진은 pick --add 로만 더함) --apply:\n  ` + miss.join('\n  '));
+if (miss.length) die(`수아 사진 ${G.length}장 중 ${miss.length}장이 메뉴판에 없음(사진 연결은 도구 몫이라 손으로 옮기지 않는다):\n  ` + miss.join('\n  '));
 const total = new Set(items.filter((x) => x.photo).map((x) => x.photo)).size; // 같은 메뉴가 두 분류에 있으면 같은 사진 — 파일로 센다
 console.log(`수아 사진 점검 통과: 수아 사진 ${G.length}장 전부 들어감(요리 사진 모두 ${total}장${total > G.length ? `, 더한 사진 ${total - G.length}장` : ''})`);

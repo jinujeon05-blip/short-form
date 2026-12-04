@@ -8,6 +8,7 @@
 // fix: { "<수아 한국어 이름>": { ko?,en?,zh?,ja?,vi?, price? } } — 가격도 고칠 수 있다. 안 걸린 fix·skip·photo·notes 나 모르는 칸은 오류로 멈춘다(2026-12-01).
 import fs from 'node:fs';
 import { isNullPrice } from './muse-price.mjs';
+import { broken } from './muse-stop.mjs';
 const ID = process.argv[2];
 const INIT = process.argv.includes('--init');
 if (!ID) { console.error('사용법: node tools/muse-to-menu.mjs <가게id> [--init]'); process.exit(1); }
@@ -39,7 +40,7 @@ const num = (p, who) => {
   const m = String(p ?? '').match(/^\s*([\d,]+)/);
   if (m) return Number(m[1].replace(/,/g, ''));
   if (isNullPrice(p)) return null;
-  errs.push(`"${who}" 가격을 읽을 수 없음: ${p} — 빼려면 skip, 고치려면 fix.price`);
+  badPrice.push(`"${who}" 가격 "${p}"`); // 도구가 모르는 가격 글자 = 도구 고장(빼라고 안내하지 않는다, 2026-12-04 캡틴 나-1)
   return 0;
 };
 
@@ -59,7 +60,7 @@ window.MENU = [
 // 설정에 적었는데 아무 메뉴에도 안 걸린 것은 조용히 넘기지 않고 멈춘다(2026-12-01 미딩초심 두루치기 가격 fix 미적용 건).
 const used = { fix: new Set(), skip: new Set(), photo: new Set(), notes: new Set() };
 const FIX_KEYS = [...L, 'price'];
-const errs = [];
+const errs = [], badPrice = [];
 for (const [k, v] of Object.entries(fix)) {
   const bad = Object.keys(v || {}).filter((f) => !FIX_KEYS.includes(f));
   if (bad.length) errs.push(`fix["${k}"] 에 모르는 칸 ${bad.join(',')} (쓸 수 있는 칸: ${FIX_KEYS.join(',')})`);
@@ -120,6 +121,7 @@ for (const [name, keys] of [['fix', Object.keys(fix)], ['skip', skip], ['photo',
   const miss = keys.filter((k) => !used[name].has(k));
   if (miss.length) errs.push(`${name} 에 적었지만 맞는 메뉴(분류)가 없음: ${miss.join(' | ')} — 수아 초안의 한국어 이름과 글자까지 같아야 함`);
 }
+if (badPrice.length) broken(`수아 가격 중 도구가 모르는 글자 ${badPrice.length}개(숫자·가격 문의·시가·무료 어디에도 안 맞음): ${badPrice.slice(0, 8).join(', ')} — tools/muse-price.mjs 에 그 글자를 넣거나 수아 초안을 고친다`);
 if (errs.length) {
   console.error('\x1b[31m설정 오류 — menu.js 를 쓰지 않고 멈춤\x1b[0m\n- ' + errs.join('\n- '));
   process.exit(1);

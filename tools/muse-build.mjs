@@ -19,6 +19,7 @@ import vm from 'node:vm';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { isNum, isNullPrice, pickLabel, LABELS } from './muse-price.mjs';
+import { broken, BROKEN_CODE, BROKEN_MARK } from './muse-stop.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(ROOT);
 const DRIVE = 'G:\\내 드라이브\\QR메뉴판';
@@ -28,7 +29,9 @@ const TODO = 'TODO';
 const TOP_ARG = (process.argv.find((a) => /^--top=(logo|sign)$/.test(a)) || '').slice(6) || null;
 const [ID, ARG2, ARG3] = process.argv.slice(2).filter((a) => !a.startsWith('--top='));
 const APPLY = ARG2 === '--apply';
-const die = (m) => { console.error('멈춤: ' + m); process.exit(1); };
+const die = (m) => { console.error('멈춤: ' + m); process.exit(1); }; // 설정 채우기 멈춤(비서실장이 설정을 채우면 됨)
+// 도구 고장 멈춤(설정으로 우회 금지, 대시보드가 실행을 끝냄) — tools/muse-stop.mjs. 아래 도구가 고장으로 멈추면 그 내용을 그대로 넘긴다
+const passBroken = (c, o) => { const t = String(o); if (c === BROKEN_CODE || t.includes(BROKEN_MARK)) broken(t.slice(t.indexOf(BROKEN_MARK) + BROKEN_MARK.length).split(String.fromCharCode(10))[0]); };
 if (!/^[a-z0-9]+$/.test(ID || '') || (!APPLY && !ARG2)) {
   die('사용법: node tools/muse-build.mjs <가게id> "<드라이브 폴더>" [수아 html]  →  설정 채운 뒤  node tools/muse-build.mjs <가게id> --apply');
 }
@@ -89,7 +92,7 @@ if (!APPLY) {
 
   const out = [];
   let [c, o] = run('python', ['tools/photos.py', 'prep', ID, folder]);
-  if (c) die('사진 준비 실패: ' + short(o, 5));
+  if (c) broken('사진 준비 실패: ' + short(o, 5));
   out.push('■ 사진 준비: ' + (o.match(/사진 \d+장[^\n]*/) || ['?'])[0]);
   const dup = o.split('\n').filter((l) => /이미 있|같은 가게|겹치/.test(l)).slice(0, 3);
   if (dup.length) out.push('  ※ ' + dup.join('\n  ※ '));
@@ -97,7 +100,7 @@ if (!APPLY) {
   [c, o] = run('python', ['tools/photos.py', 'menusheet', ID]);
   const msheet = c ? '' : (o.match(/모음 \d+장/) || [''])[0];
   [c, o] = run('node', ['tools/muse-extract.mjs', ID, html]);
-  if (c) die('수아 데이터 뽑기 실패: ' + short(o, 3));
+  if (c) broken('수아 데이터 뽑기 실패: ' + short(o, 3));
   out.push('■ 수아 데이터: ' + short(o, 1));
   // 수아가 넣은 맨 위 그림(TOP: 로고·간판)이 있으면 그것으로 가게를 만든다 — 드라이브에서 간판을 찾지 않는다
   // (2026-12-01 캡틴 가-1, 찹스 서호점: 수아 로고를 '간판 후보'로 두고 finder 가 간판을 못 찾아 멈춤)
@@ -108,7 +111,7 @@ if (!APPLY) {
     // (기존 가게 재 보기 2026-12-01: 간판 121장 중 118장 ≤0.36, 로고 40장 중 24장 ≥0.5 · 찹스 로고 0.64, Maii·Olive 간판 0.29·0.28)
     [c, o] = run('python', ['-W', 'ignore', '-c', 'import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert("RGBA");bg=Image.new("RGBA",im.size,(255,255,255,255));bg.alpha_composite(im);q=bg.convert("RGB").resize((80,60)).quantize(8);n=sorted(q.getcolors(),reverse=True);print(round(sum(x for x,_ in n[:2])/4800,2))', `${WORK}/${TOP.file}`]);
     const v = Number(o.trim());
-    if (c || isNaN(v)) die('수아 맨 위 그림 재기 실패: ' + short(o, 3));
+    if (c || isNaN(v)) broken('수아 맨 위 그림 재기 실패: ' + short(o, 3));
     if (v >= 0.5) topKind = 'logo'; else if (v <= 0.36) topKind = 'sign';
     else die(`수아 맨 위 그림(${WORK}/${TOP.file})이 로고인지 간판 사진인지 애매함(값 ${v}) — 캡틴에게 "로고인가요, 간판 사진인가요?"를 묻고 답대로 같은 명령 끝에 --top=logo 또는 --top=sign 을 붙여 다시. 드라이브 간판으로 바꾸지 않는다`);
     topNote = `, 그림을 재서 ${topKind === 'logo' ? '로고' : '간판'}(값 ${v}) — 틀리면 캡틴 답대로 --top=logo|sign`;
@@ -125,7 +128,7 @@ if (!APPLY) {
   }
   if (!fs.existsSync(SHOP)) {
     [c, o] = run('node', ['tools/new-shop.mjs', ID, 'listing', topKind]);
-    if (c) die('가게 폴더 만들기 실패: ' + short(o, 3));
+    if (c) broken('가게 폴더 만들기 실패: ' + short(o, 3));
     out.push(`■ 가게 폴더: ${SHOP} 새로 만듦(가게 찾기용·맨 위 ${topKind === 'logo' ? '로고' : '간판 사진'})`);
   } else out.push(`■ 가게 폴더: ${SHOP} 이미 있음(그대로 씀)`);
   if (TOP) {
@@ -134,7 +137,7 @@ if (!APPLY) {
     // 로고 = PNG(가로 최대 600), 간판 = JPG — 그림 내용은 그대로(자르지 않음)
     [c, o] = run('python', ['-c', 'import sys;from PIL import Image;im=Image.open(sys.argv[1]);w=sys.argv[3]=="logo";im=im.convert("RGBA" if w else "RGB");im.thumbnail((600 if w else 1280,10000));im.save(sys.argv[2],**({} if w else {"quality":92}));print(im.size)',
       `${WORK}/${TOP.file}`, `${SHOP}/${topFile}`, topKind]);
-    if (c) die('수아 맨 위 그림 넣기 실패: ' + short(o, 3));
+    if (c) broken('수아 맨 위 그림 넣기 실패: ' + short(o, 3));
     fs.writeFileSync(`${WORK}/top/used.txt`, topFile); // muse-photo-check 가 --apply·muse-finish 때 맨 위가 이 파일인지 본다
     out.push(`■ 맨 위 그림: 수아 ${topKind === 'logo' ? '로고' : '간판'}(${TOP.from}${topNote}) → ${SHOP}/${topFile} ${o.trim()} — 드라이브 간판은 찾지 않음`);
   }
@@ -199,10 +202,10 @@ if (!APPLY) {
   let nGal = 0;
   if ((D.GALLERY || []).length) {
     [c, o] = run('python', ['tools/photos.py', 'gallery', ID]);
-    if (c) die('수아 대표 사진 넣기 실패: ' + short(o, 8));
+    if (c) broken('수아 대표 사진 넣기 실패: ' + short(o, 8));
     nGal = Object.keys(readJSON(CFG).photo || {}).length;
     // 수아 사진은 변수 이름과 상관없이 전부(Maii Bistro = PHOTOS 7장), 장수 제한 없음 — 하나라도 못 붙으면 멈춤(2026-12-01 캡틴 가-1)
-    if (nGal < D.GALLERY.length) die(`수아 사진 ${D.GALLERY.length}장 중 ${nGal}장만 메뉴에 붙음 — 빼고 넘어가지 않는다: ` + short(o, 8));
+    if (nGal < D.GALLERY.length) broken(`수아 사진 ${D.GALLERY.length}장 중 ${nGal}장만 메뉴에 붙음 — 빼고 넘어가지 않는다: ` + short(o, 8));
     out.push('■ 수아 대표 사진: ' + short(o, 8).split('\n').filter((l) => !/^요리:/.test(l)).join(' / '));
   }
   out.push(`■ 사진: 모음 이미지 ${WORK}/sheet.jpg · 원본 ${WORK}/src · 감찰관용 줄인 메뉴판 ${WORK}/menus · 가격 대조용 메뉴판 ${msheet || '모음 실패'} ${WORK}/menusheets`);
@@ -244,10 +247,12 @@ if (left.length) die('설정에 아직 TODO 가 있음: ' + left.join(', '));
 for (const p of Object.values(cfg.photo || {})) if (!fs.existsSync(`${SHOP}/img/${p}.jpg`)) die(`photo 의 사진이 없음: ${SHOP}/img/${p}.jpg`);
 const out = [];
 let [c, o] = run('node', ['tools/muse-to-menu.mjs', ID]);
-if (c) die('menu.js 변환 실패: ' + short(o, 4));
+passBroken(c, o);
+if (c) die('menu.js 변환 실패(설정 오류): ' + short(o, 4));
 // 수아 사진이 menu.js 에 전부 들어갔는지 — 빠지면 멈춤(2026-12-01 캡틴 가-1, Maii Bistro 건)
 [c, o] = run('node', ['tools/muse-photo-check.mjs', ID]);
-if (c) die(short(o, 12));
+passBroken(c, o);
+if (c) broken(short(o, 12));
 out.push('■ ' + short(o, 2));
 [c, o] = run('node', ['tools/muse-lint.mjs', ID]);
 out.push('■ menu.js 점검:\n' + short(o, 10).replace(/^/gm, '  '));
@@ -267,7 +272,7 @@ sub1(/<h1>[^<]*<\/h1>/, `<h1>${B.ko}</h1>`, 'h1', true);  // 디자이너가 h1 
 sub1(/<p class="en">[^<]*<\/p>/, `<p class="en">${B.en}</p>`, '.en');
 for (const l of L) {
   const a = h.indexOf(`\n    ${l}: { title:`);
-  if (a < 0) die(`index.html 에서 ${l} 문구 묶음을 못 찾음`);
+  if (a < 0) broken(`index.html 에서 ${l} 문구 묶음을 못 찾음`);
   const nexts = L.map((x) => h.indexOf(`\n    ${x}: { title:`, a + 5)).filter((x) => x > a);
   const b = nexts.length ? Math.min(...nexts) : h.indexOf('\n  };', a);
   let part = h.slice(a, b);
@@ -276,7 +281,7 @@ for (const l of L) {
   // price: null 메뉴 문구(2026-12-01 캡틴 나-1): ask = 가격 문의(수아 PRICE_INQUIRY 와 같은 뜻, 폰 폭에 맞게 짧게), market = 표준 그대로 시가
   // included = 포함(무료·뷔페 메뉴, 2026-12-04 진로 뷔페 건). 문구는 muse-price.mjs LABELS
   if (LABELS[cfg.priceLabel]) {
-    if (!/market: "[^"]*"/.test(part)) die(`index.html ${l} 묶음에 market 문구 자리가 없음`);
+    if (!/market: "[^"]*"/.test(part)) broken(`index.html ${l} 묶음에 market 문구 자리가 없음`);
     part = part.replace(/market: "[^"]*"/, `market: ${js(LABELS[cfg.priceLabel][l])}`);
   }
   h = h.slice(0, a) + part + h.slice(b);
@@ -297,7 +302,7 @@ fs.mkdirSync(WORK, { recursive: true });
 writeJSON(`${WORK}/register.json`, reg);
 [c, o] = run('node', ['tools/register-shop.mjs', ID]);
 out.push('■ 등록:\n' + short(o, 6).replace(/^/gm, '  '));
-if (c) { console.log(out.join('\n')); die('등록 실패'); }
+if (c) { console.log(out.join('\n')); broken('등록 실패: ' + short(o, 4)); }
 
 // 소개서 QR(없을 때만) — check-shop 이 없으면 실패시킨다(서울곱창 때 한 번 실패)
 if (!fs.existsSync(`sales/img/qr-${ID}.svg`)) {

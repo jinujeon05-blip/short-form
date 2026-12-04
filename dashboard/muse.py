@@ -345,10 +345,14 @@ def process(shop_id, path, folder="", kind="listing"):
         m = re.search(r"결과: 오류 (\d+) · 경고 (\d+)", out2)
         errs, warns = (int(m.group(1)), int(m.group(2))) if m else (None, None)
         lines = [l for l in out2.splitlines() if l.startswith(("ERR", "WARN"))]
+        # 사전 점검(2026-12-04 캡틴 나-1): 도구가 처리 못 할 것(모르는 가격 글자·메뉴에 안 붙는 사진)이 있으면
+        # 비서실장에게 넘기지 않는다 — 넘기면 설정으로 우회하며 토큰을 쓴다(진로 비비큐 70만)
+        code3, out3 = _run(["node", "tools/muse-precheck.mjs", shop_id])
+        broken = next((l.split(":", 1)[1].strip() for l in out3.splitlines() if l.startswith("도구고장:")), None) if code3 else None
         rec = {"file": path, "fileMtime": known[path]["mtime"], "folder": folder, "kind": kind,
                "at": time.time(), "extract": out1.splitlines()[-1] if out1 else "",
                "summary": next((l for l in out2.splitlines() if l.startswith("점검")), ""),
-               "errors": errs, "warnings": warns, "lines": lines[:60],
+               "errors": errs, "warnings": warns, "lines": lines[:60], "broken": broken,
                "configExists": (SV.ROOT / "tools" / "muse-config" / f"{shop_id}.json").exists(),
                "shopExists": (SV.ROOT / "restaurants" / shop_id).exists()}
         log = _log()
@@ -368,6 +372,8 @@ def order_text(shop_id):
     r = _log().get(shop_id)
     if not r:
         return None, "먼저 [초안 처리]를 눌러 주세요"
+    if r.get("broken"):
+        return None, ("비서실장에게 넘기지 않았어요 — 도구가 처리 못 하는 것이 있어요: " + r["broken"])
     kind_ko = "정식(사장님 동의)" if r.get("kind") == "full" else "가게 찾기용(무동의·무료)"
     t = (f"{r.get('folder') or shop_id} 수아 초안으로 {kind_ko} 새 메뉴판 만들어줘. "
          f"가게id {shop_id}, 드라이브 폴더 \"{r.get('folder') or '?'}\". "

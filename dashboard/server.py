@@ -883,7 +883,8 @@ MUSE_BASE = """이 지시는 캡틴(사용자)이 대시보드 'Jinwoo 에이전
 - 너는 '비서실장'(지휘)이다. 캡틴에게 되물을 수 없다. 결정이 필요하면 거기서 멈추고 끝 보고에 번호 보기 2~3개(추천 표시)를 쓴다. 캡틴이 결재함에서 답하면 이 대화가 이어진다.
 - 가격이 사진끼리·수아 초안과 사진이 다르면 **이미 정해진 규칙: 높은 쪽**이다(가게 찾기용은 캡틴도 정확한 값을 모른다 — 정확한 값은 정식·계약 가게만 알 수 있고, 물가는 오르지 내려가지 않으니 제일 높은 값이 최신일 가능성이 크다). 결재로 묻지 않는다(캡틴 결정, 2026-12-03 무궁화식당 건 — 같은 질문이 여러 번 올라와 캡틴이 다시 읽느라 토큰을 썼다). 사진 쪽이 높으면 설정 fix 의 price 로 올리고, 수아 초안 쪽이 높으면 그대로 둔다. 구판·신판이 섞여 보여도 같다. 보고에는 '가격: 다른 N건 → 높은 쪽 적용(메뉴 이름 나열)' 한 줄만 쓰고 결재 줄을 만들지 않는다. 가격 때문에 결재를 올려도 되는 것은 숫자를 아예 못 읽은 경우뿐이다(그때도 먼저 '가격 문의'로 넣고 진행).
 - 절대 금지(결재를 받아도 안 함): 배포·git push·main 머지, 도메인·Vercel 결제·요금제 변경, 비밀번호 입력·대리 로그인. 외부 발송·삭제도 하지 않는다. 추가 비용 0원 — 돈이 드는 도구는 쓰지 않는다. 사장님 개인 연락처는 다루지 않는다. 비밀값(환경변수)은 출력하지 않는다.
-- 사용량 한도 경고가 뜨면 바로 멈추고 어디까지 했는지 보고한다. 실패는 2번까지만 다시 해 보고, 그래도 안 되면 원인·남은 일·추천을 한 줄로 쓴다.
+- 사용량 한도 경고가 뜨면 바로 멈추고 어디까지 했는지 보고한다.
+- **도구 멈춤 두 종류(2026-12-04 캡틴 나-1)**: '멈춤:'(설정 채우기 — TODO·번역 fix·분류 id)은 설정을 채우고 다시 돌린다. **'도구고장:'이 나오면 0번 — 그 자리에서 끝**: 설정(skip·add·fix·photo)·menu.js·사진을 손대지 않고 마지막 줄을 '결재: 도구 고장 — <한 줄>'로 쓴다(대시보드도 그 줄을 보면 실행을 끝낸다). '2번까지 다시'는 내 명령 오타·경로 실수 같은 재시도만이다. 비서실장 혼자 60만 토큰을 넘으면 대시보드가 끝낸다.
 - 확인하지 않은 것을 '됐다'고 쓰지 않는다. 실행·캡처로 본 것만 완료, 나머지는 '미확인'.
 - 화면은 가마솥 구조 그대로 두고 색·장식·문구·메뉴 데이터만 가게에 맞춘다(꾸미기는 designer, 비서실장은 직접 안 꾸밈). 가마솥 모양(왼쪽 띠·물결 무늬 등)은 따르지 않는다. 표준에 없는 요소(맨 아래 사진·별도 문구 상자·캡틴이 정하지 않은 문장)는 넣지 않는다. 글꼴은 하나. 요리 사진은 640×480(4:3) 꽉 차게, 흰 여백 없이. AI 가 만든 음식 사진은 쓰지 않는다.
 - 맨 위 그림은 로고가 있으면 로고(img/logo.png), 없을 때만 간판 사진(img/sign.jpg). 수아 HTML 에 맨 위 그림(LOGO·SIGN 칸 또는 이름 없는 첫 <img>)이 있으면 muse-build 가 이미 넣었다 — 드라이브에서 간판을 다시 찾거나 '간판 없음'으로 묻지 않는다. muse-build 가 '로고인지 간판인지 애매함'으로 멈출 때만 캡틴에게 그 둘 중 하나를 묻는다(2026-12-01 찹스 서호점 건).
@@ -1102,6 +1103,36 @@ def ev_blocks(ev):
     msg = ev.get("message") if isinstance(ev, dict) else None
     content = msg.get("content") if isinstance(msg, dict) else None
     return [b for b in content if isinstance(b, dict)] if isinstance(content, list) else []
+
+
+# 수아 지시 멈춤 감시(2026-12-04 캡틴 나-1, 진로 비비큐 70만 건): 도구가 '도구고장:'으로 멈추면 비서실장이 설정으로
+# 돌아가지 않게 그 자리에서 끝내고 결재함에 올린다. 비서실장 혼자 쓴 양이 HALT_MAIN 을 넘어도 끝낸다
+# (지난 정상 수아 가게의 비서실장 몫 31만~51만, 진로 70만·서울곱창 374만 → 60만).
+HALT_MAIN = 600_000
+
+
+class HaltWatch:
+    def __init__(self, muse):
+        self.muse, self.main, self.why = muse, {}, None
+
+    def feed(self, ev):
+        if self.why or not isinstance(ev, dict):
+            return self.why
+        if ev.get("type") == "user":
+            for b in ev_blocks(ev):
+                if b.get("type") == "tool_result":
+                    # 줄 맨 앞의 '도구고장:'만(도구 소스·문서를 읽은 결과에 든 글자로 멈추지 않게)
+                    m = re.search(r"(?m)^\s*도구고장:\s*(.+)$", text_of(b.get("content")))
+                    if m:
+                        self.why = "도구 고장 — " + m.group(1).strip()[:300]
+        elif ev.get("type") == "assistant" and self.muse and not ev.get("parent_tool_use_id"):
+            msg = ev.get("message") if isinstance(ev.get("message"), dict) else {}
+            u = msg.get("usage") if isinstance(msg.get("usage"), dict) else {}
+            self.main[msg.get("id")] = sum(int(u.get(k) or 0) for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+            n = sum(self.main.values())
+            if n > HALT_MAIN:
+                self.why = f"사용량 상한 — 비서실장 혼자 {n // 10000}만 토큰(상한 {HALT_MAIN // 10000}만, 정상 가게는 31만~51만). 우회하며 도는 중일 수 있어 멈춤"
+        return self.why
 
 
 def text_of(content):
@@ -1378,6 +1409,7 @@ def run_order(o, prompt):
     blocked = []  # 이번 실행에서 막힌 명령 [(풀 수 있는 규칙 또는 None, 한 줄 설명)]
     owners = {}  # 도구 호출 id → 그 일을 하는 담당 (담당 안에서 부른 도구도 그 담당 몫)
     o["active"] = []
+    o["haltWhy"] = None  # 이어 하기(답하기)는 새로 감시한다
     with ORDER_LOCK:
         if "talk" not in o and o.get("sessionId"):
             talk_backfill(o)  # 기능 전 지시를 '답하기'로 이어 가면 앞 대화부터 채운다
@@ -1392,6 +1424,7 @@ def run_order(o, prompt):
         killer = threading.Timer(ORDER_TIMEOUT, p.kill)
         killer.start()
         watch = EndWatch()
+        halt = HaltWatch(bool(o.get("muse")))
         threading.Thread(target=end_watch_loop, args=(o, p, watch), daemon=True).start()
         with open(log, "ab") as f:
             for raw in p.stdout:
@@ -1404,6 +1437,13 @@ def run_order(o, prompt):
                     continue
                 with ORDER_LOCK:
                     watch.feed(ev)
+                    if not o.get("haltWhy") and halt.feed(ev):
+                        o["haltWhy"] = halt.why
+                        o["turns"].append({"by": "system", "text": "대시보드가 비서실장을 멈춤: " + halt.why, "at": time.time()})
+                        try:
+                            p.kill()
+                        except Exception:
+                            pass
                     if ev.get("type") == "system" and ev.get("subtype") == "permission_denied":
                         blocked.append(blocked_kind(ev))
                     if ev.get("type") == "result":
@@ -1428,6 +1468,14 @@ def run_order(o, prompt):
         o["active"] = []
         if o.get("status") == "stopping":
             o["status"], text = "stopped", "사용자가 멈췄습니다."
+        elif o.get("haltWhy"):
+            # 비서실장이 결재 줄을 쓰기 전에 끊었으므로 대시보드가 보고·결재를 쓴다
+            o["status"] = "done"
+            text = ("대시보드가 비서실장을 멈췄습니다(설정으로 돌아가며 토큰을 쓰지 않게, 2026-12-04 캡틴 나-1)." + chr(10) + chr(10)
+                    + "- 이유: " + o["haltWhy"] + chr(10)
+                    + "- 가게 폴더·설정은 멈춘 그대로입니다. 비서실장이 바꿔 둔 설정(skip·add·fix·photo)이 있으면 다음 세션이 먼저 지우고 시작합니다." + chr(10)
+                    + "- 다음: PC 클로드 앱 새 세션에 이 결재를 붙여 '도구 고장 고쳐줘'라고 하세요." + chr(10) + chr(10)
+                    + "결재: " + o["haltWhy"][:200])
         elif result and not result.get("is_error"):
             o["status"], text = "done", done_report(result, report, o.get("last"))
         else:

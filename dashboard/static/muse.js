@@ -84,7 +84,7 @@
         </div>
         <div class="muted mu-sum">${esc(r.summary || r.extract || '')}${r.shopExists ? ' · 이미 있는 가게 폴더' : ''}</div>
         ${r.lines && r.lines.length ? `<details><summary>점검 줄 ${r.lines.length}개 보기</summary><pre>${esc(r.lines.join('\n'))}</pre></details>` : ''}
-        <button class="btn mu-hand" data-hand="${esc(id)}">비서실장 지시창에 넣기</button>
+        ${r.broken ? `<div class="mu-broken">멈춤 — 도구가 처리 못 하는 것: ${esc(r.broken)}</div>` : `<button class="btn mu-hand" data-hand="${esc(id)}">비서실장 지시창에 넣기</button>`}
       </div>`).join('') || '<p class="muted">아직 처리한 초안이 없어요.</p>';
 
     root().innerHTML = `
