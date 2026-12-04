@@ -9,7 +9,7 @@ if exist "%ProgramFiles%\Google\Chrome\Application\chrome.exe" set CHROME="%Prog
 if not defined CHROME if exist "%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe" set CHROME="%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe"
 if not defined CHROME if exist "%LocalAppData%\Google\Chrome\Application\chrome.exe" set CHROME="%LocalAppData%\Google\Chrome\Application\chrome.exe"
 if not defined CHROME goto default
-start "" %CHROME% http://127.0.0.1:8899
+start "" %CHROME% --new-window http://127.0.0.1:8899
 goto run
 :default
 start "" http://127.0.0.1:8899
