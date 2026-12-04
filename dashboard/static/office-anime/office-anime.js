@@ -624,9 +624,10 @@
     });
     let yuriYogaActive = false;
     let yuriDanceActive = false;
+    let sparActiveFlag = false;
     const escortYuriTo = (tx, ty, speedMult = 2.0) => {
       const y = npcs.yuri;
-      if (!y || briefingActive || yuriYogaActive || yuriDanceActive || (activeTalkNpc && activeTalkNpc.id === 'yuri')) return;
+      if (!y || briefingActive || yuriYogaActive || yuriDanceActive || sparActiveFlag || (activeTalkNpc && activeTalkNpc.id === 'yuri')) return;
       if (y.customSeat) {
         const st = y.customSeat.stand;
         y.customSeat = null; y.mode = 'stand';
@@ -6802,6 +6803,7 @@
 
     // 캐릭터 클릭 → 캡틴 쪽 바라보며 RPG 대화·지시창 열기 / 빈 바닥 클릭 → A* 길찾기로 장애물 우회 이동!
     canvas.addEventListener('click', e => {
+      if (sparState.active) return;
       const r = canvas.getBoundingClientRect();
       let px, py;
       if (stage.classList.contains('oa-fs-rot')) {
@@ -7245,22 +7247,22 @@
       { round: 3, name: '최종 챔피언 레온', maxHp: 210, dmg: 22, cdMin: 1850, cdMax: 2800, warnMs: 700 },
     ];
     const sparState = {
-      active: false, round: 1, finished: false,
+      active: false, round: 1, finished: false, readyUntil: 0,
       capHp: 100, capMaxHp: 100,
       rivHp: 110, rivMaxHp: 110,
       gauge: 0, combo: 0, timeLeft: 60,
       rx: 138.8, ry: 76.5,
       mode: 'idle', // idle | warn | atk | stun | ko
       modeUntil: 0, atkStart: 0, hitFlashUntil: 0,
-      nextActionAt: 0, nextCrit: false,
+      nextActionAt: 0, nextCrit: false, lastActAt: 0,
       hudEl: null, timerId: null,
     };
 
     function drawSparringRival(t, dt) {
       if (!sparState.active) return;
       const nowMs = performance.now();
-      // AI 상태 머신 업데이트
-      if (!sparState.finished) {
+      // 카운트다운(READY → FIGHT!)이 끝난 뒤부터 AI 반격 시작
+      if (!sparState.finished && nowMs >= sparState.readyUntil) {
         if (sparState.mode === 'stun' && nowMs >= sparState.modeUntil) {
           sparState.mode = 'idle';
           sparState.nextActionAt = nowMs + 1400;
@@ -7418,7 +7420,11 @@
     function runSparAction(act) {
       if (!sparState.active || sparState.finished) return;
       const nowMs = performance.now();
+      if (nowMs < sparState.readyUntil) return;
+      if (nowMs - sparState.lastActAt < 140) return;
+      sparState.lastActAt = nowMs;
       const cap = npcs.captain;
+      if (cap) { cap.dir = 'east'; cap.mode = 'stand'; cap.path = []; cap.onArrive = null; }
       if (act === 'dodge') {
         if (sparState.mode === 'warn') {
           sparState.mode = 'stun';
@@ -7440,6 +7446,7 @@
       sparState.nextCrit = false;
       if (act === 'punch') {
         playCaptainAction('punch');
+        if (cap) cap.dir = 'east';
         const dmg = Math.round(11 * critK);
         sparState.rivHp = Math.max(0, sparState.rivHp - dmg);
         sparState.gauge = Math.min(100, sparState.gauge + 18);
@@ -7449,6 +7456,7 @@
         spawnBurst(sparState.rx, sparState.ry - 3, `${critK > 1 ? '⚡CRIT ' : ''}-${dmg}`, 0);
       } else if (act === 'kick') {
         playCaptainAction('kick');
+        if (cap) cap.dir = 'east';
         const dmg = Math.round(18 * critK);
         sparState.rivHp = Math.max(0, sparState.rivHp - dmg);
         sparState.gauge = Math.min(100, sparState.gauge + 24);
@@ -7459,6 +7467,7 @@
       } else if (act === 'ult' && sparState.gauge >= 100) {
         sparState.gauge = 0;
         playCaptainAction('combo3');
+        if (cap) cap.dir = 'east';
         const dmg = Math.round(52 * critK);
         sparState.rivHp = Math.max(0, sparState.rivHp - dmg);
         sparState.combo += 5;
@@ -7475,6 +7484,7 @@
 
     function stopSparringMatch() {
       sparState.active = false;
+      sparActiveFlag = false;
       sparState.finished = true;
       if (sparState.timerId) { clearInterval(sparState.timerId); sparState.timerId = null; }
       if (sparState.hudEl) { sparState.hudEl.remove(); sparState.hudEl = null; }
@@ -7482,33 +7492,47 @@
       log('🥊 스파링 대전 종료 — 사무실로 복귀합니다.');
     }
 
+    // 스파링 중 PC 키보드 단축키 (J/4 주먹 · K/3 발차기 · Space/L 회피 · 9/U 필살 · Esc 종료)
+    window.addEventListener('keydown', e => {
+      if (!sparState.active || sparState.finished) return;
+      if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (k === 'j' || k === '4') { e.preventDefault(); runSparAction('punch'); }
+      else if (k === 'k' || k === '3') { e.preventDefault(); runSparAction('kick'); }
+      else if (k === ' ' || k === 'l') { e.preventDefault(); runSparAction('dodge'); }
+      else if (k === '9' || k === 'u') { e.preventDefault(); runSparAction('ult'); }
+      else if (k === 'escape') { e.preventDefault(); stopSparringMatch(); }
+    });
+
     function startSparringMatch(roundNum = 1) {
       if (briefingActive) return;
       stopSparringMatch();
       stopYuriDance();
       stopStaffingDance();
       const rcfg = SPAR_ROUNDS[roundNum - 1] || SPAR_ROUNDS[0];
+      const nowMs = performance.now();
       sparState.active = true;
+      sparActiveFlag = true;
       sparState.round = rcfg.round;
       sparState.finished = false;
+      sparState.readyUntil = nowMs + 1700;
       sparState.capHp = 100; sparState.capMaxHp = 100;
       sparState.rivHp = rcfg.maxHp; sparState.rivMaxHp = rcfg.maxHp;
       sparState.gauge = 0; sparState.combo = 0; sparState.timeLeft = 60;
-      sparState.mode = 'idle'; sparState.nextCrit = false;
-      sparState.nextActionAt = performance.now() + 2200;
+      sparState.mode = 'idle'; sparState.nextCrit = false; sparState.lastActAt = 0;
+      sparState.nextActionAt = nowMs + 4300;
 
-      // 캡틴을 신관 복싱짐 링 왼쪽에 배치 + 카메라 즉시 신관 복싱짐으로 이동!
+      // 캡틴을 신관 복싱짐 링 왼쪽(오른쪽 응시), 유리는 왼쪽 뒤 응원석에 안전 배치!
       const cap = npcs.captain;
       if (cap) {
         cap.customSeat = null; cap.path = []; cap.onArrive = null;
-        cap.x = 132.2; cap.y = 76.5; cap.mode = 'stand'; cap.dir = 'east';
-        cap.bubble = `🥊 R${rcfg.round} ${rcfg.name}! 한 판 붙자!`; cap.bubbleType = 'meet';
-        setTimeout(() => { if (cap.bubble?.includes('한 판')) cap.bubble = ''; }, 2400);
+        cap.x = 131.5; cap.y = 76.5; cap.mode = 'stand'; cap.dir = 'east';
+        cap.bubble = '';
       }
       const yr = npcs.yuri;
       if (yr && !yuriYogaActive) {
         yr.customSeat = null; yr.path = []; yr.onArrive = null;
-        yr.x = 123.5; yr.y = 75.0; yr.mode = 'stand'; yr.dir = 'east';
+        yr.x = 120.0; yr.y = 74.0; yr.mode = 'stand'; yr.dir = 'east';
         yr.bubble = '📣 캡틴 파이팅!!'; yr.bubbleType = 'ok';
       }
       stage.classList.add('oa-sparring');
@@ -7534,23 +7558,41 @@
           </div>
           <button type="button" class="oa-sp-x" data-sp-close title="스파링 종료">×</button>
         </div>
+        <div class="oa-sp-banner" data-sp-banner>🥊 ROUND ${rcfg.round} — READY…</div>
         <div class="oa-sp-result" data-sp-result hidden></div>
         <div class="oa-sp-ctrls">
-          <button type="button" class="oa-sp-btn punch" data-sp-act="punch">👊 주먹</button>
-          <button type="button" class="oa-sp-btn kick" data-sp-act="kick">🦶 발차기</button>
-          <button type="button" class="oa-sp-btn dodge" data-sp-act="dodge">🛡️ 회피·카운터</button>
-          <button type="button" class="oa-sp-btn ult" data-sp-act="ult" disabled>🔥 필살 30단</button>
+          <button type="button" class="oa-sp-btn punch" data-sp-act="punch">👊 주먹 (J)</button>
+          <button type="button" class="oa-sp-btn kick" data-sp-act="kick">🦶 발차기 (K)</button>
+          <button type="button" class="oa-sp-btn dodge" data-sp-act="dodge">🛡️ 회피·카운터 (Space)</button>
+          <button type="button" class="oa-sp-btn ult" data-sp-act="ult" disabled>🔥 필살 30단 (9)</button>
         </div>`;
-      stage.appendChild(hud);
+      (stage.querySelector('.oa-rot-wrap') || stage).appendChild(hud);
       sparState.hudEl = hud;
-      hud.querySelector('[data-sp-close]')?.addEventListener('click', stopSparringMatch);
-      hud.querySelectorAll('[data-sp-act]').forEach(b => b.addEventListener('click', () => runSparAction(b.dataset.spAct)));
+      const closeBtn = hud.querySelector('[data-sp-close]');
+      closeBtn?.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); stopSparringMatch(); });
+      closeBtn?.addEventListener('click', e => { e.stopPropagation(); stopSparringMatch(); });
+      hud.querySelectorAll('[data-sp-act]').forEach(b => {
+        const fire = e => { e.preventDefault(); e.stopPropagation(); runSparAction(b.dataset.spAct); };
+        b.addEventListener('pointerdown', fire);
+        b.addEventListener('click', fire);
+      });
       updateSparHud();
       SFX.fanfare();
+      // READY → FIGHT! 카운트다운 배너
+      const bannerEl = hud.querySelector('[data-sp-banner]');
+      setTimeout(() => {
+        if (!sparState.active || !bannerEl) return;
+        bannerEl.textContent = '🔥 FIGHT!!';
+        bannerEl.classList.add('fight');
+        SFX.stamp();
+      }, 1050);
+      setTimeout(() => {
+        if (bannerEl) bannerEl.hidden = true;
+      }, 1750);
       log(`🥊 신관 복싱짐 스파링 R${rcfg.round} (${rcfg.name}) 시작!`);
 
       sparState.timerId = setInterval(() => {
-        if (!sparState.active || sparState.finished) return;
+        if (!sparState.active || sparState.finished || performance.now() < sparState.readyUntil) return;
         sparState.timeLeft = Math.max(0, sparState.timeLeft - 1);
         updateSparHud();
         if (sparState.timeLeft <= 0) {
@@ -8685,6 +8727,7 @@
         if (c) walkNpcSafe(m.id, c.home[0], c.home[1], { force: true, bubble: '↩ 자리 양보하고 돌아갈게요', onArrive: () => seatNpc(m.id) });
         return;
       }
+      if (sparState.active && (m.id === 'captain' || m.id === 'yuri')) return;
       if (m.mode === 'emote' && (m.emote === 'dance' || m.emote === 'yoga')) return;
       if (m.id === 'yuri' && (yuriDanceActive || yuriYogaActive)) return;
       if (m.id === 'staffing' && staffingDanceActive) return;
@@ -8734,7 +8777,7 @@
     let yuriLoungeRefreshAt = 0;
     setInterval(() => {
       const yr = npcs.yuri, cap = npcs.captain;
-      if (!yr || !cap || briefingActive || yuriYogaActive || yuriDanceActive || performance.now() < briefingEndingUntil || yr.mode === 'emote' || realBusySet.has('yuri')) return;
+      if (!yr || !cap || briefingActive || yuriYogaActive || yuriDanceActive || sparActiveFlag || performance.now() < briefingEndingUntil || yr.mode === 'emote' || realBusySet.has('yuri')) return;
       if (activeTalkNpc && activeTalkNpc.id === 'yuri') return;
       const standUpYuri = () => {
         if (yr.customSeat) {

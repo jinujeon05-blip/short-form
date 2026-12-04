@@ -585,8 +585,12 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 .oa-stage.oa-sparring .oa-skills,
 .oa-stage.oa-sparring .oa-snd-bar,
 .oa-stage.oa-sparring .oa-ctrl-hint,
-.oa-stage.oa-sparring .oa-rpg-hud { display: none !important; }
-.oa-spar-hud { position: absolute; inset: 0; z-index: 36; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px 14px; }
+.oa-stage.oa-sparring .oa-rpg-hud,
+.oa-stage.oa-sparring .oa-fs-btn { display: none !important; }
+body:has(.oa-stage.oa-sparring) .office-acts.og-float { display: none !important; }
+.oa-spar-hud { position: absolute; inset: 0; z-index: 52; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px 14px; }
+.oa-sp-banner { align-self: center; padding: 10px 26px; border-radius: 14px; background: rgba(15,23,42,0.92); border: 2.5px solid #fde047; color: #fde047; font: 900 26px/1.15 "Malgun Gothic", sans-serif; letter-spacing: 1px; text-shadow: 0 3px 10px rgba(0,0,0,0.85); box-shadow: 0 10px 30px rgba(0,0,0,0.65); animation: oaStampPop .28s ease; }
+.oa-sp-banner.fight { background: linear-gradient(180deg, rgba(220,38,38,0.96), rgba(153,27,27,0.96)); border-color: #fef08a; color: #fff; font-size: 32px; }
 .oa-sp-top { pointer-events: auto; display: flex; align-items: flex-start; gap: 10px; background: linear-gradient(180deg, rgba(15,23,42,0.92), rgba(15,23,42,0.72)); border: 1.5px solid rgba(250,204,21,0.45); border-radius: 14px; padding: 8px 12px; backdrop-filter: blur(6px); box-shadow: 0 8px 24px rgba(0,0,0,0.55); }
 .oa-sp-side { flex: 1; min-width: 0; }
 .oa-sp-nm { display: flex; justify-content: space-between; align-items: center; font: 800 12px/1.2 "Malgun Gothic", sans-serif; color: #f8fafc; margin-bottom: 4px; }
