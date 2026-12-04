@@ -258,7 +258,7 @@
         imgs.walk[id].yoga = [];
         for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].yoga, i - 1, `/static/office-anime/assets/walk/yuri-yoga-${i}.webp?v=yoga2`);
         imgs.walk[id].dance = [];
-        for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].dance, i - 1, `/static/office-anime/assets/walk/yuri-dance-${i}.webp?v=yd1`);
+        for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].dance, i - 1, `/static/office-anime/assets/walk/yuri-dance-${i}.webp?v=yd2`);
         imgs.walk[id].bench = [];
         for (let i = 1; i <= 4; i++) qLow(imgs.walk[id].bench, i - 1, `/static/office-anime/assets/walk/yuri-bench-${i}.webp?v=yuri2`);
       }
@@ -1625,20 +1625,21 @@
       im.onload = () => { winMasks[k] = im; };
     });
     const winFxCv = document.createElement('canvas');
-    winFxCv.width = 1280; winFxCv.height = 720;
+    winFxCv.width = 1920; winFxCv.height = 1080;
     const winFxCtx = winFxCv.getContext('2d');
-    const cityLights = Array.from({ length: 65 }, () => ({
-      x: Math.random() * 1280, y: 75 + Math.random() * 175,
+    const cityLights = Array.from({ length: 80 }, () => ({
+      x: Math.random() * 1920, y: 112 + Math.random() * 260,
       w: 2.2 + Math.random() * 2.6, h: 2.0 + Math.random() * 2.8,
       ph: Math.random() * 6.28, warm: Math.random() < 0.72
     }));
-    const winRainDrops = Array.from({ length: 120 }, () => ({
-      x: Math.random() * 1280, y: Math.random() * 340,
-      len: 14 + Math.random() * 20, spd: 460 + Math.random() * 240
+    // 창밖 원거리 가느다란 빗줄기 2겹 (멀리 도시 하늘에 가늘고 촘촘하게 내리는 빗줄기 — 두꺼운 막대기·안쪽 물방울 제거!)
+    const winRainFar = Array.from({ length: 240 }, () => ({
+      x: Math.random() * 1920, y: Math.random() * 500,
+      len: 8 + Math.random() * 9, spd: 340 + Math.random() * 160
     }));
-    const winGlassDrops = Array.from({ length: 24 }, () => ({
-      x: Math.random() * 1280, y: Math.random() * 320,
-      r: 2.0 + Math.random() * 2.4, spd: 12 + Math.random() * 16
+    const winRainMid = Array.from({ length: 120 }, () => ({
+      x: Math.random() * 1920, y: Math.random() * 500,
+      len: 12 + Math.random() * 11, spd: 480 + Math.random() * 210
     }));
     let nextLightningAt = performance.now() + 9000;
     let lightningFlash = 0;
@@ -1647,23 +1648,23 @@
     function drawWindowOutside(t, dt, viewX0, viewX1) {
       const tod = getActiveTod();
       if (tod === 'day' && !rainOn) return;
-      const cw = 1280, ch = 720, wh = 340;
+      const cw = 1920, ch = 1080, wh = 510;
 
-      // 빗방울·번개 위치 업데이트 (프레임당 1회)
+      // 빗줄기·번개 위치 업데이트 (프레임당 1회)
       if (rainOn) {
         const nowMs = performance.now();
         if (nowMs >= nextLightningAt) {
-          lightningFlash = 0.55;
+          lightningFlash = 0.42;
           nextLightningAt = nowMs + 9500 + Math.random() * 11000;
         }
         if (lightningFlash > 0.01) lightningFlash = Math.max(0, lightningFlash - dt * 2.8);
-        for (const d of winRainDrops) {
-          d.y += d.spd * dt; d.x -= d.spd * 0.24 * dt;
-          if (d.y > wh || d.x < -20) { d.y = -14; d.x = Math.random() * (cw + 80); }
+        for (const d of winRainFar) {
+          d.y += d.spd * dt; d.x -= d.spd * 0.22 * dt;
+          if (d.y > wh || d.x < -16) { d.y = -12; d.x = Math.random() * (cw + 80); }
         }
-        for (const gd of winGlassDrops) {
-          gd.y += gd.spd * dt;
-          if (gd.y > wh) { gd.y = 4; gd.x = Math.random() * cw; }
+        for (const d of winRainMid) {
+          d.y += d.spd * dt; d.x -= d.spd * 0.24 * dt;
+          if (d.y > wh || d.x < -20) { d.y = -14; d.x = Math.random() * (cw + 100); }
         }
       }
 
@@ -1687,11 +1688,11 @@
           g.addColorStop(0.6, 'rgba(253, 224, 150, 0.22)');
           g.addColorStop(1, 'rgba(255, 251, 235, 0.08)');
           fx.fillStyle = g; fx.fillRect(0, 0, cw, wh);
-          const sg = fx.createRadialGradient(cw * 0.78, 48, 6, cw * 0.78, 48, 120);
+          const sg = fx.createRadialGradient(cw * 0.78, 72, 8, cw * 0.78, 72, 175);
           sg.addColorStop(0, 'rgba(255, 251, 220, 0.80)');
           sg.addColorStop(0.45, 'rgba(253, 224, 71, 0.30)');
           sg.addColorStop(1, 'rgba(253, 224, 71, 0)');
-          fx.fillStyle = sg; fx.beginPath(); fx.arc(cw * 0.78, 48, 120, 0, Math.PI * 2); fx.fill();
+          fx.fillStyle = sg; fx.beginPath(); fx.arc(cw * 0.78, 72, 175, 0, Math.PI * 2); fx.fill();
         } else if (tod === 'sunset') {
           const g = fx.createLinearGradient(0, 0, 0, wh);
           g.addColorStop(0, 'rgba(124, 45, 114, 0.50)');
@@ -1699,29 +1700,26 @@
           g.addColorStop(0.78, 'rgba(251, 146, 60, 0.46)');
           g.addColorStop(1, 'rgba(253, 224, 71, 0.28)');
           fx.fillStyle = g; fx.fillRect(0, 0, cw, wh);
-          const sg = fx.createRadialGradient(cw * 0.26, 86, 8, cw * 0.26, 86, 115);
+          const sg = fx.createRadialGradient(cw * 0.26, 128, 10, cw * 0.26, 128, 170);
           sg.addColorStop(0, 'rgba(255, 244, 196, 0.85)');
           sg.addColorStop(0.42, 'rgba(251, 146, 60, 0.46)');
           sg.addColorStop(1, 'rgba(244, 63, 94, 0)');
-          fx.fillStyle = sg; fx.beginPath(); fx.arc(cw * 0.26, 86, 115, 0, Math.PI * 2); fx.fill();
+          fx.fillStyle = sg; fx.beginPath(); fx.arc(cw * 0.26, 128, 170, 0, Math.PI * 2); fx.fill();
         } else if (tod === 'night') {
           const g = fx.createLinearGradient(0, 0, 0, wh);
           g.addColorStop(0, 'rgba(4, 10, 32, 0.84)');
           g.addColorStop(0.55, 'rgba(12, 22, 56, 0.74)');
           g.addColorStop(1, 'rgba(20, 30, 68, 0.64)');
           fx.fillStyle = g; fx.fillRect(0, 0, cw, wh);
-          // 별빛
           for (const s of nightStars) {
             const a = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.9 + s.ph));
             fx.fillStyle = `rgba(254, 249, 195, ${a.toFixed(2)})`;
-            fx.beginPath(); fx.arc((s.x / W) * cw, (s.y / H) * 210, s.r, 0, Math.PI * 2); fx.fill();
+            fx.beginPath(); fx.arc((s.x / W) * cw, (s.y / H) * 315, s.r * 1.15, 0, Math.PI * 2); fx.fill();
           }
-          // 초승달
           fx.fillStyle = 'rgba(254, 249, 195, 0.92)';
-          fx.beginPath(); fx.arc(cw * 0.77, 42, 16, 0, Math.PI * 2); fx.fill();
+          fx.beginPath(); fx.arc(cw * 0.77, 62, 22, 0, Math.PI * 2); fx.fill();
           fx.fillStyle = 'rgba(8, 16, 44, 0.92)';
-          fx.beginPath(); fx.arc(cw * 0.77 + 6, 40, 13.5, 0, Math.PI * 2); fx.fill();
-          // 빌딩 야경 불빛
+          fx.beginPath(); fx.arc(cw * 0.77 + 8, 59, 19, 0, Math.PI * 2); fx.fill();
           for (const cl of cityLights) {
             const a = 0.45 + 0.50 * Math.abs(Math.sin(t * 0.9 + cl.ph));
             fx.fillStyle = cl.warm ? `rgba(253, 224, 71, ${a.toFixed(2)})` : `rgba(125, 211, 252, ${(a * 0.8).toFixed(2)})`;
@@ -1730,24 +1728,43 @@
         }
 
         if (rainOn) {
-          fx.fillStyle = 'rgba(15, 30, 54, 0.34)';
+          // 1) 창밖 비구름·안개 톤
+          const rg = fx.createLinearGradient(0, 0, 0, wh);
+          rg.addColorStop(0, 'rgba(18, 34, 58, 0.42)');
+          rg.addColorStop(0.7, 'rgba(30, 48, 74, 0.30)');
+          rg.addColorStop(1, 'rgba(148, 178, 210, 0.22)');
+          fx.fillStyle = rg;
           fx.fillRect(0, 0, cw, wh);
           if (lightningFlash > 0.01) {
             fx.fillStyle = `rgba(224, 242, 254, ${lightningFlash.toFixed(2)})`;
             fx.fillRect(0, 0, cw, wh);
           }
-          fx.strokeStyle = 'rgba(219, 234, 254, 0.76)';
-          fx.lineWidth = 1.6;
+          // 2) 멀리 도시 건물 사이로 내리는 아주 가는 원거리 빗줄기
+          fx.strokeStyle = 'rgba(210, 232, 250, 0.24)';
+          fx.lineWidth = 0.65;
           fx.beginPath();
-          for (const d of winRainDrops) {
+          for (const d of winRainFar) {
+            fx.moveTo(d.x, d.y);
+            fx.lineTo(d.x - d.len * 0.22, d.y + d.len);
+          }
+          fx.stroke();
+          // 3) 중거리 가느다란 빗줄기 (얇고 투명하게, 절대 크지 않게!)
+          fx.strokeStyle = 'rgba(226, 242, 255, 0.36)';
+          fx.lineWidth = 0.9;
+          fx.beginPath();
+          for (const d of winRainMid) {
             fx.moveTo(d.x, d.y);
             fx.lineTo(d.x - d.len * 0.24, d.y + d.len);
           }
           fx.stroke();
-          fx.fillStyle = 'rgba(224, 242, 254, 0.55)';
-          for (const gd of winGlassDrops) {
-            fx.beginPath(); fx.ellipse(gd.x, gd.y, gd.r * 0.75, gd.r * 1.3, 0, 0, Math.PI * 2); fx.fill();
-          }
+          // 4) 유리창 표면 반사광 베일을 빗줄기 위에 얹어 "유리 바깥쪽 멀리서 비가 내리는" 깊이감 연출!
+          const gl = fx.createLinearGradient(0, 0, cw * 0.6, wh);
+          gl.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
+          gl.addColorStop(0.45, 'rgba(255, 255, 255, 0.02)');
+          gl.addColorStop(0.52, 'rgba(255, 255, 255, 0.09)');
+          gl.addColorStop(1, 'rgba(255, 255, 255, 0.01)');
+          fx.fillStyle = gl;
+          fx.fillRect(0, 0, cw, wh);
         }
 
         // 핵심: 픽셀 정밀 창문 유리 마스크로 정확히 창밖 유리 영역만 남김!
