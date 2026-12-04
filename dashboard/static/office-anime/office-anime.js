@@ -255,6 +255,8 @@
         for (let i = 1; i <= 24; i++) qLow(imgs.walk[id].wait, i - 1, `/static/office-anime/assets/walk/yuri-wait-${i}.webp?v=yuri1`);
         imgs.walk[id].wait2 = [];
         for (let i = 1; i <= 24; i++) qHigh(imgs.walk[id].wait2, i - 1, `/static/office-anime/assets/walk/yuri-wait2-${i}.webp?v=yuri_w2`);
+        imgs.walk[id].wait3 = [];
+        for (let i = 1; i <= 24; i++) qHigh(imgs.walk[id].wait3, i - 1, `/static/office-anime/assets/walk/yuri-wait3-${i}.webp?v=yuri_w3`);
         imgs.walk[id].yoga = [];
         for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].yoga, i - 1, `/static/office-anime/assets/walk/yuri-yoga-${i}.webp?v=yoga2`);
         imgs.walk[id].dance = [];
@@ -3600,17 +3602,19 @@
 
       const suaIdleStretch = (n.id === 'sua' && !cfg.seat && n.mode === 'idle' && !n.customSeat && !walking && !emoting && wset.stretch?.length === 24 && (t % 12.5) < 5.2);
       const capIdle2 = (n.id === 'captain' && !briefingActive && n.mode === 'stand' && !n.customSeat && !walking && !emoting && !kicking && wset.idle2?.length === 24 && (t % 14.0) < 7.2);
-      const yuriCycle = Math.floor(t / 12.0) % 2;
+      const yuriCycle = Math.floor(t / 12.0) % 3;
       const yuriPhase = t % 12.0;
-      const yuriIdleKey = (n.id === 'yuri' && !briefingActive && (n.mode === 'idle' || n.mode === 'stand') && !n.customSeat && !walking && !emoting && yuriPhase < 6.4)
-        ? ((yuriCycle === 1 && wset.wait2?.length === 24) ? 'wait2' : (wset.wait?.length === 24 ? 'wait' : (wset.wait2?.length === 24 ? 'wait2' : null)))
+      const yuriIdleKey = (n.id === 'yuri' && !briefingActive && (n.mode === 'idle' || n.mode === 'stand') && !n.customSeat && !walking && !emoting && yuriPhase < 7.2)
+        ? (yuriCycle === 2 && wset.wait3?.length === 24 ? 'wait3'
+          : yuriCycle === 1 && wset.wait2?.length === 24 ? 'wait2'
+          : (wset.wait?.length === 24 ? 'wait' : (wset.wait3?.length === 24 ? 'wait3' : (wset.wait2?.length === 24 ? 'wait2' : null))))
         : null;
       if (suaIdleStretch) {
         fIdx = Math.min(23, Math.floor((t % 12.5) * (24 / 5.2)));
       } else if (capIdle2) {
         fIdx = Math.min(23, Math.floor((t % 14.0) * (24 / 7.2)));
       } else if (yuriIdleKey) {
-        fIdx = Math.min(23, Math.floor(yuriPhase * (24 / 6.4)));
+        fIdx = Math.min(23, Math.floor(yuriPhase * (24 / 7.2)));
       }
 
       let dirKey = 'front', flipX = false;
