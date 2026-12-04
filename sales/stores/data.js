@@ -1278,6 +1278,12 @@ window.STORES = [
     type: { ko: "고기 뷔페", vi: "Buffet nướng Hàn Quốc", en: "Korean BBQ Buffet", zh: "烤肉自助", ja: "焼肉ビュッフェ" },
     keywords: "Jinro BBQ Bắc Ninh, buffet nướng Hàn Quốc, Korean BBQ Bac Ninh, 진로 비비큐 박닌"
   },
+  { id: "koala84", name: "84 koala 84 koala", sub: "한식 호프 · 치킨 · 파스타 · 박닌", url: "https://koala84.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["korean","bar","chicken"], tags: ["photos"],
+    address: "316 Ngọc Hân Công Chúa, Võ Cường, Bắc Ninh", map: "https://www.google.com/maps/place/84+Koala+%EB%B3%B8%EC%A0%90/@21.170415,106.0556718,21z/data=!4m6!3m5!1s0x3135097246737353:0xac24aff284cc4697!8m2!3d21.170515!4d106.0558676!16s%2Fg%2F11k52kym0m!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식 호프", vi: "Quán nhậu Hàn Quốc", en: "Korean Pub", zh: "韩式酒馆", ja: "韓国風パブ" },
+    keywords: "84 koala, 84 코알라, Bắc Ninh, 박닌, 치킨, 호프, 한식 주점, quán nhậu"
+  },
 ];
 window.SI = {
   ko: {

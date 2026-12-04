@@ -1,0 +1,330 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs koala84 --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "84 koala",
+    "en": "84 koala"
+  },
+  "phone": "0387 436 604",
+  "address": "316 Ngọc Hân Công Chúa, Võ Cường, Bắc Ninh",
+  "hours": "17:00 – 02:00",
+  "source": "가게 찾기용 (84 Koala 본점, Bắc Ninh)",
+  "cats": [
+    [
+      "soup",
+      "Soup",
+      null,
+      "국·탕"
+    ],
+    [
+      "risotto-and-pilaf",
+      "Risotto & Pilaf",
+      null,
+      "리조또·필라프"
+    ],
+    [
+      "pasta",
+      "Pasta",
+      null,
+      "파스타"
+    ],
+    [
+      "main",
+      "Main",
+      null,
+      "메인"
+    ],
+    [
+      "chicken",
+      "Chicken",
+      null,
+      "치킨"
+    ],
+    [
+      "side",
+      "Side",
+      null,
+      "사이드"
+    ],
+    [
+      "dried-snacks-and",
+      "Dried Snacks & Fruits",
+      null,
+      "마른안주·과일"
+    ],
+    [
+      "draft-and-bottled",
+      "Draft & Bottled Beer",
+      null,
+      "생맥주·병맥주"
+    ],
+    [
+      "soju-and-highball",
+      "Soju & Highball",
+      null,
+      "소주·하이볼"
+    ],
+    [
+      "cocktails-and-spirits",
+      "Cocktails & Spirits",
+      null,
+      "칵테일·양주"
+    ],
+    [
+      "wine",
+      "Wine",
+      null,
+      "와인"
+    ],
+    [
+      "drinks-and-juice",
+      "Drinks & Juice",
+      null,
+      "음료·주스"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "치즈김치볶음밥": {
+      "vi": "Cơm Chiên Kim Chi Phô Mai"
+    },
+    "새우필라프": {
+      "vi": "Cơm Pilaf Tôm",
+      "zh": "虾仁烩饭"
+    },
+    "홍합탕": {
+      "vi": "Canh Vẹm",
+      "zh": "青口汤"
+    },
+    "불닭계란말이": {
+      "vi": "Trứng Cuộn Gà Cay Buldak",
+      "zh": "辣鸡鸡蛋卷"
+    },
+    "투움바크림파스타": {
+      "vi": "Mỳ Ý Sốt Kem Toowoomba",
+      "zh": "图文巴奶油意面"
+    },
+    "해장토마토파스타": {
+      "zh": "醒酒番茄意面",
+      "vi": "Mỳ Ý Cà Chua Giải Rượu"
+    },
+    "김치어묵우동": {
+      "zh": "泡菜鱼饼乌冬面"
+    },
+    "날치알밥 리조또": {
+      "en": "Flying Fish Roe Risotto",
+      "vi": "Risotto Trứng Cá Chuồn"
+    },
+    "전복크림조또": {
+      "vi": "Risotto Bào Ngư Sốt Kem",
+      "zh": "鲍鱼奶油烩饭"
+    },
+    "수박화채": {
+      "zh": "西瓜水果潘趣",
+      "vi": "Hoa Quả Trộn Dưa Hấu"
+    },
+    "잭다니엘": {
+      "en": "Jack Daniel's"
+    },
+    "마른오징어": {
+      "vi": "Mực Khô"
+    },
+    "뉴욕 스트립 스테이크": {
+      "zh": "纽约客牛排",
+      "vi": "Bò Bít Tết New York Strip"
+    },
+    "우삼겹 숙주볶음": {
+      "vi": "Ba Chỉ Bò Mỹ Xào Giá"
+    },
+    "프렌치토스트": {
+      "vi": "Bánh Mì Nướng Kiểu Pháp"
+    },
+    "탄산수(슈웹스)": {
+      "en": "Sparkling Water (Schweppes)",
+      "ja": "炭酸水（シュウェップス）",
+      "zh": "苏打水（舒味思）",
+      "vi": "Nước Có Ga Schweppes"
+    },
+    "깔루아밀크": {
+      "en": "Kahlúa Milk",
+      "vi": "Kahlúa Milk"
+    },
+    "예거밤": {
+      "zh": "野格炸弹"
+    },
+    "로제순살치킨": {
+      "vi": "Gà Rán Không Xương Sốt Rose"
+    },
+    "후라이드 순살치킨 (반마리)": {
+      "vi": "Gà Rán Không Xương (Nửa Con)"
+    },
+    "후라이드 순살치킨 (한마리)": {
+      "vi": "Gà Rán Không Xương (Một Con)"
+    },
+    "양념 순살치킨 (반마리)": {
+      "vi": "Gà Rán Không Xương Sốt Cay Ngọt (Nửa Con)"
+    },
+    "양념 순살치킨 (한마리)": {
+      "vi": "Gà Rán Không Xương Sốt Cay Ngọt (Một Con)"
+    },
+    "마늘간장 순살치킨 (반마리)": {
+      "vi": "Gà Rán Không Xương Sốt Tỏi Xì Dầu (Nửa Con)"
+    },
+    "마늘간장 순살치킨 (한마리)": {
+      "vi": "Gà Rán Không Xương Sốt Tỏi Xì Dầu (Một Con)"
+    },
+    "반반 순살치킨": {
+      "vi": "Gà Không Xương Hai Vị"
+    },
+    "치즈라볶이": {
+      "vi": "Mỳ Rabokki Phô Mai"
+    },
+    "가리비치즈구이": {
+      "vi": "Sò Điệp Nướng Phô Mai"
+    },
+    "오뎅탕": {
+      "ja": "おでん",
+      "zh": "鱼饼汤"
+    },
+    "삿포로 생맥주 - 380ml": {
+      "vi": "Bia Tươi Sapporo - 380ml"
+    },
+    "삿포로 생맥주 - 640ml": {
+      "vi": "Bia Tươi Sapporo - 640ml"
+    },
+    "짐빔 하이볼": {
+      "zh": "占边嗨棒"
+    },
+    "얼그레이 하이볼": {
+      "zh": "伯爵红茶嗨棒"
+    },
+    "잭콕 하이볼": {
+      "zh": "杰克可乐嗨棒"
+    },
+    "코카콜라 / 제로펩시": {
+      "vi": "Coca-Cola / Pepsi Không Đường"
+    },
+    "모듬과일": {
+      "vi": "Hoa Quả Thập Cẩm"
+    },
+    "연유파인애플": {
+      "vi": "Dứa Sữa Đặc"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "로제파스타": "dish1",
+    "츄러스": "dish2",
+    "후라이드 순살치킨 (반마리)": "dish3",
+    "후라이드 순살치킨 (한마리)": "dish4",
+    "밀푀유나베": "dish5",
+    "감자튀김": "dish6",
+    "치즈김치볶음밥": "dish7",
+    "가리비치즈구이": "dish8"
+  },
+  "priceLabel": "ask",
+  "page": {
+    "ko": {
+      "tagline": "치킨·파스타·안주에 맥주 한잔, 밤 2시까지",
+      "chips": [
+        "치킨·안주",
+        "17:00–02:00"
+      ],
+      "team": "박닌 보 끄엉(Võ Cường)의 한식 호프 84 Koala 본점입니다. 치킨, 파스타, 탕과 다양한 주류를 즐기세요."
+    },
+    "en": {
+      "tagline": "Chicken, pasta and bar snacks with a cold beer until 2 AM",
+      "chips": [
+        "Chicken & Snacks",
+        "17:00–02:00"
+      ],
+      "team": "84 Koala main branch in Võ Cường, Bắc Ninh — a Korean pub with chicken, pasta, hot pots and a wide drink list."
+    },
+    "zh": {
+      "tagline": "炸鸡、意面、下酒菜配啤酒，营业至凌晨2点",
+      "chips": [
+        "炸鸡·下酒菜",
+        "17:00–02:00"
+      ],
+      "team": "84 Koala 总店位于北宁武强，是一家韩式酒馆，提供炸鸡、意面、火锅汤和各式酒水。"
+    },
+    "ja": {
+      "tagline": "チキン・パスタ・おつまみでビールを、深夜2時まで",
+      "chips": [
+        "チキン・おつまみ",
+        "17:00–02:00"
+      ],
+      "team": "バクニン省ヴォーキョンにある韓国風パブ「84 Koala」本店。チキン、パスタ、鍋料理と豊富なお酒が楽しめます。"
+    },
+    "vi": {
+      "tagline": "Gà, mì Ý, đồ nhắm cùng bia lạnh, mở đến 2 giờ sáng",
+      "chips": [
+        "Gà & Đồ nhắm",
+        "17:00–02:00"
+      ],
+      "team": "84 Koala cơ sở chính tại Võ Cường, Bắc Ninh — quán nhậu kiểu Hàn với gà, mì Ý, lẩu và nhiều loại đồ uống.",
+      "desc": "Thực đơn QR 84 Koala Bắc Ninh: gà rán, mì Ý, lẩu, đồ nhắm, bia, soju, cocktail. Mở cửa 17:00–02:00."
+    }
+  },
+  "register": {
+    "sub": "한식 호프 · 치킨 · 파스타 · 박닌",
+    "region": "bacninh",
+    "cats": [
+      "korean",
+      "bar",
+      "chicken"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식 호프",
+      "en": "Korean Pub",
+      "zh": "韩式酒馆",
+      "ja": "韓国風パブ",
+      "vi": "Quán nhậu Hàn Quốc"
+    },
+    "keywords": "84 koala, 84 코알라, Bắc Ninh, 박닌, 치킨, 호프, 한식 주점, quán nhậu",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Chicken"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/84+Koala+%EB%B3%B8%EC%A0%90/@21.170415,106.0556718,21z/data=!4m6!3m5!1s0x3135097246737353:0xac24aff284cc4697!8m2!3d21.170515!4d106.0558676!16s%2Fg%2F11k52kym0m!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://koala84.qrmenuasia.com/sitemap.xml

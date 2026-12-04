@@ -357,7 +357,7 @@ window.DEMOS = [
     name: "CURRY HOUSE CoCo Ichibanya CURRY HOUSE CoCo Ichibanya", type: { ko: "일본식 카레 전문점", vi: "Quán cà ri Nhật", en: "Japanese curry house", zh: "日式咖喱专门店", ja: "日本式カレー専門店" } },
   { id: "jinrobbqbn", hidden: true, url: "https://jinrobbqbn.qrmenuasia.com", shot: "img/demo-jinrobbqbn.jpg", qr: "img/qr-jinrobbqbn.svg",
     name: "진로 비비큐 박닌점 Jinro BBQ Bac Ninh", type: { ko: "고기 뷔페", vi: "Buffet nướng Hàn Quốc", en: "Korean BBQ Buffet", zh: "烤肉自助", ja: "焼肉ビュッフェ" } },
-  { id: "84koala", hidden: true, url: "https://84koala.qrmenuasia.com", shot: "img/demo-84koala.jpg", qr: "img/qr-84koala.svg",
+  { id: "koala84", hidden: true, url: "https://koala84.qrmenuasia.com", shot: "img/demo-koala84.jpg", qr: "img/qr-koala84.svg",
     name: "84 koala 84 koala", type: { ko: "한식 호프", vi: "Quán nhậu Hàn Quốc", en: "Korean Pub", zh: "韩式酒馆", ja: "韓国風パブ" } },
 ];
 
