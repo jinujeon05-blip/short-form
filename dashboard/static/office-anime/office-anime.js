@@ -2276,6 +2276,19 @@
       const wEsc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       function getYuriPresetMeta(pr) {
         const lb = pr?.label || '';
+        if (lb.includes('[영상12]') || lb.includes('[사진10]')) {
+          return {
+            cat: 'sparring',
+            namePh: '스파링 상대명 (예: 복싱 코치, 라이벌 파이터, 최종 챔피언)',
+            descPh: '외형·동작 설명 (예: 검은 래쉬가드 복싱 코치, 잽·스트레이트 반격)',
+            chips: [
+              ['🥊 대기·가드 모션', '좌측을 바라보며 가드를 올리고 리듬을 타는 복싱 대기 모션'],
+              ['👊 공격·펀치 모션', '좌측을 향해 빠른 원투 잽과 강력한 스트레이트 펀치 공격'],
+              ['💥 피격·넉백 모션', '공격을 맞고 뒤로 움찔 밀려났다 가드를 다시 세우는 피격 모션'],
+              ['😵 KO 쓰러짐 모션', '강타를 맞고 충격을 받아 바닥에 쓰러지는 KO 다운 모션'],
+            ]
+          };
+        }
         if (lb.includes('[영상11]')) {
           return {
             cat: 'dance',
@@ -2468,6 +2481,31 @@
               `Row 3: (9) piercing follow-through with sharp sparks, (10) sweeping spin-slash, (11) graceful landing crouch, (12) calm finish stance.`;
           }
           return `2D mobile game sprite sheet animation using ${styleSubjectEn} as 100% exact reference across all 12 frames.\nArrange 12 equal-sized full-body frames in an invisible 4-column x 3-row grid (left-to-right, top-to-bottom) on a PURE FLAT SOLID #00FF00 CHROMA-KEY GREEN BACKGROUND.\nCRITICAL RULES: ZERO borders, ZERO grid lines, ZERO text, ZERO numbers, ZERO floor shadows, ZERO background fills. IDENTICAL character scale, camera distance, and foot baseline across ALL 12 frames (NO close-ups, NO zoom-in). Facing RIGHT in all 12 frames with generous green margin so weapon and effects never clip.\n${rowsEn}\nCrisp 2D cel-shaded game art style, clean dark outlines, ultra-clean edges against #00FF00 green.`;
+        }
+
+        // [카테고리 B-00] 스파링 라이벌 기준 이미지([사진10]) 및 격투 동작 영상([영상12]) — 100% 순수 영문
+        if (pr.label.includes('[사진10]')) {
+          return `Full-body 2D Korean webtoon cel-shaded anime character illustration of a sparring rival fighter (${styleSubjectEn}) in a 16:9 horizontal frame.\n` +
+            `Pose & Framing: Athletic martial-arts / boxing gym sparring rival standing in a crisp 3/4 fighting guard stance facing LEFT (fists raised in front of chin/chest, knees slightly bent, ready to spar). Full body head-to-shoes 100% visible centered in the middle 65% of the 16:9 frame with generous empty margin on all four sides.\n` +
+            `Outfit: Sleek dark charcoal and crimson-red short-sleeve MMA/boxing compression rashguard, dark athletic fighting shorts with gold trim, black-and-red boxing gloves, and dark boxing sneakers.\n` +
+            `STRICT 2D ART STYLE LOCK: Pure flat 2D Korean modern webtoon / mobile RPG anime illustration with crisp dark ink outlines and clean cel-shading. ZERO photorealism, ZERO 3D rendering, ZERO realistic human skin texture.\n` +
+            `STRICT BACKGROUND: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO gym walls, ZERO props, ZERO text, ZERO watermarks.`;
+        }
+        if (pr.label.includes('[영상12]')) {
+          const isHit = /피격|맞고|넉백|밀려|hit|hurt|knockback/i.test(combined);
+          const isKo = /ko|쓰러|다운|기절|패배|knockout|down/i.test(combined);
+          const isIdle = /대기|가드|스텝|리듬|idle|guard|stance/i.test(combined);
+          const coreEn = isKo
+            ? `1) Preparation: Starts in fighting guard stance facing LEFT.\n2) Core Action: Takes a heavy decisive impact, staggers backward cleanly with dramatic anime shock expression, and drops smoothly onto one knee then collapses onto the ground line in a clean KO pose.\n3) Clean Hold: Holds the downed KO pose cleanly inside the frame without clipping.`
+            : isHit
+            ? `1) Preparation: Starts in fighting guard stance facing LEFT.\n2) Core Action: Flinches sharply backward from a punch impact with tight defensive recoil while keeping feet inside the center zone.\n3) Clean Return: Recovers balance swiftly and raises both boxing gloves cleanly back into the exact starting guard stance.`
+            : isIdle
+            ? `1) Preparation: Starts in tight boxing guard stance facing LEFT with fists raised.\n2) Core Action: Bounces lightly on the balls of the feet in an athletic boxing rhythm, bobbing head slightly and shifting weight smoothly in-place.\n3) Clean Return: Settles seamlessly back into the exact starting guard pose for a smooth loop.`
+            : `1) Preparation: Starts in tight boxing guard stance facing LEFT and coils shoulders back.\n2) Core Action: Unleashes a crisp, snappy 3-hit boxing combination facing LEFT in-place: fast left jab, sharp right cross, and powerful stepping hook with clean silhouettes.\n3) Clean Return: Pulls fists smoothly back to chin and returns cleanly to the exact starting guard stance.`;
+          return `Animate the attached 2D Korean webtoon anime sparring rival (${styleSubjectEn}) performing a smooth 6-second fighting game animation facing LEFT in-place.\n` +
+            `STRICT 2D ART STYLE LOCK: Pure flat 2D Korean webtoon cel-shaded anime illustration ONLY with crisp dark ink outlines. Preserve 100% IDENTICAL face, hairstyle, rashguard outfit, boxing gloves, and proportions from the attached reference image. ZERO photorealism, ZERO 3D, ZERO realistic human skin.\n` +
+            `Focused 3-beat continuous 6-second animation:\n${coreEn}\n` +
+            `STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO gym scenery, ZERO hit-spark VFX, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO shake). Character stays centered in the middle 65% of the 16:9 frame with generous empty green margin on all four sides. NO extra limbs, NO glove morphing, crisp 2D cel-shaded 24fps.`;
         }
 
         // [카테고리 B-0] 캐릭터 2D 댄스 크로마키 영상 ([영상11]) — 실사화 절대 금지 + 2D 웹툰 고정 + 100% 순수 영문
@@ -6501,6 +6539,22 @@
               ref: '춤출 직원의 2D 전신 정면 기준 이미지 1장 (예: 인력 공급팀 팀장.png, 유리.png)',
               save: 'assets/ 폴더에 "<이름>-댄스.mp4"로 저장 → AI가 48프레임 투명 누끼 + 영상 속 배경음(-11 LUFS)까지 한 번에 추출해 사무실 댄스 버튼으로 연결합니다.',
               prompt: `Animate the attached 2D Korean webtoon anime character performing a smooth 10-second full-body dance facing FRONT in-place.\nSTRICT 2D ART STYLE LOCK: Pure flat 2D Korean webtoon cel-shaded anime illustration ONLY with crisp dark ink outlines. Preserve 100% IDENTICAL 2D anime face, anime eyes, hairstyle, outfit, and proportions from the attached reference image. ZERO photorealism, ZERO real human face or skin texture, ZERO live-action look, ZERO 3D rendering.\nFocused 3-beat continuous 10-second loop:\n1) Preparation: Starts in a clean front-facing standing pose with feet planted neatly, nodding lightly to the beat and lifting hands into the opening dance position.\n2) Core Action: Performs a lively K-POP idol dance in-place with crisp crossed-arm choreography, rhythmic hip sways, lifted hand poses, and a bright joyful anime smile.\n3) Clean Return: Finishes with a poised hands-on-hips smile pose and settles smoothly back into the exact starting front-facing standing stance.\nSTRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO studio floor, ZERO props, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake). Character stays centered in the middle 70% of the frame with generous empty green margin on all four sides (head to shoes 100% visible, never clipped). NO extra limbs, NO outfit morphing, crisp 2D cel-shaded 24fps.`
+            },
+            {
+              group: 'char', sample: 'walk/captain-combo3-1.webp',
+              label: '[사진10] 스파링 라이벌 2D 기준 이미지 (좌측 응시 · 크로마키)',
+              desc: '신관 복싱짐 스파링 대전 미니게임에서 캡틴(왼쪽)과 마주 서는 2D 웹툰 스타일 스파링 상대 캐릭터 기준 이미지(16:9 #00FF00) 생성용 순수 영문 프롬프트입니다.',
+              ref: '그림체 통일을 원하면 캡틴-10단콤보-기준.png를 스타일 참고용으로 함께 첨부 (단독 생성도 가능)',
+              save: 'assets/ 폴더에 "스파링-라이벌-기준.png"로 저장 → [영상12] 프롬프트의 기준 이미지로 바로 사용합니다.',
+              prompt: `Full-body 2D Korean webtoon cel-shaded anime character illustration of an athletic male boxing gym sparring rival coach in a 16:9 horizontal frame.\nPose & Framing: Athletic martial-arts / boxing sparring rival (late 20s, sharp charismatic anime face, tousled dark hair, lean muscular build) standing in a crisp 3/4 fighting guard stance facing LEFT (fists raised in front of chin/chest, knees slightly bent, ready to spar). Full body head-to-shoes 100% visible centered in the middle 65% of the 16:9 frame with generous empty margin on all four sides.\nOutfit: Sleek dark charcoal and crimson-red short-sleeve MMA/boxing compression rashguard, dark athletic fighting shorts with gold trim, black-and-red boxing gloves, and dark boxing sneakers.\nSTRICT 2D ART STYLE LOCK: Pure flat 2D Korean modern webtoon / mobile RPG anime illustration with crisp dark ink outlines and clean cel-shading. ZERO photorealism, ZERO 3D rendering, ZERO realistic human skin texture.\nSTRICT BACKGROUND: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO gym walls, ZERO props, ZERO text, ZERO watermarks.`
+            },
+            {
+              group: 'action', sample: 'walk/captain-combo3-12.webp',
+              label: '[영상12] 스파링 라이벌 격투 동작 영상 (대기·공격·피격·KO 공용)',
+              desc: '스파링 라이벌 기준 이미지를 첨부해 좌측(캡틴 쪽)을 향해 싸우는 대기·공격·피격·KO 동작 영상을 16:9 크로마키로 뽑는 공용 영문 프롬프트입니다.',
+              ref: '스파링-라이벌-기준.png (또는 스파링 상대로 쓸 2D 전신 좌측 가드 이미지 1장)',
+              save: 'assets/ 폴더에 "스파링-공격.mp4 / 스파링-대기.mp4" 등으로 저장 → AI가 투명 프레임으로 추출해 복싱짐 보스 대전에 연결합니다.',
+              prompt: `Animate the attached 2D Korean webtoon anime sparring rival performing a smooth 6-second fighting game animation facing LEFT in-place.\nSTRICT 2D ART STYLE LOCK: Pure flat 2D Korean webtoon cel-shaded anime illustration ONLY with crisp dark ink outlines. Preserve 100% IDENTICAL face, hairstyle, rashguard outfit, boxing gloves, and proportions from the attached reference image. ZERO photorealism, ZERO 3D, ZERO realistic human skin.\nFocused 3-beat continuous 6-second animation:\n1) Preparation: Starts in tight boxing guard stance facing LEFT and coils shoulders back.\n2) Core Action: Unleashes a crisp, snappy 3-hit boxing combination facing LEFT in-place: fast left jab, sharp right cross, and powerful stepping hook with clean silhouettes.\n3) Clean Return: Pulls fists smoothly back to chin and returns cleanly to the exact starting guard stance.\nSTRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO gym scenery, ZERO hit-spark VFX, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO shake). Character stays centered in the middle 65% of the 16:9 frame with generous empty green margin on all four sides. NO extra limbs, NO glove morphing, crisp 2D cel-shaded 24fps.`
             },
           ];
           say(`카테고리별로 정리된 ${presets.length}종 프롬프트예요! 누르면 순수 영문만 자동 복사되고 견본 사진 창이 열려요.`);
