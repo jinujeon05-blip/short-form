@@ -357,7 +357,7 @@
           <div class="oa-joy" data-joy aria-label="캡틴 이동 조이스틱"><div class="oa-joy-knob" data-joy-knob></div></div>
           <div class="oa-rpg-hud">
             <button type="button" class="oa-cam-btn oa-menu-btn" data-menu-btn title="메뉴 펼치기/접기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button>
-            <span class="oa-rpg-pill" data-rpg-stat>👑 <b>Lv.1</b> 캡틴 · 퀘스트 <span class="oa-rpg-qcnt zero" data-qcnt>0</span></span>
+            <button type="button" class="oa-rpg-pill" data-rpg-stat title="📜 오늘의 RPG 퀘스트 보드 열기 (결재·지시·업무를 게임 안에서 바로 처리)">👑 <b>Lv.1</b> 캡틴 · 퀘스트 <span class="oa-rpg-qcnt zero" data-qcnt>0</span></button>
             <button type="button" class="oa-cam-btn on" data-cam-btn title="게임 카메라(캡틴 확대 추적) / 전체 보기 전환">🗺 전체 보기</button>
             <button type="button" class="oa-cam-btn" data-west-btn title="왼쪽 서관(베트남 영업 작전실·제작 공방·관제실) ↔ 본관 이동">🗺️ 서관·관제실</button>
             <button type="button" class="oa-cam-btn" data-wing-btn title="오른쪽 신관(복싱짐·회의실·휴게실) ↔ 본관 이동">🥊 신관·복싱짐</button>
@@ -2085,6 +2085,7 @@
         if (kind === 'west_craft') { openTalkModal('sua'); return; }
         if (!westModalBack || !westModal) return;
         const TITLES = {
+          west_quest: ['📜 오늘의 RPG 퀘스트 보드', '게임 화면에서 벗어나지 않고 결재·지시·업무를 바로 처리'],
           west_ctrl: ['📊 실시간 방문·성과 관제판', '오늘 방문자 · 인기 가게 · 클로드 사용량'],
           west_map:  ['🗺️ 베트남 영업 지도 · 가게 현황', '운영 중인 전체 가게 검색 · 바로 열기'],
           west_con1: ['📋 결재함 · 최근 지시', '대기 중인 결재와 최근 완료 작업'],
@@ -2125,6 +2126,231 @@
           v.querySelector('[data-vback]').addEventListener('click', () => { SFX.tap(); v.remove(); });
           westModal.appendChild(v);
         };
+
+        if (kind === 'west_quest') {
+          const todayKey = (() => {
+            const d = new Date();
+            return `oa_daily_q_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          })();
+          const loadDaily = () => {
+            try { return JSON.parse(lsGet(todayKey, '') || '{"done":0,"exp":0,"log":[]}'); } catch { return { done: 0, exp: 0, log: [] }; }
+          };
+          const saveDaily = st => { try { lsSet(todayKey, JSON.stringify(st)); } catch {} };
+          let qTab = 'urgent';
+          let selStaff = 'claude';
+          const DAILY_GOAL = 3;
+
+          const flashStamp = (msg, exp = 80) => {
+            const st = loadDaily();
+            st.done = (st.done || 0) + 1;
+            st.exp = (st.exp || 0) + exp;
+            const hm = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
+            st.log = [{ hm, msg, exp }, ...(st.log || [])].slice(0, 20);
+            saveDaily(st);
+            SFX.stamp();
+            haptic([25, 35, 45]);
+            const cap = npcs.captain;
+            if (cap) spawnBurst(cap.x, cap.y - 2, `✅ ${msg.slice(0, 14)} +${exp} EXP`, exp);
+            const ov = document.createElement('div');
+            ov.className = 'oa-qb-stamp-fx';
+            ov.innerHTML = `<div class="oa-qb-stamp-seal"><b>결재 완료!</b><span>+${exp} EXP · 오늘 ${st.done}/${DAILY_GOAL}</span></div>`;
+            westModal.appendChild(ov);
+            setTimeout(() => ov.remove(), 1150);
+            if (st.done === DAILY_GOAL) {
+              setTimeout(() => SFX.fanfare(), 350);
+            }
+          };
+
+          const renderQuestBoard = () => {
+            const daily = loadDaily();
+            const pct = Math.min(100, Math.round((daily.done / DAILY_GOAL) * 100));
+            const questEntries = Object.entries(activeQuests || {});
+            const urgentCnt = pendingApprovals.length + questEntries.length;
+            const staffChoices = [
+              ['claude', '비서실장'], ['sua', '수아'], ['yuri', '유리'],
+              ['finder', '시각팀'], ['agy', '검사팀'], ['translator', '번역팀'],
+              ['sorter', '선별팀'], ['staffing', '인력팀'], ['inspector', '감찰관']
+            ];
+
+            let paneHtml = '';
+            if (qTab === 'urgent') {
+              const apprCards = pendingApprovals.map((o, idx) => {
+                const isDep = o.status === 'done' && !o.approval && !o.needAnswer && o.deploy?.length && o.deployState !== 'done' && o.deployState !== 'running';
+                return `
+                  <div class="oa-qb-card urgent" data-qb-appr="${idx}">
+                    <div class="oa-qb-card-top">
+                      <span class="oa-wm-badge ${isDep ? 'dep' : 'fix'}">${isDep ? '🚀 배포 결재' : '🔔 결재 대기'}</span>
+                      <b>${wEsc((o.title || o.text || o.id).slice(0, 38))}</b>
+                    </div>
+                    <p class="oa-qb-card-desc">${wEsc((o.approval || o.reply || (o.deploy?.length ? '배포 대기: ' + o.deploy.join(', ') : '캡틴의 최종 확인을 기다리고 있습니다.')).slice(0, 110))}</p>
+                    <div class="oa-qb-acts">
+                      <button type="button" class="oa-wm-btn ok" data-qb-approve="${idx}">✅ 도장 쾅! 승인 (+100 EXP)</button>
+                      <button type="button" class="oa-wm-btn" data-qb-open="${wEsc(o.id)}">📋 상세 보기</button>
+                    </div>
+                  </div>`;
+              }).join('');
+              const qCards = questEntries.map(([npcId, q]) => {
+                const cname = CHARS[npcId]?.name || npcId;
+                return `
+                  <div class="oa-qb-card">
+                    <div class="oa-qb-card-top">
+                      <span class="oa-wm-badge full">${q.type === 'exc' ? '❗ 퀘스트' : '✅ 보고 대기'}</span>
+                      <b>${wEsc(cname)} — ${wEsc(q.title || '확인 요청')}</b>
+                    </div>
+                    <div class="oa-qb-acts">
+                      <button type="button" class="oa-wm-btn ok" data-qb-npc="${wEsc(npcId)}">💬 ${wEsc(cname)} 바로 만나기</button>
+                      ${q.kind === 'seen' && q.orderId ? `<button type="button" class="oa-wm-btn" data-qb-seen="${wEsc(npcId)}" data-qb-oid="${wEsc(q.orderId)}">✔ 확인 완료 (+50 EXP)</button>` : ''}
+                    </div>
+                  </div>`;
+              }).join('');
+              paneHtml = (apprCards || qCards)
+                ? `<div class="oa-qb-list">${apprCards}${qCards}</div>`
+                : `<div class="oa-qb-empty">
+                    <b>🎉 현재 밀린 결재·긴급 퀘스트가 0건입니다!</b>
+                    <p>아래 [💬 바로 지시] 탭에서 직원에게 새 일을 시키거나, [🏢 빠른 업무]에서 가게·방문자 현황을 바로 볼 수 있어요.</p>
+                  </div>`;
+            } else if (qTab === 'order') {
+              paneHtml = `
+                <div class="oa-qb-order-box">
+                  <div class="oa-qb-lbl">1) 일 시킬 담당 직원 선택</div>
+                  <div class="oa-qb-chips">${staffChoices.map(([id, lbl]) =>
+                    `<button type="button" class="oa-qb-chip${selStaff === id ? ' on' : ''}" data-qb-staff="${id}">${lbl}</button>`
+                  ).join('')}</div>
+                  <div class="oa-qb-lbl">2) 빠른 업무 템플릿 (누르면 입력창에 자동 채움)</div>
+                  <div class="oa-qb-chips">
+                    <button type="button" class="oa-qb-chip tpl" data-qb-tpl="새 가게 사진 수집기로 올렸어. 가게 찾기용으로 만들어줘">🏪 새 가게 제작</button>
+                    <button type="button" class="oa-qb-chip tpl" data-qb-tpl="메뉴판 가격·오타·링크 깨짐 전체 점검해줘">🔍 메뉴판 검수</button>
+                    <button type="button" class="oa-qb-chip tpl" data-qb-tpl="베트남어·영어 번역 자연스럽게 다듬어줘">🌐 번역 다듬기</button>
+                    <button type="button" class="oa-qb-chip tpl" data-qb-tpl="오늘 방문 현황과 인기 가게 정리해서 보고해줘">📊 방문 브리핑</button>
+                  </div>
+                  <div class="oa-qb-send-row">
+                    <input type="text" class="oa-wm-inp" data-qb-inp placeholder="캡틴 지시 내용을 적고 [지시 전달]을 누르세요…">
+                    <button type="button" class="oa-wm-btn ok" data-qb-send>📣 지시 전달 (+80 EXP)</button>
+                  </div>
+                  <div class="oa-qb-msg" data-qb-msg hidden></div>
+                </div>`;
+            } else if (qTab === 'hub') {
+              paneHtml = `
+                <div class="oa-qb-hub">
+                  <button type="button" class="oa-qb-hub-btn" data-qb-go="talk:sua"><b>👩‍🎨 수아 AI 공방</b><span>메뉴판 초안 지시·처리</span></button>
+                  <button type="button" class="oa-qb-hub-btn" data-qb-go="talk:yuri"><b>✨ 유리 홍보·프롬프트</b><span>SNS 홍보글 · 20종 에셋 프롬프트</span></button>
+                  <button type="button" class="oa-qb-hub-btn" data-qb-go="west:west_map"><b>🗺️ 베트남 영업 지도</b><span>220+ 가게 검색·게임 안 미리보기</span></button>
+                  <button type="button" class="oa-qb-hub-btn" data-qb-go="west:west_ctrl"><b>📊 실시간 방문 관제</b><span>오늘 방문자·인기 가게·클로드 사용량</span></button>
+                  <button type="button" class="oa-qb-hub-btn" data-qb-go="west:west_sales"><b>📈 Zalo 영업 관리</b><span>영업 메시지 생성·발송 기록</span></button>
+                  <button type="button" class="oa-qb-hub-btn" data-qb-go="west:west_con2"><b>✅ 남은 할 일 목록</b><span>가게별·항목별 대기 작업 확인</span></button>
+                </div>`;
+            } else {
+              const logs = daily.log || [];
+              paneHtml = `
+                <div class="oa-qb-reward-bar">
+                  <div><b>🏆 오늘 처리한 업무: ${daily.done}건 · 획득 EXP: +${daily.exp}</b><small>${daily.done >= DAILY_GOAL ? '오늘 목표 달성 완료! 직원 축하 댄스를 발동할 수 있어요.' : `목표(${DAILY_GOAL}건)까지 ${DAILY_GOAL - daily.done}건 남았습니다!`}</small></div>
+                  <button type="button" class="oa-wm-btn ok" data-qb-celeb>💃 직원 축하 무대 열기</button>
+                </div>
+                <div class="oa-qb-list">${logs.length ? logs.map(it =>
+                  `<div class="oa-wm-row"><span class="oa-wm-badge full">${wEsc(it.hm)}</span><div class="oa-wm-row-txt"><b>${wEsc(it.msg)}</b></div><span class="oa-wm-badge dep">+${it.exp} EXP</span></div>`
+                ).join('') : '<div class="oa-wm-empty">오늘 아직 완료한 기록이 없어요. 첫 결재나 지시를 완료하면 도장 보상이 쌓입니다!</div>'}</div>`;
+            }
+
+            body.innerHTML = `
+              <div class="oa-qb-prog">
+                <div class="oa-qb-prog-top">
+                  <span>👑 <b>캡틴 일일 업무 퀘스트</b> (${daily.done} / ${DAILY_GOAL} 완료 · 오늘 +${daily.exp} EXP)</span>
+                  <b>${pct}%</b>
+                </div>
+                <div class="oa-qb-prog-bar"><i style="width:${pct}%"></i></div>
+              </div>
+              <div class="oa-qb-tabs">
+                <button type="button" class="oa-qb-tab${qTab === 'urgent' ? ' on' : ''}" data-qb-tab="urgent">🔥 결재·퀘스트 (${urgentCnt})</button>
+                <button type="button" class="oa-qb-tab${qTab === 'order' ? ' on' : ''}" data-qb-tab="order">💬 바로 지시</button>
+                <button type="button" class="oa-qb-tab${qTab === 'hub' ? ' on' : ''}" data-qb-tab="hub">🏢 빠른 업무</button>
+                <button type="button" class="oa-qb-tab${qTab === 'log' ? ' on' : ''}" data-qb-tab="log">🏆 오늘 성과 (${daily.done})</button>
+              </div>
+              <div class="oa-qb-pane">${paneHtml}</div>`;
+
+            body.querySelectorAll('[data-qb-tab]').forEach(b => b.addEventListener('click', () => { qTab = b.dataset.qbTab; renderQuestBoard(); }));
+            body.querySelectorAll('[data-qb-staff]').forEach(b => b.addEventListener('click', () => { selStaff = b.dataset.qbStaff; renderQuestBoard(); }));
+            body.querySelectorAll('[data-qb-tpl]').forEach(b => b.addEventListener('click', () => {
+              const inp = body.querySelector('[data-qb-inp]');
+              if (inp) { inp.value = b.dataset.qbTpl; inp.focus(); }
+            }));
+            body.querySelector('[data-qb-send]')?.addEventListener('click', async () => {
+              const inp = body.querySelector('[data-qb-inp]');
+              const msgEl = body.querySelector('[data-qb-msg]');
+              const txt = (inp?.value || '').trim();
+              if (!txt) { if (msgEl) { msgEl.hidden = false; msgEl.textContent = '지시 내용을 먼저 입력해 주세요.'; } return; }
+              const cName = CHARS[selStaff]?.name || '비서실장';
+              const full = selStaff === 'claude' ? txt : `[${cName} 담당] ${txt}`;
+              if (msgEl) { msgEl.hidden = false; msgEl.textContent = `📣 ${cName}에게 전달 중…`; }
+              try {
+                if (opts.onSendOrder) {
+                  const r = await opts.onSendOrder({ text: full, when: '', argon: false });
+                  if (r?.error) { if (msgEl) msgEl.textContent = `⚠️ 전달 실패: ${r.error}`; return; }
+                } else {
+                  await fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Dashboard': '1' }, body: JSON.stringify({ text: full }) });
+                }
+                if (inp) inp.value = '';
+                flashStamp(`${cName} 지시 전달`, 80);
+                if (npcs[selStaff]) {
+                  npcs[selStaff].bubble = `✅ 네 캡틴! "${txt.slice(0, 14)}…" 진행합니다!`;
+                  npcs[selStaff].bubbleType = 'ok';
+                }
+                if (msgEl) msgEl.textContent = `✅ ${cName}에게 전달 완료! (+80 EXP)`;
+                setTimeout(renderQuestBoard, 900);
+              } catch {
+                if (msgEl) msgEl.textContent = '⚠️ 전달 중 오류가 났습니다. 다시 눌러 주세요.';
+              }
+            });
+            body.querySelectorAll('[data-qb-approve]').forEach(b => b.addEventListener('click', async () => {
+              const o = pendingApprovals[Number(b.dataset.qbApprove)];
+              if (!o) return;
+              b.disabled = true; b.textContent = '처리 중…';
+              const isDep = o.status === 'done' && !o.approval && !o.needAnswer && o.deploy?.length && o.deployState !== 'done' && o.deployState !== 'running';
+              try {
+                if (isDep && opts.onDeployOrder) {
+                  await opts.onDeployOrder(o.id);
+                } else if (opts.onReplyOrder) {
+                  await opts.onReplyOrder({ id: o.id, text: '확정합니다. 진행해 주세요.', approve: true });
+                }
+                playCaptainAction('stamp');
+                flashStamp(isDep ? '배포 결재 승인' : '결재 승인 완료', isDep ? 150 : 100);
+                pendingApprovals = pendingApprovals.filter(x => x.id !== o.id);
+                setTimeout(renderQuestBoard, 950);
+              } catch {
+                b.disabled = false; b.textContent = '다시 승인';
+              }
+            }));
+            body.querySelectorAll('[data-qb-open]').forEach(b => b.addEventListener('click', () => {
+              const oid = b.dataset.qbOpen;
+              closeWestModal();
+              if (opts.onOpenOrder) opts.onOpenOrder(oid);
+            }));
+            body.querySelectorAll('[data-qb-npc]').forEach(b => b.addEventListener('click', () => {
+              const nid = b.dataset.qbNpc;
+              closeWestModal();
+              openTalkModal(nid);
+            }));
+            body.querySelectorAll('[data-qb-seen]').forEach(b => b.addEventListener('click', async () => {
+              const nid = b.dataset.qbSeen, oid = b.dataset.qbOid;
+              if (opts.onMarkSeen) await opts.onMarkSeen(oid).catch(() => {});
+              delete activeQuests[nid];
+              updateRpgHud();
+              flashStamp('완료 보고 확인', 50);
+              setTimeout(renderQuestBoard, 850);
+            }));
+            body.querySelectorAll('[data-qb-go]').forEach(b => b.addEventListener('click', () => {
+              const [t, target] = b.dataset.qbGo.split(':');
+              if (t === 'talk') { closeWestModal(); openTalkModal(target); }
+              else openWestModal(target);
+            }));
+            body.querySelector('[data-qb-celeb]')?.addEventListener('click', () => {
+              closeWestModal();
+              danceParty();
+            });
+          };
+
+          renderQuestBoard();
+          return;
+        }
 
         if (kind === 'west_ctrl') {
           const renderVisits = async (forcePost = false) => {
@@ -6325,6 +6551,7 @@
     const briefCofBtn   = root.querySelector('[data-brief-cof]');
     root.querySelector('[data-brief-dance]')?.addEventListener('click', () => danceParty());
     root.querySelector('[data-inspector-dance]')?.addEventListener('click', () => inspectorSoloDance());
+    root.querySelector('[data-rpg-stat]')?.addEventListener('click', () => openWestModal('west_quest'));
     root.querySelector('[data-yuri-dance]')?.addEventListener('click', () => yuriSoloDance());
     root.querySelector('[data-staffing-dance]')?.addEventListener('click', () => staffingSoloDance());
 

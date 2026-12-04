@@ -82,7 +82,9 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 .oa-skills.folded > .oa-sk-fold { bottom: 0; right: 0; height: 26px; padding: 0 12px; font-size: 11px; }
 /* RPG 상단 좌측 레벨·퀘스트 HUD (컴팩트) */
 .oa-rpg-hud { position: absolute; left: 8px; top: 8px; z-index: 16; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-.oa-rpg-pill { display: inline-flex; align-items: center; gap: 4px; background: rgba(15,23,42,0.82); border: 1px solid rgba(250,204,21,0.45); color: #f8fafc; border-radius: 99px; padding: 2px 7px; font: 800 clamp(8px, 0.85cqw, 10px)/1.2 "Malgun Gothic", sans-serif; backdrop-filter: blur(4px); box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+.oa-rpg-pill { display: inline-flex; align-items: center; gap: 4px; background: rgba(15,23,42,0.86); border: 1.5px solid rgba(250,204,21,0.58); color: #f8fafc; border-radius: 99px; padding: 2px 8px; font: 800 clamp(8px, 0.85cqw, 10px)/1.2 "Malgun Gothic", sans-serif; backdrop-filter: blur(4px); box-shadow: 0 2px 8px rgba(0,0,0,0.4), 0 0 8px rgba(250,204,21,0.22); cursor: pointer; transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease; }
+.oa-rpg-pill:hover { border-color: #fde047; box-shadow: 0 2px 10px rgba(250,204,21,0.45); transform: translateY(-1px); }
+.oa-rpg-pill:active { transform: scale(0.94); }
 .oa-rpg-pill b { color: #facc15; }
 .oa-rpg-qcnt { background: #dc2626; color: #fff; border-radius: 99px; padding: 0 5px; font-size: 0.9em; }
 .oa-rpg-qcnt.zero { background: #15803d; }
@@ -378,7 +380,7 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
 /* ===== 메뉴 하나로 접기 (가-1, 2026-11-27) — 평소엔 메뉴·직원 얼굴 줄·전체화면만 ===== */
 .oa-menu-btn { display: inline-flex; align-items: center; gap: 3px; }
 .oa-menu-btn svg { width: 1.15em; height: 1.15em; }
-.oa-stage:not(.oa-menu-open) .oa-rpg-hud > :not(.oa-menu-btn),
+.oa-stage:not(.oa-menu-open) .oa-rpg-hud > :not(.oa-menu-btn):not(.oa-rpg-pill),
 .oa-stage:not(.oa-menu-open) .oa-snd-bar,
 .oa-stage:not(.oa-menu-open) .oa-ctrl-hint,
 .oa-stage:not(.oa-menu-open):not(.oa-briefing) .oa-skills { display: none !important; }
@@ -562,7 +564,64 @@ body.oa-fs-lock > *:not(.oa-stage) { display: none !important; }
   }
   .oa-snd-bar { left: 8px; bottom: 62px; }
   .oa-skills { right: 8px; bottom: 64px; --s: 29px; --m: 44px; }
+  /* 모바일 세로 화면: 게임 내 황금 팝업(퀘스트 보드·지도·유리 프롬프트)을 세로로 넉넉히 펼쳐 한눈에 조작 */
+  .oa-west-modal {
+    width: 96%;
+    height: 80%;
+    aspect-ratio: auto;
+    background: linear-gradient(180deg, rgba(13,25,54,0.97), rgba(7,14,32,0.98));
+    border: 2.5px solid #eab308;
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.75), inset 0 0 0 1px rgba(254,240,138,0.28);
+  }
+  .oa-wm-head { top: 8px; left: 12px; width: calc(100% - 54px); height: 30px; justify-content: flex-start; text-align: left; }
+  .oa-wm-head b { font-size: 13.5px; padding: 0; }
+  .oa-wm-x { top: 6px; right: 8px; width: 32px; height: 32px; color: #fef08a; font-size: 20px; font-weight: 900; background: rgba(30,41,59,0.9); border: 1.5px solid rgba(250,204,21,0.55); display: flex; align-items: center; justify-content: center; }
+  .oa-wm-body { top: 44px; left: 10px; right: 10px; bottom: 10px; }
 }
+
+/* 게임 내 '오늘의 RPG 퀘스트 보드' 스타일 (황금 팝업 내부) */
+.oa-qb-prog { background: linear-gradient(180deg, rgba(30,41,59,0.92), rgba(15,23,42,0.95)); border: 1.5px solid rgba(250,204,21,0.42); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }
+.oa-qb-prog-top { display: flex; justify-content: space-between; align-items: center; font: 700 12px/1.3 "Malgun Gothic", sans-serif; color: #f8fafc; margin-bottom: 5px; }
+.oa-qb-prog-top b { color: #fde047; }
+.oa-qb-prog-bar { height: 8px; border-radius: 99px; background: rgba(15,23,42,0.9); border: 1px solid rgba(255,255,255,0.14); overflow: hidden; }
+.oa-qb-prog-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #f59e0b, #fde047, #4ade80); transition: width .35s ease; }
+.oa-qb-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.oa-qb-tab { flex: 1 1 auto; border: 1px solid rgba(250,204,21,0.28); background: rgba(15,23,42,0.78); color: #cbd5e1; border-radius: 8px; padding: 6px 8px; font: 800 11.5px/1.2 "Malgun Gothic", sans-serif; cursor: pointer; transition: all .14s ease; }
+.oa-qb-tab.on { background: linear-gradient(180deg, rgba(245,158,11,0.95), rgba(180,83,9,0.96)); color: #fffbeb; border-color: #fde047; box-shadow: 0 2px 10px rgba(245,158,11,0.45); }
+.oa-qb-pane { display: flex; flex-direction: column; gap: 8px; }
+.oa-qb-list { display: flex; flex-direction: column; gap: 7px; }
+.oa-qb-card { background: rgba(15,23,42,0.82); border: 1px solid rgba(148,163,184,0.26); border-radius: 10px; padding: 9px 11px; }
+.oa-qb-card.urgent { border-color: rgba(251,146,60,0.55); background: linear-gradient(180deg, rgba(30,41,59,0.88), rgba(15,23,42,0.92)); }
+.oa-qb-card-top { display: flex; align-items: center; gap: 7px; font: 800 12.5px/1.3 "Malgun Gothic", sans-serif; color: #f8fafc; margin-bottom: 4px; }
+.oa-qb-card-desc { margin: 0 0 8px; font: 500 11.5px/1.4 "Malgun Gothic", sans-serif; color: #cbd5e1; }
+.oa-qb-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.oa-wm-btn.ok { background: linear-gradient(180deg, #22c55e, #15803d); border-color: #86efac; color: #f0fdf4; }
+.oa-qb-empty { text-align: center; padding: 22px 12px; background: rgba(15,23,42,0.65); border: 1px dashed rgba(250,204,21,0.3); border-radius: 10px; color: #e2e8f0; }
+.oa-qb-empty b { display: block; font-size: 13.5px; color: #fde047; margin-bottom: 5px; }
+.oa-qb-empty p { margin: 0; font-size: 11.5px; color: #cbd5e1; }
+.oa-qb-order-box { background: rgba(15,23,42,0.78); border: 1px solid rgba(250,204,21,0.28); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.oa-qb-lbl { font: 800 11.5px/1.2 "Malgun Gothic", sans-serif; color: #fde047; }
+.oa-qb-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.oa-qb-chip { border: 1px solid rgba(148,163,184,0.34); background: rgba(30,41,59,0.86); color: #e2e8f0; border-radius: 99px; padding: 4px 9px; font: 700 11px/1.2 "Malgun Gothic", sans-serif; cursor: pointer; }
+.oa-qb-chip.on { background: linear-gradient(180deg, #f59e0b, #b45309); border-color: #fde047; color: #fffbeb; }
+.oa-qb-chip.tpl { border-color: rgba(56,189,248,0.4); color: #bae6fd; }
+.oa-qb-send-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.oa-qb-send-row .oa-wm-inp { flex: 1 1 180px; }
+.oa-qb-msg { font: 700 11.5px/1.3 "Malgun Gothic", sans-serif; color: #86efac; }
+.oa-qb-hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; }
+.oa-qb-hub-btn { text-align: left; border: 1px solid rgba(250,204,21,0.3); background: linear-gradient(180deg, rgba(30,41,59,0.9), rgba(15,23,42,0.94)); border-radius: 10px; padding: 10px 11px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; transition: transform .12s ease, border-color .15s ease; }
+.oa-qb-hub-btn:hover { border-color: #fde047; transform: translateY(-1px); }
+.oa-qb-hub-btn b { font: 800 12.5px/1.25 "Malgun Gothic", sans-serif; color: #fef08a; }
+.oa-qb-hub-btn span { font: 500 11px/1.3 "Malgun Gothic", sans-serif; color: #cbd5e1; }
+.oa-qb-reward-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: rgba(15,23,42,0.85); border: 1.5px solid rgba(250,204,21,0.45); border-radius: 10px; padding: 10px 12px; }
+.oa-qb-reward-bar b { display: block; font: 800 12.5px/1.3 "Malgun Gothic", sans-serif; color: #fde047; }
+.oa-qb-reward-bar small { font: 500 11px/1.3 "Malgun Gothic", sans-serif; color: #cbd5e1; }
+.oa-qb-stamp-fx { position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.oa-qb-stamp-seal { padding: 14px 26px; border: 4px solid #ef4444; border-radius: 14px; background: rgba(127,29,29,0.92); color: #fef2f2; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.65), 0 0 24px rgba(239,68,68,0.6); transform: rotate(-7deg); animation: oaStampPop .32s cubic-bezier(.18,.89,.32,1.28); }
+.oa-qb-stamp-seal b { display: block; font: 900 22px/1.15 "Malgun Gothic", sans-serif; letter-spacing: 1px; color: #fde047; }
+.oa-qb-stamp-seal span { display: block; margin-top: 3px; font: 700 12px/1.2 "Malgun Gothic", sans-serif; color: #fecaca; }
+@keyframes oaStampPop { 0% { opacity: 0; transform: scale(2.1) rotate(-14deg); } 100% { opacity: 1; transform: scale(1) rotate(-7deg); } }
 
 /* 게임창 안 가게 화면 보기(열기 버튼) */
 .oa-wm-viewer { position: absolute; top: 16.5%; left: 4.0%; right: 4.6%; bottom: 6.4%; z-index: 5; display: flex; flex-direction: column; gap: 6px; background: rgba(6, 14, 34, 0.97); border-radius: 8px; }
