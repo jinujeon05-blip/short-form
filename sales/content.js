@@ -353,6 +353,8 @@ window.DEMOS = [
     name: "무궁화식당 Mugunghwa Korean Restaurant", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" } },
   { id: "yeunkyung", hidden: true, url: "https://yeunkyung.qrmenuasia.com", shot: "img/demo-yeunkyung.jpg", qr: "img/qr-yeunkyung.svg",
     name: "연경감자탕 Yeonkyung Gamjatang", type: { ko: "감자탕·한식당", vi: "Nhà hàng Gamjatang & món Hàn Hoa", en: "Gamjatang & Korean-Chinese Restaurant", zh: "土豆排骨汤·韩餐厅", ja: "カムジャタン・韓国料理店" } },
+  { id: "cocoichibanya", hidden: true, url: "https://cocoichibanya.qrmenuasia.com", shot: "img/demo-cocoichibanya.jpg", qr: "img/qr-cocoichibanya.svg",
+    name: "CURRY HOUSE CoCo Ichibanya CURRY HOUSE CoCo Ichibanya", type: { ko: "일본식 카레 전문점", vi: "Quán cà ri Nhật", en: "Japanese curry house", zh: "日式咖喱专门店", ja: "日本式カレー専門店" } },
 ];
 
 window.T = {

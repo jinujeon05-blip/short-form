@@ -1266,6 +1266,12 @@ window.STORES = [
     type: { ko: "감자탕·한식당", vi: "Nhà hàng Gamjatang & món Hàn Hoa", en: "Gamjatang & Korean-Chinese Restaurant", zh: "土豆排骨汤·韩餐厅", ja: "カムジャタン・韓国料理店" },
     keywords: "연경감자탕, 감자탕, 하노이 한식, 짜장면, 탕수육, Yeonkyung Gamjatang, Hanoi Korean restaurant"
   },
+  { id: "cocoichibanya", name: "CURRY HOUSE CoCo Ichibanya CURRY HOUSE CoCo Ichibanya", sub: "일본식 카레 · 롯데몰 서호", url: "https://cocoichibanya.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["japanese"], tags: ["photos"],
+    address: "Gian hàng 338, Lotte Mall, 272 Đ. Võ Chí Công, Khu đô thị Ciputra, Phú Thượng, Hà Nội 100000 베트남", map: "https://www.google.com/maps/place/CURRY+HOUSE+CoCo+Ichibanya+-+Lotte+West+Lake/@21.0757928,105.8126786,21z/data=!4m6!3m5!1s0x3135ab1dc3a2e987:0x4833801f231d6388!8m2!3d21.0757928!4d105.8126786!16s%2Fg%2F11v9hgf3cd!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "일본식 카레 전문점", vi: "Quán cà ri Nhật", en: "Japanese curry house", zh: "日式咖喱专门店", ja: "日本式カレー専門店" },
+    keywords: "CoCo Ichibanya, cà ri Nhật, Japanese curry, Lotte Mall Tây Hồ, 코코이치방야, 카레"
+  },
 ];
 window.SI = {
   ko: {

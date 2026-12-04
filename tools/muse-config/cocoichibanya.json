@@ -1,0 +1,317 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs cocoichibanya --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "CURRY HOUSE CoCo Ichibanya",
+    "en": "CURRY HOUSE CoCo Ichibanya"
+  },
+  "phone": "0901 189 647",
+  "address": "Gian hàng 338, Lotte Mall, 272 Đ. Võ Chí Công, Khu đô thị Ciputra, Phú Thượng, Hà Nội 100000 베트남",
+  "hours": "09:30 – 21:30",
+  "source": "가게 찾기용 (CURRY HOUSE CoCo Ichibanya - Lotte West Lake, Hà Nội 100000 베트남)",
+  "cats": [
+    [
+      "meat-curry",
+      "Meat Curry",
+      null,
+      "고기 카레"
+    ],
+    [
+      "vegetable-curry",
+      "Vegetable Curry",
+      null,
+      "야채 카레"
+    ],
+    [
+      "other-toppings-curry",
+      "Other Toppings Curry",
+      null,
+      "기타 토핑 카레"
+    ],
+    [
+      "seafood-curry",
+      "Seafood Curry",
+      null,
+      "해산물 카레"
+    ],
+    [
+      "omelette-curry",
+      "Omelette Curry",
+      null,
+      "오믈렛 카레"
+    ],
+    [
+      "mix-toppings-curry",
+      "Mix Toppings Curry",
+      null,
+      "믹스 토핑 카레"
+    ],
+    [
+      "salad",
+      "Salad",
+      null,
+      "샐러드"
+    ],
+    [
+      "basket",
+      "Basket",
+      null,
+      "바스켓·사이드"
+    ],
+    [
+      "kid-s-curry",
+      "Kid's Curry",
+      null,
+      "키즈 카레"
+    ],
+    [
+      "family-sharing-set",
+      "Family Sharing Set",
+      null,
+      "셰어링"
+    ],
+    [
+      "pasta-and-udon",
+      "Pasta & Udon",
+      null,
+      "파스타·우동"
+    ],
+    [
+      "ocean-tasty-seafood",
+      "Ocean TASTY! Seafood",
+      null,
+      "Ocean TASTY! 해산물"
+    ],
+    [
+      "dessert-and-drinks",
+      "Dessert & Drinks",
+      null,
+      "디저트·음료"
+    ],
+    [
+      "alcohol",
+      "Alcohol",
+      null,
+      "주류"
+    ],
+    [
+      "extra-toppings",
+      "Extra Toppings",
+      null,
+      "토핑 추가"
+    ],
+    [
+      "order-options",
+      "Order Options",
+      null,
+      "주문 옵션"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "바스켓 크리스피 트리오": {
+      "vi": "Combo Giòn Rụm Ba Món"
+    },
+    "그린 가든 샐러드": {
+      "vi": "Salad Vườn Xanh"
+    },
+    "미소 우동": {
+      "vi": "Udon Miso Trứng"
+    },
+    "홋카이도 사워 & 스위트": {
+      "vi": "Hokkaido Chua Ngọt"
+    },
+    "골든 유자 트릿": {
+      "vi": "Yuzu Vàng Đặc Biệt"
+    },
+    "파리파리 치킨 카레": {
+      "zh": "香脆炸鸡咖喱"
+    },
+    "파리파리 치킨 추가": {
+      "zh": "香脆炸鸡"
+    },
+    "야키니쿠 소고기 카레": {
+      "en": "Yakiniku Beef Curry"
+    },
+    "야키니쿠 소고기 추가": {
+      "en": "Yakiniku Beef"
+    },
+    "낫토 카레": {
+      "vi": "CÀ-RI NATTO"
+    },
+    "낫토 추가": {
+      "vi": "Natto"
+    },
+    "새우튀김 오믈렛 카레": {
+      "vi": "CÀ-RI TRỨNG CUỘN TÔM CHIÊN GIÒN"
+    },
+    "점보 새우 오믈렛 카레": {
+      "en": "Jumbo Shrimp Omelette Curry",
+      "vi": "Cà-ri Trứng Cuộn Tôm Jumbo"
+    },
+    "키즈 카레 A": {
+      "vi": "CÀ-RI TRẺ EM A"
+    },
+    "키즈 카레 B": {
+      "vi": "CÀ-RI TRẺ EM B"
+    },
+    "키즈 카레 C": {
+      "vi": "CÀ-RI TRẺ EM C"
+    },
+    "키즈 카레 D": {
+      "vi": "CÀ-RI TRẺ EM D"
+    },
+    "반숙 달걀 추가": {
+      "en": "Soft-boiled Egg",
+      "vi": "Trứng Lòng Đào"
+    },
+    "김치 돼지구이 카레": {
+      "en": "Grilled Pork With Kimchi Curry"
+    },
+    "김치 카레": {
+      "en": "Kimchi Curry"
+    },
+    "김치 추가": {
+      "en": "Kimchi"
+    },
+    "김치 돼지구이 추가": {
+      "en": "Grilled Pork With Kimchi"
+    },
+    "아이스크림 2종": {
+      "en": "Ice Cream (2 Flavors)"
+    },
+    "아이스크림 3종": {
+      "en": "Ice Cream (3 Flavors)"
+    },
+    "생수": {
+      "en": "Bottled Water"
+    },
+    "세트 2종 추가": {
+      "en": "Add Set: Choose 2 Items",
+      "vi": "Thêm Set: Chọn 2 Món"
+    },
+    "세트 3종 추가": {
+      "en": "Add Set: Choose 3 Items",
+      "vi": "Thêm Set: Chọn 3 Món"
+    },
+    "세트 4종 추가": {
+      "en": "Add Set: Choose 4 Items",
+      "vi": "Thêm Set: Chọn 4 Món"
+    }
+  },
+  "skip": [
+    "밥 150g",
+    "밥 200g (기본)"
+  ],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "새우 페스토 파스타": "dish1",
+    "돈카츠 오믈렛 카레": "dish2",
+    "프라이드치킨 오믈렛 카레": "dish3",
+    "팝콘새우 샐러드": "dish4",
+    "소시지 샐러드": "dish5",
+    "돈카츠+야채 카레": "dish6",
+    "소고기 오믈렛 카레": "dish7"
+  },
+  "page": {
+    "ko": {
+      "tagline": "일본식 카레 전문점 · 롯데몰 웨스트레이크",
+      "chips": [
+        "사진 메뉴판",
+        "5개 언어"
+      ],
+      "team": "CoCo Ichibanya 롯데몰 서호점 메뉴판입니다. 카레 맵기·토핑·밥 양을 골라 주문하세요."
+    },
+    "en": {
+      "tagline": "Japanese curry house · Lotte Mall West Lake",
+      "chips": [
+        "Photo menu",
+        "5 languages"
+      ],
+      "team": "Menu of CoCo Ichibanya, Lotte Mall West Lake. Choose your curry spice level, toppings and rice portion."
+    },
+    "zh": {
+      "tagline": "日式咖喱专门店 · 乐天商场西湖",
+      "chips": [
+        "图片菜单",
+        "5种语言"
+      ],
+      "team": "CoCo壹番屋乐天商场西湖店菜单。可选择咖喱辣度、配料和米饭分量。"
+    },
+    "ja": {
+      "tagline": "日本式カレー専門店 · ロッテモール西湖",
+      "chips": [
+        "写真メニュー",
+        "5言語対応"
+      ],
+      "team": "ココイチ ロッテモール西湖店のメニューです。辛さ・トッピング・ライスの量をお選びください。"
+    },
+    "vi": {
+      "tagline": "Cà ri Nhật Bản · Lotte Mall Tây Hồ",
+      "chips": [
+        "Menu có hình",
+        "5 ngôn ngữ"
+      ],
+      "team": "Thực đơn CoCo Ichibanya Lotte Mall Tây Hồ. Chọn độ cay, topping và lượng cơm theo ý bạn.",
+      "desc": "Thực đơn CURRY HOUSE CoCo Ichibanya Lotte Mall Tây Hồ, Hà Nội: cà ri Nhật, cà ri trứng cuộn, salad, mì udon, đồ uống."
+    }
+  },
+  "register": {
+    "sub": "일본식 카레 · 롯데몰 서호",
+    "region": "hanoi",
+    "cats": [
+      "japanese"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "일본식 카레 전문점",
+      "en": "Japanese curry house",
+      "zh": "日式咖喱专门店",
+      "ja": "日本式カレー専門店",
+      "vi": "Quán cà ri Nhật"
+    },
+    "keywords": "CoCo Ichibanya, cà ri Nhật, Japanese curry, Lotte Mall Tây Hồ, 코코이치방야, 카레",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Japanese",
+      "Curry"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/CURRY+HOUSE+CoCo+Ichibanya+-+Lotte+West+Lake/@21.0757928,105.8126786,21z/data=!4m6!3m5!1s0x3135ab1dc3a2e987:0x4833801f231d6388!8m2!3d21.0757928!4d105.8126786!16s%2Fg%2F11v9hgf3cd!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

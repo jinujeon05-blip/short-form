@@ -179,6 +179,7 @@ name() {
     onisushi) echo "오니스시 초밥" ;;
     mugunghwa) echo "무궁화식당" ;;
     yeunkyung) echo "연경감자탕" ;;
+    cocoichibanya) echo "CURRY HOUSE CoCo Ichibanya" ;;
     *) echo "$1" ;;
   esac
 }
