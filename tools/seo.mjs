@@ -233,6 +233,7 @@ const SHOPS = {
   yukgap: { type: 'Restaurant', cuisine: ['Korean', 'Pork BBQ'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   onisushi: { type: 'Restaurant', cuisine: ['Japanese', 'Sushi'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   mugunghwa: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
+  yeunkyung: { type: 'Restaurant', cuisine: ['Korean', 'Chinese'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
 };
 
 const today = new Date().toISOString().slice(0, 10);

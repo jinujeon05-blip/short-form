@@ -1260,6 +1260,12 @@ window.STORES = [
     type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" },
     keywords: "무궁화식당, Mugunghwa, 한식당 하노이, 딘톤, Korean restaurant Hanoi, Dinh Thon, Korean BBQ"
   },
+  { id: "yeunkyung", name: "연경감자탕 Yeonkyung Gamjatang", sub: "감자탕·한식·중식", url: "https://yeunkyung.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["korean","chinese"], tags: ["photos"],
+    address: "2QCJ+58W, Cầu Giấy, Hà Nội", map: "https://www.google.com/maps/place/%EC%97%B0%EA%B2%BD%EA%B0%90%EC%9E%90%ED%83%95/@21.0204773,105.7805951,20z/data=!4m6!3m5!1s0x313455f4fe329d43:0x3301cd3ef58cda86!8m2!3d21.0204772!4d105.7808227!16s%2Fg%2F11j5q274d8!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "감자탕·한식당", vi: "Nhà hàng Gamjatang & món Hàn Hoa", en: "Gamjatang & Korean-Chinese Restaurant", zh: "土豆排骨汤·韩餐厅", ja: "カムジャタン・韓国料理店" },
+    keywords: "연경감자탕, 감자탕, 하노이 한식, 짜장면, 탕수육, Yeonkyung Gamjatang, Hanoi Korean restaurant"
+  },
 ];
 window.SI = {
   ko: {

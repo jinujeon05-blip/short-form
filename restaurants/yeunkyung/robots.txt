@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yeunkyung.qrmenuasia.com/sitemap.xml

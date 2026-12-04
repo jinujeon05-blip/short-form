@@ -351,6 +351,8 @@ window.DEMOS = [
     name: "오니스시 초밥 Onisushi Sushi & Tuna", type: { ko: "일식당", vi: "Nhà hàng Nhật", en: "Japanese Restaurant", zh: "日本料理店", ja: "日本料理店" } },
   { id: "mugunghwa", hidden: true, url: "https://mugunghwa.qrmenuasia.com", shot: "img/demo-mugunghwa.jpg", qr: "img/qr-mugunghwa.svg",
     name: "무궁화식당 Mugunghwa Korean Restaurant", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" } },
+  { id: "yeunkyung", hidden: true, url: "https://yeunkyung.qrmenuasia.com", shot: "img/demo-yeunkyung.jpg", qr: "img/qr-yeunkyung.svg",
+    name: "연경감자탕 Yeonkyung Gamjatang", type: { ko: "감자탕·한식당", vi: "Nhà hàng Gamjatang & món Hàn Hoa", en: "Gamjatang & Korean-Chinese Restaurant", zh: "土豆排骨汤·韩餐厅", ja: "カムジャタン・韓国料理店" } },
 ];
 
 window.T = {

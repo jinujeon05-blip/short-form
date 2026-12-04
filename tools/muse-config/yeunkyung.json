@@ -1,0 +1,456 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs yeunkyung --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "연경감자탕",
+    "en": "Yeonkyung Gamjatang"
+  },
+  "phone": "02466661113",
+  "address": "2QCJ+58W, Cầu Giấy, Hà Nội",
+  "hours": "10:00 – 22:00",
+  "source": "가게 찾기용 (연경감자탕, Hà Nội)",
+  "cats": [
+    [
+      "korean-dishes",
+      "Korean Dishes",
+      null,
+      "한식류"
+    ],
+    [
+      "chinese-dishes",
+      "Chinese Dishes",
+      null,
+      "중식류"
+    ],
+    [
+      "noodles",
+      "Noodles",
+      null,
+      "면류"
+    ],
+    [
+      "rice-and-meals",
+      "Rice & Meals",
+      null,
+      "밥·식사류"
+    ],
+    [
+      "meat-and-sets",
+      "Meat & Sets",
+      null,
+      "고기·세트류"
+    ],
+    [
+      "seasonal-delicacies",
+      "Seasonal Delicacies",
+      null,
+      "계절별미"
+    ],
+    [
+      "extra-orders",
+      "Extra Orders",
+      null,
+      "추가메뉴"
+    ],
+    [
+      "drinks-and-alcohol",
+      "Drinks & Alcohol",
+      null,
+      "주류"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "물냉면": {
+      "price": 230000,
+      "en": "Mul Naengmyeon (Cold Noodles)"
+    },
+    "해물등뼈찜 (커플)": {
+      "vi": "Sườn lưng heo hầm hải sản cay"
+    },
+    "해물등뼈찜 (중)": {
+      "vi": "Sườn lưng heo hầm hải sản cay"
+    },
+    "해물등뼈찜 (대)": {
+      "vi": "Sườn lưng heo hầm hải sản cay"
+    },
+    "대구뽈찜 (커플)": {
+      "vi": "Má cá tuyết hầm cay"
+    },
+    "대구뽈찜 (중)": {
+      "vi": "Má cá tuyết hầm cay"
+    },
+    "대구뽈찜 (대)": {
+      "vi": "Má cá tuyết hầm cay"
+    },
+    "홍어삼합 (커플)": {
+      "vi": "Samhap cá đuối lên men, thịt ba chỉ, kim chi",
+      "ja": "ホンオサムヘプ（発酵エイ・豚肉・キムチ）"
+    },
+    "홍어삼합 (중)": {
+      "vi": "Samhap cá đuối lên men, thịt ba chỉ, kim chi",
+      "ja": "ホンオサムヘプ（発酵エイ・豚肉・キムチ）"
+    },
+    "제주옥돔구이 (소)": {
+      "zh": "济州甘鲷烤鱼",
+      "vi": "Cá tilefish Jeju nướng muối"
+    },
+    "제주옥돔구이 (중)": {
+      "zh": "济州甘鲷烤鱼",
+      "vi": "Cá tilefish Jeju nướng muối"
+    },
+    "제주옥돔구이 (대)": {
+      "zh": "济州甘鲷烤鱼",
+      "vi": "Cá tilefish Jeju nướng muối"
+    },
+    "능이백숙": {
+      "en": "Boiled Chicken with Neungi Mushroom",
+      "zh": "能耳菇白切鸡",
+      "ja": "ヌンイ茸の鶏白湯",
+      "vi": "Gà luộc nấm neungi"
+    },
+    "잡채": {
+      "vi": "Miến xào Hàn Quốc"
+    },
+    "고추짬뽕": {
+      "en": "Chili Pepper Spicy Seafood Noodle Soup",
+      "vi": "Mỳ hải sản nhiều ớt cay"
+    },
+    "홍합짬뽕": {
+      "zh": "淡菜炒码面",
+      "vi": "Mỳ hải sản vẹm cay"
+    },
+    "버섯차돌박이짬뽕": {
+      "zh": "蘑菇牛胸肉炒码面"
+    },
+    "굴짬뽕": {
+      "en": "Oyster Spicy Seafood Noodle Soup",
+      "zh": "生蚝炒码面",
+      "vi": "Mỳ hải sản hàu cay"
+    },
+    "짬짜면": {
+      "en": "Half Jjamppong, Half Jajangmyeon",
+      "zh": "炒码面·炸酱面（各半）",
+      "vi": "Nửa mỳ tương đen, nửa mỳ hải sản cay"
+    },
+    "간짜장": {
+      "en": "Gan Jjajang (Stir-fried Black Bean Noodles)",
+      "vi": "Mỳ tương đen xào khô"
+    },
+    "수제돈까스": {
+      "vi": "Thịt heo chiên xù tự làm (Tonkatsu)"
+    },
+    "수제치즈돈까스": {
+      "vi": "Thịt heo chiên xù nhân phô mai"
+    },
+    "우거지해장국": {
+      "vi": "Canh giải rượu rau cải khô"
+    },
+    "우거지": {
+      "vi": "Rau cải khô"
+    },
+    "등뼈": {
+      "vi": "Xương sống heo"
+    },
+    "냉이된장국": {
+      "vi": "Canh tương đậu rau tề thái"
+    },
+    "마파두부밥": {
+      "zh": "麻婆豆腐盖饭"
+    },
+    "잡채밥": {
+      "zh": "韩式炒粉丝盖饭",
+      "en": "Japchae Rice"
+    },
+    "류산슬밥": {
+      "ko": "유산슬밥",
+      "zh": "溜三丝盖饭"
+    },
+    "꽃살 (1인분)": {
+      "vi": "Thăn ngoại bò nướng",
+      "zh": "烤牛肋眼",
+      "en": "Grilled Rib Eye"
+    },
+    "수정보 (500ml)": {
+      "ko": "수정방"
+    },
+    "칠리새우 (소)": {
+      "vi": "Tôm sốt ớt chua ngọt"
+    },
+    "칠리새우 (중)": {
+      "vi": "Tôm sốt ớt chua ngọt"
+    },
+    "칠리새우 (대)": {
+      "vi": "Tôm sốt ớt chua ngọt"
+    },
+    "탕수육 (소)": {
+      "vi": "Thịt heo chiên xù sốt chua ngọt",
+      "en": "Sweet and Sour Pork"
+    },
+    "탕수육 (중)": {
+      "vi": "Thịt heo chiên xù sốt chua ngọt",
+      "en": "Sweet and Sour Pork"
+    },
+    "탕수육 (대)": {
+      "vi": "Thịt heo chiên xù sốt chua ngọt",
+      "en": "Sweet and Sour Pork"
+    },
+    "깐풍기 (소)": {
+      "vi": "Gà chiên sốt cay tỏi"
+    },
+    "깐풍기 (중)": {
+      "vi": "Gà chiên sốt cay tỏi"
+    },
+    "깐풍기 (대)": {
+      "vi": "Gà chiên sốt cay tỏi"
+    },
+    "2024병어회": {
+      "ko": "병어회",
+      "en": "Fresh Pomfret Sashimi",
+      "zh": "白鲳生鱼片",
+      "ja": "マナガツオの刺身",
+      "vi": "Cá chim trắng sống"
+    },
+    "싱싱한 생굴 (小)": {
+      "ko": "싱싱한 생굴 (소)"
+    },
+    "싱싱한 생굴 (大)": {
+      "ko": "싱싱한 생굴 (대)"
+    },
+    "매생이전": {
+      "ja": "メセンイのチヂミ",
+      "en": "Maesaengi (Seaweed) Pancake"
+    },
+    "팔보채 (소)": {
+      "en": "Sautéed Mixed Seafood"
+    },
+    "팔보채 (중)": {
+      "en": "Sautéed Mixed Seafood"
+    },
+    "팔보채 (대)": {
+      "en": "Sautéed Mixed Seafood"
+    },
+    "소고기덮밥": {
+      "en": "Sautéed Beef on Rice"
+    },
+    "잡탕밥": {
+      "en": "Sautéed Seafood on Rice"
+    },
+    "해물파전": {
+      "en": "Seafood and Scallion Pancake"
+    },
+    "청국장": {
+      "en": "Cheonggukjang (Fermented Soybean Stew)",
+      "zh": "清麴酱汤"
+    },
+    "김치찌개": {
+      "zh": "泡菜锅"
+    },
+    "공부자주 (500ml)": {
+      "en": "Kong Fu Jia Jiu 500ml"
+    },
+    "연태고량 (500ml)": {
+      "en": "Yantai Guniang"
+    },
+    "연태고량 (250ml)": {
+      "en": "Yantai Guniang"
+    },
+    "연태고량 (125ml)": {
+      "en": "Yantai Guniang"
+    },
+    "고량주 (250ml)": {
+      "en": "Kaoliang Liquor 250ml"
+    },
+    "이과두주 (125ml)": {
+      "en": "Erguotou 125ml"
+    },
+    "사이공맥주": {
+      "en": "Saigon Beer"
+    },
+    "백세주": {
+      "en": "Baekseju"
+    },
+    "복분자": {
+      "ja": "ポクプンジャ（ブラックラズベリー酒）"
+    },
+    "홍초": {
+      "vi": "Giấm lựu Hongcho"
+    },
+    "양송이덮밥": {
+      "vi": "Cơm nấm Hàn Quốc"
+    },
+    "양장피 (소)": {
+      "vi": "Nộm hải sản mù tạt"
+    },
+    "양장피 (중)": {
+      "vi": "Nộm hải sản mù tạt"
+    },
+    "양장피 (대)": {
+      "vi": "Nộm hải sản mù tạt"
+    },
+    "새우볶음밥": {
+      "vi": "Cơm rang tôm"
+    },
+    "콩국수": {
+      "en": "Cold Soybean Noodle Soup"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "감자탕 (소)": "dish1",
+    "감자탕 (중)": "dish2",
+    "감자탕 (대)": "dish3",
+    "짜장면": "dish4",
+    "짬짜면": "dish5",
+    "칠리새우 (소)": "dish6",
+    "칠리새우 (중)": "dish7",
+    "칠리새우 (대)": "dish8",
+    "탕수육 (소)": "dish9",
+    "탕수육 (중)": "dish10",
+    "탕수육 (대)": "dish11",
+    "팔보채 (소)": "dish12",
+    "팔보채 (중)": "dish13",
+    "팔보채 (대)": "dish14",
+    "물냉면": "dish15"
+  },
+  "priceLabel": "market",
+  "page": {
+    "ko": {
+      "tagline": "푸짐한 감자탕과 정성 가득 한식·중식",
+      "chips": [
+        "감자탕 전문",
+        "한식·중식 156가지"
+      ],
+      "team": "연경감자탕 가족이 정성껏 준비합니다"
+    },
+    "en": {
+      "tagline": "Hearty pork bone stew, Korean & Chinese favorites",
+      "chips": [
+        "Gamjatang specialist",
+        "156 Korean & Chinese dishes"
+      ],
+      "team": "The Yeonkyung Gamjatang family prepares every dish with care"
+    },
+    "zh": {
+      "tagline": "分量十足的猪脊骨汤与韩式·中式美食",
+      "chips": [
+        "猪脊骨汤专门店",
+        "156道韩中料理"
+      ],
+      "team": "延京猪脊骨汤全家用心为您准备"
+    },
+    "ja": {
+      "tagline": "ボリューム満点のカムジャタンと韓国・中華料理",
+      "chips": [
+        "カムジャタン専門",
+        "韓国・中華156品"
+      ],
+      "team": "ヨンギョンカムジャタンの家族が心を込めてご用意します"
+    },
+    "vi": {
+      "tagline": "Gamjatang đậm đà cùng món Hàn & Hoa phong phú",
+      "chips": [
+        "Chuyên Gamjatang",
+        "156 món Hàn & Hoa"
+      ],
+      "team": "Gia đình Yeonkyung Gamjatang chuẩn bị từng món bằng cả tấm lòng",
+      "desc": "Gamjatang, món Hàn và món Hoa ở Cầu Giấy, Hà Nội — thực đơn có hình ảnh."
+    }
+  },
+  "register": {
+    "sub": "감자탕·한식·중식",
+    "region": "hanoi",
+    "cats": [
+      "korean",
+      "chinese"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "감자탕·한식당",
+      "en": "Gamjatang & Korean-Chinese Restaurant",
+      "zh": "土豆排骨汤·韩餐厅",
+      "ja": "カムジャタン・韓国料理店",
+      "vi": "Nhà hàng Gamjatang & món Hàn Hoa"
+    },
+    "keywords": "연경감자탕, 감자탕, 하노이 한식, 짜장면, 탕수육, Yeonkyung Gamjatang, Hanoi Korean restaurant",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Chinese"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EC%97%B0%EA%B2%BD%EA%B0%90%EC%9E%90%ED%83%95/@21.0204773,105.7805951,20z/data=!4m6!3m5!1s0x313455f4fe329d43:0x3301cd3ef58cda86!8m2!3d21.0204772!4d105.7808227!16s%2Fg%2F11j5q274d8!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  },
+  "add": {
+    "korean-dishes": [
+      {
+        "price": 120000,
+        "name": {
+          "ko": "만두",
+          "en": "Dumplings",
+          "zh": "饺子",
+          "ja": "餃子",
+          "vi": "Bánh Xếp"
+        }
+      }
+    ],
+    "noodles": [
+      {
+        "price": 100000,
+        "name": {
+          "ko": "신라면",
+          "en": "Shin Ramyun",
+          "zh": "辛拉面",
+          "ja": "辛ラーメン",
+          "vi": "Mì Shin Ramyun"
+        }
+      },
+      {
+        "price": 100000,
+        "name": {
+          "ko": "삼양라면",
+          "en": "Samyang Ramyun",
+          "zh": "三养拉面",
+          "ja": "三養ラーメン",
+          "vi": "Mì Samyang"
+        }
+      }
+    ]
+  }
+}

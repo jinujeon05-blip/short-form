@@ -178,6 +178,7 @@ name() {
     yukgap) echo "돼지집 육갑" ;;
     onisushi) echo "오니스시 초밥" ;;
     mugunghwa) echo "무궁화식당" ;;
+    yeunkyung) echo "연경감자탕" ;;
     *) echo "$1" ;;
   esac
 }
