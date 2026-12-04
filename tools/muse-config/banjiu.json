@@ -1,0 +1,173 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs banjiu --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "반주식당",
+    "en": "Banjiu Restaurant"
+  },
+  "phone": "0961 689 706",
+  "address": "46 P Bùi Thị Xuân, Võ Cường, Bắc Ninh",
+  "hours": "11:00 – 13:30",
+  "source": "가게 찾기용 (Nhà hàng BanJiu 伴酒餐厅 반주식당, Bắc Ninh)",
+  "cats": [
+    [
+      "noodles-soup-rice",
+      "Noodles, Soup Rice & Stews",
+      null,
+      "면·국밥·찌개"
+    ],
+    [
+      "fried-rice-and",
+      "Fried Rice & Rice Bowls",
+      null,
+      "덮밥·볶음밥"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "옥수수온면": {
+      "en": "Corn & Beef Warm Noodles"
+    },
+    "연변냉면 (大)": {
+      "ko": "연변냉면 (대)",
+      "vi": "Mì Lạnh Yanbian (Lớn)"
+    },
+    "연변냉면 (小)": {
+      "ko": "연변냉면 (소)",
+      "vi": "Mì Lạnh Yanbian (Nhỏ)"
+    },
+    "매콤비빔면": {
+      "ja": "ピリ辛ビビン麺",
+      "vi": "Mì Trộn Cay"
+    },
+    "라면": {
+      "vi": "Mì Tôm Hàn Quốc"
+    },
+    "소불고기덮밥": {
+      "en": "Bulgogi Beef Rice Bowl",
+      "zh": "韩式烤牛肉盖饭",
+      "ja": "牛プルコギ丼",
+      "vi": "Cơm Bò Bulgogi"
+    },
+    "제육덮밥": {
+      "zh": "辣炒五花肉盖饭",
+      "ja": "豚の辛味炒め丼"
+    },
+    "황금계란볶음밥": {
+      "vi": "Cơm Rang Trứng Vàng"
+    },
+    "마파두부덮밥": {
+      "vi": "Cơm Đậu Phụ Mapo"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "연변냉면 (大)": "dish1",
+    "연변냉면 (小)": "dish2",
+    "오징어덮밥": "dish3",
+    "옥수수온면": "dish4"
+  },
+  "page": {
+    "ko": {
+      "tagline": "연변냉면·국밥·덮밥, 한 끼 든든한 한식",
+      "chips": [
+        "연변냉면",
+        "국밥·찌개"
+      ],
+      "team": "반주식당 — 박닌에서 만나는 정통 한식 한 끼"
+    },
+    "en": {
+      "tagline": "Yanbian cold noodles, soup rice & rice bowls",
+      "chips": [
+        "Yanbian Cold Noodles",
+        "Soup Rice & Stews"
+      ],
+      "team": "Banjiu Restaurant — a hearty Korean meal in Bac Ninh"
+    },
+    "zh": {
+      "tagline": "延边冷面、汤饭、盖饭，地道韩餐",
+      "chips": [
+        "延边冷面",
+        "汤饭·汤"
+      ],
+      "team": "伴酒餐厅 — 北宁的地道韩餐"
+    },
+    "ja": {
+      "tagline": "延辺冷麺・クッパ・丼、満足の韓国料理",
+      "chips": [
+        "延辺冷麺",
+        "クッパ・チゲ"
+      ],
+      "team": "バンジュ食堂 — バクニンで味わう韓国料理"
+    },
+    "vi": {
+      "tagline": "Mỳ lạnh Yan Bian, cơm canh & cơm topping Hàn Quốc",
+      "chips": [
+        "Mỳ lạnh Yan Bian",
+        "Cơm canh Hàn"
+      ],
+      "team": "Nhà hàng BanJiu — bữa ăn Hàn Quốc đậm đà tại Bắc Ninh",
+      "desc": "Nhà hàng BanJiu 伴酒餐厅 반주식당 Bắc Ninh: mỳ lạnh Yan Bian, cơm canh, cơm topping và cơm rang Hàn Quốc."
+    }
+  },
+  "register": {
+    "sub": "연변냉면·국밥·덮밥 한식당",
+    "region": "bacninh",
+    "cats": [
+      "korean",
+      "noodle"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식당",
+      "en": "Korean restaurant",
+      "zh": "韩餐厅",
+      "ja": "韓国料理店",
+      "vi": "Nhà hàng Hàn Quốc"
+    },
+    "keywords": "반주식당, 박닌 한식, 연변냉면, 국밥, 덮밥, BanJiu, Bắc Ninh Korean restaurant",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Noodles"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/Nh%C3%A0+h%C3%A0ng+BanJiu+%E4%BC%B4%E9%85%92%E9%A4%90%E5%8E%85+%EB%B0%98%EC%A3%BC%EC%8B%9D%EB%8B%B9/@21.1699312,106.0557814,21z/data=!4m6!3m5!1s0x31350900730081a3:0xc71b8e4d69dcd4af!8m2!3d21.1699312!4d106.0559423!16s%2Fg%2F11y42_71vh!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

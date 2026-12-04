@@ -1285,6 +1285,12 @@ window.STORES = [
     type: { ko: "한식 호프", vi: "Quán nhậu Hàn Quốc", en: "Korean Pub", zh: "韩式酒馆", ja: "韓国風パブ" },
     keywords: "84 koala, 84 코알라, Bắc Ninh, 박닌, 치킨, 호프, 한식 주점, quán nhậu"
   },
+  { id: "banjiu", name: "반주식당 Banjiu Restaurant", sub: "연변냉면·국밥·덮밥 한식당", url: "https://banjiu.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["korean","noodle"], tags: ["photos"],
+    address: "46 P Bùi Thị Xuân, Võ Cường, Bắc Ninh", map: "https://www.google.com/maps/place/Nh%C3%A0+h%C3%A0ng+BanJiu+%E4%BC%B4%E9%85%92%E9%A4%90%E5%8E%85+%EB%B0%98%EC%A3%BC%EC%8B%9D%EB%8B%B9/@21.1699312,106.0557814,21z/data=!4m6!3m5!1s0x31350900730081a3:0xc71b8e4d69dcd4af!8m2!3d21.1699312!4d106.0559423!16s%2Fg%2F11y42_71vh!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" },
+    keywords: "반주식당, 박닌 한식, 연변냉면, 국밥, 덮밥, BanJiu, Bắc Ninh Korean restaurant"
+  },
 ];
 window.SI = {
   ko: {

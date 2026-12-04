@@ -359,6 +359,8 @@ window.DEMOS = [
     name: "진로 비비큐 박닌점 Jinro BBQ Bac Ninh", type: { ko: "고기 뷔페", vi: "Buffet nướng Hàn Quốc", en: "Korean BBQ Buffet", zh: "烤肉自助", ja: "焼肉ビュッフェ" } },
   { id: "koala84", hidden: true, url: "https://koala84.qrmenuasia.com", shot: "img/demo-koala84.jpg", qr: "img/qr-koala84.svg",
     name: "84 koala 84 koala", type: { ko: "한식 호프", vi: "Quán nhậu Hàn Quốc", en: "Korean Pub", zh: "韩式酒馆", ja: "韓国風パブ" } },
+  { id: "banjiu", hidden: true, url: "https://banjiu.qrmenuasia.com", shot: "img/demo-banjiu.jpg", qr: "img/qr-banjiu.svg",
+    name: "반주식당 Banjiu Restaurant", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" } },
 ];
 
 window.T = {
