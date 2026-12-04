@@ -361,6 +361,7 @@
             <button type="button" class="oa-cam-btn on" data-cam-btn title="게임 카메라(캡틴 확대 추적) / 전체 보기 전환">🗺 전체 보기</button>
             <button type="button" class="oa-cam-btn" data-west-btn title="왼쪽 서관(베트남 영업 작전실·제작 공방·관제실) ↔ 본관 이동">🗺️ 서관·관제실</button>
             <button type="button" class="oa-cam-btn" data-wing-btn title="오른쪽 신관(복싱짐·회의실·휴게실) ↔ 본관 이동">🥊 신관·복싱짐</button>
+            <button type="button" class="oa-cam-btn" data-spar-btn title="신관 복싱짐 1:1 보스 스파링 대전 미니게임 시작!">🥊 스파링 대전</button>
             <button type="button" class="oa-cam-btn" data-relax-btn title="신관 회의실 의자 · VIP 소파 · 휴게실 소파 · 냉장고 음료 순회 체험">🛋️ 휴식·음료</button>
             <button type="button" class="oa-cam-btn" data-cache-btn title="폰에 저장된 사무실 그림만 비우고 새로 받기(새 그림을 추가했을 때)">그림 새로 받기</button>
           </div>
@@ -2871,6 +2872,7 @@
                   <button type="button" class="oa-qb-hub-btn" data-qb-go="west:west_ctrl"><b>📊 실시간 방문 관제</b><span>오늘 방문자·인기 가게·클로드 사용량</span></button>
                   <button type="button" class="oa-qb-hub-btn" data-qb-go="west:west_sales"><b>📈 Zalo 영업 관리</b><span>영업 메시지 생성·발송 기록</span></button>
                   <button type="button" class="oa-qb-hub-btn" data-qb-go="west:west_con2"><b>✅ 남은 할 일 목록</b><span>가게별·항목별 대기 작업 확인</span></button>
+                  <button type="button" class="oa-qb-hub-btn" data-qb-go="spar:start"><b>🥊 복싱짐 스파링 대전</b><span>라이벌 3라운드 격투 미니게임</span></button>
                 </div>`;
             } else {
               const logs = daily.log || [];
@@ -2973,6 +2975,7 @@
             body.querySelectorAll('[data-qb-go]').forEach(b => b.addEventListener('click', () => {
               const [t, target] = b.dataset.qbGo.split(':');
               if (t === 'talk') { closeWestModal(); openTalkModal(target); }
+              else if (t === 'spar') { closeWestModal(); startSparringMatch(1); }
               else openWestModal(target);
             }));
             body.querySelector('[data-qb-celeb]')?.addEventListener('click', () => {
@@ -5400,6 +5403,10 @@
           }
         },
       ];
+      // 🥊 신관 복싱짐 스파링 라이벌 렌더링 (스파링 대전 중일 때)
+      if (sparState.active) {
+        drawList.push({ y: sparState.ry, draw: () => drawSparringRival(t, dt) });
+      }
       drawList.sort((a, b) => a.y - b.y);
       for (const item of drawList) item.draw();
 
@@ -6541,7 +6548,7 @@
               prompt: `Animate the attached 2D Korean webtoon anime character performing a smooth 10-second full-body dance facing FRONT in-place.\nSTRICT 2D ART STYLE LOCK: Pure flat 2D Korean webtoon cel-shaded anime illustration ONLY with crisp dark ink outlines. Preserve 100% IDENTICAL 2D anime face, anime eyes, hairstyle, outfit, and proportions from the attached reference image. ZERO photorealism, ZERO real human face or skin texture, ZERO live-action look, ZERO 3D rendering.\nFocused 3-beat continuous 10-second loop:\n1) Preparation: Starts in a clean front-facing standing pose with feet planted neatly, nodding lightly to the beat and lifting hands into the opening dance position.\n2) Core Action: Performs a lively K-POP idol dance in-place with crisp crossed-arm choreography, rhythmic hip sways, lifted hand poses, and a bright joyful anime smile.\n3) Clean Return: Finishes with a poised hands-on-hips smile pose and settles smoothly back into the exact starting front-facing standing stance.\nSTRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO studio floor, ZERO props, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake). Character stays centered in the middle 70% of the frame with generous empty green margin on all four sides (head to shoes 100% visible, never clipped). NO extra limbs, NO outfit morphing, crisp 2D cel-shaded 24fps.`
             },
             {
-              group: 'char', sample: 'walk/captain-combo3-1.webp',
+              group: 'char', sample: 'walk/sparring-idle-1.webp',
               label: '[사진10] 스파링 라이벌 2D 기준 이미지 (좌측 응시 · 크로마키)',
               desc: '신관 복싱짐 스파링 대전 미니게임에서 캡틴(왼쪽)과 마주 서는 2D 웹툰 스타일 스파링 상대 캐릭터 기준 이미지(16:9 #00FF00) 생성용 순수 영문 프롬프트입니다.',
               ref: '그림체 통일을 원하면 캡틴-10단콤보-기준.png를 스타일 참고용으로 함께 첨부 (단독 생성도 가능)',
@@ -6549,7 +6556,7 @@
               prompt: `Full-body 2D Korean webtoon cel-shaded anime character illustration of an athletic male boxing gym sparring rival coach in a 16:9 horizontal frame.\nPose & Framing: Athletic martial-arts / boxing sparring rival (late 20s, sharp charismatic anime face, tousled dark hair, lean muscular build) standing in a crisp 3/4 fighting guard stance facing LEFT (fists raised in front of chin/chest, knees slightly bent, ready to spar). Full body head-to-shoes 100% visible centered in the middle 65% of the 16:9 frame with generous empty margin on all four sides.\nOutfit: Sleek dark charcoal and crimson-red short-sleeve MMA/boxing compression rashguard, dark athletic fighting shorts with gold trim, black-and-red boxing gloves, and dark boxing sneakers.\nSTRICT 2D ART STYLE LOCK: Pure flat 2D Korean modern webtoon / mobile RPG anime illustration with crisp dark ink outlines and clean cel-shading. ZERO photorealism, ZERO 3D rendering, ZERO realistic human skin texture.\nSTRICT BACKGROUND: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO gym walls, ZERO props, ZERO text, ZERO watermarks.`
             },
             {
-              group: 'action', sample: 'walk/captain-combo3-12.webp',
+              group: 'action', sample: 'walk/sparring-atk-16.webp',
               label: '[영상12] 스파링 라이벌 격투 동작 영상 (대기·공격·피격·KO 공용)',
               desc: '스파링 라이벌 기준 이미지를 첨부해 좌측(캡틴 쪽)을 향해 싸우는 대기·공격·피격·KO 동작 영상을 16:9 크로마키로 뽑는 공용 영문 프롬프트입니다.',
               ref: '스파링-라이벌-기준.png (또는 스파링 상대로 쓸 2D 전신 좌측 가드 이미지 1장)',
@@ -7216,7 +7223,341 @@
     root.querySelector('[data-brief-dance]')?.addEventListener('click', () => danceParty());
     root.querySelector('[data-inspector-dance]')?.addEventListener('click', () => inspectorSoloDance());
     root.querySelector('[data-rpg-stat]')?.addEventListener('click', () => openWestModal('west_quest'));
+    root.querySelector('[data-spar-btn]')?.addEventListener('click', () => startSparringMatch(1));
     root.querySelector('[data-yuri-dance]')?.addEventListener('click', () => yuriSoloDance());
+
+    // ---------------------------------------------------------------- 🥊 신관 복싱짐 1:1 보스 스파링 대전 미니게임
+    const sparImgs = { idle: null, atk: [] };
+    (() => {
+      const im = new Image();
+      im.src = '/static/office-anime/assets/walk/sparring-idle-1.webp?v=1';
+      im.onload = () => { sparImgs.idle = im; };
+      for (let i = 1; i <= 36; i++) {
+        const fi = new Image();
+        fi.src = `/static/office-anime/assets/walk/sparring-atk-${i}.webp?v=1`;
+        fi.onload = () => { sparImgs.atk[i - 1] = fi; };
+      }
+    })();
+
+    const SPAR_ROUNDS = [
+      { round: 1, name: '복싱 코치 강민', maxHp: 110, dmg: 14, cdMin: 2700, cdMax: 3900, warnMs: 920 },
+      { round: 2, name: 'MMA 파이터 태오', maxHp: 155, dmg: 18, cdMin: 2200, cdMax: 3300, warnMs: 800 },
+      { round: 3, name: '최종 챔피언 레온', maxHp: 210, dmg: 22, cdMin: 1850, cdMax: 2800, warnMs: 700 },
+    ];
+    const sparState = {
+      active: false, round: 1, finished: false,
+      capHp: 100, capMaxHp: 100,
+      rivHp: 110, rivMaxHp: 110,
+      gauge: 0, combo: 0, timeLeft: 60,
+      rx: 138.8, ry: 76.5,
+      mode: 'idle', // idle | warn | atk | stun | ko
+      modeUntil: 0, atkStart: 0, hitFlashUntil: 0,
+      nextActionAt: 0, nextCrit: false,
+      hudEl: null, timerId: null,
+    };
+
+    function drawSparringRival(t, dt) {
+      if (!sparState.active) return;
+      const nowMs = performance.now();
+      // AI 상태 머신 업데이트
+      if (!sparState.finished) {
+        if (sparState.mode === 'stun' && nowMs >= sparState.modeUntil) {
+          sparState.mode = 'idle';
+          sparState.nextActionAt = nowMs + 1400;
+        } else if (sparState.mode === 'atk' && nowMs >= sparState.modeUntil) {
+          sparState.mode = 'idle';
+          const rcfg = SPAR_ROUNDS[sparState.round - 1] || SPAR_ROUNDS[0];
+          sparState.nextActionAt = nowMs + rcfg.cdMin + Math.random() * (rcfg.cdMax - rcfg.cdMin);
+        } else if (sparState.mode === 'warn' && nowMs >= sparState.modeUntil) {
+          // 회피 실패 → 라이벌 36프레임 반격 발동!
+          const rcfg = SPAR_ROUNDS[sparState.round - 1] || SPAR_ROUNDS[0];
+          sparState.mode = 'atk';
+          sparState.atkStart = t;
+          sparState.modeUntil = nowMs + 1650;
+          sparState.capHp = Math.max(0, sparState.capHp - rcfg.dmg);
+          sparState.combo = 0;
+          SFX.bagHit(true);
+          haptic([30, 20, 40]);
+          const cap = npcs.captain;
+          if (cap) spawnBurst(cap.x, cap.y - 2.5, `💥 -${rcfg.dmg} HP`, 0);
+          updateSparHud();
+          if (sparState.capHp <= 0) finishSparringMatch(false);
+        } else if (sparState.mode === 'idle' && nowMs >= sparState.nextActionAt) {
+          const rcfg = SPAR_ROUNDS[sparState.round - 1] || SPAR_ROUNDS[0];
+          sparState.mode = 'warn';
+          sparState.modeUntil = nowMs + rcfg.warnMs;
+          SFX.tap();
+          updateSparHud();
+        }
+      }
+
+      let im = sparImgs.idle;
+      if (sparState.mode === 'atk' && sparImgs.atk.length) {
+        const el = Math.max(0, t - sparState.atkStart);
+        const idx = Math.min(35, Math.floor((el / 1.65) * 36));
+        if (sparImgs.atk[idx]) im = sparImgs.atk[idx];
+      }
+      if (!im) return;
+
+      const cx = (sparState.rx / 100) * W;
+      const cy = (sparState.ry / 100) * H;
+      const hitShake = nowMs < sparState.hitFlashUntil ? Math.sin(t * 70) * 8 : 0;
+      const bob = sparState.mode === 'idle' ? Math.sin(t * 6.5) * 3.5 : 0;
+      const targetH = standPx('captain') * 1.06;
+      const targetW = targetH * (im.naturalWidth / im.naturalHeight);
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.34)';
+      ctx.beginPath(); ctx.ellipse(cx + hitShake, cy + 6, 36, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.translate(cx + hitShake, cy + bob);
+      if (sparState.mode === 'ko') {
+        ctx.translate(22, -16);
+        ctx.rotate(Math.PI * 0.46);
+        ctx.globalAlpha = 0.85;
+      } else if (nowMs < sparState.hitFlashUntil) {
+        ctx.filter = 'brightness(1.45) saturate(1.4)';
+      }
+      ctx.drawImage(im, -targetW / 2, -targetH, targetW, targetH);
+      ctx.restore();
+
+      // 머리 위 경고(!) 또는 기절(💫) 표식
+      if (sparState.mode === 'warn') {
+        ctx.save();
+        const pulse = 1 + Math.sin(t * 28) * 0.14;
+        ctx.translate(cx, cy - targetH - 22);
+        ctx.scale(pulse, pulse);
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.95)';
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(-78, -22, 156, 38, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '900 18px "Malgun Gothic", sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('⚠️ 지금 회피!', 0, -3);
+        ctx.restore();
+      } else if (sparState.mode === 'stun') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(234, 179, 8, 0.95)';
+        ctx.beginPath(); ctx.roundRect(cx - 58, cy - targetH - 36, 116, 30, 10); ctx.fill();
+        ctx.fillStyle = '#451a03'; ctx.font = '900 15px "Malgun Gothic", sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('💫 기절! 연타!', cx, cy - targetH - 21);
+        ctx.restore();
+      }
+    }
+
+    function updateSparHud() {
+      const el = sparState.hudEl;
+      if (!el) return;
+      const rcfg = SPAR_ROUNDS[sparState.round - 1] || SPAR_ROUNDS[0];
+      const capPct = Math.max(0, Math.round((sparState.capHp / sparState.capMaxHp) * 100));
+      const rivPct = Math.max(0, Math.round((sparState.rivHp / sparState.rivMaxHp) * 100));
+      const gPct = Math.min(100, Math.round(sparState.gauge));
+      el.querySelector('[data-sp-cap-bar]').style.width = `${capPct}%`;
+      el.querySelector('[data-sp-cap-txt]').textContent = `${sparState.capHp}/${sparState.capMaxHp}`;
+      el.querySelector('[data-sp-riv-bar]').style.width = `${rivPct}%`;
+      el.querySelector('[data-sp-riv-txt]').textContent = `${sparState.rivHp}/${sparState.rivMaxHp}`;
+      el.querySelector('[data-sp-riv-name]').textContent = `R${sparState.round} ${rcfg.name}`;
+      el.querySelector('[data-sp-time]').textContent = `${sparState.timeLeft}s`;
+      el.querySelector('[data-sp-combo]').textContent = sparState.combo > 1 ? `🔥 ${sparState.combo} COMBO` : `ROUND ${sparState.round}/3`;
+      el.querySelector('[data-sp-gauge]').style.width = `${gPct}%`;
+      const ultBtn = el.querySelector('[data-sp-act="ult"]');
+      if (ultBtn) {
+        ultBtn.disabled = gPct < 100 || sparState.finished;
+        ultBtn.classList.toggle('ready', gPct >= 100 && !sparState.finished);
+      }
+      const dodgeBtn = el.querySelector('[data-sp-act="dodge"]');
+      if (dodgeBtn) dodgeBtn.classList.toggle('warn', sparState.mode === 'warn');
+    }
+
+    function finishSparringMatch(won) {
+      if (sparState.finished) return;
+      sparState.finished = true;
+      if (sparState.timerId) { clearInterval(sparState.timerId); sparState.timerId = null; }
+      if (won) {
+        sparState.mode = 'ko';
+        SFX.fanfare();
+        haptic([30, 35, 30, 35, 65]);
+        const exp = 150 + sparState.round * 50;
+        const cap = npcs.captain;
+        if (cap) spawnBurst(cap.x, cap.y - 3, `🏆 K.O.!! +${exp} EXP`, exp);
+        const best = Math.max(parseInt(localStorage.getItem('oa_spar_best') || '0', 10) || 0, sparState.round);
+        try { localStorage.setItem('oa_spar_best', String(best)); } catch {}
+        // 축하 종이꽃가루
+        const colors = ['#facc15', '#fb7185', '#38bdf8', '#4ade80', '#fb923c'];
+        for (let i = 0; i < 45; i++) {
+          confetti.push({
+            x: W + Math.random() * W, y: -20 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 90, vy: 85 + Math.random() * 110,
+            rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 8,
+            w: 7 + Math.random() * 6, h: 4 + Math.random() * 5,
+            color: colors[i % colors.length], life: 0, max: 4.0 + Math.random() * 1.5
+          });
+        }
+      } else {
+        SFX.close();
+      }
+      const resBox = sparState.hudEl?.querySelector('[data-sp-result]');
+      if (resBox) {
+        resBox.hidden = false;
+        const hasNext = won && sparState.round < SPAR_ROUNDS.length;
+        resBox.innerHTML = `
+          <div class="oa-sp-res-card">
+            <b>${won ? (hasNext ? `🏆 ROUND ${sparState.round} K.O. 승리!` : '👑 3라운드 완전 제패! 챔피언!') : '💦 아쉽습니다! 다시 도전해 보세요'}</b>
+            <p>${won ? `획득 보상: +${150 + sparState.round * 50} EXP · 최고 기록 R${Math.max(sparState.round, parseInt(localStorage.getItem('oa_spar_best') || '0', 10) || 0)}` : '상대 경고(!)가 뜰 때 [🛡️ 회피]를 누르면 반격 찬스가 열립니다!'}</p>
+            <div class="oa-sp-res-btns">
+              ${hasNext ? `<button type="button" class="oa-wm-btn ok" data-sp-next>▶ 다음 라운드 (R${sparState.round + 1})</button>` : `<button type="button" class="oa-wm-btn ok" data-sp-retry>🥊 다시 도전</button>`}
+              <button type="button" class="oa-wm-btn" data-sp-exit>× 복싱짐 나가기</button>
+            </div>
+          </div>`;
+        resBox.querySelector('[data-sp-next]')?.addEventListener('click', () => startSparringMatch(sparState.round + 1));
+        resBox.querySelector('[data-sp-retry]')?.addEventListener('click', () => startSparringMatch(1));
+        resBox.querySelector('[data-sp-exit]')?.addEventListener('click', stopSparringMatch);
+      }
+      updateSparHud();
+    }
+
+    function runSparAction(act) {
+      if (!sparState.active || sparState.finished) return;
+      const nowMs = performance.now();
+      const cap = npcs.captain;
+      if (act === 'dodge') {
+        if (sparState.mode === 'warn') {
+          sparState.mode = 'stun';
+          sparState.modeUntil = nowMs + 1900;
+          sparState.nextCrit = true;
+          sparState.gauge = Math.min(100, sparState.gauge + 35);
+          sparState.combo += 1;
+          SFX.fanfare();
+          haptic([20, 25, 40]);
+          if (cap) spawnBurst(cap.x, cap.y - 3, '⚡ PERFECT COUNTER! 다음 타격 2배!', 20);
+        } else {
+          SFX.tap();
+          if (cap) spawnBurst(cap.x, cap.y - 2, '🛡️ 가드 자세', 0);
+        }
+        updateSparHud();
+        return;
+      }
+      const critK = (sparState.nextCrit || sparState.mode === 'stun') ? 1.8 : 1.0;
+      sparState.nextCrit = false;
+      if (act === 'punch') {
+        playCaptainAction('punch');
+        const dmg = Math.round(11 * critK);
+        sparState.rivHp = Math.max(0, sparState.rivHp - dmg);
+        sparState.gauge = Math.min(100, sparState.gauge + 18);
+        sparState.combo += 1;
+        sparState.hitFlashUntil = nowMs + 220;
+        SFX.bagHit(false);
+        spawnBurst(sparState.rx, sparState.ry - 3, `${critK > 1 ? '⚡CRIT ' : ''}-${dmg}`, 0);
+      } else if (act === 'kick') {
+        playCaptainAction('kick');
+        const dmg = Math.round(18 * critK);
+        sparState.rivHp = Math.max(0, sparState.rivHp - dmg);
+        sparState.gauge = Math.min(100, sparState.gauge + 24);
+        sparState.combo += 1;
+        sparState.hitFlashUntil = nowMs + 280;
+        SFX.bagHit(true);
+        spawnBurst(sparState.rx, sparState.ry - 3, `${critK > 1 ? '⚡CRIT ' : ''}-${dmg}`, 0);
+      } else if (act === 'ult' && sparState.gauge >= 100) {
+        sparState.gauge = 0;
+        playCaptainAction('combo3');
+        const dmg = Math.round(52 * critK);
+        sparState.rivHp = Math.max(0, sparState.rivHp - dmg);
+        sparState.combo += 5;
+        sparState.hitFlashUntil = nowMs + 650;
+        sparState.mode = 'stun';
+        sparState.modeUntil = nowMs + 1500;
+        SFX.fanfare();
+        haptic([30, 20, 30, 20, 55]);
+        spawnBurst(sparState.rx, sparState.ry - 3.5, `🔥 필살 30단!! -${dmg}`, 30);
+      }
+      updateSparHud();
+      if (sparState.rivHp <= 0) finishSparringMatch(true);
+    }
+
+    function stopSparringMatch() {
+      sparState.active = false;
+      sparState.finished = true;
+      if (sparState.timerId) { clearInterval(sparState.timerId); sparState.timerId = null; }
+      if (sparState.hudEl) { sparState.hudEl.remove(); sparState.hudEl = null; }
+      stage.classList.remove('oa-sparring');
+      log('🥊 스파링 대전 종료 — 사무실로 복귀합니다.');
+    }
+
+    function startSparringMatch(roundNum = 1) {
+      if (briefingActive) return;
+      stopSparringMatch();
+      stopYuriDance();
+      stopStaffingDance();
+      const rcfg = SPAR_ROUNDS[roundNum - 1] || SPAR_ROUNDS[0];
+      sparState.active = true;
+      sparState.round = rcfg.round;
+      sparState.finished = false;
+      sparState.capHp = 100; sparState.capMaxHp = 100;
+      sparState.rivHp = rcfg.maxHp; sparState.rivMaxHp = rcfg.maxHp;
+      sparState.gauge = 0; sparState.combo = 0; sparState.timeLeft = 60;
+      sparState.mode = 'idle'; sparState.nextCrit = false;
+      sparState.nextActionAt = performance.now() + 2200;
+
+      // 캡틴을 신관 복싱짐 링 왼쪽에 배치 + 카메라 즉시 신관 복싱짐으로 이동!
+      const cap = npcs.captain;
+      if (cap) {
+        cap.customSeat = null; cap.path = []; cap.onArrive = null;
+        cap.x = 132.2; cap.y = 76.5; cap.mode = 'stand'; cap.dir = 'east';
+        cap.bubble = `🥊 R${rcfg.round} ${rcfg.name}! 한 판 붙자!`; cap.bubbleType = 'meet';
+        setTimeout(() => { if (cap.bubble?.includes('한 판')) cap.bubble = ''; }, 2400);
+      }
+      const yr = npcs.yuri;
+      if (yr && !yuriYogaActive) {
+        yr.customSeat = null; yr.path = []; yr.onArrive = null;
+        yr.x = 123.5; yr.y = 75.0; yr.mode = 'stand'; yr.dir = 'east';
+        yr.bubble = '📣 캡틴 파이팅!!'; yr.bubbleType = 'ok';
+      }
+      stage.classList.add('oa-sparring');
+      // 카메라를 신관 복싱짐(캡틴 추적 모드)으로 전환
+      setCamMode('follow');
+
+      const hud = document.createElement('div');
+      hud.className = 'oa-spar-hud';
+      hud.innerHTML = `
+        <div class="oa-sp-top">
+          <div class="oa-sp-side cap">
+            <div class="oa-sp-nm"><b>👑 캡틴</b><span data-sp-cap-txt>100/100</span></div>
+            <div class="oa-sp-hp"><i data-sp-cap-bar style="width:100%"></i></div>
+            <div class="oa-sp-gauge-wrap"><i data-sp-gauge style="width:0%"></i><span>🔥 필살 게이지</span></div>
+          </div>
+          <div class="oa-sp-mid">
+            <b data-sp-time>60s</b>
+            <span data-sp-combo>ROUND ${rcfg.round}/3</span>
+          </div>
+          <div class="oa-sp-side riv">
+            <div class="oa-sp-nm"><span data-sp-riv-txt>${rcfg.maxHp}/${rcfg.maxHp}</span><b data-sp-riv-name>R${rcfg.round} ${rcfg.name}</b></div>
+            <div class="oa-sp-hp riv"><i data-sp-riv-bar style="width:100%"></i></div>
+          </div>
+          <button type="button" class="oa-sp-x" data-sp-close title="스파링 종료">×</button>
+        </div>
+        <div class="oa-sp-result" data-sp-result hidden></div>
+        <div class="oa-sp-ctrls">
+          <button type="button" class="oa-sp-btn punch" data-sp-act="punch">👊 주먹</button>
+          <button type="button" class="oa-sp-btn kick" data-sp-act="kick">🦶 발차기</button>
+          <button type="button" class="oa-sp-btn dodge" data-sp-act="dodge">🛡️ 회피·카운터</button>
+          <button type="button" class="oa-sp-btn ult" data-sp-act="ult" disabled>🔥 필살 30단</button>
+        </div>`;
+      stage.appendChild(hud);
+      sparState.hudEl = hud;
+      hud.querySelector('[data-sp-close]')?.addEventListener('click', stopSparringMatch);
+      hud.querySelectorAll('[data-sp-act]').forEach(b => b.addEventListener('click', () => runSparAction(b.dataset.spAct)));
+      updateSparHud();
+      SFX.fanfare();
+      log(`🥊 신관 복싱짐 스파링 R${rcfg.round} (${rcfg.name}) 시작!`);
+
+      sparState.timerId = setInterval(() => {
+        if (!sparState.active || sparState.finished) return;
+        sparState.timeLeft = Math.max(0, sparState.timeLeft - 1);
+        updateSparHud();
+        if (sparState.timeLeft <= 0) {
+          finishSparringMatch(sparState.capHp >= sparState.rivHp);
+        }
+      }, 1000);
+    }
     root.querySelector('[data-staffing-dance]')?.addEventListener('click', () => staffingSoloDance());
 
     // PC·모바일 공통: 모든 버튼 및 하단 직원 프로필 터치/클릭 시 즉시 클릭음 + 모바일 진동(햅틱) 제공
