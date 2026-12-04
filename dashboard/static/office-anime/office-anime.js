@@ -258,7 +258,7 @@
         imgs.walk[id].yoga = [];
         for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].yoga, i - 1, `/static/office-anime/assets/walk/yuri-yoga-${i}.webp?v=yoga2`);
         imgs.walk[id].dance = [];
-        for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].dance, i - 1, `/static/office-anime/assets/walk/yuri-dance-${i}.webp?v=yd2`);
+        for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].dance, i - 1, `/static/office-anime/assets/walk/yuri-dance-${i}.webp?v=yd3`);
         imgs.walk[id].bench = [];
         for (let i = 1; i <= 4; i++) qLow(imgs.walk[id].bench, i - 1, `/static/office-anime/assets/walk/yuri-bench-${i}.webp?v=yuri2`);
       }
