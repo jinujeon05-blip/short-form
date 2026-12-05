@@ -205,7 +205,7 @@
   .pp-dev { position: relative; padding: 10px; border-radius: 38px; background: #16130f; box-shadow: 0 0 0 1px #3b342b, 0 24px 50px -18px rgba(22,19,15,.55); }
   .pp-dev::before { content: ""; position: absolute; top: 16px; left: 50%; width: 64px; height: 6px; margin-left: -32px; border-radius: 6px; background: #3b342b; z-index: 2; }
   .pp-scr { position: relative; width: calc(375px * var(--s)); height: calc(780px * var(--s)); border-radius: 28px; overflow: hidden; background: #fff; }
-  .pp-scr iframe { width: 375px; height: 780px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; display: block; transition: opacity .2s; }
+  .pp-scr iframe { width: calc(375px + var(--sb, 0px)); height: 780px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; display: block; transition: opacity .2s; }
   .pp-scr.loading iframe { opacity: .35; }
   .pp-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; font-size: 14px; font-weight: 700; color: var(--muted); background: linear-gradient(160deg, #fff, #f3ece2); }
   .pp-empty[hidden] { display: none; }
@@ -600,6 +600,9 @@
     };
     const W = 375, H = 780, box = $("pcPhone"), frame = $("ppFrame"), scr = $("ppScr");
     const byId = Object.fromEntries(STORES.map((s) => [s.id, s]));
+    // PC 브라우저는 미리보기 안에도 스크롤 막대(약 15px)가 생겨 실제 폰보다 좁아진다 → 그만큼 넓히고 막대는 폰 틀 밖으로 잘라 냄(2026-12-05)
+    const sbBox = document.createElement("div"); sbBox.style.cssText = "position:absolute;top:-99px;width:60px;height:60px;overflow:scroll";
+    document.body.appendChild(sbBox); box.style.setProperty("--sb", (sbBox.offsetWidth - sbBox.clientWidth) + "px"); sbBox.remove();
     const fine = matchMedia("(hover: hover) and (pointer: fine)");
     let cur = "", shownLang = "", timer = 0, lastScroll = 0;
     function fit() {
