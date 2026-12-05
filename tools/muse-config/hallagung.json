@@ -1,0 +1,296 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs hallagung --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "한라궁 박닌",
+    "en": "Hallagung"
+  },
+  "phone": "0968 531 086",
+  "address": "Yen Trung, Bac Ninh",
+  "hours": "10:30 – 13:30 · 16:00 – 21:00",
+  "source": "가게 찾기용 (한라궁 박닌 Hallagung K-restaurant, Bac Ninh)",
+  "cats": [
+    [
+      "main-dishes",
+      "Main Dishes",
+      null,
+      "일반요리"
+    ],
+    [
+      "rice-and-soup",
+      "Rice & Soup",
+      null,
+      "식사류"
+    ],
+    [
+      "noodles-and-snacks",
+      "Noodles & Snacks",
+      null,
+      "면·분식류"
+    ],
+    [
+      "grilled-meat",
+      "Grilled Meat",
+      null,
+      "고기류"
+    ],
+    [
+      "chicken",
+      "Chicken",
+      null,
+      "치킨류"
+    ],
+    [
+      "lunch-special",
+      "Lunch Special",
+      null,
+      "점심특선"
+    ],
+    [
+      "drinks-and-alcohol",
+      "Drinks & Alcohol",
+      null,
+      "주류/음료"
+    ]
+  ],
+  "notes": {
+    "일반요리": {
+      "ko": "동태전골·묵은지닭볶음탕은 2시간 전 사전예약",
+      "en": "Pollack Hot Pot and Aged-Kimchi Braised Chicken: please reserve 2 hours ahead",
+      "zh": "冻明太鱼火锅、陈年泡菜炖鸡需提前2小时预订",
+      "ja": "スケトウダラ鍋・熟成キムチの鶏煮込みは2時間前までに要予約",
+      "vi": "Lẩu cá minh thái và gà hầm kim chi lâu năm: vui lòng đặt trước 2 tiếng"
+    },
+    "식사류": {
+      "ko": "보리굴비는 2시간 전 사전예약",
+      "en": "Barley-dried Yellow Croaker: please reserve 2 hours ahead",
+      "zh": "大麦黄鱼干需提前2小时预订",
+      "ja": "ポリグルビは2時間前までに要予約",
+      "vi": "Cá đù vàng khô (Boriguulbi): vui lòng đặt trước 2 tiếng"
+    },
+    "면·분식류": {
+      "ko": "콩국수는 12월~3월 미운영",
+      "en": "Cold Soybean Noodle Soup is not served December–March",
+      "zh": "豆浆冷面12月至3月不供应",
+      "ja": "コングクスは12月〜3月はお休み",
+      "vi": "Mì sữa đậu nành lạnh không phục vụ từ tháng 12 đến tháng 3"
+    },
+    "점심특선": {
+      "ko": "점심 세트 (밥·반찬 포함)",
+      "en": "Lunch set (rice and side dishes included)",
+      "zh": "午餐套餐（含米饭和小菜）",
+      "ja": "ランチセット（ご飯・おかず付き）",
+      "vi": "Suất trưa (kèm cơm và món phụ)"
+    }
+  },
+  "fix": {
+    "어묵탕": {
+      "vi": "Canh chả cá Hàn Quốc (Odeng)"
+    },
+    "떡만두국": {
+      "vi": "Canh bánh gạo và mandu"
+    },
+    "황태해장국": {
+      "vi": "Canh cá minh thái khô"
+    },
+    "목살": {
+      "zh": "梅花肉"
+    },
+    "복분자": {
+      "ja": "ポクブンジャ"
+    },
+    "갈비탕": {
+      "zh": "牛排骨汤"
+    },
+    "튀김만두": {
+      "zh": "炸饺子"
+    },
+    "콩국수": {
+      "en": "Cold Soybean Noodle Soup",
+      "zh": "豆浆冷面",
+      "vi": "Mì sữa đậu nành lạnh"
+    },
+    "콜라/사이다/환타": {
+      "en": "Cola / Sprite-style Soda / Fanta"
+    },
+    "Zero콜라/탄산수": {
+      "en": "Zero Cola / Sparkling Water",
+      "zh": "零度可乐/气泡水",
+      "ja": "ゼロコーラ/炭酸水",
+      "vi": "Cola Zero / Nước có ga"
+    },
+    "양념치킨": {
+      "en": "Yangnyeom (Sweet & Spicy) Fried Chicken",
+      "zh": "甜辣炸鸡",
+      "vi": "Gà rán sốt cay ngọt"
+    },
+    "반반치킨": {
+      "zh": "半甜辣半原味炸鸡"
+    },
+    "윙봉 반반": {
+      "zh": "半甜辣半原味炸鸡翅",
+      "vi": "Cánh gà nửa chiên nửa sốt"
+    },
+    "왕계란말이": {
+      "en": "Giant Rolled Omelette",
+      "zh": "大鸡蛋卷",
+      "ja": "大きな卵焼き",
+      "vi": "Trứng cuộn cỡ lớn"
+    },
+    "왕만두": {
+      "en": "Large Dumplings (Mandu)",
+      "zh": "大饺子",
+      "vi": "Bánh há cảo cỡ lớn"
+    },
+    "오리로스": {
+      "en": "Grilled Duck Breast",
+      "zh": "烤鸭胸肉",
+      "ja": "鴨ロース焼き",
+      "vi": "Thịt vịt nướng"
+    },
+    "뼈해장국": {
+      "ja": "豚の骨付きヘジャンクッ"
+    },
+    "청국장": {
+      "zh": "清曲酱汤"
+    },
+    "육회비빔밥": {
+      "vi": "Cơm trộn thịt bò sống (Yukhoe)"
+    },
+    "차돌된장찌개": {
+      "zh": "牛胸肉大酱汤",
+      "ja": "牛バラ肉のテンジャンチゲ",
+      "vi": "Canh tương đậu nành thịt ba chỉ bò"
+    },
+    "묵은지닭볶음탕": {
+      "zh": "陈年泡菜炖鸡",
+      "vi": "Gà hầm kim chi lâu năm"
+    },
+    "새우부추전": {
+      "zh": "鲜虾韭菜煎饼"
+    },
+    "소주(참이슬·진로이즈백·새로)": {
+      "zh": "烧酒（真露Chamisul、Jinro Is Back、Saero）"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "버섯불고기": "dish1",
+    "제육볶음": "dish2",
+    "뼈해장국": "dish3",
+    "육회비빔밥": "dish4",
+    "후라이드": "dish5",
+    "소내장탕": "dish6",
+    "왕계란말이": "dish7",
+    "해물순두부": "dish8",
+    "삼겹살": "dish9",
+    "부채살": "dish10",
+    "고등어구이": "dish11",
+    "대파육개장": "dish12",
+    "소불고기전골": "dish13",
+    "갈비탕": "dish14",
+    "반반치킨": "dish15"
+  },
+  "page": {
+    "ko": {
+      "tagline": "박닌 옌쭝의 한식당 · 한라궁",
+      "chips": [
+        "한식 정식",
+        "점심특선"
+      ],
+      "team": "한라궁 박닌 메뉴판입니다."
+    },
+    "en": {
+      "tagline": "Korean restaurant in Yen Trung, Bac Ninh",
+      "chips": [
+        "Korean set meals",
+        "Lunch specials"
+      ],
+      "team": "The Hallagung Bac Ninh menu."
+    },
+    "zh": {
+      "tagline": "北宁安忠的韩式餐厅",
+      "chips": [
+        "韩式套餐",
+        "午餐特选"
+      ],
+      "team": "汉拿宫 北宁店 菜单"
+    },
+    "ja": {
+      "tagline": "バクニン・イェンチュンの韓国料理店",
+      "chips": [
+        "韓国定食",
+        "ランチ特選"
+      ],
+      "team": "ハルラグン バクニン店のメニューです。"
+    },
+    "vi": {
+      "tagline": "Nhà hàng Hàn Quốc tại Yên Trung, Bắc Ninh",
+      "chips": [
+        "Cơm Hàn Quốc",
+        "Set trưa đặc biệt"
+      ],
+      "team": "Thực đơn của Hallagung Bắc Ninh.",
+      "desc": "Thực đơn nhà hàng Hàn Quốc Hallagung tại Yên Trung, Bắc Ninh: món nướng, cơm, canh, mì, gà rán và set trưa."
+    }
+  },
+  "register": {
+    "sub": "한식당 · 박닌 옌쭝",
+    "region": "bacninh",
+    "cats": [
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식당",
+      "en": "Korean Restaurant",
+      "zh": "韩式餐厅",
+      "ja": "韓国料理店",
+      "vi": "Nhà hàng Hàn Quốc"
+    },
+    "keywords": "한라궁, 박닌 한식, Hallagung, Bac Ninh Korean restaurant, nhà hàng Hàn Quốc Bắc Ninh",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%ED%95%9C%EB%9D%BC%EA%B6%81+%EB%B0%95%EB%8B%8C+Hallagung+K-restaurant/@21.1986205,105.994071,20z/data=!4m6!3m5!1s0x31350f179e39a295:0xa917773ff13fe2b0!8m2!3d21.1986205!4d105.9942986!16s%2Fg%2F11rdwzsskh?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

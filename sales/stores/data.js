@@ -1369,6 +1369,12 @@ window.STORES = [
     type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" },
     keywords: "해바라기 식당, 박닌 한식당, 뜨선 한식, 다이동, 숯불구이, 24시간, Nhà hàng Hàn Quốc Bắc Ninh, Từ Sơn"
   },
+  { id: "hallagung", name: "한라궁 박닌 Hallagung", sub: "한식당 · 박닌 옌쭝", url: "https://hallagung.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["korean"], tags: ["photos"],
+    address: "Yen Trung, Bac Ninh", map: "https://www.google.com/maps/place/%ED%95%9C%EB%9D%BC%EA%B6%81+%EB%B0%95%EB%8B%8C+Hallagung+K-restaurant/@21.1986205,105.994071,20z/data=!4m6!3m5!1s0x31350f179e39a295:0xa917773ff13fe2b0!8m2!3d21.1986205!4d105.9942986!16s%2Fg%2F11rdwzsskh?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean Restaurant", zh: "韩式餐厅", ja: "韓国料理店" },
+    keywords: "한라궁, 박닌 한식, Hallagung, Bac Ninh Korean restaurant, nhà hàng Hàn Quốc Bắc Ninh"
+  },
 ];
 window.SI = {
   ko: {

@@ -387,6 +387,8 @@ window.DEMOS = [
     name: "조선옥 Joseon Ok", type: { ko: "한식당·고깃집", vi: "Nhà hàng Hàn Quốc nướng", en: "Korean BBQ Restaurant", zh: "韩式烤肉餐厅", ja: "韓国焼肉レストラン" } },
   { id: "huongduong", hidden: true, url: "https://huongduong.qrmenuasia.com", shot: "img/demo-huongduong.jpg", qr: "img/qr-huongduong.svg",
     name: "해바라기 식당 Sunflower Restaurant", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" } },
+  { id: "hallagung", hidden: true, url: "https://hallagung.qrmenuasia.com", shot: "img/demo-hallagung.jpg", qr: "img/qr-hallagung.svg",
+    name: "한라궁 박닌 Hallagung", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean Restaurant", zh: "韩式餐厅", ja: "韓国料理店" } },
 ];
 
 window.T = {

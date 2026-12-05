@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hallagung.qrmenuasia.com/sitemap.xml

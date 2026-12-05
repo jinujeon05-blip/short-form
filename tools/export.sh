@@ -196,6 +196,7 @@ name() {
     migadam) echo "미가담" ;;
     joseonok) echo "조선옥" ;;
     huongduong) echo "해바라기 식당" ;;
+    hallagung) echo "한라궁 박닌" ;;
     *) echo "$1" ;;
   esac
 }

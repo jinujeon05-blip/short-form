@@ -251,6 +251,7 @@ const SHOPS = {
   migadam: { type: 'Restaurant', cuisine: ['Korean', 'Chinese'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   joseonok: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   huongduong: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
+  hallagung: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
 };
 
 const today = new Date().toISOString().slice(0, 10);
