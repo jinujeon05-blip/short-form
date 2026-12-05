@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sakurasushi.qrmenuasia.com/sitemap.xml

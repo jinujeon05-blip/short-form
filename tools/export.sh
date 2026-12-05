@@ -188,6 +188,7 @@ name() {
     hanwadam) echo "한와담" ;;
     tantannoodles) echo "탄탄면공방" ;;
     fourseasons) echo "four seasons" ;;
+    sakurasushi) echo "Sakura Sushi" ;;
     *) echo "$1" ;;
   esac
 }

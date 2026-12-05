@@ -371,6 +371,8 @@ window.DEMOS = [
     name: "탄탄면공방 Tantan Noodles Kitchen", type: { ko: "탄탄면 전문점", vi: "Quán mì tantan", en: "Tantan Noodle Restaurant", zh: "担担面专门店", ja: "坦々麺専門店" } },
   { id: "fourseasons", hidden: true, url: "https://fourseasons.qrmenuasia.com", shot: "img/demo-fourseasons.jpg", qr: "img/qr-fourseasons.svg",
     name: "four seasons four seasons", type: { ko: "한식 주점", vi: "Quán nhậu Hàn Quốc", en: "Korean Pub", zh: "韩式酒馆", ja: "韓国居酒屋" } },
+  { id: "sakurasushi", hidden: true, url: "https://sakurasushi.qrmenuasia.com", shot: "img/demo-sakurasushi.jpg", qr: "img/qr-sakurasushi.svg",
+    name: "Sakura Sushi Sakura Sushi", type: { ko: "일식당", vi: "Nhà hàng Nhật", en: "Japanese Restaurant", zh: "日本料理店", ja: "日本料理店" } },
 ];
 
 window.T = {

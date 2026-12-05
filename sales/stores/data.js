@@ -1321,6 +1321,12 @@ window.STORES = [
     type: { ko: "한식 주점", vi: "Quán nhậu Hàn Quốc", en: "Korean Pub", zh: "韩式酒馆", ja: "韓国居酒屋" },
     keywords: "four seasons, 포시즌, 하노이 한식 주점, 야장, 안주, Korean pub Hanoi, Từ Liêm, quán nhậu Hàn Quốc"
   },
+  { id: "sakurasushi", name: "Sakura Sushi Sakura Sushi", sub: "Nhà hàng Nhật · Kinh Bắc, Bắc Ninh", url: "https://sakurasushi.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["japanese"], tags: ["photos"],
+    address: "68 Trần Quốc Toản, Kinh Bắc, Bắc Ninh", map: "https://www.google.com/maps/place/Nh%C3%A0+h%C3%A0ng+nh%E1%BA%ADt+b%E1%BA%A3n+Sakura+Sushi.Cs1/@21.1766113,106.065177,21z/data=!4m6!3m5!1s0x31350c01eacc981d:0x10d9520bf1e49012!8m2!3d21.1766113!4d106.0653379!16s%2Fg%2F11bv19hrp1!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "일식당", vi: "Nhà hàng Nhật", en: "Japanese Restaurant", zh: "日本料理店", ja: "日本料理店" },
+    keywords: "Sakura Sushi, nhà hàng Nhật Bắc Ninh, sashimi, sushi, ramen, 일식 박닌"
+  },
 ];
 window.SI = {
   ko: {

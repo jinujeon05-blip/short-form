@@ -1,0 +1,208 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs sakurasushi --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "Sakura Sushi",
+    "en": "Sakura Sushi"
+  },
+  "phone": "0977 992 090",
+  "address": "68 Trần Quốc Toản, Kinh Bắc, Bắc Ninh",
+  "hours": "09:30 – 22:00",
+  "source": "가게 찾기용 (Nhà hàng nhật bản Sakura Sushi.Cs1, Bắc Ninh)",
+  "cats": [
+    [
+      "sashimi",
+      "Sashimi",
+      null,
+      "사시미"
+    ],
+    [
+      "set-menu",
+      "Set Menu",
+      null,
+      "세트"
+    ],
+    [
+      "udon-and-donburi",
+      "Udon & Donburi Set",
+      null,
+      "우동·덮밥 세트"
+    ],
+    [
+      "ramen",
+      "Ramen",
+      null,
+      "라멘"
+    ],
+    [
+      "salad-and-snacks",
+      "Salad & Snacks",
+      null,
+      "샐러드·안주"
+    ],
+    [
+      "a-la-carte",
+      "À la Carte",
+      null,
+      "단품"
+    ],
+    [
+      "drinks-dessert-and",
+      "Drinks, Dessert & Alcohol",
+      null,
+      "음료·디저트·주류"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "오야코동 세트": {
+      "ja": "親子丼セット"
+    },
+    "지독지 데리야키 세트": {
+      "ko": "지도리 데리야키 세트"
+    },
+    "멘치 치즈 후라이 세트": {
+      "vi": "Thịt lợn băm tẩm bột chiên phô mai"
+    },
+    "우설 파 소금구이 세트": {
+      "vi": "Lưỡi bò áp chảo, hành lá"
+    },
+    "5종 사시미": {
+      "en": "5-Kind Sashimi Platter (Goshu Mori)",
+      "vi": "Sashimi 5 loại"
+    },
+    "3종 사시미": {
+      "en": "3-Kind Sashimi Platter (Sanshu Mori)",
+      "vi": "Sashimi 3 loại"
+    },
+    "8종 사시미": {
+      "en": "8-Kind Sashimi Platter (Hachi Mori)",
+      "vi": "Sashimi 8 loại"
+    },
+    "카츠니 세트": {
+      "en": "Katsuni Set (Pork Cutlet Simmered in Egg)"
+    },
+    "달콤한 새우 사시미": {
+      "en": "Sweet Shrimp (Amaebi) Sashimi"
+    },
+    "레몬": {
+      "ko": "레몬 음료"
+    },
+    "다사니": {
+      "ko": "다사니 생수"
+    },
+    "장어 카바야키 세트": {
+      "price": 270000
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "파채 돈카츠 세트": "dish1",
+    "오야코동 세트": "dish2",
+    "카츠니 세트": "dish3",
+    "8종 사시미": "dish4"
+  },
+  "priceLabel": "market",
+  "page": {
+    "ko": {
+      "tagline": "정통 일식 사시미·세트·라멘",
+      "chips": [
+        "사시미·세트",
+        "우동·덮밥·라멘"
+      ],
+      "team": "박닌 낀박에 있는 일식당 사쿠라 스시입니다. 신선한 사시미와 다양한 세트 메뉴를 즐겨 보세요."
+    },
+    "en": {
+      "tagline": "Japanese sashimi, set menus and ramen",
+      "chips": [
+        "Sashimi & Sets",
+        "Udon, Donburi & Ramen"
+      ],
+      "team": "Sakura Sushi is a Japanese restaurant in Kinh Bac, Bac Ninh. Enjoy fresh sashimi and a wide range of set menus."
+    },
+    "zh": {
+      "tagline": "日式刺身、套餐与拉面",
+      "chips": [
+        "刺身与套餐",
+        "乌冬·盖饭·拉面"
+      ],
+      "team": "Sakura Sushi 是位于北宁京北的日本料理店，提供新鲜刺身和丰富的套餐。"
+    },
+    "ja": {
+      "tagline": "日本料理の刺身・セット・ラーメン",
+      "chips": [
+        "刺身・セット",
+        "うどん・丼・ラーメン"
+      ],
+      "team": "Sakura Sushi はバクニン省キンバクにある日本料理店です。新鮮な刺身と多彩なセットをお楽しみください。"
+    },
+    "vi": {
+      "tagline": "Sashimi, set và ramen Nhật Bản",
+      "chips": [
+        "Sashimi & Set",
+        "Udon, Donburi & Ramen"
+      ],
+      "team": "Sakura Sushi là nhà hàng Nhật tại Kinh Bắc, Bắc Ninh. Thưởng thức sashimi tươi và nhiều set món đa dạng.",
+      "desc": "Nhà hàng Nhật Bản Sakura Sushi ở Kinh Bắc, Bắc Ninh: sashimi, set menu, udon, donburi, ramen. Xem thực đơn đa ngôn ngữ."
+    }
+  },
+  "register": {
+    "sub": "Nhà hàng Nhật · Kinh Bắc, Bắc Ninh",
+    "region": "bacninh",
+    "cats": [
+      "japanese"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "일식당",
+      "en": "Japanese Restaurant",
+      "zh": "日本料理店",
+      "ja": "日本料理店",
+      "vi": "Nhà hàng Nhật"
+    },
+    "keywords": "Sakura Sushi, nhà hàng Nhật Bắc Ninh, sashimi, sushi, ramen, 일식 박닌",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Japanese",
+      "Sushi"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/Nh%C3%A0+h%C3%A0ng+nh%E1%BA%ADt+b%E1%BA%A3n+Sakura+Sushi.Cs1/@21.1766113,106.065177,21z/data=!4m6!3m5!1s0x31350c01eacc981d:0x10d9520bf1e49012!8m2!3d21.1766113!4d106.0653379!16s%2Fg%2F11bv19hrp1!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}
