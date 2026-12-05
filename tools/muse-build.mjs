@@ -62,11 +62,23 @@ function fmtHours(h) {
   return m ? `${t(m[1], m[2], m[3])} – ${t(m[4], m[5], m[6])}` : String(h || '');
 }
 const slug = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 3).join('-');
-function regionOf(addr) {
+// 주소의 성조·대소문자·띄어쓰기를 빼고 vi·en·ko 이름 어느 것이든 맞으면 그 지역 키(2026-12-05 한라궁 건:
+// 주소가 'Bac Ninh'(성조 없음)이라 'Bắc Ninh'과 안 맞아 TODO → 비서실장이 키 대신 '박닌'을 써 등록에서 멈춤)
+const plain = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC').replace(/đ/g, 'd').replace(/[^a-z0-9가-힣]/g, '');
+function regions() {
   const sb = { window: {} };
   vm.runInNewContext(fs.readFileSync('sales/stores/data.js', 'utf8'), sb);
-  const R = sb.window.REGIONS || {};
-  return Object.keys(R).find((k) => R[k].vi && String(addr).includes(R[k].vi)) || TODO;
+  return sb.window.REGIONS || {};
+}
+function regionOf(addr) {
+  const R = regions(), a = plain(addr);
+  return Object.keys(R).find((k) => k !== 'online' && ['vi', 'en', 'ko'].some((l) => R[k][l] && a.includes(plain(R[k][l])))) || TODO;
+}
+// 설정 region 이 키가 아니라 이름(박닌·Bac Ninh)이면 키로 바꿔 준다 — 못 바꾸면 null
+function regionKey(v) {
+  const R = regions();
+  if (R[v]) return v;
+  return Object.keys(R).find((k) => [k, R[k].vi, R[k].en, R[k].ko].some((x) => x && plain(x) === plain(v))) || null;
 }
 // 로마자(영어·베트남어) 이름이면 brand.en 에 그대로 쓴다(피자 4P's 때 비서실장이 손으로 채움)
 const latin = (s) => !!s && /^[\x20-\x7EÀ-ɏḀ-ỿ’]+$/.test(String(s).trim());
@@ -216,7 +228,8 @@ if (!APPLY) {
   { const td = todos(cfg); // 한 줄에 몇 개씩 + 지금 채워진 값(이름·주소)도 같이 → 설정 파일을 따로 열지 않게
     out.push(`■ 채울 칸(TODO ${td.length}개) — 설정 파일을 cat·node -e 로 다시 열지 말고 이 목록대로 Edit 한 번에:`);
     for (let i = 0; i < td.length; i += 6) out.push('  ' + td.slice(i, i + 6).join(', '));
-    out.push(`  지금 값: brand=${JSON.stringify(cfg.brand)} · register.region=${cfg.register?.region} · og=${cfg.register?.og}`); }
+    out.push(`  지금 값: brand=${JSON.stringify(cfg.brand)} · register.region=${cfg.register?.region} · og=${cfg.register?.og}`);
+    if (cfg.register?.region === TODO) out.push(`  register.region 은 영문 키 하나: ${Object.keys(regions()).join(' ')}`); }
   // 운영 감찰관(agy, 무료)을 뒤에서 바로 켠다 — 표 만들기·담당 맡기기를 비서실장이 하지 않게(2026-11-29 소담 건)
   const insp = `${WORK}/inspect.txt`;
   if (!/\n끝\s*$/.test(fs.existsSync(insp) ? fs.readFileSync(insp, 'utf8') : '')) {
@@ -251,6 +264,10 @@ const left = todos(cfg);
 if (left.length) die('설정에 아직 TODO 가 있음: ' + left.join(', '));
 { const ok = storeCats(), bad = (cfg.register.cats || []).filter((x) => !ok.includes(x));
   if (bad.length || !(cfg.register.cats || []).length) die(`register.cats 가 가게 종류 키가 아님: ${JSON.stringify(cfg.register.cats)} — 이 중에서 고른다: ${ok.join(' ')}`); }
+// 지역도 변환 전에 확인 — 이름(박닌)이면 키(bacninh)로 고쳐 저장, 모르는 값이면 맨 처음에 멈춤(2026-12-05 한라궁 건)
+{ const k = regionKey(cfg.register.region);
+  if (!k) die(`register.region "${cfg.register.region}" 이 지역 키가 아님 — 이 중에서 고른다: ${Object.keys(regions()).join(' ')}`);
+  if (k !== cfg.register.region) { console.log(`■ 설정 region "${cfg.register.region}" → ${k}`); cfg.register.region = k; writeJSON(CFG, cfg); } }
 for (const p of Object.values(cfg.photo || {})) if (!fs.existsSync(`${SHOP}/img/${p}.jpg`)) die(`photo 의 사진이 없음: ${SHOP}/img/${p}.jpg`);
 const out = [];
 let [c, o] = run('node', ['tools/muse-to-menu.mjs', ID]);
