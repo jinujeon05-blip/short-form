@@ -1327,6 +1327,12 @@ window.STORES = [
     type: { ko: "일식당", vi: "Nhà hàng Nhật", en: "Japanese Restaurant", zh: "日本料理店", ja: "日本料理店" },
     keywords: "Sakura Sushi, nhà hàng Nhật Bắc Ninh, sashimi, sushi, ramen, 일식 박닌"
   },
+  { id: "nihontantanramen", name: "Nihon Tantan Ramen Nihon Tantan Ramen", sub: "일본식 탄탄 라멘·덮밥·사시미", url: "https://nihontantanramen.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["japanese","noodle"], tags: ["photos"],
+    address: "75 Đỗ Trọng Vỹ, Kinh Bắc, Bắc Ninh", map: "https://www.google.com/maps/place/Nihon+Tantan+Ramen+B%E1%BA%AFc+Ninh/@21.1775299,106.0668295,21z/data=!4m6!3m5!1s0x31350d000c31b2eb:0xa8ec4a069d852ebe!8m2!3d21.1774139!4d106.0668788!16s%2Fg%2F11wwmy9bk0!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "일식 라멘집", vi: "Quán Ramen Nhật", en: "Japanese Ramen Restaurant", zh: "日式拉面店", ja: "日本式ラーメン店" },
+    keywords: "Nihon Tantan Ramen, 박닌 라멘, 탄탄 라멘, 일식, 덮밥, 사시미, ramen Bắc Ninh, mì tantan, donburi"
+  },
 ];
 window.SI = {
   ko: {

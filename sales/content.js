@@ -373,6 +373,8 @@ window.DEMOS = [
     name: "four seasons four seasons", type: { ko: "한식 주점", vi: "Quán nhậu Hàn Quốc", en: "Korean Pub", zh: "韩式酒馆", ja: "韓国居酒屋" } },
   { id: "sakurasushi", hidden: true, url: "https://sakurasushi.qrmenuasia.com", shot: "img/demo-sakurasushi.jpg", qr: "img/qr-sakurasushi.svg",
     name: "Sakura Sushi Sakura Sushi", type: { ko: "일식당", vi: "Nhà hàng Nhật", en: "Japanese Restaurant", zh: "日本料理店", ja: "日本料理店" } },
+  { id: "nihontantanramen", hidden: true, url: "https://nihontantanramen.qrmenuasia.com", shot: "img/demo-nihontantanramen.jpg", qr: "img/qr-nihontantanramen.svg",
+    name: "Nihon Tantan Ramen Nihon Tantan Ramen", type: { ko: "일식 라멘집", vi: "Quán Ramen Nhật", en: "Japanese Ramen Restaurant", zh: "日式拉面店", ja: "日本式ラーメン店" } },
 ];
 
 window.T = {

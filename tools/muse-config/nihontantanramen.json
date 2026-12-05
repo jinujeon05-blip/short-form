@@ -1,0 +1,177 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs nihontantanramen --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "brand": {
+    "ko": "Nihon Tantan Ramen",
+    "en": "Nihon Tantan Ramen"
+  },
+  "phone": "0989 505 666",
+  "address": "75 Đỗ Trọng Vỹ, Kinh Bắc, Bắc Ninh",
+  "hours": "10:00 – 14:15",
+  "source": "가게 찾기용 (Nihon Tantan Ramen Bắc Ninh, Bắc Ninh)",
+  "cats": [
+    [
+      "ramen",
+      "Ramen",
+      null,
+      "라멘"
+    ],
+    [
+      "rice-bowls",
+      "Rice Bowls",
+      null,
+      "덮밥"
+    ],
+    [
+      "sashimi",
+      "Sashimi",
+      null,
+      "사시미"
+    ],
+    [
+      "rice-rolls",
+      "Rice Rolls",
+      null,
+      "롤"
+    ],
+    [
+      "salads",
+      "Salads",
+      null,
+      "샐러드"
+    ],
+    [
+      "appetizers",
+      "Appetizers",
+      null,
+      "전채"
+    ],
+    [
+      "fried-food",
+      "Fried Food",
+      null,
+      "튀김"
+    ],
+    [
+      "toppings",
+      "Toppings",
+      null,
+      "토핑"
+    ],
+    [
+      "drinks",
+      "Drinks",
+      null,
+      "음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "미꾸라지 초밥": {
+      "ko": "장어 롤"
+    },
+    "연어와뱀장어초밥": {
+      "ko": "연어 장어 롤"
+    },
+    "새우고 연어회": {
+      "ko": "새우 연어 롤",
+      "en": "Shrimp & Salmon Rolls"
+    },
+    "토비코초밥(날치알)": {
+      "en": "Tobiko Rolls",
+      "ja": "とびこ巻き"
+    },
+    "데나무순": {
+      "ko": "대나무순"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "연어 회": "dish1",
+    "소고기 세트덮밥": "dish2",
+    "돈코츠라멘": "dish3",
+    "해초샐러드": "dish4",
+    "테리야끼 닭날개": "dish5",
+    "미소 - 된장 라멘": "dish6",
+    "미꾸라지 초밥": "dish7",
+    "탄탄 라멘": "dish8",
+    "소고기 우동": "dish9",
+    "연어와뱀장어초밥": "dish10",
+    "장어덮밥": "dish11",
+    "닭튀김": "dish12",
+    "연어 샐러드": "dish13",
+    "야키소바": "dish14",
+    "볶음밥": "dish15"
+  },
+  "page": {
+    "ko": {
+      "tagline": "일본식 탄탄 라멘과 덮밥, 사시미를 한 곳에서",
+      "chips": [
+        "탄탄 라멘",
+        "덮밥·사시미"
+      ],
+      "team": "박닌 킨박에서 일본식 라멘과 덮밥을 정성껏 내는 Nihon Tantan Ramen입니다."
+    },
+    "en": {
+      "tagline": "Japanese tantan ramen, rice bowls and sashimi in one place",
+      "chips": [
+        "Tantan Ramen",
+        "Rice Bowls & Sashimi"
+      ],
+      "team": "Nihon Tantan Ramen in Kinh Bắc, Bắc Ninh, serving Japanese ramen and rice bowls with care."
+    },
+    "zh": {
+      "tagline": "日式担担面、盖饭和刺身，一次吃齐",
+      "chips": [
+        "担担拉面",
+        "盖饭·刺身"
+      ],
+      "team": "位于北宁京北的 Nihon Tantan Ramen，用心制作日式拉面和盖饭。"
+    },
+    "ja": {
+      "tagline": "和風担々麺、丼、刺身をひとつの店で",
+      "chips": [
+        "坦々ラーメン",
+        "丼・刺身"
+      ],
+      "team": "バクニン省キンバクで、和風ラーメンと丼を心を込めてお出しする Nihon Tantan Ramen です。"
+    },
+    "vi": {
+      "tagline": "Ramen Tantan Nhật, cơm donburi và sashimi tại một nơi",
+      "chips": [
+        "Ramen Tantan",
+        "Donburi & Sashimi"
+      ],
+      "team": "Nihon Tantan Ramen tại Kinh Bắc, Bắc Ninh, phục vụ ramen và cơm donburi kiểu Nhật.",
+      "desc": "Thực đơn Nihon Tantan Ramen Bắc Ninh: ramen tantan, donburi, sashimi, sushi cuộn, đồ chiên và đồ uống."
+    }
+  },
+  "register": {
+    "sub": "일본식 탄탄 라멘·덮밥·사시미",
+    "region": "bacninh",
+    "cats": [
+      "japanese",
+      "noodle"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "일식 라멘집",
+      "en": "Japanese Ramen Restaurant",
+      "zh": "日式拉面店",
+      "ja": "ラーメン店",
+      "vi": "Quán Ramen Nhật"
+    },
+    "keywords": "Nihon Tantan Ramen, 박닌 라멘, 탄탄 라멘, 일식, 덮밥, 사시미, ramen Bắc Ninh, mì tantan, donburi",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Japanese"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/Nihon+Tantan+Ramen+B%E1%BA%AFc+Ninh/@21.1775299,106.0668295,21z/data=!4m6!3m5!1s0x31350d000c31b2eb:0xa8ec4a069d852ebe!8m2!3d21.1774139!4d106.0668788!16s%2Fg%2F11wwmy9bk0!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}
