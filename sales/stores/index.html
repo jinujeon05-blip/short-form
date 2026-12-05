@@ -197,6 +197,26 @@
   @media (prefers-reduced-motion: reduce) {
     .qrcta, .qrcta-in::after, .qrcta .kick i, .qrcta .phone { animation: none; }
   }
+
+  /* PC 넓은 화면 오른쪽 빈자리: 마우스를 올린 가게의 폰 메뉴판 미리보기 (2026-12-05 캡틴 가-1). 폰·노트북에선 안 보임 */
+  .pcphone { --s: .8; position: fixed; top: 50%; right: 24px; transform: translateY(-50%); z-index: 20; width: calc(375px * var(--s) + 20px); display: flex; flex-direction: column; gap: 10px; }
+  .pcphone[hidden] { display: none; }
+  .pp-cap { align-self: center; padding: 5px 12px; border-radius: 99px; background: #fff; border: 1px solid var(--line); font-size: 13px; font-weight: 800; color: var(--ink-2); letter-spacing: -.2px; }
+  .pp-dev { position: relative; padding: 10px; border-radius: 38px; background: #16130f; box-shadow: 0 0 0 1px #3b342b, 0 24px 50px -18px rgba(22,19,15,.55); }
+  .pp-dev::before { content: ""; position: absolute; top: 16px; left: 50%; width: 64px; height: 6px; margin-left: -32px; border-radius: 6px; background: #3b342b; z-index: 2; }
+  .pp-scr { position: relative; width: calc(375px * var(--s)); height: calc(780px * var(--s)); border-radius: 28px; overflow: hidden; background: #fff; }
+  .pp-scr iframe { width: 375px; height: 780px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; display: block; transition: opacity .2s; }
+  .pp-scr.loading iframe { opacity: .35; }
+  .pp-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; font-size: 14px; font-weight: 700; color: var(--muted); background: linear-gradient(160deg, #fff, #f3ece2); }
+  .pp-empty[hidden] { display: none; }
+  .pp-empty span { display: block; font-size: 34px; margin-bottom: 8px; }
+  .pp-foot { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 8px 10px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .pp-foot[hidden] { display: none; }
+  .pp-foot img { width: 64px; height: 64px; flex: none; }
+  .pp-foot img[hidden] { display: none; }
+  .pp-foot div { min-width: 0; font-size: 12px; color: var(--muted); line-height: 1.35; }
+  .pp-foot b { display: block; font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pp-foot a { color: var(--accent); font-weight: 700; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -269,6 +289,11 @@
   </section>
 </main>
 <footer>© QR Menu</footer>
+<aside class="pcphone" id="pcPhone" hidden>
+  <div class="pp-cap" id="ppCap"></div>
+  <div class="pp-dev"><div class="pp-scr" id="ppScr"><iframe id="ppFrame" tabindex="-1"></iframe><div class="pp-empty" id="ppEmpty"></div></div></div>
+  <div class="pp-foot" id="ppFoot" hidden><img id="ppQr" alt=""><div><b id="ppName"></b><span id="ppHint"></span> <a id="ppOpen" target="_blank" rel="noopener"></a></div></div>
+</aside>
 <a class="qrfab off" id="qrFab" href="#qrcta"><span aria-hidden="true">💬</span><span id="qrFabText"></span></a>
 <script src="/content.js"></script>
 <script src="/stores/dasan.js"></script>
@@ -369,7 +394,7 @@
       const menuUrl = `${s.url}/?lang=${lang}`;
       const map = s.map || (s.address ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.name + " " + s.address) : null);
       const tags = s.tags.map((k) => `<span class="${k}">${esc(L(TAGS[k], lang))}</span>`).join("");
-      return `<article class="store">
+      return `<article class="store" data-id="${esc(s.id)}">
         <a class="shot" href="${esc(menuUrl)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/demo-${esc(s.id)}.jpg" alt="${esc(s.name)}" loading="lazy"></a>
         <div class="info">
           <h2>${esc(s.name)}</h2>
@@ -560,6 +585,68 @@
   });
   $("reset").addEventListener("click", () => { state.q = state.region = state.cat = ""; $("q").value = ""; renderList(); });
   render();
+</script>
+<script>
+  // ── PC 폰 미리보기 (2026-12-05 캡틴 가-1) ──
+  // 넓은 PC 화면(목록 오른쪽 빈자리에 폰이 들어갈 때)에서만 보인다. 가게 카드에 마우스를 올리면 그 가게 메뉴판을 폰 크기로 띄운다.
+  // 처음엔 아무것도 불러오지 않는다(마우스를 올린 뒤에만). 미리보기 방문은 utm_source=pcpreview 로 보내 방문 기록에서 뺀다(sales/api/hit.js), 운영자 팝업은 nopop 으로 끈다.
+  (function () {
+    const PP = {
+      ko: { cap: "📱 폰에서 보이는 메뉴판", empty: "가게에 마우스를 올리면<br>폰 메뉴판을 여기서 미리 볼 수 있어요", hint: "휴대폰 카메라로 찍으면 바로 열려요.", open: "새 창 →" },
+      vi: { cap: "📱 Thực đơn trên điện thoại", empty: "Di chuột lên một quán<br>để xem trước thực đơn trên điện thoại", hint: "Quét bằng camera điện thoại để mở.", open: "Mở →" },
+      en: { cap: "📱 How it looks on a phone", empty: "Hover over a place<br>to preview its menu on a phone", hint: "Scan with your phone camera to open.", open: "Open →" },
+      zh: { cap: "📱 手机上的菜单", empty: "将鼠标移到店铺上<br>即可在这里预览手机菜单", hint: "用手机相机扫描即可打开。", open: "打开 →" },
+      ja: { cap: "📱 スマホで見るメニュー", empty: "お店にマウスを乗せると<br>スマホのメニューをここで見られます", hint: "スマホのカメラで読み取ると開きます。", open: "開く →" },
+    };
+    const W = 375, H = 780, box = $("pcPhone"), frame = $("ppFrame"), scr = $("ppScr");
+    const byId = Object.fromEntries(STORES.map((s) => [s.id, s]));
+    const fine = matchMedia("(hover: hover) and (pointer: fine)");
+    let cur = "", shownLang = "", timer = 0, lastScroll = 0;
+    function fit() {
+      const gap = (innerWidth - 1040) / 2; // .wrap 오른쪽 빈자리
+      const s = Math.min((gap - 48) / (W + 20), (innerHeight - 200) / (H + 20), 0.9);
+      const on = fine.matches && s >= 0.6;
+      box.hidden = !on;
+      if (on) { box.style.setProperty("--s", s.toFixed(3)); box.style.right = Math.max(12, (gap - (W * s + 20)) / 2) + "px"; }
+    }
+    function text() {
+      const t = PP[lang] || PP.en;
+      $("ppCap").textContent = t.cap;
+      $("ppEmpty").innerHTML = '<div><span aria-hidden="true">👆</span>' + t.empty + "</div>";
+      $("ppHint").textContent = t.hint;
+      $("ppOpen").textContent = t.open;
+      frame.title = t.cap;
+    }
+    function show(id) {
+      const s = byId[id];
+      if (!s || box.hidden || (id === cur && lang === shownLang)) return;
+      cur = id; shownLang = lang;
+      scr.classList.add("loading");
+      frame.src = s.url + "/?lang=" + lang + "&nopop&utm_source=pcpreview";
+      $("ppEmpty").hidden = true;
+      $("ppFoot").hidden = false;
+      $("ppName").textContent = s.name;
+      $("ppOpen").href = s.url + "/?lang=" + lang;
+      const qr = $("ppQr"); qr.hidden = false; qr.alt = "QR " + s.name;
+      qr.onerror = () => { qr.hidden = true; }; // QR 그림이 없는 가게는 글만
+      qr.src = "/img/qr-" + s.id + ".svg";
+    }
+    frame.addEventListener("load", () => scr.classList.remove("loading"));
+    function pick(e) {
+      const a = e.target.closest && e.target.closest("article.store");
+      if (!a || (e.type !== "focusin" && Date.now() - lastScroll < 400)) return; // 휠로 내리는 중 마우스 밑을 지나간 카드는 무시
+      clearTimeout(timer);
+      timer = setTimeout(() => show(a.dataset.id), e.type === "focusin" ? 0 : 220); // 마우스가 지나가기만 한 카드는 안 불러옴
+    }
+    $("grid").addEventListener("mouseover", pick);
+    $("grid").addEventListener("focusin", pick);
+    $("grid").addEventListener("mouseleave", () => clearTimeout(timer));
+    new MutationObserver(() => { text(); if (cur) show(cur); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    addEventListener("scroll", () => { lastScroll = Date.now(); clearTimeout(timer); }, { passive: true });
+    addEventListener("resize", fit);
+    if (fine.addEventListener) fine.addEventListener("change", fit);
+    text(); fit();
+  })();
 </script>
 <script src="/lang-menu.js"></script>
 

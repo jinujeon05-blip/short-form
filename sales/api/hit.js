@@ -30,6 +30,7 @@ module.exports = async (req, res) => {
       await put(`pev/${date}/${pshop}/${ev}.${L.visitorId(ip, ua, date, pshop)}.${require('crypto').randomBytes(3).toString('hex')}`, '1', { access: 'public', addRandomSuffix: false, contentType: 'text/plain' });
       return res.status(204).end();
     }
+    if (String(b.s || '') === 'pcpreview') return res.status(204).end(); // 가게 찾기 PC 폰 미리보기(2026-12-05)는 방문으로 안 셈
     const shop = L.shopFrom(String(b.h || '').slice(0, 80), String(b.p || '').slice(0, 120));
     if (!shop) return res.status(204).end();
     const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim();
