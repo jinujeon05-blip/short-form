@@ -1,0 +1,260 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs baekjegalbi --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "백제갈비",
+    "en": "Baekje Galbi"
+  },
+  "phone": "02473058868",
+  "address": "Five Stars, Lô TT3- nhà C6, C7, C16, C17, Khu đô thị, ngõ 176, Đình Thôn, Đình 1, Hà Nội",
+  "hours": "11:30 – 14:00 · 17:00 – 22:00 · 11:30 – 22:00",
+  "source": "가게 찾기용 (백제갈비, Hà Nội)",
+  "cats": [
+    [
+      "set-menus",
+      "Set Menus",
+      null,
+      "세트"
+    ],
+    [
+      "marinated-bbq",
+      "Marinated BBQ",
+      null,
+      "양념구이"
+    ],
+    [
+      "beef",
+      "Beef",
+      null,
+      "소고기"
+    ],
+    [
+      "steak",
+      "Steak",
+      null,
+      "스테이크"
+    ],
+    [
+      "appetizer",
+      "Appetizer",
+      null,
+      "전채"
+    ],
+    [
+      "hot-pot",
+      "Hot Pot",
+      null,
+      "전골류"
+    ],
+    [
+      "meals",
+      "Meals",
+      null,
+      "식사"
+    ],
+    [
+      "noodles",
+      "Noodles",
+      null,
+      "면류"
+    ],
+    [
+      "lunch-set",
+      "Lunch Set",
+      null,
+      "점심정식"
+    ],
+    [
+      "wine",
+      "Wine",
+      null,
+      "와인"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "등심 즉석 양념구이": {
+      "zh": "现腌牛眼肉"
+    },
+    "장어 양념 (데리야끼소스)": {
+      "zh": "照烧鳗鱼",
+      "ja": "うなぎの照り焼き"
+    },
+    "생야채 버섯불고기": {
+      "vi": "Bò Bulgogi rau tươi và nấm"
+    },
+    "꽃갈비살 프라임": {
+      "en": "Boneless Flower Short Ribs Prime",
+      "vi": "Sườn bò không xương Prime"
+    },
+    "로스구이": {
+      "en": "Grilled Beef Loin (Roseu-gui)"
+    },
+    "차돌박이 양파무침": {
+      "en": "Beef Brisket & Onion Salad"
+    },
+    "참치 타타키": {
+      "zh": "炙烤金枪鱼"
+    },
+    "메밀전": {
+      "vi": "Bánh kiều mạch rán"
+    },
+    "사골 우거지탕": {
+      "ja": "牛骨と干し菜のスープ"
+    },
+    "양곰탕": {
+      "ja": "牛の胃袋コムタン"
+    },
+    "뚝배기 불고기": {
+      "ja": "土鍋プルコギ"
+    },
+    "즉석 가마솥밥": {
+      "en": "Freshly Cooked Pot Rice",
+      "zh": "现煮釜饭",
+      "ja": "炊き立て釜飯"
+    },
+    "냉이 된장찌개 (후식)": {
+      "en": "Shepherd's Purse Soybean Stew (After-meal Add-on)",
+      "vi": "Canh đậu tương rau tề (dùng sau bữa nướng)"
+    },
+    "회냉면": {
+      "ja": "刺身冷麺",
+      "vi": "Mì trộn gỏi cá"
+    },
+    "회냉면 (小)": {
+      "ja": "刺身冷麺（小）",
+      "vi": "Mì trộn gỏi cá (nhỏ)"
+    },
+    "평양식 메밀 물냉면/비빔냉면 (후식)": {
+      "en": "Pyongyang Buckwheat Noodles (After-meal Add-on)",
+      "vi": "Mì lạnh/trộn kiều mạch (dùng sau bữa nướng)"
+    },
+    "우렁 비빔밥 + 솥밥": {
+      "ja": "タニシビビンバ＋釜飯"
+    },
+    "콜리 솔라체 네그로아마로 (이탈리아)": {
+      "zh": "COLI SOLACE NEGROAMARO | 意大利",
+      "ja": "COLI SOLACE NEGROAMARO | イタリア",
+      "vi": "COLI SOLACE NEGROAMARO | Ý"
+    },
+    "아스트랄레 비노 디탈리아 로쏘 (이탈리아)": {
+      "zh": "ASTRALE VINO D'ITALIA ROSSO | 意大利",
+      "ja": "ASTRALE VINO D'ITALIA ROSSO | イタリア",
+      "vi": "ASTRALE VINO D'ITALIA ROSSO | Ý"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "백제 스페셜": "dish1",
+    "백제 프리미엄 SET": "dish2",
+    "육회": "dish3",
+    "소고기전": "dish4",
+    "육회초밥": "dish5",
+    "평양메밀물냉면": "dish6",
+    "토마호크 스테이크 PRIME (550~600g)": "dish7"
+  },
+  "priceLabel": "ask",
+  "page": {
+    "ko": {
+      "tagline": "정성으로 구운 프리미엄 소고기·양념갈비",
+      "chips": [
+        "양념갈비·소고기 구이",
+        "점심정식 · 냉면"
+      ],
+      "team": "백제갈비는 하노이 Five Stars에서 갈비와 소고기 구이, 전골, 냉면을 정성껏 내는 한식당입니다."
+    },
+    "en": {
+      "tagline": "Premium Korean galbi and beef, grilled with care",
+      "chips": [
+        "Marinated galbi & beef BBQ",
+        "Lunch sets · Cold noodles"
+      ],
+      "team": "Baekje Galbi at Five Stars, Hanoi serves Korean galbi, premium beef BBQ, hot pots and cold noodles."
+    },
+    "zh": {
+      "tagline": "用心烤制的韩式排骨与优质牛肉",
+      "chips": [
+        "腌制排骨·牛肉烧烤",
+        "午市套餐·冷面"
+      ],
+      "team": "百济排骨位于河内Five Stars，提供韩式排骨、优质牛肉烧烤、火锅和冷面。"
+    },
+    "ja": {
+      "tagline": "心を込めて焼く韓国式カルビと上質な牛肉",
+      "chips": [
+        "味付けカルビ・牛肉焼肉",
+        "ランチセット・冷麺"
+      ],
+      "team": "ハノイFive Starsのペクジェカルビは、韓国式カルビ、牛肉焼肉、鍋、冷麺をご提供する韓国料理店です。"
+    },
+    "vi": {
+      "tagline": "Sườn bò và thịt bò Hàn Quốc nướng tận tâm",
+      "chips": [
+        "Sườn ướp & bò nướng",
+        "Set trưa · Mì lạnh"
+      ],
+      "team": "Baekje Galbi tại Five Stars, Hà Nội phục vụ sườn bò Hàn Quốc, bò nướng cao cấp, lẩu và mì lạnh.",
+      "desc": "Baekje Galbi (백제갈비) – nhà hàng Hàn Quốc tại Đình Thôn, Hà Nội: sườn bò ướp, bò nướng, lẩu, mì lạnh. Xem thực đơn QR 5 ngôn ngữ."
+    }
+  },
+  "register": {
+    "sub": "Hanoi · Korean galbi & beef BBQ",
+    "region": "hanoi",
+    "cats": [
+      "bbq",
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식 갈비·소고기 구이",
+      "en": "Korean galbi & beef BBQ",
+      "zh": "韩式排骨·牛肉烧烤",
+      "ja": "韓国式カルビ焼肉",
+      "vi": "Nhà hàng sườn bò nướng Hàn Quốc"
+    },
+    "keywords": "백제갈비, Baekje Galbi, 하노이 갈비, 한식당, Korean BBQ Hanoi, Đình Thôn",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EB%B0%B1%EC%A0%9C%EA%B0%88%EB%B9%84/@21.0178168,105.7750375,19z/data=!4m6!3m5!1s0x313455b71df544db:0x24508073905eaf5a!8m2!3d21.0183763!4d105.7755052!16s%2Fg%2F11h3c7hkhd?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

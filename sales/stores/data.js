@@ -1375,6 +1375,12 @@ window.STORES = [
     type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean Restaurant", zh: "韩式餐厅", ja: "韓国料理店" },
     keywords: "한라궁, 박닌 한식, Hallagung, Bac Ninh Korean restaurant, nhà hàng Hàn Quốc Bắc Ninh"
   },
+  { id: "baekjegalbi", name: "백제갈비 Baekje Galbi", sub: "Hanoi · Korean galbi & beef BBQ", url: "https://baekjegalbi.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bbq","korean"], tags: ["photos"],
+    address: "Five Stars, Lô TT3- nhà C6, C7, C16, C17, Khu đô thị, ngõ 176, Đình Thôn, Đình 1, Hà Nội", map: "https://www.google.com/maps/place/%EB%B0%B1%EC%A0%9C%EA%B0%88%EB%B9%84/@21.0178168,105.7750375,19z/data=!4m6!3m5!1s0x313455b71df544db:0x24508073905eaf5a!8m2!3d21.0183763!4d105.7755052!16s%2Fg%2F11h3c7hkhd?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식 갈비·소고기 구이", vi: "Nhà hàng sườn bò nướng Hàn Quốc", en: "Korean galbi & beef BBQ", zh: "韩式排骨烧烤", ja: "韓国式カルビ焼肉" },
+    keywords: "백제갈비, Baekje Galbi, 하노이 갈비, 한식당, Korean BBQ Hanoi, Đình Thôn"
+  },
 ];
 window.SI = {
   ko: {

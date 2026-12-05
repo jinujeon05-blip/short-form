@@ -389,6 +389,8 @@ window.DEMOS = [
     name: "해바라기 식당 Sunflower Restaurant", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" } },
   { id: "hallagung", hidden: true, url: "https://hallagung.qrmenuasia.com", shot: "img/demo-hallagung.jpg", qr: "img/qr-hallagung.svg",
     name: "한라궁 박닌 Hallagung", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean Restaurant", zh: "韩式餐厅", ja: "韓国料理店" } },
+  { id: "baekjegalbi", hidden: true, url: "https://baekjegalbi.qrmenuasia.com", shot: "img/demo-baekjegalbi.jpg", qr: "img/qr-baekjegalbi.svg",
+    name: "백제갈비 Baekje Galbi", type: { ko: "한식 갈비·소고기 구이", vi: "Nhà hàng sườn bò nướng Hàn Quốc", en: "Korean galbi & beef BBQ", zh: "韩式排骨烧烤", ja: "韓国式カルビ焼肉" } },
 ];
 
 window.T = {
