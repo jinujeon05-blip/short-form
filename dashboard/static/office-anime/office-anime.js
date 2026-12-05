@@ -251,6 +251,9 @@
         // 캡틴·유리 하이파이브 4초 48프레임(두 사람이 한 장에 들어 있는 투명 그림, 12fps)
         imgs.walk[id].highfive = [];
         for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].highfive, i - 1, `/static/office-anime/assets/walk/highfive-${i}.webp?v=hf1`);
+        // 캡틴·비서실장 하이파이브(2026-12-05): 비서실장이 뒤돌아 있던 첫 장면을 캡틴 쪽을 보게 고친 48프레임
+        imgs.walk[id].highfive2 = [];
+        for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].highfive2, i - 1, `/static/office-anime/assets/walk/highfive2-${i}.webp?v=hf2`);
       }
       // 유리 수행비서 대기 24프레임 x2(기존 + 스마트폰/머리 넘기기 신규) + 요가·필라테스 48프레임 + 복싱짐 벤치 4컷
       if (id === 'yuri') {
@@ -264,6 +267,9 @@
         for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].yoga, i - 1, `/static/office-anime/assets/walk/yuri-yoga-${i}.webp?v=yoga2`);
         imgs.walk[id].dance = [];
         for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].dance, i - 1, `/static/office-anime/assets/walk/yuri-dance-${i}.webp?v=yd3`);
+        // 유리 댄스2(2026-12-05): 가방이 2개로 보이던 구간에서 한 개를 지운 48프레임(전용 음악 dance-yuri2)
+        imgs.walk[id].dance2 = [];
+        for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].dance2, i - 1, `/static/office-anime/assets/walk/yuri-dance2-${i}.webp?v=yd2a`);
         imgs.walk[id].bench = [];
         for (let i = 1; i <= 4; i++) qLow(imgs.walk[id].bench, i - 1, `/static/office-anime/assets/walk/yuri-bench-${i}.webp?v=yuri2`);
       }
@@ -392,7 +398,7 @@
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></i>
               <span>솔로</span>
             </button>
-            <button type="button" class="oa-sk sk-ydance" data-yuri-dance title="수행비서 유리 댄스 (전용 BGM 박자 동기화)">
+            <button type="button" class="oa-sk sk-ydance" data-yuri-dance title="수행비서 유리 댄스 (누를 때마다 댄스1 ↔ 댄스2)">
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></i>
               <span>유리춤</span>
             </button>
@@ -400,7 +406,7 @@
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></i>
               <span>인력춤</span>
             </button>
-            <button type="button" class="oa-sk sk-hifive" data-hifive title="캡틴·유리 하이파이브 (4초)">
+            <button type="button" class="oa-sk sk-hifive" data-hifive title="하이파이브 (4초, 누를 때마다 유리 ↔ 비서실장)">
               <i class="oa-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></svg></i>
               <span>하이파이브</span>
             </button>
@@ -1409,7 +1415,7 @@
       const c = ensureAudio();
       if (!c) return;
       stopDanceMusic();
-      const key = who === 'inspector' ? 'dance-inspector' : who === 'reader' ? 'dance-reader' : who === 'yuri' ? 'dance-yuri' : who === 'staffing' ? 'dance-staffing' : 'dance-claude';
+      const key = who === 'yuri2' ? 'dance-yuri2' : who === 'inspector' ? 'dance-inspector' : who === 'reader' ? 'dance-reader' : who === 'yuri' ? 'dance-yuri' : who === 'staffing' ? 'dance-staffing' : 'dance-claude';
       if (!danceBufs[key]) {
         const probe = document.createElement('audio');
         const vTag = key === 'dance-yuri' ? '2' : '1';
@@ -1434,7 +1440,7 @@
       const src = c.createBufferSource();
       src.buffer = buf;
       const g = c.createGain();
-      g.gain.setValueAtTime((who === 'yuri' || who === 'staffing') ? 1.05 : 0.85, c.currentTime);
+      g.gain.setValueAtTime((who === 'yuri' || who === 'yuri2' || who === 'staffing') ? 1.05 : 0.85, c.currentTime);
       src.connect(g); g.connect(c.destination);
       src.onended = () => {
         if (danceSrc === src) danceSrc = null;
@@ -3581,11 +3587,18 @@
 
     // ---------------------------------------------------------------- 렌더링 (실측 책상 경계 클리핑 + 의자 실루엣 마스크!)
     // ✋ 캡틴·유리 하이파이브(2026-12-04): 두 사람이 한 장에 담긴 48프레임(521×511)을 캡틴 발 위치에 맞춰 얹고, 그동안 개별 그림은 숨김
-    const HF = { fps: 12, n: 48, capFootX: 77.5, capFootY: 504, yuriFootX: 412.5, capH: 496, clapAt: 2.3 };
+    const YD2_K = 1.0; // 유리 댄스2 그림 배율(기존 댄스 1.17 기준으로 몸 크기를 맞춤)
+    // 상대(partner)마다 그림 묶음이 다름: yuri=highfive, claude(비서실장)=highfive2 (누를 때마다 번갈아)
+    const HF_SETS = {
+      yuri:   { key: 'highfive',  fps: 12, n: 48, capFootX: 77.5, capFootY: 504, yuriFootX: 412.5, capH: 496, clapAt: 2.3 },
+      claude: { key: 'highfive2', fps: 12, n: 48, capFootX: 71.5, capFootY: 523, yuriFootX: 394.1, capH: 496, clapAt: 2.4 },
+    };
+    let HF = HF_SETS.yuri;
+    let hfPartnerId = 'yuri', hfNextPartner = 'yuri';
     let hfState = null; // { start, x, y, sign(+1 유리가 오른쪽, -1 왼쪽) }
     const hfGapPct = () => (HF.yuriFootX - HF.capFootX) * (STAND_H_MALE / HF.capH) / W * 100; // 두 사람 발 사이 간격(화면 가로 %)
     function drawHighFive(t) {
-      const st = hfState, frames = imgs.walk.captain?.highfive;
+      const st = hfState, frames = imgs.walk.captain?.[HF.key];
       if (!st || !frames?.length) return;
       const idx = Math.min(HF.n - 1, Math.max(0, Math.floor((t - st.start) * HF.fps)));
       const im = frames[idx] || frames.find(f => f && f.naturalWidth);
@@ -3595,7 +3608,7 @@
       const sh = (x, h) => { ctx.beginPath(); ctx.ellipse(x, cy + 6, 26 * h / 164, 7.5 * h / 164, 0, 0, Math.PI * 2); ctx.fill(); };
       ctx.save();
       ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
-      sh(cx, standPx('captain')); sh(cx + st.sign * (HF.yuriFootX - HF.capFootX) * k, standPx('yuri'));
+      sh(cx, standPx('captain')); sh(cx + st.sign * (HF.yuriFootX - HF.capFootX) * k, standPx(hfPartnerId));
       ctx.translate(cx, cy);
       ctx.scale(st.sign, 1);
       ctx.drawImage(im, -HF.capFootX * k, -HF.capFootY * k, im.naturalWidth * k, im.naturalHeight * k);
@@ -3607,7 +3620,7 @@
     const WRITE_CLIP = 0.49;
     function drawNpc(n, t) {
       if (n.hidden) return;
-      if (hfState && (n.id === 'captain' || n.id === 'yuri')) { if (n.id === 'captain') drawHighFive(t); return; } // 하이파이브 중엔 한 장짜리 그림으로 대신
+      if (hfState && (n.id === 'captain' || n.id === hfPartnerId)) { if (n.id === 'captain') drawHighFive(t); return; } // 하이파이브 중엔 한 장짜리 그림으로 대신
       const cfg = CHARS[n.id];
       const wset = imgs.walk[n.id];
       if (!wset) return;
@@ -3649,7 +3662,7 @@
           const eLen = wset[n.emote]?.length || 12;
           if (n.emote === 'yoga') {
             fIdx = Math.floor(elapsed * 3.2) % eLen;
-          } else if ((n.id === 'yuri' || n.id === 'staffing') && n.emote === 'dance') {
+          } else if ((n.id === 'yuri' && n.emote === 'dance2') || ((n.id === 'yuri' || n.id === 'staffing') && n.emote === 'dance')) {
             // 유리·인력공급팀 댄스 48프레임 = 10.027초 배경음 박자에 1:1 정밀 동기화!
             fIdx = Math.min(eLen - 1, Math.floor(elapsed * (eLen / 10.027)));
           } else if (eLen <= 4) {
@@ -3799,7 +3812,7 @@
 
       const cx = (n.x / 100) * W;
       const cy = (n.y / 100) * H;
-      const targetH = standPx(n.id) * ((kicking && (fightKey === 'combo' || fightKey === 'baek' || fightKey === 'combo3')) ? 1.28 : (n.id === 'sua' && dirKey === 'stretch') ? 1.126 : (n.id === 'yuri' && dirKey === 'yoga') ? 0.74 : (n.id === 'yuri' && dirKey === 'dance') ? 1.17 : (n.id === 'staffing' && dirKey === 'dance') ? 1.11 : 1.0);
+      const targetH = standPx(n.id) * ((kicking && (fightKey === 'combo' || fightKey === 'baek' || fightKey === 'combo3')) ? 1.28 : (n.id === 'sua' && dirKey === 'stretch') ? 1.126 : (n.id === 'yuri' && dirKey === 'yoga') ? 0.74 : (n.id === 'yuri' && dirKey === 'dance') ? 1.17 : (n.id === 'yuri' && dirKey === 'dance2') ? YD2_K : (n.id === 'staffing' && dirKey === 'dance') ? 1.11 : 1.0);
       const sizeK = targetH / 164; // 그림자 크기도 키에 맞춤
       const targetW = targetH * (im.naturalWidth / im.naturalHeight);
       const bob = walking ? Math.sin(n.walkDist * 1.1) * 1.8 : 0;
@@ -3839,7 +3852,7 @@
         // 이음매 1.5px 살짝 겹쳐 틈새 0%
         ctx.drawImage(im, 0, 0, iw, srcSplit + 2, -upW / 2, -dstLowerH - upH + 1.5, upW, upH + 1.5);
       } else {
-        const footOffset = (n.id === 'yuri' && dirKey === 'dance') ? targetH * 0.04 : (n.id === 'staffing' && dirKey === 'dance') ? targetH * 0.013 : 0;
+        const footOffset = (n.id === 'yuri' && dirKey === 'dance2') ? targetH * 0.011 : (n.id === 'yuri' && dirKey === 'dance') ? targetH * 0.04 : (n.id === 'staffing' && dirKey === 'dance') ? targetH * 0.013 : 0;
         ctx.drawImage(im, -targetW / 2, -targetH + footOffset, targetW, targetH);
       }
       ctx.restore();
@@ -8379,6 +8392,7 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
     }
 
     let yuriDanceTimer = null;
+    let yuriNextDance = 'dance';
     const yuriDanceBtn = root.querySelector('[data-yuri-dance]');
     function stopYuriDance() {
       if (yuriDanceTimer) { clearTimeout(yuriDanceTimer); yuriDanceTimer = null; }
@@ -8386,7 +8400,7 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       yuriDanceBtn?.classList.remove('on');
       const yr = npcs.yuri;
       if (!yr) return;
-      if (yr.mode === 'emote' && yr.emote === 'dance') {
+      if (yr.mode === 'emote' && (yr.emote === 'dance' || yr.emote === 'dance2')) {
         stopDanceMusic();
         yr.emote = null; yr.emoteLoop = false; yr.mode = 'stand'; yr.dir = 'front'; yr.bubble = '';
       }
@@ -8395,7 +8409,7 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       if (briefingActive) return false;
       const yr = npcs.yuri;
       if (!yr) return false;
-      if (yuriDanceActive || yuriDanceTimer || (yr.mode === 'emote' && yr.emote === 'dance')) {
+      if (yuriDanceActive || yuriDanceTimer || (yr.mode === 'emote' && (yr.emote === 'dance' || yr.emote === 'dance2'))) {
         stopYuriDance();
         log('💃 수행비서 유리 댄스 종료 — 다시 캡틴을 수행합니다.');
         return true;
@@ -8409,6 +8423,8 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
         if (st) { yr.x = st[0]; yr.y = st[1]; }
       }
       const pos = getSpotNearCaptain();
+      const danceKey = yuriNextDance; // 누를 때마다 댄스 ↔ 댄스2 번갈아
+      yuriNextDance = danceKey === 'dance' ? 'dance2' : 'dance';
       yuriDanceActive = true;
       yuriDanceBtn?.classList.add('on');
       yr.emote = null; yr.emoteLoop = false;
@@ -8416,11 +8432,11 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       const startDanceNow = () => {
         if (!yuriDanceActive || briefingActive) { yuriDanceActive = false; yuriDanceBtn?.classList.remove('on'); return; }
         yr.dir = 'front';
-        yr.mode = 'emote'; yr.emote = 'dance'; yr.emoteLoop = false;
+        yr.mode = 'emote'; yr.emote = danceKey; yr.emoteLoop = false;
         yr.emoteStart = performance.now() / 1000;
         yr.bubble = '💃✨ 캡틴을 위한 유리 전용 댄스 타임!';
         yr.bubbleType = 'meet';
-        playDanceMusic('yuri');
+        playDanceMusic(danceKey === 'dance2' ? 'yuri2' : 'yuri');
         spawnBurst(yr.x, yr.y - 1.8, '💃 유리 댄스! +25 EXP', 25);
         yuriDanceTimer = setTimeout(() => {
           yuriDanceTimer = null;
@@ -8458,36 +8474,45 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       hfState = null;
       hfBtn?.classList.remove('on');
       if (was) {
-        for (const id of ['captain', 'yuri']) {
+        for (const id of ['captain', hfPartnerId]) {
           const n = npcs[id]; if (!n) continue;
           n.mode = 'stand'; n.dir = 'front'; n.emote = null; n.emoteLoop = false;
+        }
+        // 비서실장은 끝나면 자기 자리로 돌아가 앉음(유리는 캡틴 곁에 그대로)
+        if (hfPartnerId === 'claude' && !briefingActive && !(activeTalkNpc && activeTalkNpc.id === 'claude')) {
+          walkNpcSafe('claude', CHARS.claude.home[0], CHARS.claude.home[1], { onArrive: () => seatNpc('claude') });
         }
       }
     }
     function startHighFive() {
       if (briefingActive) { log('✋ 보고 중에는 하이파이브를 할 수 없어요.'); return false; }
       if (hfState || hfTimer) { stopHighFive(); return true; }
-      const cap = npcs.captain, yr = npcs.yuri;
-      if (!cap || !yr || !imgs.walk.captain?.highfive?.[0]?.naturalWidth) { log('✋ 하이파이브 그림을 아직 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.'); if (cap) { cap.bubble = '✋ 그림 불러오는 중… 화면을 Ctrl+F5로 새로고침해 주세요'; cap.bubbleType = ''; } return false; }
+      const pid = hfNextPartner; // 누를 때마다 유리 ↔ 비서실장 번갈아
+      const hset = HF_SETS[pid];
+      const pname = pid === 'claude' ? '비서실장' : '유리';
+      const cap = npcs.captain, yr = npcs[pid];
+      if (!cap || !yr || !imgs.walk.captain?.[hset.key]?.[0]?.naturalWidth) { log('✋ 하이파이브 그림을 아직 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.'); if (cap) { cap.bubble = '✋ 그림 불러오는 중… 화면을 Ctrl+F5로 새로고침해 주세요'; cap.bubbleType = ''; } return false; }
+      HF = hset; hfPartnerId = pid;
       if (yuriYogaActive) toggleYuriYoga(false);
-      stopInspectorSolo(true);
+      stopInspectorSolo(pid !== 'claude');
       stopStaffingDance();
       stopYuriDance();
-      // 캡틴이 앉아 있으면 일어서고, 유리도 자리에서 일어남
+      // 캡틴이 앉아 있으면 일어서고, 상대도 자리에서 일어남
       if (cap.customSeat) { const st = cap.customSeat.stand; cap.customSeat = null; if (st) { cap.x = st[0]; cap.y = st[1]; } }
       if (cap.mode === 'idle') { const sp = CHARS.captain.standPos; if (sp) { cap.x = sp[0]; cap.y = sp[1]; } }
       cap.mode = 'stand'; cap.path = [];
       if (yr.customSeat) { const st = yr.customSeat.stand; yr.customSeat = null; yr.mode = 'stand'; if (st) { yr.x = st[0]; yr.y = st[1]; } }
       const gap = hfGapPct();
-      // 유리가 설 자리: 캡틴 오른쪽 → 안 되면 왼쪽(그림을 좌우로 뒤집어 사용)
+      // 상대가 설 자리: 캡틴 오른쪽 → 안 되면 왼쪽(그림을 좌우로 뒤집어 사용)
       let sign = 0;
       for (const sg of [1, -1]) {
         const tx = cap.x + sg * gap;
         if (tx > -97 && tx < 197 && canWalk(tx, cap.y) && canWalk(cap.x + sg * gap / 2, cap.y)) { sign = sg; break; }
       }
       if (!sign) { log('✋ 여기는 좁아서 하이파이브를 할 수 없어요. 넓은 곳으로 이동해 다시 눌러 주세요.'); cap.bubble = '✋ 여기는 좁아요. 넓은 곳에서 다시!'; cap.bubbleType = ''; return false; }
+      hfNextPartner = pid === 'yuri' ? 'claude' : 'yuri';
       hfBtn?.classList.add('on');
-      hfTimer = setTimeout(() => { hfTimer = null; }, 60000); // 유리가 걸어오는 동안 중복 클릭 방지용 표식(시작되면 아래에서 교체)
+      hfTimer = setTimeout(() => { hfTimer = null; }, 60000); // 상대가 걸어오는 동안 중복 클릭 방지용 표식(시작되면 아래에서 교체)
       cap.dir = sign > 0 ? 'east' : 'west';
       const begin = () => {
         if (!hfTimer || briefingActive) { stopHighFive(); return; }
@@ -8501,12 +8526,12 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
         hfTimer = setTimeout(() => {
           hfTimer = null;
           stopHighFive();
-          cap.bubble = ''; yr.bubble = '😊 좋아요, 캡틴!'; yr.bubbleType = 'ok';
-          setTimeout(() => { if (yr.bubble?.includes('좋아요, 캡틴')) yr.bubble = ''; }, 2600);
+          cap.bubble = ''; yr.bubble = pid === 'claude' ? '😊 좋습니다, 캡틴!' : '😊 좋아요, 캡틴!'; yr.bubbleType = 'ok';
+          setTimeout(() => { if (yr.bubble?.includes('캡틴!') && yr.bubble.startsWith('😊')) yr.bubble = ''; }, 2600);
         }, 4000);
       };
       if (Math.hypot(yr.x - (cap.x + sign * gap), yr.y - cap.y) < 1.2) begin();
-      else walkNpcSafe('yuri', cap.x + sign * gap, cap.y, { force: true, speedMult: 2.2, bubble: '✋ 캡틴, 하이파이브요~', onArrive: begin });
+      else walkNpcSafe(pid, cap.x + sign * gap, cap.y, { force: true, speedMult: 2.2, bubble: pid === 'claude' ? '✋ 캡틴, 하이파이브 하러 갑니다!' : '✋ 캡틴, 하이파이브요~', onArrive: begin });
       return true;
     }
 
@@ -8873,8 +8898,8 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       const inWay = (x, y) => ahead.some(p => tooClose(x, y, p[0], p[1]));
       for (const o of Object.values(npcs)) {
         if (o === cap || o.hidden || o.customSeat || overlapRank(o) > 0) continue;
-        if (o.mode === 'emote' && (o.emote === 'dance' || o.emote === 'yoga')) continue;
-        if (hfState && o.id === 'yuri') continue;
+        if (o.mode === 'emote' && (o.emote === 'dance' || o.emote === 'dance2' || o.emote === 'yoga')) continue;
+        if (hfState && o.id === hfPartnerId) continue;
         if ((o.id === 'staffing' && staffingDanceActive) || (o.id === 'yuri' && (yuriDanceActive || yuriYogaActive))) continue;
         if (o.path && o.path.length) continue; // 걷는 중인 사람은 그대로 지나감
         if (!inWay(o.x, o.y) || now - (capYieldAt[o.id] || 0) < 900) continue;
@@ -8918,8 +8943,8 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
         return;
       }
       if (sparState.active && (m.id === 'captain' || m.id === 'yuri')) return;
-      if ((hfState || hfTimer) && (m.id === 'captain' || m.id === 'yuri')) return;
-      if (m.mode === 'emote' && (m.emote === 'dance' || m.emote === 'yoga')) return;
+      if ((hfState || hfTimer) && (m.id === 'captain' || m.id === hfPartnerId)) return;
+      if (m.mode === 'emote' && (m.emote === 'dance' || m.emote === 'dance2' || m.emote === 'yoga')) return;
       if (m.id === 'yuri' && (yuriDanceActive || yuriYogaActive)) return;
       if (m.id === 'staffing' && staffingDanceActive) return;
       if (m.mode === 'emote') { m.emote = null; m.emoteLoop = false; m.mode = 'stand'; }
