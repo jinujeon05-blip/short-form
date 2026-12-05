@@ -1,0 +1,255 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs joseonok --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "조선옥",
+    "en": "Joseon Ok"
+  },
+  "phone": "0359 192 323",
+  "address": "P. Trần Văn Lai, Từ Liêm, Hà Nội",
+  "hours": "",
+  "source": "가게 찾기용 (NHÀ HÀNG JOSEON OK - 조선옥식당, Hà Nội)",
+  "cats": [
+    [
+      "lunch-special",
+      "Lunch Special",
+      null,
+      "점심특선"
+    ],
+    [
+      "lunch-menu",
+      "Lunch Menu",
+      null,
+      "점심메뉴"
+    ],
+    [
+      "beef",
+      "Beef",
+      null,
+      "소고기"
+    ],
+    [
+      "pork",
+      "Pork",
+      null,
+      "돼지고기"
+    ],
+    [
+      "special-dishes",
+      "Special Dishes",
+      null,
+      "특선메뉴"
+    ],
+    [
+      "hot-pot",
+      "Hot Pot",
+      null,
+      "전골메뉴"
+    ],
+    [
+      "side-menu",
+      "Side Menu",
+      null,
+      "사이드메뉴"
+    ],
+    [
+      "alcoholic-drinks",
+      "Alcoholic Drinks",
+      null,
+      "주류"
+    ],
+    [
+      "soft-drinks",
+      "Soft Drinks",
+      null,
+      "음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "?장탕": {
+      "ko": "내장탕"
+    },
+    "토시살(특수부위)": {
+      "en": "Hanger Steak (Tosi-sal, Special Cut)",
+      "zh": "牛横膈膜内侧肉（特殊部位）",
+      "vi": "Tosi-sal thăn nội bò (phần đặc biệt)"
+    },
+    "토시살(양념)": {
+      "en": "Marinated Hanger Steak (Tosi-sal)",
+      "zh": "调味牛横膈膜内侧肉"
+    },
+    "안창살(특수부위)": {
+      "vi": "Anchang-sal diềm thăn bò (phần đặc biệt)"
+    },
+    "안창살(양념)": {
+      "vi": "Anchang-sal diềm thăn bò ướp"
+    },
+    "꽃살(특수부위)": {
+      "en": "Kkot-sal Boneless Short Rib (Special Cut)",
+      "zh": "去骨牛小排（特殊部位）",
+      "vi": "Kkot-sal sườn non rút xương (phần đặc biệt)"
+    },
+    "A++한우차돌박이": {
+      "ja": "A++韓国産牛バラ薄切り(チャドルバギ)"
+    },
+    "차돌박이(러시아산)": {
+      "ja": "チャドルバギ（ロシア産）"
+    },
+    "돈차돌": {
+      "ja": "豚バラ薄切り"
+    },
+    "차돌된장찌개": {
+      "ja": "チャドルバギ入り味噌チゲ"
+    },
+    "갑오징어 초무침": {
+      "ja": "コウイカの辛味和え"
+    },
+    "샷포로 생맥주": {
+      "ko": "삿포로 생맥주"
+    },
+    "대패삼겹살": {
+      "ja": "薄切りサムギョプサル"
+    },
+    "속성 삼겹살": {
+      "zh": "速熟成五花肉",
+      "ja": "速熟成サムギョプサル"
+    },
+    "속성 목살": {
+      "zh": "速熟成猪颈肉",
+      "ja": "速熟成トンモクサル"
+    },
+    "뼈 추가": {
+      "zh": "加猪骨"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "육회비빔밥": "dish1",
+    "해물라면": "dish2",
+    "갑오징어 초무침": "dish3",
+    "육회": "dish4",
+    "순두부": "dish5",
+    "한방 왕 갈비탕": "dish6",
+    "육쌈 세숫대야 냉면": "dish7",
+    "감자탕 전골(중)": "dish8",
+    "속성 목살": "dish9"
+  },
+  "page": {
+    "ko": {
+      "tagline": "숯불 고기와 정성 한식",
+      "chips": [
+        "소고기·돼지고기",
+        "전골·점심특선"
+      ],
+      "team": "조선옥 식당 직원 일동"
+    },
+    "en": {
+      "tagline": "Charcoal-grilled meat and hearty Korean dishes",
+      "chips": [
+        "Beef & Pork",
+        "Hot Pot & Lunch Specials"
+      ],
+      "team": "The Joseon Ok team"
+    },
+    "zh": {
+      "tagline": "炭火烤肉与地道韩餐",
+      "chips": [
+        "牛肉·猪肉",
+        "火锅·午餐特餐"
+      ],
+      "team": "朝鲜屋餐厅全体员工"
+    },
+    "ja": {
+      "tagline": "炭火焼肉と本格韓国料理",
+      "chips": [
+        "牛肉・豚肉",
+        "チゲ鍋・ランチ特選"
+      ],
+      "team": "チョソンオク スタッフ一同"
+    },
+    "vi": {
+      "tagline": "Thịt nướng than hoa và món Hàn đậm đà",
+      "chips": [
+        "Thịt bò & Thịt heo",
+        "Lẩu & Set trưa"
+      ],
+      "team": "Đội ngũ nhà hàng Joseon Ok",
+      "desc": "Nhà hàng Hàn Quốc Joseon Ok ở Từ Liêm, Hà Nội: thịt nướng, lẩu, set trưa. Xem thực đơn đa ngôn ngữ."
+    }
+  },
+  "register": {
+    "sub": "Nhà hàng Hàn Quốc · Từ Liêm, Hà Nội",
+    "region": "hanoi",
+    "cats": [
+      "bbq",
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식당·고깃집",
+      "en": "Korean BBQ Restaurant",
+      "zh": "韩式烤肉餐厅",
+      "ja": "韓国焼肉レストラン",
+      "vi": "Nhà hàng thịt nướng Hàn Quốc"
+    },
+    "keywords": "조선옥, Joseon Ok, 한식당, 하노이 고깃집, Korean BBQ Hanoi, Từ Liêm",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/NH%C3%80+H%C3%80NG+JOSEON+OK+-+%EC%A1%B0%EC%84%A0%EC%98%A5%EC%8B%9D%EB%8B%B9/@21.0169752,105.777775,17z/data=!3m1!4b1!4m6!3m5!1s0x313455002831cd5d:0x78e87981d9e0af49!8m2!3d21.0169752!4d105.777775!16s%2Fg%2F11vzhprqvz?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  },
+  "add": {
+    "side-menu": [
+      {
+        "price": 120000,
+        "name": {
+          "ko": "호박 고추장찌개",
+          "en": "Zucchini Gochujang Stew",
+          "zh": "南瓜辣酱汤",
+          "ja": "ズッキーニのコチュジャンチゲ",
+          "vi": "Canh tương ớt bí xanh"
+        }
+      }
+    ]
+  }
+}

@@ -1357,6 +1357,12 @@ window.STORES = [
     type: { ko: "한중식당", vi: "Nhà hàng Hàn - Trung", en: "Korean & Chinese Restaurant", zh: "韩中餐厅", ja: "韓国・中華料理店" },
     keywords: "미가담, Mikatam, nhà hàng Hàn Trung, Từ Sơn, Bắc Ninh, bò nướng, lẩu Hàn Quốc, 한식, 중식"
   },
+  { id: "joseonok", name: "조선옥 Joseon Ok", sub: "Nhà hàng Hàn Quốc · Từ Liêm, Hà Nội", url: "https://joseonok.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bbq","korean"], tags: ["photos"],
+    address: "P. Trần Văn Lai, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/NH%C3%80+H%C3%80NG+JOSEON+OK+-+%EC%A1%B0%EC%84%A0%EC%98%A5%EC%8B%9D%EB%8B%B9/@21.0169752,105.777775,17z/data=!3m1!4b1!4m6!3m5!1s0x313455002831cd5d:0x78e87981d9e0af49!8m2!3d21.0169752!4d105.777775!16s%2Fg%2F11vzhprqvz?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당·고깃집", vi: "Nhà hàng Hàn Quốc nướng", en: "Korean BBQ Restaurant", zh: "韩式烤肉餐厅", ja: "韓国焼肉レストラン" },
+    keywords: "조선옥, Joseon Ok, 한식당, 하노이 고깃집, Korean BBQ Hanoi, Từ Liêm"
+  },
 ];
 window.SI = {
   ko: {

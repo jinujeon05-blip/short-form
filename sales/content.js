@@ -383,6 +383,8 @@ window.DEMOS = [
     name: "홍춘천 Hong Chuncheon", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" } },
   { id: "migadam", hidden: true, url: "https://migadam.qrmenuasia.com", shot: "img/demo-migadam.jpg", qr: "img/qr-migadam.svg",
     name: "미가담 Mikatam", type: { ko: "한중식당", vi: "Nhà hàng Hàn - Trung", en: "Korean & Chinese Restaurant", zh: "韩中餐厅", ja: "韓国・中華料理店" } },
+  { id: "joseonok", hidden: true, url: "https://joseonok.qrmenuasia.com", shot: "img/demo-joseonok.jpg", qr: "img/qr-joseonok.svg",
+    name: "조선옥 Joseon Ok", type: { ko: "한식당·고깃집", vi: "Nhà hàng Hàn Quốc nướng", en: "Korean BBQ Restaurant", zh: "韩式烤肉餐厅", ja: "韓国焼肉レストラン" } },
 ];
 
 window.T = {
