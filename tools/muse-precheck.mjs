@@ -23,5 +23,10 @@ const norm = (n) => String(n).replace(/[\s()（）·・,./\-]/g, '').toLowerCase
 const names = new Set(items.map((it) => norm(it.ko)));
 const lost = (D.GALLERY || []).filter((g) => !names.has(norm(g.ko))).map((g) => g.ko);
 if (lost.length) bad.push(`메뉴에 없는 이름의 수아 사진 ${lost.length}장: ${lost.join(', ')}`);
+// 3) 수아 사진 장수(2026-12-05 캡틴 가-2, Sakura Sushi: 3장이라 finder 단계가 새로 생겨 8.6만 + 비서실장 기다림).
+//    지시문은 7장 이상 — 4장 미만이면 넘기지 않고 수아에게 다시 요청, 4~6장은 주의만(드라이브에 요리 사진이 적은 가게).
+const nGal = (D.GALLERY || []).length;
+if (nGal < 4) bad.push(`수아 사진 ${nGal}장 — 7장 이상(최소 4장) 넣어 달라고 수아에게 다시 요청(드라이브에 요리 사진이 4장도 없으면 캡틴이 정함)`);
+const note = nGal >= 4 && nGal < 7 ? ` · 주의: 수아 사진 ${nGal}장(지시는 7장 이상)` : '';
 if (bad.length) broken(`수아 초안 사전 점검 — ${bad.join(' / ')}. 수아에게 고쳐 달라고 하거나(사진 이름 = 메뉴 이름, 가격은 숫자·"?"·"시가"·"무료") 도구를 고친 뒤 다시 [초안 처리]`);
-console.log(`사전 점검 통과: 메뉴 ${items.length}개 · 수아 사진 ${(D.GALLERY || []).length}장`);
+console.log(`사전 점검 통과: 메뉴 ${items.length}개 · 수아 사진 ${nGal}장${note}`);

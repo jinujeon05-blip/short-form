@@ -261,6 +261,7 @@ if (c) die('menu.js 변환 실패(설정 오류): ' + short(o, 4));
 passBroken(c, o);
 if (c) broken(short(o, 12));
 out.push('■ ' + short(o, 2));
+run('python', ['tools/photos.py', 'dishsheet', ID]);  // reviewer 가 사진↔메뉴 짝을 한 장으로 본다(2026-12-05)
 [c, o] = run('node', ['tools/muse-lint.mjs', ID]);
 out.push('■ menu.js 점검:\n' + short(o, 10).replace(/^/gm, '  '));
 if (c) { console.log(out.join('\n')); die('menu.js 점검 오류 — 설정의 fix·cats 를 고치고 다시 --apply'); }
@@ -322,5 +323,21 @@ if (!fs.existsSync(`sales/img/qr-${ID}.svg`)) {
 const lines = o.split('\n').filter((l) => /결과|✘|실패|통과/.test(l)).slice(-8);
 out.push('■ check-shop:\n' + (lines.length ? lines : [short(o, 6)]).join('\n').replace(/^/gm, '  '));
 out.push(`■ 메뉴 ${nMenu}개 · 캡처 dashboard/out/${ID}-ko.png · 맨 위 작은 그림 ${WORK}/top.png`);
+// 담당 지시문을 도구가 고정 문장으로 만든다(2026-12-05 캡틴 가-1, Sakura Sushi 90.8만): 비서실장이 매번 새로 쓰면
+// reviewer 가 원본 메뉴판·모음 이미지·스스로 자른 사진까지 10장을 열었다(평소 2~4장). 장수 상한·자르기 금지·'미확인'을 박아 둔다.
+{ const ms = fs.existsSync(`${WORK}/menusheets`) ? fs.readdirSync(`${WORK}/menusheets`).filter((f) => /\.jpg$/i.test(f)).sort() : [];
+  const ins = fs.existsSync(`${WORK}/inspect.txt`) ? fs.readFileSync(`${WORK}/inspect.txt`, 'utf8') : '';
+  const priceToo = !ins || /!! 감찰관 사용 불가/.test(ins) || !/\n끝\s*$/.test(ins);
+  const dish = fs.existsSync(`${WORK}/dishsheet.jpg`);
+  const cap = (dish ? 1 : 0) + (priceToo ? ms.length + 1 : 0);
+  out.push('■ 담당 지시문(아래 두 줄을 고치지 말고 그대로 붙여 넣어 한 메시지에서 같이 맡긴다 — 담당은 앞에서 돌아 둘 다 끝나면 결과가 같이 온다):');
+  out.push(`  designer: 가게id ${ID}(restaurants/${ID}, 가게 찾기용). designer.md 의 가게 찾기용 순서대로 — node tools/design-brief.mjs ${ID} 로 시작, index.html 통째로 Read 금지, 캡처는 --check 가 만드는 ${WORK}/top.png 1장만. 맨 위 그림에 맞춰 <style> 만 고치고 고친 것만 짧게 돌려 달라. 중간 말과 보고는 한국어로.`);
+  const rv = [`가게id ${ID}(가게 찾기용). 파일은 고치지 말고 고칠 곳만 짧게 돌려 달라.`,
+    `(1) 번역·표준: tools/muse-config/${ID}.json 의 page·register 문구와 restaurants/${ID}/menu.js 5개 언어(ko/en/zh/ja/vi) 메뉴 이름의 오역·어색함 — 글자 파일만 본다.`];
+  if (dish) rv.push(`(2) 요리 사진: ${WORK}/dishsheet.jpg 한 장만 열어 사진 아래 메뉴 이름과 사진이 맞는지 본다(초밥·사시미는 생선 종류 수·조각, 고기는 소/돼지·부위·뼈 유무). 틀리거나 애매하면 '사진 N번: 이유'만 쓴다(다른 사진은 열지 않음).`);
+  if (priceToo) rv.push(`(3) 가격 대조(감찰관 못 씀): ${WORK}/menusheets/ 의 ${ms.join(' ')} 를 첫 번에 한 메시지로 같이 열고 ${WORK}/muse_data.json 과 비교해 다른 가격·빠진 메뉴만. 글자가 안 보이면 원본 ${WORK}/menus/ 에서 그 한 장만 더 연다. 사진 자르기·확대(python·PIL) 금지. 그래도 못 읽는 숫자는 '미확인: 메뉴 이름'으로 쓰고 넘어간다. 가격이 다르면 높은 쪽이 규칙 — 메뉴 이름(수아 초안 한국어 그대로)과 두 숫자만.`);
+  rv.push(`이미지는 모두 합쳐 ${cap}장까지만 연다. 중간 말과 보고는 한국어로.`);
+  out.push('  reviewer: ' + rv.join(' '));
+}
 console.log(out.join('\n'));
 process.exit(c ? 1 : 0);

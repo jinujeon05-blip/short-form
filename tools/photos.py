@@ -11,6 +11,8 @@
   python tools/photos.py pick <가게id> [번호=메뉴 이름 ... 번호=sign] — sheet.jpg 번호로 640×480 자르기·저장·설정 연결 한 번에(finder, 2026-12-01)
         --add 를 붙이면 있는 요리 사진(수아 대표 사진)을 지우지 않고 뒤에 붙인다. 간판(=sign)만 고르면 요리 사진은 그대로.
   python tools/photos.py gallery <가게id> — 수아 HTML 의 대표 사진(GALLERY)을 그대로 요리 사진으로(muse-build 1단계가 부름, 2026-12-01 캡틴 가-1)
+  python tools/photos.py dishsheet <가게id> — 메뉴판에 들어간 요리 사진 전부를 '메뉴 이름'을 붙여 한 장으로(.scratch/<가게id>/dishsheet.jpg)
+        reviewer 가 사진↔메뉴 짝을 이 한 장으로 본다(muse-build --apply 가 부름, 2026-12-05 캡틴 가-1·Sakura Sushi)
 
 안티그래비티(agy)는 사진이 크거나 한 번에 많으면 실패한다(2026-10-29 토정삼계탕: 10장 → 400 오류, 큰 사진 → 스스로 명령을 돌리려다 거절).
 그래서 줄인 사진을 한 번에 5장 이하로 넘긴다.
@@ -302,6 +304,40 @@ def gallery(shop):
     print(f"수아 사진 {len(plan)}장 사용(전부)" + ("" if len(plan) >= 4 else f" — 4장 미만: finder 가 pick {shop} --add 로 {4 - len(plan)}장 이상 더"))
 
 
+def _font(size):
+    from PIL import ImageFont
+    for f in ("C:/Windows/Fonts/malgun.ttf", "/usr/share/fonts/truetype/nanum/NanumGothic.ttf"):
+        if Path(f).exists():
+            return ImageFont.truetype(f, size)
+    return ImageFont.load_default()
+
+
+def dishsheet(shop, cols=3, w=320, h=240):
+    """메뉴판에 들어간 요리 사진(설정 photo: 메뉴 이름 → dishN)을 메뉴 이름과 함께 한 장으로.
+    사진 4~9장을 reviewer 가 한 장으로 대조한다(사진마다 열면 장당 왕복·토큰이 는다, 2026-12-05 Sakura Sushi 이미지 10장 건)."""
+    import json
+    cfg = json.loads((ROOT / "tools" / "muse-config" / f"{shop}.json").read_text(encoding="utf-8"))
+    items = [(ko, ROOT / "restaurants" / shop / "img" / f"{v}.jpg") for ko, v in (cfg.get("photo") or {}).items()]
+    items = [(ko, p) for ko, p in items if p.exists()]
+    if not items:
+        print("요리 사진 없음 — dishsheet 건너뜀")
+        return
+    rows = (len(items) + cols - 1) // cols
+    lab = 30
+    canvas = Image.new("RGB", (cols * w, rows * (h + lab)), "white")
+    draw, font = ImageDraw.Draw(canvas), _font(20)
+    for i, (ko, p) in enumerate(items):
+        im = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
+        im.thumbnail((w - 6, h - 6))
+        x, y = (i % cols) * w, (i // cols) * (h + lab)
+        canvas.paste(im, (x + (w - im.width) // 2, y + 3))
+        draw.text((x + 6, y + h + 2), f"{i + 1}. {ko}"[:22], fill="black", font=font)
+    out = ROOT / ".scratch" / shop / "dishsheet.jpg"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(out, quality=82)
+    print(f"요리 사진 {len(items)}장 → .scratch/{shop}/dishsheet.jpg (메뉴 이름 붙임)")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace"); sys.stderr.reconfigure(encoding="utf-8", errors="replace")  # 창 없는 실행(cp949)에서 한글 출력으로 죽던 것(2026-10-29 구미관)
     a = sys.argv[1:]
@@ -309,6 +345,8 @@ if __name__ == "__main__":
         pick(a[1], a[2:])
     elif a[:1] == ["gallery"] and len(a) == 2:
         gallery(a[1])
+    elif a[:1] == ["dishsheet"] and len(a) == 2:
+        dishsheet(a[1])
     elif a[:1] == ["menusheet"] and len(a) in (2, 3):
         menusheet(*a[1:])
     elif len(a) == 3 and a[0] in ("sheet", "shrink", "prep"):

@@ -104,6 +104,9 @@ def order_cmd():
     must(S.MUSE_BASE in sp and "배포준비:" in sp and "결재:" in sp, "수아 지시 규칙(MUSE_BASE)이 안 붙음")
     cfg = json.loads(Path(a[a.index("--settings") + 1]).read_text(encoding="utf-8"))
     must(any(p.endswith("/CLAUDE.md") for p in cfg.get("claudeMdExcludes", [])), "CLAUDE.md 빼기 설정 파일이 이상함")
+    must(cfg.get("env", {}).get("CLAUDE_CODE_DISABLE_BACKGROUND_TASKS") == "1", "수아 지시 담당이 뒤에서 돎(기다리는 빈 차례 — 2026-12-05 Sakura)")
+    dn = a[a.index("--disallowedTools") + 1:]
+    must(all(t in dn for t in ("ListAgents", "SendMessage", "ToolSearch")), "수아 지시에 담당 목록·메시지 도구가 안 막힘")
     b = S.order_args({"id": "selftest2"}, "진미 메뉴 가격 고쳐줘", "claude")
     must("--settings" not in b and S.ORDER_RULES in b[b.index("--append-system-prompt") + 1], "일반 지시가 수아 방식으로 돎")
     r = S.order_args({"id": "selftest3", "muse": True, "sessionId": "x"}, "1번으로 해", "claude")

@@ -869,10 +869,10 @@ ARGON_RULE = "\n- Argon 사용: 캡틴이 이 지시에 [Argon 사용]을 체크
 MUSE_RULE = ("\n- 수아 초안 모드(가게 찾기용): 아래 순서만 한다. 다른 문서(new-shop.md·standard.md 포함)·다른 가게 파일·register --example 은 열지 않는다 — 필요한 것은 명령 출력에 다 있다. "
              "가게id: 같은 체인의 다른 지점(족발신선생 서호점처럼 이미 만든 가게와 이름이 비슷함)이면 `<체인id><지점 영어>`(하이픈 없이 영문 소문자·숫자만, 예: jokbalseoho — 하이픈 id 는 muse-build 등 도구가 거절한다)로 새로 만든다. 이미 있는 가게 폴더에 덮어쓰지 않는다 — muse-build·photos.py prep 이 그 id 가 다른 드라이브 폴더 짝(tools/drive-map.json)이면 멈춘다(2026-12-03 캡틴 가-1). 커밋할 때 tools/drive-map.json 도 같이 넣는다. "
              "① `node tools/muse-build.mjs <가게id> \"<드라이브 폴더>\" \"<수아 html>\"` — 사진 준비·데이터 뽑기·가게 폴더·초안 점검·설정 초안(tools/muse-config/<가게id>.json)까지 한 번에, 채울 칸(TODO)을 알려 준다. 수아 데이터를 node -e 등으로 따로 들여다보지 않는다. "
-             "② muse-build 가 운영 감찰관(agy, 무료)을 뒤에서 이미 켰으니 감찰관 일은 담당으로 맡기지 않는다(general-purpose·표 만들기 금지). 한 메시지에서 같이: finder 맡기기 + `node tools/muse-inspect.mjs <가게id> --wait`(최대 9분, Bash timeout 600000). finder 지시는 muse-build 출력의 '다음:' 줄 그대로 짧게(수아 대표 사진이 4장 이상이면 이미 요리 사진으로 들어갔으니 간판만, 4장 미만이면 `pick --add` 로 더 — 수아 대표 사진은 캡틴이 고른 것이라 바꾸지 않는다, 2026-12-01 캡틴 가-1 Olive & Basil 건): '모음 이미지 .scratch/<가게id>/sheet.jpg 한 장만 보고(원본 사진은 열지 않음) <'다음:' 줄의 고를 것>을 골라 `python tools/photos.py pick ...` 한 줄로 끝낸다(자르기·저장·설정 연결까지 됨). AI 가 만든 음식 사진은 고르지 않는다. 보고는 pick 출력만.' 수아 가격이 '?'·'가격 문의'·'시가'·'무료'(뷔페 포함)인 메뉴는 도구가 price: null('가격 문의'·'시가'·'포함' 표시, 규칙 tools/muse-price.mjs)로 넣는다 — skip 에 넣어 빼지 않는다(2026-12-01 캡틴 나-1, 2026-12-04 진로 뷔페 가-1). 비서실장은 요리·간판·모음·메뉴판 사진을 다시 열어 보지 않는다(사진은 대화에 남아 매 왕복마다 다시 읽힌다, 2026-11-30 꼴통 18장 건). "
+             "② muse-build 가 운영 감찰관(agy, 무료)을 뒤에서 이미 켰으니 감찰관 일은 담당으로 맡기지 않는다(general-purpose·표 만들기 금지). 한 메시지에서 같이: finder 맡기기 + `node tools/muse-inspect.mjs <가게id> --wait`(최대 9분, Bash timeout 600000). finder 는 muse-build 출력의 '다음:' 줄이 맡기라고 할 때만(보통 간판 고르기뿐 — 수아 사진이 4장 미만이면 대시보드 사전 점검이 이미 막는다, 2026-12-05 가-2), 지시는 그 줄 그대로 짧게: '모음 이미지 .scratch/<가게id>/sheet.jpg 한 장만 보고(원본 사진은 열지 않음) <'다음:' 줄의 고를 것>을 골라 `python tools/photos.py pick ...` 한 줄로 끝낸다(자르기·저장·설정 연결까지 됨). AI 가 만든 음식 사진은 고르지 않는다. 보고는 pick 출력만.' 수아 가격이 '?'·'가격 문의'·'시가'·'무료'(뷔페 포함)인 메뉴는 도구가 price: null('가격 문의'·'시가'·'포함' 표시, 규칙 tools/muse-price.mjs)로 넣는다 — skip 에 넣어 빼지 않는다(2026-12-01 캡틴 나-1, 2026-12-04 진로 뷔페 가-1). 비서실장은 요리·간판·모음·메뉴판 사진을 다시 열어 보지 않는다(사진은 대화에 남아 매 왕복마다 다시 읽힌다, 2026-11-30 꼴통 18장 건). "
              "③ 감찰관 출력에 '!! 감찰관 사용 불가'가 있으면(한도 소진) 기다리거나 다시 돌리지 말고, 지금 담당을 따로 부르지도 않는다 — 가격 대조는 ⑤의 reviewer 에게 같이 맡긴다(2026-12-04 석정: 가격 reviewer 를 먼저 따로 불러 기다리고 ⑤에서 또 불러, 기다리는 왕복만 4번·약 16만 더 들었다). 보고에 이유(한도 풀리는 시간)를 적는다. 같은 메시지에서 설정 파일의 TODO 를 Edit 한 번으로 채운다(문구 5개 언어·register·가격 차이·빠진 메뉴는 fix·add 에). 칸 형식과 register.cats 에 쓸 수 있는 값은 muse-build 출력에 있다 — 도구 소스를 뒤지지 않는다. "
 "④ `node tools/muse-build.mjs <가게id> --apply`(변환·점검·index.html 문구·등록·소개서 QR·check-shop). "
-             "⑤ designer(스타일만. 지시문에 꼭 넣는다: 'designer.md 의 가게 찾기용 순서대로 — node tools/design-brief.mjs <가게id> 로 시작, index.html 통째로 Read 금지, 캡처는 --check 가 만드는 .scratch/<가게id>/top.png 1장만', 전체 캡처 dashboard/out/<가게id>-ko.png 경로는 주지 않는다)와 reviewer(번역·표준. ③에서 감찰관을 못 썼으면 가격 대조도 같이: '.scratch/<가게id>/menusheets/ 의 모음 사진 전부를 첫 번에 한 메시지로 같이 열고(원본 menus/ 는 글자가 안 보일 때 그 한 장만), 수아 데이터 .scratch/<가게id>/muse_data.json 과 비교해 다른 가격·빠진 메뉴만 짧게' — 2026-12-01 피자 4P's: 42장을 한 장씩 12번 열어 63만)를 한 메시지에서 같이 맡긴다. 담당은 이 둘뿐이다 — 이 앞이나 뒤에 다른 담당을 따로 부르지 않는다(부를 때마다 끝 알림이 와서 비서실장이 대화 전체를 다시 읽는다). 둘의 결과가 다 올 때까지 말을 쓰지 말고 기다린다('기다립니다'만 쓰는 차례도 약 4만). 두 결과를 모아 fix·add 를 Edit 한 번으로 넣고 --apply 는 한 번만 다시 돌린다(이름이 안 맞으면 도구가 '비슷한 것'을 알려 주니 grep 으로 찾지 않는다). 지적은 설정의 fix(이름 바꾸기도 fix 의 ko)·add(빠진 메뉴)에 넣는다. designer·reviewer 에게는 '고칠 곳만 짧게 돌려 달라'고 시키고, 비서실장은 index.html·menu.js·캡처를 다시 열어 보지 않는다(muse-build 출력의 check-shop 결과로 충분). "
+             "⑤ designer 와 reviewer 를 한 메시지에서 같이 맡긴다. 지시문은 --apply 출력 맨 끝 '■ 담당 지시문'의 designer:·reviewer: 줄을 고치지 말고 그대로 붙여 넣는다(감찰관을 못 썼으면 가격 대조·요리 사진 대조·이미지 장수 상한이 이미 들어 있다 — 다른 사진·확인할 것을 덧붙이지 않는다, 2026-12-05 캡틴 가-1 Sakura Sushi: 비서실장이 지시문을 새로 써 reviewer 가 사진 10장을 열었다). 담당은 이 둘뿐이다 — 이 앞이나 뒤에 다른 담당을 따로 부르지 않는다(부를 때마다 끝 알림이 와서 비서실장이 대화 전체를 다시 읽는다). 담당은 앞에서 돌아 둘 다 끝나면 결과가 같이 온다 — 그 사이 '기다립니다'·담당 목록 보기·상태 확인을 하지 않는다(차례마다 약 4만, 2026-12-05 가-3). 두 결과를 모아 fix·add 를 Edit 한 번으로 넣고 --apply 는 한 번만 다시 돌린다(이름이 안 맞으면 도구가 '비슷한 것'을 알려 주니 grep 으로 찾지 않는다). 지적은 설정의 fix(이름 바꾸기도 fix 의 ko)·add(빠진 메뉴)에 넣는다. designer·reviewer 에게는 '고칠 곳만 짧게 돌려 달라'고 시키고, 비서실장은 index.html·menu.js·캡처를 다시 열어 보지 않는다(muse-build 출력의 check-shop 결과로 충분). "
              "⑥ 끝은 `node tools/muse-finish.mjs <가게id>` 한 줄(check-shop → 내 가게·등록 공통 파일만 골라 커밋, 다른 가게 파일이나 섞인 작업이 있으면 멈춤). git status·diff·add·commit 을 손으로 하지 않는다. "
              "도구 오류면 멈춘다: muse-build·muse-to-menu·muse-inspect·muse-photo·check-shop 등 tools/ 의 도구가 오류를 내거나 초안을 처리하지 못하면(새 분류·모르는 칸 등) 도구 소스를 열거나 고치지 않는다. 설정 fix·add 로 1번만 피해 보고, 안 되면 그 자리에서 멈추고 커밋하지 않은 채 맨 끝 줄을 '결재: 도구 오류 — <도구 이름> <오류 한 줄>, 도구를 따로 고친 뒤 이 가게 다시 실행'으로 쓴다(2026-12-01 서울솥뚜껑 도구 고치기 88만 토큰 건). menu.js 와 index.html 문구를 직접 고치지 않는다(다시 돌리면 사라진다). 메뉴판 읽기(agy 메뉴 검사관·menu-reader)는 하지 않는다. 수아 초안의 PHOTO_MAP·메뉴 수·'가격 다른 건수'는 믿지 않는다. "
              "정식(계약) 가게면 muse-build 대신 docs/muse-pipeline.md 3장 순서로 한다. 보고에 '수아 초안 사용'과 lint 오류·경고 수를 한 줄로 쓴다.")
@@ -896,11 +896,17 @@ MUSE_BASE = """이 지시는 캡틴(사용자)이 대시보드 'Jinwoo 에이전
 - 맨 끝 줄(굵은 글씨 없이 글자 그대로): 점검을 통과하고 커밋까지 끝나 배포만 남았으면 정확히 '배포준비: <가게id>'. 캡틴이 정할 것이 있으면 '결재: <무엇을 정할지 한 줄>'. 둘 다 아니면 쓰지 않는다. 캡틴이 [확정]을 누르면 추천 보기로 진행한 것이다 — 같은 질문을 다시 결재로 올리지 않는다(2026-12-01 결재 되풀이 건)."""
 
 
+MUSE_ENV = {"CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1"}
+
+
 def muse_settings():
     """수아 모드에서 CLAUDE.md(와 그 안의 @docs/team-plan.md)를 빼는 설정 파일. 담당 정의(.claude/agents)는 그대로 쓴다."""
     p = HERE / "out" / "muse-settings.json"
     root = ROOT.as_posix()
-    data = {"claudeMdExcludes": [f"{root}/CLAUDE.md", f"{root}/**/CLAUDE.md"]}
+    data = {"claudeMdExcludes": [f"{root}/CLAUDE.md", f"{root}/**/CLAUDE.md"],
+            # 담당을 앞에서 돌린다(2026-12-05 캡틴 가-3, Sakura Sushi): 뒤에서 돌면 비서실장이 '기다립니다'로 끝냈다가
+            # 담당마다 끝 알림에 다시 깨어나 대화 전체(약 4만)를 또 읽었다. 시험: 다시 깨어남 3번 → 1번.
+            "env": MUSE_ENV}
     p.parent.mkdir(exist_ok=True)
     p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     return p
@@ -1402,7 +1408,8 @@ def order_args(o, prompt, exe):
     allow = ORDER_ALLOW + unblock
     deny = [d for d in ORDER_DENY if d not in unblock]
     if muse:  # 담당은 끝나면 알림이 온다 — Monitor 로 기다리면 차례만 는다(2026-12-04 석정)
-        deny += ["Monitor"]
+        # 담당 목록 보기·메시지 도구 불러오기도 기다리는 빈 차례였다(2026-12-05 Sakura Sushi 90.8만, 차례당 약 4만)
+        deny += ["Monitor", "ListAgents", "SendMessage", "ToolSearch"]
     args = [exe, "-p", "--model", ORDER_MODEL, "--output-format", "stream-json", "--verbose", "--permission-mode", "auto",
             "--strict-mcp-config", "--append-system-prompt", rules,
             "--add-dir", r"G:\내 드라이브\QR메뉴판",
@@ -1426,6 +1433,8 @@ def run_order(o, prompt):
     extra = [str(Path(os.environ.get("APPDATA", "")) / "npm"), str(Path(os.environ.get("LOCALAPPDATA", "")) / "agy" / "bin")]
     env.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8")  # 한글 경로·출력에서 python 도구가 죽지 않게
     env["PATH"] = os.pathsep.join([d for d in extra if Path(d).is_dir()] + [env.get("PATH", "")])
+    if o.get("muse"):  # 설정 파일 env 와 같은 값(둘 중 하나만 먹어도 담당이 앞에서 돈다)
+        env.update(MUSE_ENV)
     log = ORDERS_DIR / f"{o['id']}.jsonl"
     result, report, err, used, t0 = None, "", None, 0, time.time()
     blocked = []  # 이번 실행에서 막힌 명령 [(풀 수 있는 규칙 또는 None, 한 줄 설명)]
