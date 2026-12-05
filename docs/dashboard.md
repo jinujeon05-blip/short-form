@@ -304,6 +304,8 @@ un-hidden.vbs# 사업용 대시보드 (`dashboard/`, 2026-10-27)
 - 대시보드 화면을 게임창으로 옮겨 쓰는 영업 창(`.oa-wm-sales`)은 `office-anime.css` 맨 아래 `.oa-west-modal .oa-wm-sales …` 덮어쓰기 규칙으로 게임 모양을 입힌다(v2 화면 규칙 `.v2 .btn`이 더 세서 선택자를 한 단계 올려 둠). **새 게임 팝업을 만들 때 대시보드 클래스를 쓰면 이 덮어쓰기에 같이 넣는다.**
 - 캐시 번호: `office-anime.css?v=66`, `office-anime.js?v=253`(고치면 index.html 3곳 같이 올린다).
 
+- **비서실장 = opus·effort low(2026-12-05 캡틴 지시)**: `run_order` 가 `claude -p --model opus --effort low`(`ORDER_MODEL`·`ORDER_EFFORT`). 위 11-10 sonnet 고정을 바꾼 것 — sonnet 이 규칙을 어기고 손으로 우회하는 일이 되풀이됨(`docs/mistakes.md` 소나무식당). 확인: 같은 옵션 한 단어 시험 → `claude-opus-5-5`, selftest 통과. 60만 상한·도구고장 멈춤은 그대로. 담당 모델은 각자 정의 그대로.
+
 ## CLAUDE.md 2장에서 옮긴 규칙 (2026-12-01 캡틴 가-1 — 대시보드 일을 할 때 반드시 지킨다)
 - **대시보드 자기 점검(2026-12-01 캡틴 가-1)**: `dashboard/*.py`·CLAUDE.md 커밋 직전에 `python dashboard/selftest.py`가 자동으로 돈다(약 20초, 서버를 켜지 않고 화면 데이터 11가지·지시 실행 명령을 만들어 봄, 실패면 커밋 막힘, 제작 전 목록에서 폴더가 이유 없이 빠지면 경고). 새 PC·새 저장소 복사본은 `sh tools/git-hooks/install.sh`로 한 번 건다. `--no-verify`로 건너뛰지 않는다. 화면 버튼·그림은 못 보니 다시 켠 뒤 브라우저로 직접 본다.
 - **같은 종류의 문제가 두 번 나오면 하나씩 고치지 말고 구조(원인)를 고친다.** 대시보드 비서실장은 자동 판단 모드(`--permission-mode auto`)+금지 목록이다 — 허락 목록 방식으로 되돌리지 않는다(2026-10-29 두 번 일 건).

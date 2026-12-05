@@ -822,7 +822,8 @@ ORDERS_DIR = HERE / "orders"  # 지시 기록 (git 제외)
 ORDERS, PROCS = {}, {}
 ORDER_LOCK = threading.Lock()
 ORDER_TIMEOUT = 40 * 60
-ORDER_MODEL = "sonnet"  # 비서실장(claude -p) 모델. 캡틴 지시 2026-11-10
+ORDER_MODEL = "opus"  # 비서실장(claude -p) 모델. 2026-12-05 캡틴 지시로 sonnet → opus(소나무식당 수아 사진 손 삭제 건)
+ORDER_EFFORT = "low"  # 같은 날 캡틴 "오퍼스 low로 가자" — 생각 양을 줄여 토큰을 묶는다
 CODEX_POSIX = "/" + str(Path(os.environ.get("APPDATA", "")) / "npm" / "codex").replace(":", "").replace("\\", "/")
 CODEX_POSIX = CODEX_POSIX[0] + CODEX_POSIX[1].lower() + CODEX_POSIX[2:]  # /c/Users/.../npm/codex
 
@@ -1395,7 +1396,8 @@ def done_report(result, report="", last=""):
 
 def order_args(o, prompt, exe):
     """지시 실행 명령(claude -p). dashboard/selftest.py 가 커밋 직전에 이 함수를 시험한다(2026-12-01 가-1)."""
-    # 비서실장은 sonnet 으로 고정(2026-11-10 캡틴 지시): 11-09 저녁부터 기본 모델이 opus 로 바뀌어 가게 한 곳이 440~640만 토큰이 됐다.
+    # 비서실장 = opus·effort low(2026-12-05 캡틴 지시). 11-10~12-05 는 sonnet 이었다(11-09 opus 기본값 때 가게 한 곳 440~640만 건) —
+    # sonnet 이 규칙을 어기고 손으로 우회하는 일이 되풀이돼(Olive & Basil·Maii Bistro·진로·소나무식당) 똑똑한 쪽으로 바꿈. 60만 상한·도구고장 멈춤은 그대로.
     # 담당은 각자 정의(.claude/agents)의 모델을 그대로 쓴다(정식 가게 마지막 검토의 opus 포함).
     # 수아 초안 지시는 결재함에서 이어 해도(프롬프트에 '수아 초안'이 없어도) 같은 방식으로 돈다.
     muse = bool(o.get("muse")) or "수아 초안" in prompt
@@ -1410,7 +1412,7 @@ def order_args(o, prompt, exe):
     if muse:  # 담당은 끝나면 알림이 온다 — Monitor 로 기다리면 차례만 는다(2026-12-04 석정)
         # 담당 목록 보기·메시지 도구 불러오기도 기다리는 빈 차례였다(2026-12-05 Sakura Sushi 90.8만, 차례당 약 4만)
         deny += ["Monitor", "ListAgents", "SendMessage", "ToolSearch"]
-    args = [exe, "-p", "--model", ORDER_MODEL, "--output-format", "stream-json", "--verbose", "--permission-mode", "auto",
+    args = [exe, "-p", "--model", ORDER_MODEL, "--effort", ORDER_EFFORT, "--output-format", "stream-json", "--verbose", "--permission-mode", "auto",
             "--strict-mcp-config", "--append-system-prompt", rules,
             "--add-dir", r"G:\내 드라이브\QR메뉴판",
             "--allowedTools", *allow, "--disallowedTools", *deny]
