@@ -278,11 +278,6 @@
         imgs.walk[id].dance = [];
         for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].dance, i - 1, `/static/office-anime/assets/walk/staffing-dance-${i}.webp?v=sd1`);
       }
-      // 수석 번역관 클럽 댄스 48프레임 (2026-12-05, 10.1초 전용 음악 dance-translator)
-      if (id === 'translator') {
-        imgs.walk[id].dance = [];
-        for (let i = 1; i <= 48; i++) qHigh(imgs.walk[id].dance, i - 1, `/static/office-anime/assets/walk/translator-dance-${i}.webp?v=td1`);
-      }
       // 전 직원 책상 맞춤 앉은 업무 동작(외부 손님·좌석 없는 신관 활동 직원 제외)
       if (!cfg.guest && cfg.seat) {
         imgs.walk[id].seat = [];
@@ -1420,7 +1415,7 @@
       const c = ensureAudio();
       if (!c) return;
       stopDanceMusic();
-      const key = who === 'yuri2' ? 'dance-yuri2' : who === 'inspector' ? 'dance-inspector' : who === 'reader' ? 'dance-reader' : who === 'yuri' ? 'dance-yuri' : who === 'staffing' ? 'dance-staffing' : who === 'translator' ? 'dance-translator' : 'dance-claude';
+      const key = who === 'yuri2' ? 'dance-yuri2' : who === 'inspector' ? 'dance-inspector' : who === 'reader' ? 'dance-reader' : who === 'yuri' ? 'dance-yuri' : who === 'staffing' ? 'dance-staffing' : 'dance-claude';
       if (!danceBufs[key]) {
         const probe = document.createElement('audio');
         const vTag = key === 'dance-yuri' ? '2' : '1';
@@ -3667,7 +3662,7 @@
           const eLen = wset[n.emote]?.length || 12;
           if (n.emote === 'yoga') {
             fIdx = Math.floor(elapsed * 3.2) % eLen;
-          } else if ((n.id === 'yuri' && n.emote === 'dance2') || ((n.id === 'yuri' || n.id === 'staffing' || n.id === 'translator') && n.emote === 'dance')) {
+          } else if ((n.id === 'yuri' && n.emote === 'dance2') || ((n.id === 'yuri' || n.id === 'staffing') && n.emote === 'dance')) {
             // 유리·인력공급팀 댄스 48프레임 = 10.027초 배경음 박자에 1:1 정밀 동기화!
             fIdx = Math.min(eLen - 1, Math.floor(elapsed * (eLen / 10.027)));
           } else if (eLen <= 4) {
@@ -5725,7 +5720,7 @@
       claude:     { greet: '캡틴, 지시하실 일 있으세요?', quick: [['진행 현황 보고', '📋 현재 전체 진행 현황 보고'], ['팀장 회의 소집', '💬 팀장급 복도 회의 소집'], ['수아 초안 받기', '수아 초안 넘기기']] },
       finder:     { greet: '캡틴, 사진 작업 있으세요?', quick: [['사진 고르기', '📸 새 가게 음식 사진 고르기'], ['사진 화질 개선', '✨ 흐린 메뉴 사진 화질 개선'], ['작업 현황 보고', '📋 현재 사진 작업 현황 보고']] },
       agy:        { greet: '어느 가게 메뉴판 볼까요?', quick: [['가격·오타 점검', '🔍 메뉴판 가격·오타 전수 점검'], ['폰 화면 확인', '📱 모바일 화면 깨짐 확인'], ['검수 현황 보고', '📋 검수 완료 리스트 보고']] },
-      translator: { greet: '캡틴, 번역할 메뉴 있으세요?', quick: [['새 메뉴 번역', '🌐 새 메뉴 4개국어 번역 시작'], ['베트남어 다듬기', '✍️ 베트남어 현지 표현 자연스럽게 다듬기'], ['번역 현황 보고', '📋 번역 완료 현황 보고'], ['💃 번역관 댄스', '번역관 댄스']] },
+      translator: { greet: '캡틴, 번역할 메뉴 있으세요?', quick: [['새 메뉴 번역', '🌐 새 메뉴 4개국어 번역 시작'], ['베트남어 다듬기', '✍️ 베트남어 현지 표현 자연스럽게 다듬기'], ['번역 현황 보고', '📋 번역 완료 현황 보고']] },
       sorter:     { greet: '방문 현황은 30분마다 보고해요.', quick: [['지금 보고해', '📊 지금 보고해'], ['상세 보기', '🔍 상세 보기'], ['어제와 비교', '📅 어제와 비교']] },
       inspector:  { greet: '2차 감찰할 가게 있으세요?', quick: [['2차 교차 감찰', '🛡️ 배포 예정 가게 2차 교차 감찰'], ['오타·링크 확인', '🔎 오타·링크 깨짐 최종 확인'], ['감찰 현황 보고', '📋 감찰 통과 현황 보고']] },
       staffing:   { greet: '오늘 인력 현황 보실까요?', quick: [['인력 배치 보고', '📅 오늘 주·야간 인력 배치 보고'], ['거래처 실적', '📊 이번 달 거래처 실적 확인'], ['💃 팀장 댄스', '인력 댄스'], ['미보고 거래처', '📋 미보고 거래처 점검']] },
@@ -5743,7 +5738,8 @@
       claude:     { video: 'status/claude-full.webm?v=1' },
       sorter:     { bgVideo: 'status/sorter-full.mp4?v=2' },
       staffing:   { bgVideo: 'status/staffing-full.mp4?v=2' },
-      translator: { bgVideo: 'status/translator-full.mp4?v=2' },
+      // 수석 번역관(2026-12-05 캡틴): '수석번역관-프로필 댄스' 초록 배경 누끼 → 투명 webm(10초 반복). 예전 translator-full.mp4는 지우지 않음
+      translator: { video: 'status/translator-full.webm?v=1' },
       auditor:    { bgVideo: 'status/auditor-full.mp4?v=2' },
       sua:        { bgVideo: 'status/sua-full.mp4?v=3' },
       yuri:       { bgVideo: 'status/yuri-full.mp4?v=1' },
@@ -6382,11 +6378,6 @@
         if (hit === 'staffing' && (text === '인력 댄스' || /인력\s*댄스|팀장\s*댄스|춤춰|댄스\s*해/.test(text))) {
           closeTalkModal(false);
           staffingSoloDance();
-          return;
-        }
-        if (hit === 'translator' && (text === '번역관 댄스' || /번역관\s*댄스|춤춰|댄스\s*해/.test(text))) {
-          closeTalkModal(false);
-          translatorSoloDance();
           return;
         }
         if (hit === 'claude' && text.includes('커피')) {
@@ -7208,7 +7199,6 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       stopInspectorSolo(false);
       stopYuriDance();
       stopStaffingDance();
-      stopTranslatorDance();
       endConfMeeting(false);
       dismissVipForBriefing();
       briefingActive = true;
@@ -7676,7 +7666,6 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       stopSparringMatch();
       stopYuriDance();
       stopStaffingDance();
-      stopTranslatorDance();
       const rcfg = SPAR_ROUNDS[roundNum - 1] || SPAR_ROUNDS[0];
       const nowMs = performance.now();
       sparState.active = true;
@@ -8123,7 +8112,6 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       const n = npcs[id];
       if (!n) return false;
       if (id === 'staffing' && staffingDanceActive) return false;
-      if (id === 'translator' && translatorDanceActive) return false;
       if (id === 'yuri' && (yuriDanceActive || yuriYogaActive)) return false;
       return n.mode === 'idle' && !n.vipReserved && !realBusySet.has(id) && (!activeTalkNpc || activeTalkNpc.id !== id);
     };
@@ -8163,7 +8151,6 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
           setTimeout(() => {
             if (briefingActive || (activeTalkNpc && activeTalkNpc.id === id)) return;
             if (id === 'staffing' && staffingDanceActive) return;
-            if (id === 'translator' && translatorDanceActive) return;
             if (id === 'yuri' && (yuriDanceActive || yuriYogaActive)) return;
             n.emote = null; n.emoteLoop = false;
             walkNpcSafe(id, CHARS[id].home[0], CHARS[id].home[1], {
@@ -8447,7 +8434,6 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       if (yuriYogaActive) toggleYuriYoga(false);
       stopInspectorSolo(true);
       stopStaffingDance();
-      stopTranslatorDance();
       if (yr.customSeat) {
         const st = yr.customSeat.stand;
         yr.customSeat = null; yr.mode = 'stand';
@@ -8527,7 +8513,6 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       if (yuriYogaActive) toggleYuriYoga(false);
       stopInspectorSolo(pid !== 'claude');
       stopStaffingDance();
-      stopTranslatorDance();
       stopYuriDance();
       // 캡틴이 앉아 있으면 일어서고, 상대도 자리에서 일어남
       if (cap.customSeat) { const st = cap.customSeat.stand; cap.customSeat = null; if (st) { cap.x = st[0]; cap.y = st[1]; } }
@@ -8620,7 +8605,6 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       if (!st) return false;
       if (staffingDanceActive || staffingDanceTimer || (st.mode === 'emote' && st.emote === 'dance')) {
         stopStaffingDance();
-        stopTranslatorDance();
         log('💃 인력 공급팀 팀장 댄스 종료 — 자리로 복귀합니다.');
         staffingReturnTimer = setTimeout(() => { staffingReturnTimer = null; returnStaffingToDesk(); }, 600);
         return true;
@@ -8685,98 +8669,11 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       return true;
     }
 
-    // 수석 번역관 프로필 댄스(2026-12-05 캡틴 요청): 대화창 '💃 번역관 댄스' 버튼 → 캡틴 앞에서 10.1초 클럽 댄스 → 자리로 복귀
-    let translatorDanceActive = false, translatorDanceTimer = null, translatorReturnTimer = null;
-    function returnTranslatorToDesk() {
-      const tr = npcs.translator, cfg = CHARS.translator;
-      if (!tr || !cfg || briefingActive || translatorDanceActive || (activeTalkNpc && activeTalkNpc.id === 'translator')) return;
-      const sp = cfg.standPos || cfg.home;
-      walkNpcSafe('translator', sp[0], sp[1], {
-        force: true, speedMult: 1.5, bubble: '↩ 번역 자리로 복귀합니다!',
-        onArrive: () => {
-          if (briefingActive || translatorDanceActive || (activeTalkNpc && activeTalkNpc.id === 'translator')) return;
-          tr.x = cfg.home[0]; tr.y = cfg.home[1]; tr.mode = 'idle'; tr.dir = 'front'; tr.bubble = '';
-        }
-      });
-    }
-    function stopTranslatorDance() {
-      if (translatorDanceTimer) { clearTimeout(translatorDanceTimer); translatorDanceTimer = null; }
-      if (translatorReturnTimer) { clearTimeout(translatorReturnTimer); translatorReturnTimer = null; }
-      translatorDanceActive = false;
-      const tr = npcs.translator;
-      if (tr && tr.mode === 'emote' && tr.emote === 'dance') {
-        stopDanceMusic();
-        tr.emote = null; tr.emoteLoop = false; tr.mode = 'stand'; tr.dir = 'front'; tr.bubble = '';
-      }
-    }
-    function translatorSoloDance() {
-      if (briefingActive) return false;
-      const tr = npcs.translator;
-      if (!tr) return false;
-      if (!imgs.walk.translator?.dance?.[0]?.naturalWidth) { log('💃 번역관 댄스 그림을 아직 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.'); return false; }
-      if (translatorDanceActive || translatorDanceTimer || (tr.mode === 'emote' && tr.emote === 'dance')) {
-        stopTranslatorDance();
-        log('💃 수석 번역관 댄스 종료 — 자리로 복귀합니다.');
-        translatorReturnTimer = setTimeout(() => { translatorReturnTimer = null; returnTranslatorToDesk(); }, 600);
-        return true;
-      }
-      if (translatorReturnTimer) { clearTimeout(translatorReturnTimer); translatorReturnTimer = null; }
-      stopYuriDance();
-      stopStaffingDance();
-      stopInspectorSolo(true);
-      if (tr.customSeat) {
-        const sp = tr.customSeat.stand;
-        tr.customSeat = null; tr.mode = 'stand';
-        if (sp) { tr.x = sp[0]; tr.y = sp[1]; }
-      } else if (tr.mode === 'seat' || tr.mode === 'idle') {
-        const sp = CHARS.translator?.standPos;
-        tr.mode = 'stand';
-        if (sp) { tr.x = sp[0]; tr.y = sp[1]; }
-      }
-      const pos = getSpotNearCaptain();
-      translatorDanceActive = true;
-      tr.path = []; tr.onArrive = null;
-      tr.emote = null; tr.emoteLoop = false;
-      log('💃 수석 번역관 — 캡틴 앞 클럽 댄스 무대! (10.1초 전용 음악 동기화)');
-      const startDanceNow = () => {
-        if (!translatorDanceActive || briefingActive) { translatorDanceActive = false; return; }
-        tr.path = []; tr.onArrive = null;
-        tr.dir = 'front';
-        tr.mode = 'emote'; tr.emote = 'dance'; tr.emoteLoop = false;
-        tr.emoteStart = performance.now() / 1000;
-        tr.bubble = '💃✨ 캡틴, 번역관의 클럽 댄스예요!';
-        tr.bubbleType = 'meet';
-        Promise.resolve(playDanceMusic('translator')).catch(() => {});
-        spawnBurst(tr.x, tr.y - 1.8, '💃 번역관 댄스! +25 EXP', 25);
-        if (translatorDanceTimer) clearTimeout(translatorDanceTimer);
-        translatorDanceTimer = setTimeout(() => {
-          translatorDanceTimer = null;
-          translatorDanceActive = false;
-          stopDanceMusic();
-          if (briefingActive || (activeTalkNpc && activeTalkNpc.id === 'translator')) return;
-          tr.emote = null; tr.emoteLoop = false; tr.mode = 'stand'; tr.dir = 'front';
-          tr.bubble = '✨ 댄스 끝! 다시 번역 들어갈게요!';
-          tr.bubbleType = 'ok';
-          translatorReturnTimer = setTimeout(() => { translatorReturnTimer = null; returnTranslatorToDesk(); }, 2200);
-        }, 10100);
-      };
-      if (Math.hypot(tr.x - pos[0], tr.y - pos[1]) < 2.2) {
-        startDanceNow();
-      } else {
-        const started = walkNpcSafe('translator', pos[0], pos[1], {
-          force: true, speedMult: 2.2, bubble: '💃 캡틴 앞으로 댄스하러 갈게요!', onArrive: startDanceNow
-        });
-        if (!started && translatorDanceActive && tr.mode !== 'emote') startDanceNow();
-      }
-      return true;
-    }
-
     function danceParty() {
       if (briefingActive) return false;
       stopInspectorSolo(true);
       stopYuriDance();
       stopStaffingDance();
-      stopTranslatorDance();
       // 2026-12-02 캡틴 요청: 댄스도 캡틴 앞으로 와서 춘다(캡틴 앞 중심에서 좌우로 나란히)
       const [cx0, cy0] = getSpotNearCaptain();
       const side = (dx) => (canWalk(cx0 + dx, cy0) ? [cx0 + dx, cy0] : [cx0, cy0]);
@@ -9033,7 +8930,7 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
         if (o === cap || o.hidden || o.customSeat || overlapRank(o) > 0) continue;
         if (o.mode === 'emote' && (o.emote === 'dance' || o.emote === 'dance2' || o.emote === 'yoga')) continue;
         if (hfState && o.id === hfPartnerId) continue;
-        if ((o.id === 'translator' && translatorDanceActive) || (o.id === 'staffing' && staffingDanceActive) || (o.id === 'yuri' && (yuriDanceActive || yuriYogaActive))) continue;
+        if ((o.id === 'staffing' && staffingDanceActive) || (o.id === 'yuri' && (yuriDanceActive || yuriYogaActive))) continue;
         if (o.path && o.path.length) continue; // 걷는 중인 사람은 그대로 지나감
         if (!inWay(o.x, o.y) || now - (capYieldAt[o.id] || 0) < 900) continue;
         let spot = null;
