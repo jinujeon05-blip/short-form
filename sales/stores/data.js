@@ -1363,6 +1363,12 @@ window.STORES = [
     type: { ko: "한식당·고깃집", vi: "Nhà hàng Hàn Quốc nướng", en: "Korean BBQ Restaurant", zh: "韩式烤肉餐厅", ja: "韓国焼肉レストラン" },
     keywords: "조선옥, Joseon Ok, 한식당, 하노이 고깃집, Korean BBQ Hanoi, Từ Liêm"
   },
+  { id: "huongduong", name: "해바라기 식당 Sunflower Restaurant", sub: "Nhà hàng Hàn Quốc 24 giờ · Từ Sơn, Bắc Ninh", url: "https://huongduong.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["korean"], tags: ["photos"],
+    address: "4X8G+5F6, Dương Lôi, Từ Sơn, Bắc Ninh", map: "https://www.google.com/maps/place/%ED%95%B4%EB%B0%94%EB%9D%BC%EA%B8%B0+%EC%8B%9D%EB%8B%B9+%EB%8B%A4%EC%9D%B4%EB%8F%99/@21.1154152,105.9761455,20z/data=!4m6!3m5!1s0x313509edea642337:0xeccd8b4ab01404e3!8m2!3d21.1154152!4d105.9761455!16s%2Fg%2F11h3905fgb?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" },
+    keywords: "해바라기 식당, 박닌 한식당, 뜨선 한식, 다이동, 숯불구이, 24시간, Nhà hàng Hàn Quốc Bắc Ninh, Từ Sơn"
+  },
 ];
 window.SI = {
   ko: {

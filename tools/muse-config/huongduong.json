@@ -1,0 +1,179 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs huongduong --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "해바라기 식당",
+    "en": "Sunflower Restaurant"
+  },
+  "phone": "0972 498 511",
+  "address": "4X8G+5F6, Dương Lôi, Từ Sơn, Bắc Ninh",
+  "hours": "24시간 영업",
+  "source": "가게 찾기용 (해바라기 식당 다이동, Bắc Ninh)",
+  "cats": [
+    [
+      "charcoal-bbq",
+      "Charcoal BBQ",
+      null,
+      "BBQ 숯불구이"
+    ],
+    [
+      "hot-pot-lau",
+      "Hot Pot (Lẩu)",
+      null,
+      "샤브 (Nồi · Lẩu)"
+    ],
+    [
+      "rice-and-noodles",
+      "Rice & Noodles",
+      null,
+      "식사 · 밥 · 면"
+    ],
+    [
+      "soups-and-stews",
+      "Soups & Stews",
+      null,
+      "탕 · 찌개 · 국밥"
+    ],
+    [
+      "snacks-and-fried",
+      "Snacks & Fried Dishes",
+      null,
+      "안주 · 튀김 · 분식"
+    ],
+    [
+      "pre-order-dishes",
+      "Pre-order Dishes",
+      null,
+      "예약 메뉴"
+    ],
+    [
+      "extra-dishes-wall",
+      "Extra Dishes (Wall Menu)",
+      null,
+      "벽면 메뉴판 · 추가 메뉴"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "꽃갈비살 양념": {"zh": "腌制无骨牛小排"},
+    "LA 갈비 양념": {"zh": "腌制LA牛小排"},
+    "갈비살": {"zh": "牛肋条肉"},
+    "돼지고기 김치 볶음": {"zh": "泡菜炒猪肉"},
+    "두부 김치 볶음": {"zh": "豆腐炒泡菜", "vi": "Đậu phụ xào kim chi"},
+    "오리김치 볶음": {"zh": "泡菜炒鸭肉"},
+    "김치.감자볶음": {"zh": "泡菜炒土豆"},
+    "수육/보쌈 (500g)": {"zh": "白切猪肉/菜包肉 (500g)"},
+    "부대찌개 (大)": {"vi": "Lẩu quân đội (Budae jjigae) (lớn)"},
+    "부대찌개 (小)": {"vi": "Lẩu quân đội (Budae jjigae) (nhỏ)"},
+    "김치 (大)": {"vi": "Lẩu kim chi (lớn)"},
+    "김치 (小)": {"vi": "Lẩu kim chi (nhỏ)"},
+    "불고기 (大)": {"vi": "Lẩu bò bulgogi (lớn)"},
+    "불고기 (小)": {"vi": "Lẩu bò bulgogi (nhỏ)"},
+    "해물파전": {"vi": "Bánh hành hải sản kiểu Hàn"},
+    "계란후라이": {"vi": "Trứng ốp la"},
+    "신라면": {"ja": "辛ラーメン"},
+    "제육덮밥": {"ja": "豚肉の甘辛炒め丼"},
+    "우삼겹": {"ja": "牛バラ焼き"},
+    "동태탕": {"en": "Frozen Pollock Stew"}
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "꽃갈비살 양념": "dish1",
+    "순두부찌개": "dish2",
+    "탕수육": "dish3",
+    "새우튀김": "dish4",
+    "장어덮밥": "dish5",
+    "삼계탕": "dish6",
+    "비빔밥": "dish7",
+    "제육덮밥": "dish8",
+    "오징어 삼겹덮밥": "dish9"
+  },
+  "priceLabel": "ask",
+  "page": {
+    "ko": {
+      "tagline": "숯불구이부터 찌개·샤브까지, 24시간 여는 한식당",
+      "chips": ["24시간 영업", "숯불구이·찌개·샤브"],
+      "team": "박닌 뜨선 다이동의 한식당 해바라기 식당입니다. 언제든 편하게 오세요."
+    },
+    "en": {
+      "tagline": "Korean charcoal BBQ, stews and hot pot — open 24 hours",
+      "chips": ["Open 24 hours", "BBQ · Stews · Hot Pot"],
+      "team": "Sunflower Restaurant is a Korean restaurant in Dai Dong, Tu Son, Bac Ninh. Come in any time."
+    },
+    "zh": {
+      "tagline": "炭火烤肉、炖汤、火锅，24小时营业的韩餐厅",
+      "chips": ["24小时营业", "烤肉·炖汤·火锅"],
+      "team": "向日葵餐厅是位于北宁从山大同的韩餐厅，欢迎随时光临。"
+    },
+    "ja": {
+      "tagline": "炭火焼肉・チゲ・鍋まで、24時間営業の韓国料理店",
+      "chips": ["24時間営業", "焼肉・チゲ・鍋"],
+      "team": "バクニン省トゥーソン・ダイドンの韓国料理店ひまわり食堂です。いつでもお越しください。"
+    },
+    "vi": {
+      "tagline": "Nhà hàng Hàn Quốc nướng than, lẩu, canh hầm — mở cửa 24 giờ",
+      "chips": ["Mở cửa 24 giờ", "Nướng · Canh · Lẩu"],
+      "team": "Nhà hàng Hướng Dương (Hải Bà Ra Ki) là quán Hàn Quốc ở Đại Đồng, Từ Sơn, Bắc Ninh. Mời quý khách ghé bất cứ lúc nào.",
+      "desc": "Thực đơn nhà hàng Hàn Quốc Hướng Dương ở Đại Đồng, Từ Sơn, Bắc Ninh: thịt nướng than, lẩu, canh hầm, cơm. Mở cửa 24 giờ."
+    }
+  },
+  "register": {
+    "sub": "Nhà hàng Hàn Quốc 24 giờ · Từ Sơn, Bắc Ninh",
+    "region": "bacninh",
+    "cats": [
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식당",
+      "en": "Korean restaurant",
+      "zh": "韩餐厅",
+      "ja": "韓国料理店",
+      "vi": "Nhà hàng Hàn Quốc"
+    },
+    "keywords": "해바라기 식당, 박닌 한식당, 뜨선 한식, 다이동, 숯불구이, 24시간, Nhà hàng Hàn Quốc Bắc Ninh, Từ Sơn",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%ED%95%B4%EB%B0%94%EB%9D%BC%EA%B8%B0+%EC%8B%9D%EB%8B%B9+%EB%8B%A4%EC%9D%B4%EB%8F%99/@21.1154152,105.9761455,20z/data=!4m6!3m5!1s0x313509edea642337:0xeccd8b4ab01404e3!8m2!3d21.1154152!4d105.9761455!16s%2Fg%2F11h3905fgb?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}
