@@ -58,8 +58,11 @@ const fmtPhone = (p) => { const d = String(p || '').replace(/\D/g, ''); return d
 const fmtAddr = (a) => String(a || '').replace(/,\s*(베트남|Việt Nam|Vietnam)\s*$/i, '').trim();
 function fmtHours(h) {
   const t = (ap, hh, mm) => { let n = Number(hh); if (ap === '오후' && n < 12) n += 12; if (ap === '오전' && n === 12) n = 0; return `${String(n).padStart(2, '0')}:${mm}`; };
-  const m = String(h || '').match(/(오전|오후)\s*(\d{1,2}):(\d{2})\s*[~–-]\s*(오전|오후)\s*(\d{1,2}):(\d{2})/);
-  return m ? `${t(m[1], m[2], m[3])} – ${t(m[4], m[5], m[6])}` : String(h || '');
+  // 시간대가 여러 개면(점심·저녁, 2026-12-05 한라궁 — 첫 시간대만 가져와 10:30–13:30 으로 나옴) 겹치지 않게 전부 ' · '로
+  // 끝 시각에 오전·오후가 없으면(오후 5:00~10:00) 앞과 같은 쪽으로 본다
+  const all = [...String(h || '').matchAll(/(오전|오후)\s*(\d{1,2}):(\d{2})\s*[~–-]\s*(오전|오후)?\s*(\d{1,2}):(\d{2})/g)]
+    .map((m) => `${t(m[1], m[2], m[3])} – ${t(m[4] || m[1], m[5], m[6])}`);
+  return all.length ? [...new Set(all)].join(' · ') : String(h || '');
 }
 const slug = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 3).join('-');
 // 주소의 성조·대소문자·띄어쓰기를 빼고 vi·en·ko 이름 어느 것이든 맞으면 그 지역 키(2026-12-05 한라궁 건:
