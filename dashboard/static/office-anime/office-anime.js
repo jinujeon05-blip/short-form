@@ -6703,6 +6703,22 @@ Focused 3-beat continuous 4-second animation (feet stay planted on the same grou
 3) 2.6-4.0s Clean Return: Both lower their hands smoothly and settle back into the EXACT starting reference pose with a warm smile so the video can loop.
 STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO props other than what the characters already hold, ZERO impact flash or spark effects, ZERO motion-blur streaks, ZERO text, ZERO watermarks, ZERO audio. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake). Both characters stay inside the middle 70% of the frame with generous empty green margin on all four sides (head to shoes 100% visible, never clipped) and never overlap or swap sides. NO extra limbs, NO merged hands, NO outfit or hair morphing, crisp 2D cel-shaded 24fps.`
             },
+            {
+              group: 'action', sample: '수석번역관-기준.png',
+              label: '[영상17] 클럽 댄스 영상 (제자리 10초 · 16:9 크로마키 · 공용)',
+              desc: '캐릭터가 제자리에서 세련된 클럽 스타일 댄스를 10초 추고 처음 자세로 돌아오는 공용 영문 프롬프트입니다. 크로마키(#00FF00) 배경이라 누끼 따기 좋고, 머리·옷에 초록 반사가 묻지 않게 막아 두었습니다.',
+              ref: '수석번역관-기준.png (4면 시트에서 정면 전신 1장만 자른 것). 다른 캐릭터는 각자의 2D 정면 전신 이미지 1장을 첨부',
+              save: 'assets/ 폴더에 "<이름>-클럽댄스.mp4"로 저장 → AI가 초록 배경을 제거해 투명 프레임 + 배경음을 추출하고 캐릭터 클릭 동작에 연결합니다.',
+              prompt: `Animate the attached 2D Korean webtoon anime character performing a smooth 10-second stylish CLUB-STYLE dance facing FRONT, strictly in-place, in a 16:9 video.
+STRICT 2D ART STYLE LOCK: Pure flat 2D Korean webtoon cel-shaded anime illustration ONLY with crisp dark ink outlines. Preserve 100% IDENTICAL 2D anime face, eyes, hairstyle, earrings, necklace, ID badge, outfit, shoes, and body proportions from the attached reference image. ZERO photorealism, ZERO real human face or skin texture, ZERO live-action look, ZERO 3D rendering.
+Focused 4-beat continuous 10-second loop (feet stay on the same ground spot the whole time, NO walking, NO travelling across the frame):
+1) 0.0-1.5s Preparation: Starts in the exact reference standing pose, then picks up the beat with a light head nod and a small knee bounce, lifting both hands to waist height.
+2) 1.5-5.5s Groove: Performs an elegant, confident club dance in-place with smooth hip sways, rhythmic knee bounces, alternating shoulder rolls, and flowing arm waves up to chest height, with her short bob hair swinging naturally to the beat and a cool, charming smile.
+3) 5.5-8.5s Peak: A little more energy with a stylish body wave, one hand running through her hair, a playful one-hand point toward the viewer on the beat, and a quick wink with a bright smile. Tasteful and classy, NOT suggestive.
+4) 8.5-10.0s Clean Return: Slows the groove down, strikes a confident hand-on-hip smile pose, and settles smoothly back into the EXACT starting reference pose so the video can loop.
+AUDIO: Upbeat club-style electronic dance beat, around 120 BPM, instrumental only, ZERO vocals, ZERO speech.
+STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere, perfectly even and unlit. ZERO green reflections, ZERO green rim light, ZERO green color spill on skin, hair, or clothes. ZERO floor, ZERO floor shadows, ZERO reflections under the shoes, ZERO club lights, ZERO strobe or color flashes, ZERO props, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake). The character stays centered in the middle 70% of the frame with generous empty green margin on all four sides (head to shoes 100% visible, never clipped). Sharp crisp outlines with NO motion blur. NO extra limbs, NO outfit or hair morphing, crisp 2D cel-shaded 24fps.`
+            },
           ];
           say(`카테고리별로 정리된 ${presets.length}종 프롬프트예요! 누르면 순수 영문만 자동 복사되고 견본 사진 창이 열려요.`);
           if (listEl) {
