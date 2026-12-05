@@ -1333,6 +1333,12 @@ window.STORES = [
     type: { ko: "일식 라멘집", vi: "Quán Ramen Nhật", en: "Japanese Ramen Restaurant", zh: "日式拉面店", ja: "日本式ラーメン店" },
     keywords: "Nihon Tantan Ramen, 박닌 라멘, 탄탄 라멘, 일식, 덮밥, 사시미, ramen Bắc Ninh, mì tantan, donburi"
   },
+  { id: "baekjaewon", name: "백제원 Baekjewon Korean Restaurant", sub: "장어구이·고기 바베큐 한식당 · 쭝호아", url: "https://baekjaewon.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bbq","korean"], tags: ["photos"],
+    address: "89 P.Trung Hòa, Yên Hòa, Hà Nội", map: "https://www.google.com/maps/place/%EB%B0%B1%EC%A0%9C%EC%9B%90/@21.0163756,105.7992803,20z/data=!4m6!3m5!1s0x3135ab5cf1f74f19:0x871bae4349c2fe52!8m2!3d21.0163756!4d105.7997013!16s%2Fg%2F11csrps68c!5m1!1e4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" },
+    keywords: "백제원, Baekjewon, 하노이 한식당, 장어구이, 고기 바베큐, 부산곱창, Hanoi Korean BBQ, eel, Trung Hoa"
+  },
 ];
 window.SI = {
   ko: {

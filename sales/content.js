@@ -375,6 +375,8 @@ window.DEMOS = [
     name: "Sakura Sushi Sakura Sushi", type: { ko: "일식당", vi: "Nhà hàng Nhật", en: "Japanese Restaurant", zh: "日本料理店", ja: "日本料理店" } },
   { id: "nihontantanramen", hidden: true, url: "https://nihontantanramen.qrmenuasia.com", shot: "img/demo-nihontantanramen.jpg", qr: "img/qr-nihontantanramen.svg",
     name: "Nihon Tantan Ramen Nihon Tantan Ramen", type: { ko: "일식 라멘집", vi: "Quán Ramen Nhật", en: "Japanese Ramen Restaurant", zh: "日式拉面店", ja: "日本式ラーメン店" } },
+  { id: "baekjaewon", hidden: true, url: "https://baekjaewon.qrmenuasia.com", shot: "img/demo-baekjaewon.jpg", qr: "img/qr-baekjaewon.svg",
+    name: "백제원 Baekjewon Korean Restaurant", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" } },
 ];
 
 window.T = {
