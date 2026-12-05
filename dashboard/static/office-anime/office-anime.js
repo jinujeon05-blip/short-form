@@ -8505,12 +8505,25 @@ STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background ever
       const gap = hfGapPct();
       // 상대가 설 자리: 캡틴 오른쪽 → 안 되면 왼쪽(그림을 좌우로 뒤집어 사용)
       let sign = 0;
-      for (const sg of [1, -1]) {
+      const sgOrder = [1, -1];
+      // 비서실장 차례엔 유리가 캡틴 옆에 서 있을 수 있으므로, 유리에게서 먼 쪽을 먼저 고른다(겹침 방지, 2026-12-05)
+      const yuriN = pid === 'claude' ? npcs.yuri : null;
+      if (yuriN) sgOrder.sort((a, b) => Math.abs(yuriN.x - (cap.x + b * gap)) - Math.abs(yuriN.x - (cap.x + a * gap)));
+      for (const sg of sgOrder) {
         const tx = cap.x + sg * gap;
         if (tx > -97 && tx < 197 && canWalk(tx, cap.y) && canWalk(cap.x + sg * gap / 2, cap.y)) { sign = sg; break; }
       }
       if (!sign) { log('✋ 여기는 좁아서 하이파이브를 할 수 없어요. 넓은 곳으로 이동해 다시 눌러 주세요.'); cap.bubble = '✋ 여기는 좁아요. 넓은 곳에서 다시!'; cap.bubbleType = ''; return false; }
       hfNextPartner = pid === 'yuri' ? 'claude' : 'yuri';
+      // 유리가 두 사람 자리(캡틴~상대 사이와 양옆)에 있으면 바깥쪽으로 비켜 줌
+      if (yuriN && !yuriN.hidden && !(yuriN.mode === 'emote') && !yuriN.customSeat) {
+        const lo = Math.min(cap.x, cap.x + sign * gap) - gap * 0.7, hi = Math.max(cap.x, cap.x + sign * gap) + gap * 0.7;
+        if (yuriN.x > lo && yuriN.x < hi && Math.abs(yuriN.y - cap.y) < 9) {
+          const cands = [[cap.x - sign * gap * 1.7, cap.y], [cap.x - sign * gap * 1.7, cap.y + 6], [cap.x + sign * gap * 2.7, cap.y], [cap.x - sign * gap * 1.2, cap.y + 8]];
+          const sp = cands.find(c => c[0] > -97 && c[0] < 197 && canWalk(c[0], c[1]));
+          if (sp) walkNpcSafe('yuri', sp[0], sp[1], { force: true, speedMult: 2.2, bubble: '😊 비서실장님 차례네요~ 비켜 있을게요' });
+        }
+      }
       hfBtn?.classList.add('on');
       hfTimer = setTimeout(() => { hfTimer = null; }, 60000); // 상대가 걸어오는 동안 중복 클릭 방지용 표식(시작되면 아래에서 교체)
       cap.dir = sign > 0 ? 'east' : 'west';
