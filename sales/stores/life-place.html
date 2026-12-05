@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>생활 정보 · QR Menu</title>
+<meta name="theme-color" content="#16130f">
+<link rel="icon" href="/favicon.ico">
+<script src="data.js"></script>
+<script src="life-data.js"></script>
+<script src="life-common.js"></script>
+<script>LIFE.guard();</script>
+<style>
+  :root { --ink:#16130f; --ink-2:#2a251f; --paper:#faf7f2; --line:#e9e2d7; --muted:#6f675d; --accent:#e0452b; --accent-2:#f2a03d; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .page { max-width: 720px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 0 1px var(--line); }
+  .notice { background: #fff3c4; color: #6b5200; font-size: 12.5px; text-align: center; padding: 6px 10px; font-weight: 700; }
+  .nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .nav .back { font-weight: 800; }
+  .langs { display: flex; gap: 0; }
+  .langs button { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 0; padding: 4px 5px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { color: var(--ink); font-weight: 800; }
+  .crumb { font-size: 12.5px; color: var(--muted); padding: 8px 14px 6px; }
+  .hero { position: relative; aspect-ratio: 16/10; display: grid; place-items: center; background-size: cover; background-position: center; }
+  .hero.none { aspect-ratio: 16/7; font-size: 48px; }
+  .hero em { position: absolute; bottom: 8px; right: 10px; font-size: 11px; font-style: normal; color: var(--muted); background: rgba(255,255,255,.7); border-radius: 5px; padding: 1px 6px; }
+  .badge { position: absolute; top: 10px; left: 10px; background: var(--accent-2); color: #fff; font-size: 11.5px; font-weight: 800; border-radius: 6px; padding: 3px 8px; }
+  .sec { padding: 16px 14px; border-bottom: 8px solid var(--paper); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 8px; margin: 0 4px 3px 0; }
+  .tag.ko { background: #e5f6ea; color: #1d7a3d; }
+  h1 { font-size: 23px; font-weight: 900; margin: 6px 0 2px; }
+  .orig { font-size: 13.5px; color: var(--muted); }
+  .intro { font-size: 14.5px; line-height: 1.6; margin-top: 10px; color: var(--ink-2); }
+  .open { display: inline-flex; gap: 6px; align-items: center; margin-top: 10px; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 10px; color: var(--muted); background: #f1ede6; }
+  .open i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .open.on { color: #1d7a3d; background: #e5f6ea; }
+  .acts { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 8px; margin-top: 14px; }
+  .acts a { text-align: center; border: 1px solid var(--line); border-radius: 12px; padding: 10px 0 8px; font-size: 12.5px; font-weight: 700; }
+  .acts a span { display: block; font-size: 20px; margin-bottom: 3px; }
+  .acts a.p { background: var(--ink); color: #fff; border-color: var(--ink); }
+  h2 { font-size: 16.5px; font-weight: 900; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  h2 small { font-size: 12px; color: var(--muted); font-weight: 600; text-align: right; }
+  .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .row:last-child { border: 0; }
+  .row b { font-size: 15px; } .row p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .pick { font-size: 10.5px; background: var(--accent); color: #fff; border-radius: 5px; padding: 1px 5px; margin-left: 5px; vertical-align: 2px; }
+  .price { font-weight: 800; font-size: 15px; white-space: nowrap; }
+  .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .gal a { aspect-ratio: 4/3; border-radius: 10px; background-size: cover; background-position: center; }
+  .it { display: flex; gap: 10px; padding: 8px 0; font-size: 14px; line-height: 1.5; }
+  .it > span { flex: none; width: 22px; text-align: center; }
+  .it p { color: var(--muted); font-size: 12.5px; }
+  .hours { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font-size: 13.5px; }
+  .hours b { font-weight: 800; }
+  .mapbtn { display: block; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-align: center; font-weight: 800; font-size: 14px; background: #f6f4ef; }
+  .tip { background: #fff8ea; border: 1px solid #f6dfb0; border-radius: 12px; padding: 12px; font-size: 13.5px; line-height: 1.6; }
+  .tip b { display: block; margin-bottom: 4px; }
+  .near { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .near::-webkit-scrollbar { display: none; }
+  .near a { flex: none; width: 150px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 12.5px; }
+  .near i { aspect-ratio: 4/3; font-style: normal; display: grid; place-items: center; font-size: 26px; }
+  .near p { padding: 7px 8px; font-weight: 700; } .near small { display: block; color: var(--muted); font-weight: 500; }
+  .foot { padding: 16px 14px 90px; font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .foot a { color: var(--accent); font-weight: 700; margin-right: 10px; }
+  .sticky { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 720px; display: flex; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top: 1px solid var(--line); }
+  .sticky a { flex: 1; text-align: center; font-weight: 800; font-size: 15px; border-radius: 12px; padding: 12px 0; border: 1px solid var(--line); }
+  .sticky a.p { background: var(--accent); color: #fff; border-color: var(--accent); flex: 1.4; }
+  .missing { padding: 60px 14px; text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="notice" id="notice" hidden></div>
+<div class="page" id="page"></div>
+<script>
+(function () {
+  const { params, store, detectLang, esc, L, openState, mapsUrl, fmtVnd, LANGS } = LIFE;
+  const PLACES = window.LIFE_PLACES, CATS = window.LIFE_CATS, REGIONS = window.REGIONS || {};
+  const p = PLACES.find((x) => x.id === params.get("id"));
+  let lang = detectLang();
+  const t = (k, v) => LIFE.t(k, lang, v);
+
+  function render() {
+    document.documentElement.lang = lang;
+    store((s) => s.setItem("sales-lang", lang));
+    const langs = `<div class="langs" id="langs">${LANGS.map(([c, n]) => `<button type="button" data-lang="${c}" aria-pressed="${c === lang}">${esc(c === "ko" ? "한" : c === "zh" ? "中" : c === "ja" ? "日" : c[0].toUpperCase() + c[1])}</button>`).join("")}</div>`;
+    const back = `<a class="back" href="life.html${p ? "?cat=" + encodeURIComponent(p.cat) : ""}">‹ ${esc(p ? L(CATS[p.cat], lang) : t("back"))}</a>`;
+    if (!p) {
+      document.getElementById("page").innerHTML = `<div class="nav">${back}${langs}</div><p class="missing">${esc(t("notFound"))}</p>`;
+      return bind();
+    }
+    const c = CATS[p.cat] || {}, o = openState(p), region = L(REGIONS[p.region], lang);
+    document.title = `${p.name} · ${t("title")}`;
+    const photos = p.paid ? p.photos || [] : [];
+    const hero = photos.length
+      ? `<div class="hero" style="background-image:url('${esc(photos[0])}')"><span class="badge">${esc(t("featured"))}</span><em>${esc(t("byShop"))} · 1 / ${photos.length}</em></div>`
+      : `<div class="hero none" style="background:linear-gradient(135deg,${c.color ? c.color[1] : "#f3ece4"},${c.color ? c.color[0] + "40" : "#e6dccf"})">${p.paid ? `<span class="badge">${esc(t("featured"))}</span>` : ""}${c.icon || ""}<em>${esc(t("noPhoto"))}</em></div>`;
+    const acts = [
+      `<a class="p" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener"><span>📍</span>${esc(t("map"))}</a>`,
+      p.phone && `<a href="tel:${esc(p.phone.replace(/\s/g, ""))}"><span>📞</span>${esc(t("call"))}</a>`,
+      p.paid && p.kakao && `<a href="${esc(p.kakao)}" target="_blank" rel="noopener"><span>💬</span>${esc(t("kakao"))}</a>`,
+      p.paid && p.zalo && `<a href="https://zalo.me/${esc(p.zalo.replace(/\D/g, ""))}" target="_blank" rel="noopener"><span>💬</span>Zalo</a>`,
+    ].filter(Boolean);
+    const openTxt = o && (o.h24 ? t("h24") : o.open ? `${t("openNow")} · ${t("until", { t: o.close })}` : `${t("closed")} · ${p.hours[0]}–${p.hours[1]}`);
+    const prices = p.paid && p.prices && p.prices.length ? `<div class="sec"><h2>${esc(t("prices"))}<small>${esc(t("priceNote"))}</small></h2>${p.prices.map((r) => `
+      <div class="row"><div><b>${esc(L(r.name, lang))}${r.pick ? `<span class="pick">${esc(t("pick"))}</span>` : ""}</b>${r.note ? `<p>${esc(L(r.note, lang))}</p>` : ""}</div><div class="price">${esc(r.price == null ? "—" : fmtVnd(r.price))}</div></div>`).join("")}</div>` : "";
+    const gal = photos.length > 1 ? `<div class="sec"><h2>${esc(t("photos"))}<small>${photos.length} · ${esc(t("byShop"))}</small></h2><div class="gal">${photos.map((u) => `<a href="${esc(u)}" target="_blank" style="background-image:url('${esc(u)}')"></a>`).join("")}</div></div>` : "";
+    const hours = p.hours ? `<div class="it"><span>🕒</span><div class="hours"><b>${esc(t("daily"))}</b><span>${esc(o && o.h24 ? t("h24") : p.hours[0] + " – " + p.hours[1])}</span>${p.lastOrder ? `<b>${esc(t("last"))}</b><span>${esc(p.lastOrder)}</span>` : ""}</div></div>` : "";
+    const info = `<div class="sec"><h2>${esc(t("info"))}</h2>${hours}
+      ${p.address ? `<div class="it"><span>📍</span><div>${esc(p.address)}<p>${esc([L(p.area, lang), region].filter(Boolean).join(" · "))}</p></div></div>` : ""}
+      ${p.phone ? `<div class="it"><span>📞</span><div><a href="tel:${esc(p.phone.replace(/\s/g, ""))}">${esc(p.phone)}</a></div></div>` : ""}
+      ${p.pay ? `<div class="it"><span>💳</span><div>${esc(L(p.pay, lang))}</div></div>` : ""}
+      ${p.parking ? `<div class="it"><span>🅿️</span><div>${esc(L(p.parking, lang))}</div></div>` : ""}
+      <a class="mapbtn" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener">📍 Google Maps ›</a></div>`;
+    const perk = p.paid && p.perk ? `<div class="sec"><div class="tip"><b>🎁 ${esc(t("perk"))}</b>${esc(L(p.perk, lang))}</div></div>` : "";
+    const others = PLACES.filter((x) => x.id !== p.id && x.region === p.region).sort((a, b) => (b.paid ? 1 : 0) - (a.paid ? 1 : 0)).slice(0, 6);
+    const near = `<div class="sec"><h2>${esc(t("near"))}<small>${esc(region)}</small></h2><div class="near">${others.map((x) => {
+      const xc = CATS[x.cat] || {};
+      return `<a href="life-place.html?id=${encodeURIComponent(x.id)}"><i style="background:linear-gradient(135deg,${xc.color ? xc.color[1] : "#eee"},${xc.color ? xc.color[0] + "40" : "#ddd"})">${xc.icon || ""}</i><p>${esc(x.name)}<small>${esc(L(xc, lang))}</small></p></a>`;
+    }).join("")}<a href="/stores/?region=${encodeURIComponent(p.region)}"><i style="background:linear-gradient(135deg,#ffe2c7,#f7b98a)">🍽</i><p>${esc(t("foodNear"))}<small>QR Menu</small></p></a></div></div>`;
+    document.getElementById("page").innerHTML = `
+      <div class="nav">${back}${langs}</div>
+      <div class="crumb">${esc(t("title"))} › ${esc(region)} › ${esc(L(c, lang))}</div>
+      ${hero}
+      <div class="sec">
+        <span class="tag" style="background:${c.color ? c.color[1] : "#eee"};color:${c.color ? c.color[0] : "#333"}">${esc(L(c, lang))}</span>${p.korean ? `<span class="tag ko">${esc(t("korean"))}</span>` : ""}
+        <h1>${esc(p.name)}</h1>${p.sub ? `<div class="orig">${esc(p.sub)}</div>` : ""}
+        ${p.intro ? `<p class="intro">${esc(L(p.intro, lang))}</p>` : ""}
+        ${openTxt ? `<div class="open${o && o.open ? " on" : ""}"><i></i>${esc(openTxt)}</div>` : ""}
+        <div class="acts" style="--n:${acts.length}">${acts.join("")}</div>
+      </div>
+      ${prices}${gal}${info}${perk}${near}
+      <div class="foot">${esc(t("checked", { d: p.checked || "" }))}<br><a href="/?lang=${lang}#contact">${esc(t("wrong"))} ›</a><a href="/?lang=${lang}#contact">${esc(t("owner"))} ›</a></div>
+      <div class="sticky">${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ""))}">📞 ${esc(t("call"))}</a>` : ""}<a class="p" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener">📍 ${esc(t("route"))}</a></div>`;
+    const notes = [!window.LIFE_ON && t("hidden"), p.sample && t("sample")].filter(Boolean);
+    const n = document.getElementById("notice"); n.hidden = !notes.length; n.textContent = notes.join(" · ");
+    bind();
+  }
+  function bind() { document.querySelectorAll("#langs button").forEach((b) => b.onclick = () => { lang = b.dataset.lang; render(); }); }
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>생활 정보 · QR Menu</title>
+<meta name="theme-color" content="#16130f">
+<link rel="icon" href="/favicon.ico">
+<script src="data.js"></script>
+<script src="life-data.js"></script>
+<script src="life-common.js"></script>
+<script>LIFE.guard();</script>
+<style>
+  :root { --ink:#16130f; --ink-2:#2a251f; --paper:#faf7f2; --card:#fff; --line:#e9e2d7; --muted:#6f675d; --accent:#e0452b; --accent-2:#f2a03d; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  .notice { background: #fff3c4; color: #6b5200; font-size: 12.5px; text-align: center; padding: 6px 10px; font-weight: 700; }
+  .hero { background: radial-gradient(120% 90% at 85% 0%, #3a2416 0%, var(--ink) 55%); color: #fff; padding: 16px 0 22px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .logo { font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .logo i { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; font-style: normal; font-size: 13px; }
+  .langs { display: flex; gap: 2px; flex-wrap: wrap; }
+  .langs button { font: inherit; font-size: 12.5px; color: #d8cfc3; background: none; border: 0; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { color: #fff; font-weight: 800; background: rgba(255,255,255,.12); }
+  .tabs { display: inline-flex; gap: 4px; margin-top: 20px; background: rgba(255,255,255,.08); padding: 4px; border-radius: 14px; }
+  .tabs a { padding: 9px 18px; border-radius: 10px; font-weight: 800; font-size: 15px; color: #d8cfc3; }
+  .tabs a.on { background: #fff; color: var(--ink); }
+  .hero h1 { margin-top: 16px; font-size: clamp(24px, 5vw, 36px); font-weight: 900; }
+  .hero p { margin-top: 8px; color: #d8cfc3; font-size: 15px; max-width: 36em; }
+  .bar { background: rgba(250,247,242,.96); border-bottom: 1px solid var(--line); padding: 12px 0 10px; }
+  .search { position: relative; }
+  .search input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px 12px 40px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; outline: none; }
+  .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(224,69,43,.15); }
+  .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); }
+  .chips { display: flex; gap: 6px; overflow-x: auto; margin-top: 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink-2); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip small { font-size: 11.5px; opacity: .6; margin-left: 3px; }
+  main { padding: 16px 0 30px; }
+  .sec { font-size: 17px; font-weight: 900; margin: 4px 0 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+  .card.ad { border: 2px solid var(--accent-2); box-shadow: 0 6px 18px rgba(242,160,61,.18); }
+  .adlbl { position: absolute; top: 8px; left: 8px; z-index: 2; background: var(--accent-2); color: #fff; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 7px; }
+  .ph { aspect-ratio: 4/3; display: grid; place-items: center; font-size: 42px; background-size: cover; background-position: center; }
+  .body { padding: 11px 12px 12px; display: flex; flex-direction: column; flex: 1; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 6px; padding: 2px 7px; margin: 0 4px 3px 0; }
+  .tag.ko { background: #e5f6ea; color: #1d7a3d; }
+  .name { font-weight: 800; font-size: 15.5px; margin: 4px 0 3px; }
+  .desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .meta { font-size: 12.5px; color: var(--ink-2); margin-top: 7px; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .meta .on { color: #1d7a3d; font-weight: 700; }
+  .btns { display: flex; gap: 6px; margin-top: auto; padding-top: 10px; }
+  .btns a { flex: 1; text-align: center; font-size: 13px; font-weight: 700; border: 1px solid var(--line); border-radius: 10px; padding: 7px 0; }
+  .btns a.p { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .empty { padding: 40px 0; text-align: center; color: var(--muted); }
+  .join { margin-top: 16px; background: #fff; border: 1px dashed var(--accent); border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .join b { font-size: 14.5px; } .join p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .join a { flex: none; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px; border-radius: 10px; padding: 9px 12px; }
+  .note { margin-top: 18px; font-size: 12px; color: var(--muted); line-height: 1.6; border-top: 1px dashed var(--line); padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="notice" id="notice" hidden></div>
+<header class="hero"><div class="wrap">
+  <div class="topbar"><a class="logo" href="/stores/"><i>QR</i><span>QR Menu</span></a><div class="langs" id="langs"></div></div>
+  <nav class="tabs"><a href="/stores/" id="tabFood"></a><a class="on" href="/stores/life.html" id="tabLife"></a></nav>
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+</div></header>
+<div class="bar"><div class="wrap">
+  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div>
+  <div class="chips" id="regionChips"></div>
+  <div class="chips" id="catChips"></div>
+</div></div>
+<main class="wrap">
+  <h2 class="sec" id="count"></h2>
+  <div class="grid" id="grid"></div>
+  <div class="join"><div><b id="join"></b><p id="joinSub"></p></div><a id="joinBtn" href="/#contact"></a></div>
+  <p class="note" id="note"></p>
+</main>
+<script>
+(function () {
+  const { T, params, store, detectLang, esc, L, openState, mapsUrl, LANGS } = LIFE;
+  const $ = (id) => document.getElementById(id);
+  const t = (k, v) => LIFE.t(k, lang, v);
+  const PLACES = window.LIFE_PLACES, CATS = window.LIFE_CATS, REGIONS = window.REGIONS || {};
+  const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+  const hay = (p) => norm([p.name, p.sub, p.address, ...Object.values(p.intro || {}), ...Object.values(CATS[p.cat] || {}), ...Object.values(p.area || {}), ...Object.values(REGIONS[p.region] || {})].join(" "));
+  let lang = detectLang();
+  const state = { q: params.get("q") || "", region: params.get("region") || "", cat: params.get("cat") || "" };
+
+  const match = (p, skip) => (skip === "region" || !state.region || p.region === state.region)
+    && (skip === "cat" || !state.cat || p.cat === state.cat)
+    && (!state.q || norm(state.q).split(/\s+/).every((w) => hay(p).includes(w)));
+
+  function chips(el, list, key, skip) {
+    el.innerHTML = list.map(([k, label]) => {
+      const n = PLACES.filter((p) => match(p, skip) && (!k || p[key] === k)).length;
+      return `<button class="chip" type="button" data-k="${esc(k)}" aria-pressed="${state[key] === k}">${esc(label)}<small>${n}</small></button>`;
+    }).join("");
+    el.querySelectorAll("button").forEach((b) => b.onclick = () => { state[key] = b.dataset.k; render(); });
+  }
+
+  function card(p) {
+    const c = CATS[p.cat] || {}, o = openState(p);
+    const photo = p.paid && p.photos && p.photos[0];
+    const ph = photo ? `<div class="ph" style="background-image:url('${esc(photo)}')"></div>`
+      : `<div class="ph" style="background:linear-gradient(135deg,${c.color ? c.color[1] : "#f3ece4"},${c.color ? c.color[0] + "40" : "#e6dccf"})">${c.icon || ""}</div>`;
+    const hours = o ? (o.h24 ? t("h24") : `${p.hours[0]}–${p.hours[1]}`) : "";
+    const url = `life-place.html?id=${encodeURIComponent(p.id)}`;
+    return `<article class="card${p.paid ? " ad" : ""}">${p.paid ? `<span class="adlbl">${esc(t("ad"))}</span>` : ""}
+      <a href="${url}">${ph}</a>
+      <div class="body">
+        <div><span class="tag" style="background:${c.color ? c.color[1] : "#eee"};color:${c.color ? c.color[0] : "#333"}">${esc(L(c, lang))}</span>${p.korean ? `<span class="tag ko">${esc(t("korean"))}</span>` : ""}</div>
+        <a href="${url}"><div class="name">${esc(p.name)}</div><div class="desc">${esc(L(p.intro, lang))}</div></a>
+        <div class="meta">${hours ? `<span class="${o && o.open ? "on" : ""}">🕒 ${esc(hours)}</span>` : ""}<span>📍 ${esc(L(p.area, lang) || L(REGIONS[p.region], lang))}</span></div>
+        <div class="btns"><a class="p" href="${esc(mapsUrl(p))}" target="_blank" rel="noopener">${esc(t("map"))}</a>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ""))}">${esc(t("call"))}</a>` : ""}<a href="${url}">${esc(t("more"))}</a></div>
+      </div></article>`;
+  }
+
+  function render() {
+    document.documentElement.lang = lang;
+    store((s) => s.setItem("sales-lang", lang));
+    $("langs").innerHTML = LANGS.map(([c, n]) => `<button type="button" data-lang="${c}" aria-pressed="${c === lang}">${n}</button>`).join("");
+    $("langs").querySelectorAll("button").forEach((b) => b.onclick = () => { lang = b.dataset.lang; render(); });
+    $("tabFood").textContent = "🍽 " + t("food");
+    $("tabLife").textContent = "🧭 " + t("title");
+    const rName = state.region && L(REGIONS[state.region], lang);
+    $("title").textContent = (rName ? rName + " " : "") + t("title");
+    document.title = $("title").textContent + " · QR Menu";
+    $("sub").textContent = t("sub");
+    $("q").placeholder = t("search");
+    const used = [...new Set(PLACES.map((p) => p.region))].filter((r) => REGIONS[r]);
+    chips($("regionChips"), [["", t("allArea")], ...used.map((r) => [r, L(REGIONS[r], lang)])], "region", "region");
+    const cats = Object.keys(CATS).filter((k) => PLACES.some((p) => p.cat === k));
+    chips($("catChips"), [["", t("all")], ...cats.map((k) => [k, `${CATS[k].icon} ${L(CATS[k], lang)}`])], "cat", "cat");
+    const list = PLACES.filter((p) => match(p)).sort((a, b) => (b.paid ? 1 : 0) - (a.paid ? 1 : 0));
+    $("count").textContent = (state.cat ? L(CATS[state.cat], lang) + " · " : "") + t("count", { n: list.length });
+    $("grid").innerHTML = list.length ? list.map(card).join("") : `<p class="empty">${esc(t("none"))}</p>`;
+    $("joinBtn").href = "/?lang=" + lang + "#contact"; $("join").textContent = t("join"); $("joinSub").textContent = t("joinSub"); $("joinBtn").textContent = t("joinBtn");
+    const dates = PLACES.map((p) => p.checked).filter(Boolean).sort();
+    $("note").innerHTML = esc(t("checked", { d: dates[dates.length - 1] || "" })) + "<br>" + esc(t("photoRule"));
+    const notes = [!window.LIFE_ON && t("hidden"), PLACES.some((p) => p.sample) && t("sample")].filter(Boolean);
+    $("notice").hidden = !notes.length; $("notice").textContent = notes.join(" · ");
+    const u = new URLSearchParams(); for (const k of ["q", "region", "cat"]) if (state[k]) u.set(k, state[k]);
+    history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : ""));
+  }
+  $("q").value = state.q;
+  $("q").oninput = (e) => { state.q = e.target.value.trim(); render(); };
+  render();
+})();
+</script>
+</body>
+</html>
