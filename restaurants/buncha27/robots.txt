@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://buncha27.qrmenuasia.com/sitemap.xml

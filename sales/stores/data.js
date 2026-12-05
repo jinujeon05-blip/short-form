@@ -1381,6 +1381,12 @@ window.STORES = [
     type: { ko: "한식 갈비·소고기 구이", vi: "Nhà hàng sườn bò nướng Hàn Quốc", en: "Korean galbi & beef BBQ", zh: "韩式排骨烧烤", ja: "韓国式カルビ焼肉" },
     keywords: "백제갈비, Baekje Galbi, 하노이 갈비, 한식당, Korean BBQ Hanoi, Đình Thôn"
   },
+  { id: "buncha27", name: "27분짜식당 Bún Chả 27", sub: "분짜 · 요거트 · 하노이 분짜 맛집", url: "https://buncha27.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["vietnamese","noodle"], tags: ["photos"],
+    address: "27 Ngõ 39 Đình Thôn, Mỹ Đình 1, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/27%EB%B6%84%EC%A7%9C+%EC%8B%9D%EB%8B%B9/@21.0190818,105.7787058,21z/data=!4m6!3m5!1s0x31345500065ba6ed:0xa420552ca31b8bfa!8m2!3d21.0190818!4d105.7788667!16s%2Fg%2F11gs9nmvn1",
+    type: { ko: "베트남 하노이 분짜 · 과일 요거트 (Bếp Cô Kim)", vi: "Bún chả Hà Nội · Sữa chua trái cây (Bếp Cô Kim)", en: "Hanoi bún chả · Fruit yogurt (Bếp Cô Kim)", zh: "河内烤肉米线 · 水果酸奶（Bếp Cô Kim）", ja: "ハノイのブンチャー・フルーツヨーグルト（Bếp Cô Kim）" },
+    keywords: "27분짜식당 27분짜 분짜27 Bún Chả 27 Bun Cha 27 Bếp Cô Kim 하노이 분짜 맛집 미딩 딘톤 요거트"
+  },
 ];
 window.SI = {
   ko: {
