@@ -17,11 +17,13 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { shopLock } from './muse-stop.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(ROOT);
 const [ID, MSG] = process.argv.slice(2);
 const die = (m) => { console.error('멈춤: ' + m); process.exit(1); };
 if (!/^[a-z][a-z0-9]*$/.test(ID || '') || !fs.existsSync(`restaurants/${ID}/index.html`)) die('사용법: node tools/muse-finish.mjs <가게id> ["커밋 메시지 첫 줄"]');
+shopLock(ID); // 같은 가게를 두 곳에서 동시에 돌리면 멈춤(2026-12-05 한라궁 건)
 
 const SHARED = new Set([
   'restaurants/_shared/sync-dasan.sh', 'restaurants/_shared/sync-lang.sh', 'restaurants/_shared/sync-stores.sh',

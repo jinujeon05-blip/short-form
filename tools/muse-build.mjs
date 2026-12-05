@@ -19,7 +19,7 @@ import vm from 'node:vm';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { isNum, isNullPrice, pickLabel, LABELS } from './muse-price.mjs';
-import { broken, BROKEN_CODE, BROKEN_MARK } from './muse-stop.mjs';
+import { broken, BROKEN_CODE, BROKEN_MARK, shopLock } from './muse-stop.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(ROOT);
 const DRIVE = 'G:\\내 드라이브\\QR메뉴판';
@@ -27,7 +27,8 @@ const L = ['ko', 'en', 'zh', 'ja', 'vi'];
 const TODO = 'TODO';
 // --top=logo|sign : 수아 맨 위 그림이 로고인지 간판인지 캡틴 답(그림을 재서 애매할 때만 묻는다)
 const TOP_ARG = (process.argv.find((a) => /^--top=(logo|sign)$/.test(a)) || '').slice(6) || null;
-const [ID, ARG2, ARG3] = process.argv.slice(2).filter((a) => !a.startsWith('--top='));
+const AGAIN = process.argv.includes('--again'); // 이미 커밋된 가게를 처음부터 다시 만들 때만(캡틴이 시킬 때)
+const [ID, ARG2, ARG3] = process.argv.slice(2).filter((a) => !a.startsWith('--top=') && a !== '--again');
 const APPLY = ARG2 === '--apply';
 const die = (m) => { console.error('멈춤: ' + m); process.exit(1); }; // 설정 채우기 멈춤(비서실장이 설정을 채우면 됨)
 // 도구 고장 멈춤(설정으로 우회 금지, 대시보드가 실행을 끝냄) — tools/muse-stop.mjs. 아래 도구가 고장으로 멈추면 그 내용을 그대로 넘긴다
@@ -38,6 +39,7 @@ if (!/^[a-z][a-z0-9]*$/.test(ID || '') || (!APPLY && !ARG2)) {
 const CFG = `tools/muse-config/${ID}.json`;
 const SHOP = `restaurants/${ID}`;
 const WORK = `.scratch/${ID}`;
+shopLock(ID); // 같은 가게를 두 곳에서 동시에 돌리면 멈춤(2026-12-05 한라궁 건)
 
 // 명령 실행: 실패해도 멈추지 않고 (종료코드, 출력)을 돌려준다
 function run(cmd, args) {
@@ -101,6 +103,12 @@ function todos(o, at = '') {
 
 // ───────────────────────────── 1단계: 준비
 if (!APPLY) {
+  // 이미 커밋까지 끝난 가게는 처음부터 다시 만들지 않는다(2026-12-05 캡틴 라-1, 한라궁 건: PC 세션이 끝낸 뒤
+  // 결재함에 남은 예전 '도구 고장' 결재를 [확정]해 대시보드가 같은 가게를 다시 만들었다). 정말 다시 만들 땐 --again.
+  if (!AGAIN) {
+    const [, last] = run('git', ['log', '-1', '--format=%h %ad %s', '--date=format:%m-%d %H:%M', '--', `${SHOP}/menu.js`]);
+    if (last.trim()) broken(`${ID} 는 이미 만든 가게(커밋 ${last.trim()}) — 처음부터 다시 만들지 않는다. 이 결재는 [닫기], 배포는 [배포 확정]. 고칠 게 있으면 설정을 고치고 --apply`);
+  }
   const folder = ARG2;
   const src = path.join(DRIVE, folder);
   if (!fs.existsSync(src)) die(`드라이브 폴더 없음: ${src}`);
