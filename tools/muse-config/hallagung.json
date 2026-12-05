@@ -141,7 +141,8 @@
       "vi": "Mì sữa đậu nành lạnh"
     },
     "콜라/사이다/환타": {
-      "en": "Cola / Sprite-style Soda / Fanta"
+      "en": "Cola / Lemon-Lime Soda / Fanta",
+      "vi": "Cola / Sprite / Fanta"
     },
     "Zero콜라/탄산수": {
       "en": "Zero Cola / Sparkling Water",
@@ -179,7 +180,8 @@
       "vi": "Thịt vịt nướng"
     },
     "뼈해장국": {
-      "ja": "豚の骨付きヘジャンクッ"
+      "ja": "豚骨ヘジャンクッ",
+      "zh": "猪骨醒酒汤"
     },
     "청국장": {
       "zh": "清曲酱汤"
@@ -201,6 +203,43 @@
     },
     "소주(참이슬·진로이즈백·새로)": {
       "zh": "烧酒（真露Chamisul、Jinro Is Back、Saero）"
+    },
+    "보리굴비": {
+      "en": "Barley-dried Yellow Croaker (Gulbi)",
+      "zh": "大麦干黄鱼",
+      "ja": "麦干しイシモチ(ボリグルビ)",
+      "vi": "Cá đù vàng phơi lúa mạch"
+    },
+    "떡갈비": {
+      "vi": "Chả sườn bò nướng"
+    },
+    "삼겹살": {
+      "vi": "Thịt ba chỉ nướng"
+    },
+    "대패삼겹살": {
+      "vi": "Thịt ba chỉ lát mỏng"
+    },
+    "제육볶음": {
+      "vi": "Thịt lợn xào cay"
+    },
+    "낙지볶음": {
+      "vi": "Bạch tuộc xào cay"
+    },
+    "부채살": {
+      "zh": "牛肩胛肉",
+      "ja": "ミスジ"
+    },
+    "VODKA MEN": {
+      "zh": "Vodka Men",
+      "ja": "Vodka Men"
+    },
+    "대파육개장": {
+      "zh": "辣牛肉汤",
+      "vi": "Canh thịt bò cay"
+    },
+    "해물순두부": {
+      "zh": "海鲜嫩豆腐汤",
+      "vi": "Đậu phụ non hải sản"
     }
   },
   "skip": [],
