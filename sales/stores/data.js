@@ -1351,6 +1351,12 @@ window.STORES = [
     type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" },
     keywords: "홍춘천, 닭갈비, 곱창, 막국수, 하노이 한식, Hong Chuncheon, dakgalbi, gopchang, Korean restaurant Hanoi"
   },
+  { id: "migadam", name: "미가담 Mikatam", sub: "Từ Sơn, Bắc Ninh", url: "https://migadam.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["korean","chinese"], tags: ["photos"],
+    address: "30 Lý Thánh Tông, Từ Sơn, Bắc Ninh", map: "https://www.google.com/maps/place/%EB%AF%B8%EA%B0%80%EB%8B%B4+Nh%C3%A0+h%C3%A0ng+H%C3%A0n+-+Trung+Mikatam/@21.1155611,105.9765294,20z/data=!4m6!3m5!1s0x31350708cdcb276f:0xcdf7f4005e607889!8m2!3d21.1155611!4d105.9768!16s%2Fg%2F11t4b6z6v1?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한중식당", vi: "Nhà hàng Hàn - Trung", en: "Korean & Chinese Restaurant", zh: "韩中餐厅", ja: "韓国・中華料理店" },
+    keywords: "미가담, Mikatam, nhà hàng Hàn Trung, Từ Sơn, Bắc Ninh, bò nướng, lẩu Hàn Quốc, 한식, 중식"
+  },
 ];
 window.SI = {
   ko: {

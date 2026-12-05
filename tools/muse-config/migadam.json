@@ -1,0 +1,229 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs migadam --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "미가담",
+    "en": "Mikatam"
+  },
+  "phone": "0822 889 168",
+  "address": "30 Lý Thánh Tông, Từ Sơn, Bắc Ninh",
+  "hours": "09:00 – 22:00",
+  "source": "가게 찾기용 (미가담 Nhà hàng Hàn - Trung Mikatam, Bắc Ninh)",
+  "cats": [
+    [
+      "grilled-beef",
+      "Grilled Beef",
+      null,
+      "소고기 숯불구이"
+    ],
+    [
+      "mikatam-special",
+      "Mikatam Special",
+      null,
+      "미가담 별미"
+    ],
+    [
+      "chinese-dishes",
+      "Chinese Dishes",
+      null,
+      "중식류"
+    ],
+    [
+      "hot-pot",
+      "Hot Pot",
+      null,
+      "전골류"
+    ],
+    [
+      "rice-dishes",
+      "Rice Dishes",
+      null,
+      "밥류"
+    ],
+    [
+      "soup-and-rice",
+      "Soup & Rice",
+      null,
+      "식사류"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "군만두": {
+      "vi": "Sủi Cảo Chiên"
+    },
+    "물만두": {
+      "vi": "Sủi Cảo Hấp"
+    },
+    "동태전골 (中)": {
+      "vi": "Lẩu Cá Minh Thái",
+      "zh": "冻明太鱼火锅"
+    },
+    "동태전골 (大)": {
+      "vi": "Lẩu Cá Minh Thái",
+      "zh": "冻明太鱼火锅"
+    },
+    "버섯불고기 전골 (小)": {
+      "vi": "Lẩu Bulgogi Nấm"
+    },
+    "소고기버섯전골 (小)": {
+      "zh": "牛肉蘑菇火锅"
+    },
+    "부대찌게 (小)": {
+      "zh": "部队锅"
+    },
+    "불낙전골 (小)": {
+      "zh": "牛肉章鱼火锅"
+    },
+    "버섯불고기 전골 (中)": {
+      "vi": "Lẩu Bulgogi Nấm"
+    },
+    "소고기버섯전골 (中)": {
+      "zh": "牛肉蘑菇火锅"
+    },
+    "부대찌게 (中)": {
+      "zh": "部队锅"
+    },
+    "불낙전골 (中)": {
+      "zh": "牛肉章鱼火锅"
+    },
+    "버섯불고기 전골 (大)": {
+      "vi": "Lẩu Bulgogi Nấm"
+    },
+    "소고기버섯전골 (大)": {
+      "zh": "牛肉蘑菇火锅"
+    },
+    "부대찌게 (大)": {
+      "zh": "部队锅"
+    },
+    "불낙전골 (大)": {
+      "zh": "牛肉章鱼火锅"
+    },
+    "잡채": {
+      "zh": "韩式炒杂菜"
+    },
+    "소머리국밥": {
+      "zh": "牛头汤饭"
+    },
+    "꽃등심구이": {
+      "zh": "烤雪花牛肉"
+    },
+    "갈비살": {
+      "zh": "烤牛肋肉"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "짜장면": "dish1",
+    "부대찌게 (小)": "dish2",
+    "김치전골 (小)": "dish3",
+    "동태전골 (中)": "dish4",
+    "불낙전골 (小)": "dish5",
+    "고등어구이": "dish6",
+    "소머리국밥": "dish7",
+    "양평해장국": "dish8"
+  },
+  "page": {
+    "ko": {
+      "tagline": "한식과 중식을 한자리에서",
+      "chips": [
+        "소고기 숯불구이",
+        "전골·중식"
+      ],
+      "team": "미가담 팀"
+    },
+    "en": {
+      "tagline": "Korean and Chinese dishes under one roof",
+      "chips": [
+        "Charcoal Grilled Beef",
+        "Hot Pot & Chinese"
+      ],
+      "team": "Mikatam Team"
+    },
+    "zh": {
+      "tagline": "韩餐与中餐，一处尽享",
+      "chips": [
+        "炭火烤牛肉",
+        "火锅与中餐"
+      ],
+      "team": "米加淡团队"
+    },
+    "ja": {
+      "tagline": "韓国料理と中華をひとつの店で",
+      "chips": [
+        "牛肉の炭火焼き",
+        "チョンゴル・中華"
+      ],
+      "team": "ミガダムチーム"
+    },
+    "vi": {
+      "tagline": "Món Hàn và món Hoa trong cùng một nhà hàng",
+      "chips": [
+        "Bò nướng than hoa",
+        "Lẩu & món Hoa"
+      ],
+      "team": "Đội ngũ Mikatam",
+      "desc": "Mikatam (미가담) – nhà hàng Hàn - Trung tại Từ Sơn, Bắc Ninh: bò nướng than hoa, lẩu Hàn Quốc, mì tương đen, cơm và các món đặc biệt."
+    }
+  },
+  "register": {
+    "sub": "Từ Sơn, Bắc Ninh",
+    "region": "bacninh",
+    "cats": [
+      "korean",
+      "chinese"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한중식당",
+      "en": "Korean & Chinese Restaurant",
+      "zh": "韩中餐厅",
+      "ja": "韓国・中華料理店",
+      "vi": "Nhà hàng Hàn - Trung"
+    },
+    "keywords": "미가담, Mikatam, nhà hàng Hàn Trung, Từ Sơn, Bắc Ninh, bò nướng, lẩu Hàn Quốc, 한식, 중식",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Chinese"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EB%AF%B8%EA%B0%80%EB%8B%B4+Nh%C3%A0+h%C3%A0ng+H%C3%A0n+-+Trung+Mikatam/@21.1155611,105.9765294,20z/data=!4m6!3m5!1s0x31350708cdcb276f:0xcdf7f4005e607889!8m2!3d21.1155611!4d105.9768!16s%2Fg%2F11t4b6z6v1?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

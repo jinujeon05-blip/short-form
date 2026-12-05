@@ -193,6 +193,7 @@ name() {
     baekjaewon) echo "백제원" ;;
     ibierocraftbeer) echo "iBiero Craft Beer Station" ;;
     hongchuncheon) echo "홍춘천" ;;
+    migadam) echo "미가담" ;;
     *) echo "$1" ;;
   esac
 }

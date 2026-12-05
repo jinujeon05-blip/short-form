@@ -381,6 +381,8 @@ window.DEMOS = [
     name: "iBiero Craft Beer Station iBiero Craft Beer Station", type: { ko: "크래프트 맥주 바", vi: "Quán bia thủ công", en: "Craft beer bar", zh: "精酿啤酒吧", ja: "クラフトビールバー" } },
   { id: "hongchuncheon", hidden: true, url: "https://hongchuncheon.qrmenuasia.com", shot: "img/demo-hongchuncheon.jpg", qr: "img/qr-hongchuncheon.svg",
     name: "홍춘천 Hong Chuncheon", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" } },
+  { id: "migadam", hidden: true, url: "https://migadam.qrmenuasia.com", shot: "img/demo-migadam.jpg", qr: "img/qr-migadam.svg",
+    name: "미가담 Mikatam", type: { ko: "한중식당", vi: "Nhà hàng Hàn - Trung", en: "Korean & Chinese Restaurant", zh: "韩中餐厅", ja: "韓国・中華料理店" } },
 ];
 
 window.T = {
