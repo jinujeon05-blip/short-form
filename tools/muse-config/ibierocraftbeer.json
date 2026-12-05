@@ -1,0 +1,274 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs ibierocraftbeer --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "iBiero Craft Beer Station",
+    "en": "iBiero Craft Beer Station"
+  },
+  "phone": "0981 519 669",
+  "address": "Lê Duẩn/99 P. Cửa Nam, Văn Miếu - Quốc Tử Giám, Hà Nội 10000 Việt Nam",
+  "hours": "10:00 – 23:00",
+  "source": "가게 찾기용 (iBiero Craft Beer Station, Hà Nội 10000 Việt Nam)",
+  "cats": [
+    [
+      "snails-and-clams",
+      "Snails & Clams",
+      null,
+      "달팽이·조개"
+    ],
+    [
+      "pork-chicken-and",
+      "Pork, Chicken & Beef",
+      null,
+      "돼지·닭·소"
+    ],
+    [
+      "salad",
+      "Salad",
+      null,
+      "샐러드"
+    ],
+    [
+      "appetizer",
+      "Appetizer",
+      null,
+      "에피타이저"
+    ],
+    [
+      "snacks",
+      "Snacks",
+      null,
+      "스낵"
+    ],
+    [
+      "vegetables",
+      "Vegetables",
+      null,
+      "채소"
+    ],
+    [
+      "rice-and-noodles",
+      "Rice & Noodles",
+      null,
+      "밥·면"
+    ],
+    [
+      "hotpot-and-porridge",
+      "Hotpot & Porridge",
+      null,
+      "전골·죽"
+    ],
+    [
+      "soup",
+      "Soup",
+      null,
+      "수프"
+    ],
+    [
+      "main-dishes-and",
+      "Main Dishes & Stews",
+      null,
+      "메인·스튜"
+    ],
+    [
+      "cold-cuts-and",
+      "Cold Cuts & Sausages",
+      null,
+      "콜드컷·소시지"
+    ],
+    [
+      "steaks-and-grilled",
+      "Steaks & Grilled Beef",
+      null,
+      "스테이크·소고기 구이"
+    ],
+    [
+      "combos",
+      "Combos",
+      null,
+      "콤보"
+    ],
+    [
+      "dessert-juice-and",
+      "Dessert, Juice & Soft Drinks",
+      null,
+      "디저트·주스·음료"
+    ],
+    [
+      "wine",
+      "Wine",
+      null,
+      "와인"
+    ],
+    [
+      "craft-beer-on",
+      "Craft Beer on Tap",
+      null,
+      "수제 맥주 생맥주"
+    ],
+    [
+      "craft-beer-bottles",
+      "Craft Beer Bottles",
+      null,
+      "수제 맥주 병"
+    ],
+    [
+      "beer-towers",
+      "Beer Towers",
+      null,
+      "맥주 타워"
+    ],
+    [
+      "imported-beer",
+      "Imported Beer",
+      null,
+      "수입 맥주"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "파인애플 해산물 볶음밥": {
+      "en": "Pineapple Seafood Fried Rice"
+    },
+    "오렌지·파인애플 주스": {
+      "en": "Orange Pineapple Juice"
+    },
+    "훈제 베이컨 시저 샐러드": {
+      "en": "Caesar Salad with Herb Semi-smoked Bacon"
+    },
+    "블랙 앵거스 티본 스테이크": {
+      "en": "Black Angus T-Bone Steak (650g)"
+    },
+    "돼지고기 신국": {
+      "ko": "새콤한 돼지고기 국",
+      "en": "Pork Sweet and Sour Soup"
+    },
+    "생빵": {
+      "ko": "갓 구운 빵"
+    },
+    "호코베 립아이 돌판구이": {
+      "zh": "霍科贝肋眼牛排石板烧"
+    },
+    "이코노 샤르도네 (화이트)": {
+      "en": "ICONO CHARDONNAY (White)"
+    },
+    "필스너 (잔 600ml)": {
+      "price": 85000
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "금박 토마호크 (1kg)": "dish1",
+    "프리미엄 콜드컷 플래터": "dish2",
+    "토마호크 구이 (1kg)": "dish3",
+    "프리미엄 피시소스 닭튀김": "dish4",
+    "허브 구이 돼지 볼살": "dish5",
+    "BBQ 돼지갈비": "dish6",
+    "파인애플 해산물 볶음밥": "dish7",
+    "해초·게알 샐러드": "dish8",
+    "콜드컷 플래터": "dish9"
+  },
+  "priceLabel": "ask",
+  "page": {
+    "ko": {
+      "tagline": "하노이 크래프트 맥주와 스테이크·안주",
+      "chips": [
+        "수제 맥주 생맥주",
+        "토마호크·안주"
+      ],
+      "team": "하노이 문묘 근처 크래프트 비어 스테이션 메뉴판입니다. 사진을 눌러 주문을 도와 드립니다."
+    },
+    "en": {
+      "tagline": "Hanoi craft beer with steaks and bar bites",
+      "chips": [
+        "Craft beer on tap",
+        "Tomahawk & bites"
+      ],
+      "team": "Menu of iBiero Craft Beer Station near the Temple of Literature in Hanoi."
+    },
+    "zh": {
+      "tagline": "河内精酿啤酒配牛排与下酒菜",
+      "chips": [
+        "精酿生啤",
+        "战斧牛排与小吃"
+      ],
+      "team": "河内文庙附近 iBiero 精酿啤酒站的菜单。"
+    },
+    "ja": {
+      "tagline": "ハノイのクラフトビールとステーキ・おつまみ",
+      "chips": [
+        "クラフト生ビール",
+        "トマホーク＆おつまみ"
+      ],
+      "team": "ハノイ文廟近く、iBiero クラフトビールステーションのメニューです。"
+    },
+    "vi": {
+      "tagline": "Bia thủ công Hà Nội cùng bít tết và đồ nhắm",
+      "chips": [
+        "Bia thủ công tươi",
+        "Tomahawk & đồ nhắm"
+      ],
+      "team": "Thực đơn iBiero Craft Beer Station gần Văn Miếu, Hà Nội.",
+      "desc": "Thực đơn iBiero Craft Beer Station Hà Nội: bia thủ công tươi, bít tết tomahawk, ốc, đồ nhắm, rượu vang."
+    }
+  },
+  "register": {
+    "sub": "크래프트 맥주·스테이크·안주 · 하노이",
+    "region": "hanoi",
+    "cats": [
+      "bar"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "크래프트 맥주 바",
+      "en": "Craft beer bar",
+      "zh": "精酿啤酒吧",
+      "ja": "クラフトビールバー",
+      "vi": "Quán bia thủ công"
+    },
+    "keywords": "iBiero, craft beer, Hanoi, tomahawk, steak, beer tower, 크래프트 맥주, 하노이 맥주, bia thủ công",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Vietnamese",
+      "Craft Beer"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/iBiero+Craft+Beer+Station/@21.0250559,105.83907,17z/data=!4m6!3m5!1s0x3135ab90baa2101d:0x28877e9c61e7731f!8m2!3d21.0250559!4d105.8416449!16s%2Fg%2F11d_2g675j?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

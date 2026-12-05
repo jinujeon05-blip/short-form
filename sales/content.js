@@ -377,6 +377,8 @@ window.DEMOS = [
     name: "Nihon Tantan Ramen Nihon Tantan Ramen", type: { ko: "일식 라멘집", vi: "Quán Ramen Nhật", en: "Japanese Ramen Restaurant", zh: "日式拉面店", ja: "日本式ラーメン店" } },
   { id: "baekjaewon", hidden: true, url: "https://baekjaewon.qrmenuasia.com", shot: "img/demo-baekjaewon.jpg", qr: "img/qr-baekjaewon.svg",
     name: "백제원 Baekjewon Korean Restaurant", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" } },
+  { id: "ibierocraftbeer", hidden: true, url: "https://ibierocraftbeer.qrmenuasia.com", shot: "img/demo-ibierocraftbeer.jpg", qr: "img/qr-ibierocraftbeer.svg",
+    name: "iBiero Craft Beer Station iBiero Craft Beer Station", type: { ko: "크래프트 맥주 바", vi: "Quán bia thủ công", en: "Craft beer bar", zh: "精酿啤酒吧", ja: "クラフトビールバー" } },
 ];
 
 window.T = {

@@ -1339,6 +1339,12 @@ window.STORES = [
     type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" },
     keywords: "백제원, Baekjewon, 하노이 한식당, 장어구이, 고기 바베큐, 부산곱창, Hanoi Korean BBQ, eel, Trung Hoa"
   },
+  { id: "ibierocraftbeer", name: "iBiero Craft Beer Station iBiero Craft Beer Station", sub: "크래프트 맥주·스테이크·안주 · 하노이", url: "https://ibierocraftbeer.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bar"], tags: ["photos"],
+    address: "Lê Duẩn/99 P. Cửa Nam, Văn Miếu - Quốc Tử Giám, Hà Nội 10000 베트남", map: "https://www.google.com/maps/place/iBiero+Craft+Beer+Station/@21.0250559,105.83907,17z/data=!4m6!3m5!1s0x3135ab90baa2101d:0x28877e9c61e7731f!8m2!3d21.0250559!4d105.8416449!16s%2Fg%2F11d_2g675j?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "크래프트 맥주 바", vi: "Quán bia thủ công", en: "Craft beer bar", zh: "精酿啤酒吧", ja: "クラフトビールバー" },
+    keywords: "iBiero, craft beer, Hanoi, tomahawk, steak, beer tower, 크래프트 맥주, 하노이 맥주, bia thủ công"
+  },
 ];
 window.SI = {
   ko: {
