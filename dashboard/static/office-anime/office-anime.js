@@ -2295,7 +2295,15 @@
       const wEsc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       function getYuriPresetMeta(pr) {
         const lb = pr?.label || '';
-        if (lb.includes('[영상14]')) {
+        if (lb.includes('[영상15]')) {
+          return {
+            cat: 'dance',
+            namePh: '입력 없이 위 [다시 복사]만 눌러도 됩니다 (고정 프롬프트)',
+            descPh: '정면 댄스 → 뒤돌아 엉덩이 댄스 — 정면·뒷면 기준 이미지만 첨부',
+            chips: [],
+          };
+        }
+        if (lb.includes('[영상14]') || lb.includes('[영상16]')) {
           return {
             cat: 'duo',
             namePh: '입력 없이 위 [다시 복사]만 눌러도 됩니다 (고정 프롬프트)',
@@ -2433,7 +2441,7 @@
       }
 
       function buildSmartYuriPrompt(pr, nameRaw, descRaw) {
-        if ((pr?.label || '').includes('[영상14]')) return pr.prompt; // 고정 프롬프트(두 캐릭터 공용)
+        if (/\[영상1[456]\]/.test(pr?.label || '')) return pr.prompt; // 고정 프롬프트(두 캐릭터 공용)
         const name = String(nameRaw || '').trim();
         const desc = String(descRaw || '').trim();
         const combined = `${name} ${desc}`.trim();
@@ -6650,6 +6658,35 @@ STRICT 2D ART STYLE LOCK: Pure flat 2D Korean webtoon cel-shaded anime illustrat
 Focused 3-beat continuous 4-second animation (feet stay planted on the same ground line, no walking):
 1) 0.0-1.2s Preparation: Both start in the exact reference pose, glance at each other and smile brightly; each lifts the inner arm (the arm nearest the other character) from the elbow up to shoulder height with an open palm facing the partner. The outer hand keeps holding its prop or rests at the side.
 2) 1.2-2.6s Core Action: Both swing the open palms toward the empty gap between them and meet in a crisp, snappy high-five exactly at the horizontal center, hands at about head height, with a small happy bounce and slight lean toward each other; both laugh or grin with bright anime eyes. The hands touch only for a moment (no hand clasp).
+3) 2.6-4.0s Clean Return: Both lower their hands smoothly and settle back into the EXACT starting reference pose with a warm smile so the video can loop.
+STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO props other than what the characters already hold, ZERO impact flash or spark effects, ZERO motion-blur streaks, ZERO text, ZERO watermarks, ZERO audio. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake). Both characters stay inside the middle 70% of the frame with generous empty green margin on all four sides (head to shoes 100% visible, never clipped) and never overlap or swap sides. NO extra limbs, NO merged hands, NO outfit or hair morphing, crisp 2D cel-shaded 24fps.`
+            },
+            {
+              group: 'action', sample: 'yuri-ref-front.png',
+              label: '[영상15] 정면 댄스 → 뒤돌아 엉덩이 댄스 (10초 · 16:9 크로마키)',
+              desc: '캐릭터가 정면을 보고 춤을 추다 제자리에서 뒤로 돌아, 뒷모습으로 골반·엉덩이를 흔드는 큐트 섹시 댄스를 추고 다시 정면으로 돌아오는 10초 공용 영문 프롬프트입니다. 옷은 그대로 유지(노출 없음).',
+              ref: '<이름>의 정면 전신 기준 PNG 1장을 첫 프레임으로 + 뒷면 전신 PNG 1장을 외형 참고로 첨부 (유리: yuri-ref-front.png + yuri-ref-back.png)',
+              save: 'assets/ 폴더에 "<이름>-앞뒤댄스.mp4"로 저장 → AI가 초록 배경을 제거해 48프레임 투명 누끼로 추출해 댄스 버튼에 연결합니다.',
+              prompt: `Animate the attached 2D Korean webtoon anime character (first image = FRONT view used as the exact first frame, second image = BACK view used as the appearance reference for her back, hair and outfit) in a smooth 10-second full-body dance video at 16:9, dancing in place.
+STRICT 2D ART STYLE LOCK: Pure flat 2D Korean webtoon cel-shaded anime illustration ONLY with crisp dark ink outlines. Preserve 100% IDENTICAL 2D anime face, hairstyle, outfit, shoes, accessories and body proportions in every frame, including while turned around. ZERO photorealism, ZERO real human skin texture, ZERO 3D rendering.
+Focused 4-beat continuous 10-second animation (feet stay on the same ground spot, no travelling):
+1) 0.0-4.0s FRONT DANCE: Facing the camera, starts in a clean standing pose and dances to a steady pop beat: rhythmic side-to-side hip sways, alternating arm waves above the shoulders, a playful wink and a bright confident smile.
+2) 4.0-5.5s TURN AROUND: Spins smoothly 180 degrees on the spot with one graceful pivot (hair swirling) until her back faces the camera; the face is never shown during the back phase.
+3) 5.5-8.5s BACK DANCE: With her back to the camera, performs a cute-sexy, playful K-POP hip dance: slow rhythmic hip sways left and right, a small bounce with a bent-knee hip pop on each beat, hands lightly on her waist, then one hand swaying her long hair. The outfit stays completely in place and fully covering her (the skirt hem does not lift), tasteful and stylish rather than explicit.
+4) 8.5-10.0s CLEAN RETURN: Pivots smoothly 180 degrees back to face the camera, glances with a wink and settles into the EXACT starting front-facing pose of frame 1 so the video can loop.
+STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO props, ZERO text, ZERO watermarks. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake, ZERO cutaways). Character stays centered in the middle 70% of the frame with generous empty green margin on all four sides (head to shoes 100% visible, never clipped). NO extra limbs, NO outfit or hair morphing, NO face swap on the back turn, crisp 2D cel-shaded 24fps.`
+            },
+            {
+              group: 'action', sample: '캡틴비서실장-하이파이브-기준.png',
+              label: '[영상16] 두 캐릭터 두 손 하이파이브 영상 (4초 · 16:9 크로마키)',
+              desc: '마주 선 두 캐릭터가 양손을 들어 두 손(양손) 하이파이브를 하고 처음 자세로 돌아오는 4초 공용 영문 프롬프트입니다. [영상14]의 한 손 버전과 달리 두 손을 맞부딪힙니다.',
+              ref: '캡틴비서실장-하이파이브-기준.png (캡틴 왼쪽 오른쪽 보기 + 비서실장 오른쪽 왼쪽 보기, 1280×720 #00FF00). 다른 두 명은 각자의 옆모습 전신 이미지를 마주 보게 합성해 첨부',
+              save: 'assets/ 폴더에 "캡틴비서실장-두손하이파이브.mp4"로 저장 → AI가 초록 배경을 제거해 투명 프레임으로 추출하고 동작 버튼(두 사람 함께)에 연결합니다.',
+              prompt: `Animate the two attached 2D Korean webtoon anime characters (the LEFT one faces RIGHT, the RIGHT one faces LEFT, standing apart facing each other) performing a friendly in-place TWO-HAND HIGH-FIVE in a smooth 4-second video at 16:9.
+STRICT 2D ART STYLE LOCK: Pure flat 2D Korean webtoon cel-shaded anime illustration ONLY with crisp dark ink outlines. Preserve 100% IDENTICAL faces, glasses, hairstyles, outfits, shoes, held items, body proportions and the height difference of BOTH characters from the attached reference image. ZERO photorealism, ZERO real human skin, ZERO 3D rendering.
+Focused 3-beat continuous 4-second animation (feet stay planted on the same ground line, no walking):
+1) 0.0-1.2s Preparation: Both start in the exact reference pose, glance at each other and smile brightly; each raises BOTH hands from the elbows up to about head height with open palms facing the partner (the woman sets her held folder against her side or tucks it under her arm so both hands are free).
+2) 1.2-2.6s Core Action: Both swing both open palms toward the empty gap between them and meet in a crisp, snappy double high-five exactly at the horizontal center, hands at about head height, with a small happy bounce and slight lean toward each other; both laugh with bright anime eyes. The palms touch only for a moment (no hand clasp, no interlocking fingers).
 3) 2.6-4.0s Clean Return: Both lower their hands smoothly and settle back into the EXACT starting reference pose with a warm smile so the video can loop.
 STRICT TECHNICAL RULES: Pure flat solid #00FF00 chroma-key green background everywhere. ZERO floor shadows, ZERO props other than what the characters already hold, ZERO impact flash or spark effects, ZERO motion-blur streaks, ZERO text, ZERO watermarks, ZERO audio. 100% STATIC LOCKED TRIPOD CAMERA (ZERO zoom, ZERO pan, ZERO tilt, ZERO camera shake). Both characters stay inside the middle 70% of the frame with generous empty green margin on all four sides (head to shoes 100% visible, never clipped) and never overlap or swap sides. NO extra limbs, NO merged hands, NO outfit or hair morphing, crisp 2D cel-shaded 24fps.`
             },
