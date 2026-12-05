@@ -1,0 +1,195 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs sonamuyp --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "소나무식당",
+    "en": "Sonamu Restaurant"
+  },
+  "phone": "0961 113 009",
+  "address": "Yen Trung, Bac Ninh",
+  "hours": "09:00 – 23:00",
+  "source": "가게 찾기용 (소나무식당 한식전문,중식전문, Bac Ninh)",
+  "cats": [
+    [
+      "dishes",
+      "Dishes",
+      null,
+      "요리류"
+    ],
+    [
+      "noodles",
+      "Noodles",
+      null,
+      "면류"
+    ],
+    [
+      "meals",
+      "Meals",
+      null,
+      "식사류"
+    ],
+    [
+      "half-and-half",
+      "Half and Half",
+      null,
+      "반반류"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "돌솥비빔밥": {
+      "vi": "Cơm trộn nồi đá nóng",
+      "ja": "石焼ビビンバ"
+    },
+    "꽁치김치찌개": {
+      "vi": "Canh kimchi cá thu đao"
+    },
+    "동태탕": {
+      "vi": "Lẩu cá minh thái đông lạnh"
+    },
+    "돼지국밥": {
+      "en": "Pork Soup with Rice",
+      "vi": "Cơm súp thịt lợn"
+    },
+    "순대국": {
+      "en": "Sundae Soup (Korean Blood Sausage Soup)"
+    },
+    "얼큰순대국": {
+      "en": "Spicy Sundae Soup (Korean Blood Sausage Soup)"
+    },
+    "쟁반짜장": {
+      "en": "Black Bean Noodles on a Platter (Seafood)"
+    },
+    "콩국수": {
+      "zh": "豆浆冷面"
+    },
+    "치즈 돈가스": {
+      "price": 170000
+    },
+    "깐풍새우 (大)": {
+      "en": "Crispy Shrimp in Spicy Garlic Sauce"
+    },
+    "깐풍새우 (中)": {
+      "en": "Crispy Shrimp in Spicy Garlic Sauce"
+    },
+    "깐풍기 (大)": {
+      "en": "Crispy Chicken in Spicy Garlic Sauce"
+    },
+    "깐풍기 (中)": {
+      "en": "Crispy Chicken in Spicy Garlic Sauce"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "유린기": "dish1",
+    "차돌짬뽕": "dish2",
+    "감자탕": "dish3",
+    "비빔밥": "dish5",
+    "돌솥비빔밥": "dish6",
+    "수제 돈가스": "dish7",
+    "김치볶음밥": "dish4"
+  },
+  "page": {
+    "ko": {
+      "tagline": "한식·중식 전문, 푸짐한 한 끼",
+      "chips": [
+        "한식·중식 92가지",
+        "09:00–23:00 영업"
+      ],
+      "team": "소나무식당 — 짜장·짬뽕부터 비빔밥·국밥까지, 한식과 중식을 한자리에서 즐기세요."
+    },
+    "en": {
+      "tagline": "Korean & Chinese dishes, hearty meals",
+      "chips": [
+        "92 Korean & Chinese dishes",
+        "Open 09:00–23:00"
+      ],
+      "team": "Sonamu Restaurant — from jjajang and jjamppong to bibimbap and gukbap, enjoy Korean and Chinese food in one place."
+    },
+    "zh": {
+      "tagline": "韩餐·中餐专门店，分量十足",
+      "chips": [
+        "92道韩餐·中餐",
+        "营业时间 09:00–23:00"
+      ],
+      "team": "松树餐厅——从炸酱面、海鲜面到拌饭、汤饭，一次享受韩餐与中餐。"
+    },
+    "ja": {
+      "tagline": "韓国料理・中華料理の専門店、ボリューム満点",
+      "chips": [
+        "韓国・中華料理92品",
+        "営業 09:00–23:00"
+      ],
+      "team": "ソナム食堂——ジャージャー麺やチャンポンからビビンバ、クッパまで、韓国料理と中華料理をひとつの店で。"
+    },
+    "vi": {
+      "tagline": "Chuyên món Hàn và món Hoa, phần ăn đầy đặn",
+      "chips": [
+        "92 món Hàn & Hoa",
+        "Mở cửa 09:00–23:00"
+      ],
+      "team": "Nhà hàng Sonamu — từ mì tương đen, mì hải sản cay đến cơm trộn, cơm súp, thưởng thức món Hàn và món Hoa tại một nơi.",
+      "desc": "Thực đơn nhà hàng Sonamu (소나무식당) tại Yên Trung, Bắc Ninh — chuyên món Hàn và món Hoa, mở cửa 09:00–23:00."
+    }
+  },
+  "register": {
+    "sub": "Korean & Chinese · Yen Trung",
+    "region": "bacninh",
+    "cats": [
+      "korean",
+      "chinese"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식·중식당",
+      "en": "Korean & Chinese Restaurant",
+      "zh": "韩餐·中餐厅",
+      "ja": "韓国・中華料理店",
+      "vi": "Nhà hàng món Hàn & món Hoa"
+    },
+    "keywords": "소나무식당, Sonamu, 한식, 중식, 짜장면, 짬뽕, 비빔밥, Bac Ninh, Yen Trung, Korean restaurant, Chinese restaurant",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Chinese"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/%EC%86%8C%EB%82%98%EB%AC%B4%EC%8B%9D%EB%8B%B9+%ED%95%9C%EC%8B%9D%EC%A0%84%EB%AC%B8,%EC%A4%91%EC%8B%9D%EC%A0%84%EB%AC%B8/@21.2052276,105.9968237,17z/data=!3m1!4b1!4m6!3m5!1s0x31350fb8dd55a0b5:0xc35ce86238251512!8m2!3d21.2052276!4d105.9968237!16s%2Fg%2F11lkn25ksp?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

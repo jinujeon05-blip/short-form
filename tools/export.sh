@@ -199,6 +199,7 @@ name() {
     hallagung) echo "한라궁 박닌" ;;
     baekjegalbi) echo "백제갈비" ;;
     buncha27) echo "27분짜식당" ;;
+    sonamuyp) echo "소나무식당" ;;
     *) echo "$1" ;;
   esac
 }

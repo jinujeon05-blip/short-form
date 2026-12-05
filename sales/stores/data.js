@@ -1387,6 +1387,12 @@ window.STORES = [
     type: { ko: "베트남 하노이 분짜 · 과일 요거트 (Bếp Cô Kim)", vi: "Bún chả Hà Nội · Sữa chua trái cây (Bếp Cô Kim)", en: "Hanoi bún chả · Fruit yogurt (Bếp Cô Kim)", zh: "河内烤肉米线 · 水果酸奶（Bếp Cô Kim）", ja: "ハノイのブンチャー・フルーツヨーグルト（Bếp Cô Kim）" },
     keywords: "27분짜식당 27분짜 분짜27 Bún Chả 27 Bun Cha 27 Bếp Cô Kim 하노이 분짜 맛집 미딩 딘톤 요거트"
   },
+  { id: "sonamuyp", name: "소나무식당 Sonamu Restaurant", sub: "Korean & Chinese · Yen Trung", url: "https://sonamuyp.qrmenuasia.com", listing: true,
+    region: "bacninh", cats: ["korean","chinese"], tags: ["photos"],
+    address: "Yen Trung, Bac Ninh", map: "https://www.google.com/maps/place/%EC%86%8C%EB%82%98%EB%AC%B4%EC%8B%9D%EB%8B%B9+%ED%95%9C%EC%8B%9D%EC%A0%84%EB%AC%B8,%EC%A4%91%EC%8B%9D%EC%A0%84%EB%AC%B8/@21.2052276,105.9968237,17z/data=!3m1!4b1!4m6!3m5!1s0x31350fb8dd55a0b5:0xc35ce86238251512!8m2!3d21.2052276!4d105.9968237!16s%2Fg%2F11lkn25ksp?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식·중식당", vi: "Nhà hàng món Hàn & món Hoa", en: "Korean & Chinese Restaurant", zh: "韩餐·中餐厅", ja: "韓国・中華料理店" },
+    keywords: "소나무식당, Sonamu, 한식, 중식, 짜장면, 짬뽕, 비빔밥, Bac Ninh, Yen Trung, Korean restaurant, Chinese restaurant"
+  },
 ];
 window.SI = {
   ko: {
