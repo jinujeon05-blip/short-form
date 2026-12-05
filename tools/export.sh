@@ -200,6 +200,7 @@ name() {
     baekjegalbi) echo "백제갈비" ;;
     buncha27) echo "27분짜식당" ;;
     sonamuyp) echo "소나무식당" ;;
+    baekdonbuffet) echo "백돈" ;;
     *) echo "$1" ;;
   esac
 }

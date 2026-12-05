@@ -255,6 +255,7 @@ const SHOPS = {
   baekjegalbi: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   buncha27: { type: 'Restaurant', cuisine: ['Vietnamese', 'Bun Cha', 'Yogurt'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   sonamuyp: { type: 'Restaurant', cuisine: ['Korean', 'Chinese'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
+  baekdonbuffet: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
 };
 
 const today = new Date().toISOString().slice(0, 10);

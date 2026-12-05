@@ -1,0 +1,220 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs baekdonbuffet --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "백돈",
+    "en": "BackdonVN"
+  },
+  "phone": "0966 151 051",
+  "address": "51 P.Trung Hòa, Yên Hòa, Hà Nội 11300 베트남",
+  "hours": "10:30 – 14:30 · 17:30 – 23:00",
+  "source": "가게 찾기용 (BackdonVN, Hà Nội 11300 베트남)",
+  "cats": [
+    [
+      "buffet-price",
+      "Buffet Price",
+      null,
+      "뷔페 요금"
+    ],
+    [
+      "beef",
+      "Beef",
+      null,
+      "소고기"
+    ],
+    [
+      "pork",
+      "Pork",
+      null,
+      "돼지고기"
+    ],
+    [
+      "seafood",
+      "Seafood",
+      null,
+      "해산물"
+    ],
+    [
+      "side",
+      "Side",
+      null,
+      "사이드"
+    ],
+    [
+      "hotpot",
+      "Hotpot",
+      null,
+      "전골"
+    ],
+    [
+      "complimentary-banchan",
+      "Complimentary Banchan",
+      null,
+      "기본제공 반찬"
+    ],
+    [
+      "salad-bar",
+      "Salad Bar",
+      null,
+      "샐러드바"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "함박산 볶음밥": {
+      "zh": "Hambaksan泡菜炒饭"
+    },
+    "쌈채소": {
+      "en": "Lettuce & Ssam Greens",
+      "ja": "サンチュ(包み野菜)"
+    },
+    "얼큰 곱창전골": {
+      "ja": "ピリ辛ホルモン鍋"
+    },
+    "톰양 핫팟": {
+      "ko": "똠얌 전골",
+      "en": "Tom Yum Hotpot",
+      "zh": "冬阴功火锅",
+      "ja": "トムヤム鍋"
+    },
+    "붕어빵": {
+      "zh": "鲷鱼烧",
+      "ja": "たい焼き(プンオパン)"
+    },
+    "항정살": {
+      "zh": "松板肉"
+    },
+    "가브리살": {
+      "zh": "猪颈脊肉"
+    },
+    "순두부 부대찌개": {
+      "vi": "Lẩu quân đội đậu phụ non"
+    },
+    "차돌 된장찌개": {
+      "vi": "Canh tương đậu ba chỉ bò"
+    },
+    "콘샐러드": {
+      "vi": "Salad bắp"
+    },
+    "모듬 야채양파": {
+      "ja": "野菜と玉ねぎの酢漬け"
+    },
+    "김치찌개": {
+      "zh": "泡菜锅"
+    }
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "더티폭탄 계란찜": "dish1",
+    "물냉면": "dish2",
+    "떡볶이": "dish3",
+    "구워먹는 치즈": "dish4",
+    "빙수": "dish5",
+    "양념 LA갈비": "dish6",
+    "항정살": "dish7"
+  },
+  "priceLabel": "included",
+  "page": {
+    "ko": {
+      "tagline": "한국식 고기 무한리필 뷔페",
+      "chips": [
+        "소·돼지고기 무한리필",
+        "샐러드바"
+      ],
+      "team": "하노이 쭝화에서 한국식 고기 뷔페를 준비합니다."
+    },
+    "en": {
+      "tagline": "Korean all-you-can-eat BBQ buffet",
+      "chips": [
+        "Unlimited beef & pork",
+        "Salad bar"
+      ],
+      "team": "Korean BBQ buffet in Trung Hòa, Hanoi."
+    },
+    "zh": {
+      "tagline": "韩式烤肉自助餐",
+      "chips": [
+        "牛肉猪肉无限畅吃",
+        "沙拉吧"
+      ],
+      "team": "河内中和的韩式烤肉自助餐。"
+    },
+    "ja": {
+      "tagline": "韓国式焼肉食べ放題ビュッフェ",
+      "chips": [
+        "牛・豚食べ放題",
+        "サラダバー"
+      ],
+      "team": "ハノイ・チュンホアの韓国焼肉ビュッフェです。"
+    },
+    "vi": {
+      "tagline": "Buffet nướng Hàn Quốc không giới hạn",
+      "chips": [
+        "Bò & lợn không giới hạn",
+        "Quầy Line"
+      ],
+      "team": "Buffet nướng Hàn Quốc tại Trung Hòa, Hà Nội.",
+      "desc": "Backdon - buffet thịt nướng Hàn Quốc không giới hạn tại 51 Trung Hòa, Cầu Giấy, Hà Nội."
+    }
+  },
+  "register": {
+    "sub": "한국식 고기 무한리필 뷔페 · 쭝화",
+    "region": "hanoi",
+    "cats": [
+      "bbq",
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "고기 뷔페",
+      "en": "Korean BBQ Buffet",
+      "zh": "韩式烤肉自助",
+      "ja": "韓国焼肉ビュッフェ",
+      "vi": "Buffet nướng Hàn Quốc"
+    },
+    "keywords": "백돈, BackdonVN, 하노이 고기뷔페, 무한리필, 삼겹살, Trung Hòa, buffet nướng Hàn Quốc",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Barbecue"
+    ],
+    "og": "img/sign.jpg",
+    "map": "https://www.google.com/maps/place/BackdonVN/@21.0153764,105.8005364,21z/data=!4m6!3m5!1s0x3135ab004ec6bdc7:0x6b438e7cd5fb5583!8m2!3d21.0153764!4d105.8006974!16s%2Fg%2F11vz0zm47g?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

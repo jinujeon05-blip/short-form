@@ -1393,6 +1393,12 @@ window.STORES = [
     type: { ko: "한식·중식당", vi: "Nhà hàng món Hàn & món Hoa", en: "Korean & Chinese Restaurant", zh: "韩餐·中餐厅", ja: "韓国・中華料理店" },
     keywords: "소나무식당, Sonamu, 한식, 중식, 짜장면, 짬뽕, 비빔밥, Bac Ninh, Yen Trung, Korean restaurant, Chinese restaurant"
   },
+  { id: "baekdonbuffet", name: "백돈 BackdonVN", sub: "한국식 고기 무한리필 뷔페 · 쭝화", url: "https://baekdonbuffet.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["bbq","korean"], tags: ["photos"],
+    address: "51 P.Trung Hòa, Yên Hòa, Hà Nội 11300 베트남", map: "https://www.google.com/maps/place/BackdonVN/@21.0153764,105.8005364,21z/data=!4m6!3m5!1s0x3135ab004ec6bdc7:0x6b438e7cd5fb5583!8m2!3d21.0153764!4d105.8006974!16s%2Fg%2F11vz0zm47g?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "고기 뷔페", vi: "Buffet nướng Hàn Quốc", en: "Korean BBQ Buffet", zh: "韩式烤肉自助", ja: "韓国焼肉ビュッフェ" },
+    keywords: "백돈, BackdonVN, 하노이 고기뷔페, 무한리필, 삼겹살, Trung Hòa, buffet nướng Hàn Quốc"
+  },
 ];
 window.SI = {
   ko: {

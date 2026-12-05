@@ -395,6 +395,8 @@ window.DEMOS = [
     name: "27분짜식당 Bún Chả 27", type: { ko: "베트남 하노이 분짜 · 과일 요거트 (Bếp Cô Kim)", vi: "Bún chả Hà Nội · Sữa chua trái cây (Bếp Cô Kim)", en: "Hanoi bún chả · Fruit yogurt (Bếp Cô Kim)", zh: "河内烤肉米线 · 水果酸奶（Bếp Cô Kim）", ja: "ハノイのブンチャー・フルーツヨーグルト（Bếp Cô Kim）" } },
   { id: "sonamuyp", hidden: true, url: "https://sonamuyp.qrmenuasia.com", shot: "img/demo-sonamuyp.jpg", qr: "img/qr-sonamuyp.svg",
     name: "소나무식당 Sonamu Restaurant", type: { ko: "한식·중식당", vi: "Nhà hàng món Hàn & món Hoa", en: "Korean & Chinese Restaurant", zh: "韩餐·中餐厅", ja: "韓国・中華料理店" } },
+  { id: "baekdonbuffet", hidden: true, url: "https://baekdonbuffet.qrmenuasia.com", shot: "img/demo-baekdonbuffet.jpg", qr: "img/qr-baekdonbuffet.svg",
+    name: "백돈 BackdonVN", type: { ko: "고기 뷔페", vi: "Buffet nướng Hàn Quốc", en: "Korean BBQ Buffet", zh: "韩式烤肉自助", ja: "韓国焼肉ビュッフェ" } },
 ];
 
 window.T = {
