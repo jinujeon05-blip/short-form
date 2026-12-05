@@ -1,0 +1,197 @@
+{
+  "_안내": "muse-build.mjs 가 만든 설정. TODO 만 채운 뒤 node tools/muse-build.mjs hongchuncheon --apply. 손으로 고친 메뉴 번역은 fix 에(menu.js 직접 수정 금지).",
+  "_칸예시": {
+    "fix": {
+      "생 뒷겹살": {
+        "en": "Fresh Pork Back Belly",
+        "zh": "新鲜后花肉",
+        "ja": "生豚バラ",
+        "vi": "Ba Chỉ Heo Tươi"
+      },
+      "보드카 소": {
+        "vi": "Vodka Chai Nhỏ"
+      },
+      "떡볶이 (2인)": {
+        "ko": "떡볶이 (2인분)",
+        "price": 150000
+      }
+    },
+    "add": {
+      "<분류 id>": [
+        {
+          "price": 50000,
+          "name": {
+            "ko": "공기밥",
+            "en": "Steamed Rice",
+            "zh": "米饭",
+            "ja": "ライス",
+            "vi": "Cơm Trắng"
+          }
+        }
+      ]
+    }
+  },
+  "brand": {
+    "ko": "홍춘천",
+    "en": "Hong Chuncheon"
+  },
+  "phone": "0815 337 554",
+  "address": "6 P. Trần Văn Lai, Từ Liêm, Hà Nội",
+  "hours": "11:00 – 01:00",
+  "source": "가게 찾기용 (홍춘천, Hà Nội)",
+  "cats": [
+    [
+      "dakgalbi",
+      "Dakgalbi",
+      null,
+      "닭갈비"
+    ],
+    [
+      "gopchang-and-beef",
+      "Gopchang & Beef",
+      null,
+      "곱창·고기류"
+    ],
+    [
+      "gopchang-set",
+      "Gopchang Set",
+      null,
+      "곱창세트"
+    ],
+    [
+      "stews-and-stir",
+      "Stews & Stir-fries",
+      null,
+      "찌개·볶음"
+    ],
+    [
+      "buckwheat-noodles",
+      "Buckwheat Noodles",
+      null,
+      "막국수"
+    ],
+    [
+      "sides",
+      "Sides",
+      null,
+      "사이드"
+    ],
+    [
+      "value-pub-snacks",
+      "Value Pub Snacks",
+      null,
+      "가성비 안주"
+    ],
+    [
+      "set-menus",
+      "Set Menus",
+      null,
+      "세트 메뉴"
+    ],
+    [
+      "toppings",
+      "Toppings",
+      null,
+      "토핑"
+    ],
+    [
+      "drinks-and-alcohol",
+      "Drinks & Alcohol",
+      null,
+      "주류"
+    ],
+    [
+      "wine",
+      "Wine",
+      null,
+      "와인"
+    ],
+    [
+      "soft-drinks",
+      "Soft Drinks",
+      null,
+      "음료"
+    ]
+  ],
+  "notes": {},
+  "fix": {
+    "허니버터 떡떼": {"ko":"허니버터 먹태","en":"Honey Butter Dried Pollock (Muktae)","zh":"蜂蜜黄油干明太鱼","ja":"ハニーバター干しスケトウダラ(ムクテ)","vi":"Khô cá bơ mật ong"},
+    "동집튀김": {"ko":"똥집튀김"},
+    "빠닭발": {"ko":"뼈닭발"},
+    "해물파전": {"vi":"Bánh hành hải sản"},
+    "소세지구이": {"ko":"소시지구이"},
+    "짐빔 하이볼": {"zh":"金宾嗨棒"},
+    "김치말이국수": {"ja":"キムチ冷やし麺"},
+    "수제 도토리묵 무침": {"ja":"どんぐりゼリー(トトリムク)和え"},
+    "소막창": {"vi":"Dạ múi khế bò"}
+  },
+  "skip": [],
+  "sizePairs": [],
+  "setDesc": null,
+  "photo": {
+    "소곱창": "dish1",
+    "홍춘천 닭갈비": "dish2",
+    "치즈 닭갈비": "dish3",
+    "김치치즈 닭갈비": "dish4",
+    "곱창세트 2인": "dish5",
+    "제육볶음": "dish6",
+    "볶음밥(추천)": "dish7",
+    "홍춘천 닭발": "dish8",
+    "조개어묵탕": "dish9"
+  },
+  "page": {
+    "ko": {
+      "tagline": "하노이에서 즐기는 춘천식 닭갈비와 곱창",
+      "chips": ["닭갈비", "곱창·막국수"],
+      "team": "홍춘천 팀"
+    },
+    "en": {
+      "tagline": "Chuncheon-style dakgalbi and gopchang in Hanoi",
+      "chips": ["Dakgalbi", "Gopchang & Noodles"],
+      "team": "Hong Chuncheon Team"
+    },
+    "zh": {
+      "tagline": "河内的春川风味鸡排和烤牛肠",
+      "chips": ["春川鸡排", "牛肠·荞麦面"],
+      "team": "洪春川团队"
+    },
+    "ja": {
+      "tagline": "ハノイで味わう春川風タッカルビとコプチャン",
+      "chips": ["タッカルビ", "コプチャン・マククス"],
+      "team": "洪春川チーム"
+    },
+    "vi": {
+      "tagline": "Gà xào Chuncheon và lòng bò nướng ngay tại Hà Nội",
+      "chips": ["Dakgalbi", "Lòng bò & mì kiều mạch"],
+      "team": "Đội ngũ Hong Chuncheon",
+      "desc": "Menu Hong Chuncheon Hà Nội: dakgalbi, lòng bò nướng, mì kiều mạch, set menu và đồ uống kiểu Hàn."
+    }
+  },
+  "register": {
+    "sub": "닭갈비·곱창·막국수",
+    "region": "hanoi",
+    "cats": [
+      "korean"
+    ],
+    "tags": [
+      "photos"
+    ],
+    "type": {
+      "ko": "한식당",
+      "en": "Korean restaurant",
+      "zh": "韩餐厅",
+      "ja": "韓国料理店",
+      "vi": "Nhà hàng Hàn Quốc"
+    },
+    "keywords": "홍춘천, 닭갈비, 곱창, 막국수, 하노이 한식, Hong Chuncheon, dakgalbi, gopchang, Korean restaurant Hanoi",
+    "schema": "Restaurant",
+    "cuisine": [
+      "Korean",
+      "Dakgalbi"
+    ],
+    "og": "img/logo.png",
+    "map": "https://www.google.com/maps/place/%ED%99%8D%EC%B6%98%EC%B2%9C/@21.0186397,105.7802521,17z/data=!3m1!4b1!4m6!3m5!1s0x313455e9e9d270b7:0xcb08b1f5b0bdbfd7!8m2!3d21.0186397!4d105.7802521!16s%2Fg%2F11v451t8c7?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "listing": true,
+    "storesRow": ""
+  }
+}

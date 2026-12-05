@@ -247,6 +247,7 @@ const SHOPS = {
   nihontantanramen: { type: 'Restaurant', cuisine: ['Korean', 'Japanese'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   baekjaewon: { type: 'Restaurant', cuisine: ['Korean', 'Barbecue'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
   ibierocraftbeer: { type: 'Restaurant', cuisine: ['Korean', 'Craft Beer'], country: 'VN', currency: 'VND', og: 'img/sign.jpg' },
+  hongchuncheon: { type: 'Restaurant', cuisine: ['Korean', 'Dakgalbi'], country: 'VN', currency: 'VND', og: 'img/logo.png' },
 };
 
 const today = new Date().toISOString().slice(0, 10);

@@ -379,6 +379,8 @@ window.DEMOS = [
     name: "백제원 Baekjewon Korean Restaurant", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" } },
   { id: "ibierocraftbeer", hidden: true, url: "https://ibierocraftbeer.qrmenuasia.com", shot: "img/demo-ibierocraftbeer.jpg", qr: "img/qr-ibierocraftbeer.svg",
     name: "iBiero Craft Beer Station iBiero Craft Beer Station", type: { ko: "크래프트 맥주 바", vi: "Quán bia thủ công", en: "Craft beer bar", zh: "精酿啤酒吧", ja: "クラフトビールバー" } },
+  { id: "hongchuncheon", hidden: true, url: "https://hongchuncheon.qrmenuasia.com", shot: "img/demo-hongchuncheon.jpg", qr: "img/qr-hongchuncheon.svg",
+    name: "홍춘천 Hong Chuncheon", type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" } },
 ];
 
 window.T = {

@@ -1345,6 +1345,12 @@ window.STORES = [
     type: { ko: "크래프트 맥주 바", vi: "Quán bia thủ công", en: "Craft beer bar", zh: "精酿啤酒吧", ja: "クラフトビールバー" },
     keywords: "iBiero, craft beer, Hanoi, tomahawk, steak, beer tower, 크래프트 맥주, 하노이 맥주, bia thủ công"
   },
+  { id: "hongchuncheon", name: "홍춘천 Hong Chuncheon", sub: "닭갈비·곱창·막국수", url: "https://hongchuncheon.qrmenuasia.com", listing: true,
+    region: "hanoi", cats: ["korean"], tags: ["photos"],
+    address: "6 P. Trần Văn Lai, Từ Liêm, Hà Nội", map: "https://www.google.com/maps/place/%ED%99%8D%EC%B6%98%EC%B2%9C/@21.0186397,105.7802521,17z/data=!3m1!4b1!4m6!3m5!1s0x313455e9e9d270b7:0xcb08b1f5b0bdbfd7!8m2!3d21.0186397!4d105.7802521!16s%2Fg%2F11v451t8c7?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    type: { ko: "한식당", vi: "Nhà hàng Hàn Quốc", en: "Korean restaurant", zh: "韩餐厅", ja: "韓国料理店" },
+    keywords: "홍춘천, 닭갈비, 곱창, 막국수, 하노이 한식, Hong Chuncheon, dakgalbi, gopchang, Korean restaurant Hanoi"
+  },
 ];
 window.SI = {
   ko: {
